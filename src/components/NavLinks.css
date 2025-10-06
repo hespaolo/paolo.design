@@ -120,7 +120,7 @@
   background: radial-gradient(circle at top left, #fb2b7b93, #fe725682);
   color: #ffffff;
   font-weight: bold;
-  border: var(--stroke);
+  border: none;
 }
 
 /* World page specific styles */

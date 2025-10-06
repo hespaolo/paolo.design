@@ -67,7 +67,7 @@
 .nav-container.match-page.expanded {
   background: transparent;
   backdrop-filter: blur(20px);
-  border: var(--stroke);
+  border: none;
 }
 
 /* World Page Variations */

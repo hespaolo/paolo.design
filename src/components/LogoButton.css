@@ -95,6 +95,26 @@
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
+/* Match page logo button gradient background */
+.logo-button-container.match-page .logo-button {
+  background: linear-gradient(45deg, #FB2B7A, #FE7256);
+  border: none;
+}
+
+.logo-button-container.match-page .logo-button:hover {
+  background: linear-gradient(45deg, #FB2B7A, #FE7256);
+  opacity: 0.8;
+}
+
+/* Match page - make both icons pure white */
+.paolo-design-logo.match-page {
+  filter: brightness(0) invert(1); /* Makes the SVG pure white */
+}
+
+.close-icon.match-page {
+  filter: brightness(0) invert(1); /* Makes the SVG pure white */
+}
+
 .logo-button-container.expanded .paolo-design-logo {
   transform: rotate(90deg) scale(0.1);
 }
