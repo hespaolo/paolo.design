@@ -1,10 +1,24 @@
 import { useState, useCallback, memo } from 'react'
+import { useLocation } from 'react-router-dom'
 import LogoButton from './LogoButton'
 import NavLinks from './NavLinks'
 import './Navigation.css'
 
 const Navigation = memo(() => {
   const [isExpanded, setIsExpanded] = useState(false)
+  const location = useLocation()
+  
+  // Determine page type
+  const getPageType = () => {
+    switch (location.pathname) {
+      case '/home': return 'home-page'
+      case '/match': return 'match-page'
+      case '/world': return 'world-page'
+      default: return ''
+    }
+  }
+  
+  const pageType = getPageType()
 
   const handleToggle = useCallback(() => {
     setIsExpanded(prev => !prev)
@@ -21,9 +35,13 @@ const Navigation = memo(() => {
 
   return (
     <nav className="navigation">
-      <div className={`nav-container ${isExpanded ? 'expanded' : ''}`}>
-        <LogoButton isExpanded={isExpanded} onToggle={handleToggle} />
-        <NavLinks isExpanded={isExpanded} onLinkClick={handleLinkClick} />
+      <div className={`nav-container ${isExpanded ? 'expanded' : ''} ${pageType}`}>
+        <LogoButton 
+          isExpanded={isExpanded} 
+          onToggle={handleToggle} 
+          pageType={pageType}
+        />
+        <NavLinks isExpanded={isExpanded} onLinkClick={handleLinkClick} pageType={pageType} />
       </div>
     </nav>
   )

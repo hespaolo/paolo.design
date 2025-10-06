@@ -72,15 +72,64 @@
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(62, 59, 64, 0.26);
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 
 .nav-link.active {
-  background: rgba(74, 144, 226, 0.3);
+  background: rgb(109 45 142 / 26%);
   color: #4a90e2;
-  border: 1px solid rgba(74, 144, 226, 0.5);
+  border: var(--stroke);
+}
+
+/* Page-specific link styles */
+.nav-links.home-page .nav-link {
+  color: #2c2c2c;
+}
+
+.nav-links.home-page .nav-link:hover {
+  background: rgba(62, 59, 64, 0.26);
+    color: #1a1a1a;
+}
+
+.nav-links.home-page .nav-link.active {
+  background: rgba(62, 59, 64, 0.26);
+  color: #1a1a1a;
+  border: var(--stroke);
+}
+
+/* Match page specific styles - copied from home page */
+.nav-links.match-page .nav-link {
+  color: #2c2c2c;
+}
+
+.nav-links.match-page .nav-link:hover {
+  background: rgba(62, 59, 64, 0.26);
+  color: #1a1a1a;
+}
+
+.nav-links.match-page .nav-link.active {
+  background: radial-gradient(circle at top left, #fb2b7b93, #fe725682);
+  color: #ffffff;
+  font-weight: bold;
+  border: var(--stroke);
+}
+
+/* World page specific styles */
+.nav-links.world-page .nav-link {
+  color: #ffffff;
+}
+
+.nav-links.world-page .nav-link:hover {
+  background: rgba(62, 59, 64, 0.26);
+  color: #ffffff;
+}
+
+.nav-links.world-page .nav-link.active {
+  background: rgb(109 45 142 / 26%);
+  color: rgb(146, 57, 190);;
+  border: var(--stroke);
 }
 
 /* Mobile responsiveness */
@@ -96,8 +145,8 @@
     min-width: 0;
     width: 100%;
     overflow: visible;
-    opacity: 1 !important;
-    visibility: visible !important;
+    opacity: 1;
+    visibility: visible;
     gap: 0.6rem;
     margin-top: 0.8rem;
   }
@@ -110,8 +159,8 @@
   }
   
   .nav-links.expanded .nav-link {
-    opacity: 1 !important;
-    transform: translateY(0) scale(1) !important;
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 

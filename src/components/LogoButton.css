@@ -14,7 +14,7 @@
   width: 64px;
   height: 64px;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: var(--stroke);
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -32,15 +32,29 @@
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 
-.hamburger-icon {
+.paolo-design-logo {
   width: 46px;
   height: 44px;
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Dark and light logo variants */
+.dark-paolo-design-logo {
+  filter: brightness(0) invert(0); /* Makes the SVG black */
+}
+
+.light-paolo-design-logo {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
-.logo-button-container.expanded .hamburger-icon {
-  transform: rotate(90deg) scale(1.1);
+
+
+.paolo-design-logo.world-page {
+  filter: brightness(0) invert(1); /* Makes the SVG white */
+}
+
+.logo-button-container.expanded .paolo-design-logo {
+  transform: rotate(90deg) scale(0.1);
 }
 
 /* Mobile responsiveness */

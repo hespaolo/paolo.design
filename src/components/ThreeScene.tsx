@@ -2,6 +2,7 @@ import { memo, useRef, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { useWebGLContext } from '../hooks/useWebGLContext'
+import { Color } from 'three'
 import type { ReactNode } from 'react'
 
 interface ThreeSceneProps {
@@ -9,13 +10,15 @@ interface ThreeSceneProps {
   enableZoom?: boolean
   cameraPosition?: [number, number, number]
   fov?: number
+  backgroundColor?: string
 }
 
 const ThreeScene = memo(({ 
   children, 
   enableZoom = false, 
   cameraPosition = [0, 0, 5],
-  fov = 60 
+  fov = 60,
+  backgroundColor = '#000'
 }: ThreeSceneProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [isContextLost, setIsContextLost] = useState(false)
@@ -53,20 +56,20 @@ const ThreeScene = memo(({
       <div style={{ 
         width: '100vw', 
         height: '100vh', 
-        background: '#000',
+        background: backgroundColor,
         position: 'relative',
         zIndex: 1,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: 'white',
+        color: backgroundColor === '#000' ? 'white' : '#2c2c2c',
         fontSize: '18px'
       }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{
             width: '40px',
             height: '40px',
-            border: '3px solid rgba(255,255,255,0.3)',
+            border: 'var(--stroke)',
             borderTop: '3px solid white',
             borderRadius: '50%',
             animation: 'spin 1s linear infinite',
@@ -79,7 +82,7 @@ const ThreeScene = memo(({
               marginTop: '1rem',
               padding: '0.5rem 1rem',
               background: 'rgba(255,255,255,0.1)',
-              border: '1px solid rgba(255,255,255,0.3)',
+              border: 'var(--stroke)',
               borderRadius: '4px',
               color: 'white',
               cursor: 'pointer'
@@ -96,7 +99,7 @@ const ThreeScene = memo(({
     <div style={{ 
       width: '100vw', 
       height: '100vh', 
-      background: '#000',
+      background: backgroundColor,
       position: 'relative',
       zIndex: 1, // Ensure it's below navigation
       marginTop: '0' // Ensure no margin that could cause issues
@@ -113,6 +116,7 @@ const ThreeScene = memo(({
           preserveDrawingBuffer: true, // Preserve drawing buffer to prevent context loss
           failIfMajorPerformanceCaveat: false // Don't fail if performance is poor
         }}
+        scene={{ background: new Color(backgroundColor) }}
         style={{ 
           display: 'block',
           width: '100%',

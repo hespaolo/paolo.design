@@ -28,21 +28,7 @@ Scene.displayName = 'Scene'
 const World = memo(() => {
   return (
     <>
-      <h1 style={{ 
-        color: 'white', 
-        textAlign: 'center', 
-        paddingTop: '20px', 
-        position: 'absolute', 
-        top: 0, 
-        left: 0, 
-        right: 0, 
-        zIndex: 10,
-        margin: 0,
-        fontSize: '2rem',
-        fontWeight: 'bold'
-      }}>
-        My World
-      </h1>
+      
       <ThreeScene enableZoom={true} cameraPosition={[5, 5, 5]} fov={60}>
         <Scene />
       </ThreeScene>

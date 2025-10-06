@@ -10,7 +10,7 @@ const Scene = memo(() => {
       <Text
         position={[0, 0, 0]}
         fontSize={2}
-        color="#ffffff"
+        color="#2c2c2c"
         anchorX="center"
         anchorY="middle"
         material-toneMapped={false}
@@ -25,7 +25,7 @@ Scene.displayName = 'Scene'
 
 const Home = memo(() => {
   return (
-    <ThreeScene enableZoom={false}>
+    <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)">
       <Scene />
     </ThreeScene>
   )

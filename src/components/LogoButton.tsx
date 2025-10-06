@@ -5,15 +5,17 @@ import paoloLogo from '../assets/paolodotdesign.svg'
 interface LogoButtonProps {
   isExpanded: boolean
   onToggle: () => void
+  pageType?: string
+  theme?: string
 }
 
-const LogoButton = memo(({ isExpanded, onToggle }: LogoButtonProps) => {
+const LogoButton = memo(({ isExpanded, onToggle, pageType = '', theme }: LogoButtonProps) => {
   const handleClick = () => {
     onToggle()
   }
 
   return (
-    <div className={`logo-button-container ${isExpanded ? 'expanded' : ''}`}>
+    <div className={`logo-button-container ${isExpanded ? 'expanded' : ''} ${pageType}`}>
       <button 
         className="logo-button"
         onClick={handleClick}
@@ -22,7 +24,7 @@ const LogoButton = memo(({ isExpanded, onToggle }: LogoButtonProps) => {
         <img 
           src={paoloLogo} 
           alt="Paolo Design Logo" 
-          className="hamburger-icon"
+          className={`paolo-design-logo ${pageType} ${theme || ''}`}
         />
       </button>
     </div>
