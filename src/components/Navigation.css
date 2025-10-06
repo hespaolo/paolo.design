@@ -1,0 +1,41 @@
+.navigation {
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.nav-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  padding: 0;
+  overflow: hidden;
+  height: 60px;
+  width: 60px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-wrap: nowrap;
+}
+
+.nav-container.expanded {
+  width: 400px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .nav-container {
+    max-width: calc(100vw - 2rem);
+    flex-wrap: nowrap;
+    overflow-x: visible;
+  }
+  
+  .nav-container.expanded {
+    width: min(320px, calc(100vw - 2rem));
+    overflow-x: visible;
+  }
+}
