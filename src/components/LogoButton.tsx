@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import './LogoButton.css'
 import paoloLogo from '../assets/paolodotdesign.svg'
+import closeIcon from '../assets/close-icon.svg'
 
 interface LogoButtonProps {
   isExpanded: boolean
@@ -21,11 +22,19 @@ const LogoButton = memo(({ isExpanded, onToggle, pageType = '', theme }: LogoBut
         onClick={handleClick}
         aria-label="Toggle navigation"
       >
-        <img 
-          src={paoloLogo} 
-          alt="Paolo Design Logo" 
-          className={`paolo-design-logo ${pageType} ${theme || ''}`}
-        />
+        {isExpanded ? (
+          <img 
+            src={closeIcon} 
+            alt="Close navigation" 
+            className={`close-icon ${pageType} ${theme || ''}`}
+          />
+        ) : (
+          <img 
+            src={paoloLogo} 
+            alt="Paolo Design Logo" 
+            className={`paolo-design-logo ${pageType} ${theme || ''}`}
+          />
+        )}
       </button>
     </div>
   )

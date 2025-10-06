@@ -38,6 +38,23 @@
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+.close-icon {
+  
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: scale(0.1);
+  animation: scaleIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Keyframe animation for close icon scale */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 /* Dark and light logo variants */
 .dark-paolo-design-logo {
   filter: brightness(0) invert(0); /* Makes the SVG black */
@@ -47,9 +64,22 @@
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
+/* Dark and light close icon variants */
+.dark-close-icon {
+  filter: brightness(0) invert(0); /* Makes the SVG black */
+}
+
+.light-close-icon {
+  filter: brightness(0) invert(1); /* Makes the SVG white */
+}
+
 
 
 .paolo-design-logo.world-page {
+  filter: brightness(0) invert(1); /* Makes the SVG white */
+}
+
+.close-icon.world-page {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
