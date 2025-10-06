@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo, useCallback, useRef } from 'react'
 
 // Exact frame data from the provided animation sequence
 const animationFrames = [
@@ -34,24 +34,26 @@ const animationFrames = [
   '____________PAOLO.DESIGN________',
   '___________PAOLO.DESIGN_________',
   '__________PAOLO.DESIGN__________'
-]
+] as const
 
 export const useTitleAnimation = (interval: number = 1000) => {
   const [currentTitle, setCurrentTitle] = useState('')
+  const frameIndexRef = useRef(0)
+
+  const memoizedFrames = useMemo(() => animationFrames, [])
+
+  const updateTitle = useCallback(() => {
+    setCurrentTitle(memoizedFrames[frameIndexRef.current])
+    frameIndexRef.current = (frameIndexRef.current + 1) % memoizedFrames.length
+  }, [memoizedFrames])
 
   useEffect(() => {
-    let frameIndex = 0
+    // Set initial title
+    setCurrentTitle(memoizedFrames[0])
     
-    const timer = setInterval(() => {
-      // Use the exact frame from the animation sequence
-      setCurrentTitle(animationFrames[frameIndex])
-      
-      // Move to next frame, looping back to start
-      frameIndex = (frameIndex + 1) % animationFrames.length
-    }, interval)
-
+    const timer = setInterval(updateTitle, interval)
     return () => clearInterval(timer)
-  }, [interval])
+  }, [interval, updateTitle, memoizedFrames])
 
   return { currentTitle }
 }

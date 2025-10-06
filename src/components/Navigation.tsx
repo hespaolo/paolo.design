@@ -1,24 +1,23 @@
-import { useState } from 'react'
+import { useState, useCallback, memo } from 'react'
 import LogoButton from './LogoButton'
 import NavLinks from './NavLinks'
 import './Navigation.css'
 
-export default function Navigation() {
+const Navigation = memo(() => {
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const handleToggle = () => {
-    console.log('Navigation: Toggling from', isExpanded, 'to', !isExpanded)
-    setIsExpanded(prev => {
-      const newState = !prev
-      console.log('Navigation: State updated to', newState)
-      return newState
-    })
-  }
+  const handleToggle = useCallback(() => {
+    setIsExpanded(prev => !prev)
+  }, [])
 
-  const handleLinkClick = () => {
-    console.log('Navigation: Link clicked, closing navigation')
+  const handleLinkClick = useCallback(() => {
     setIsExpanded(false)
-  }
+    // Add a small delay to ensure smooth transition
+    setTimeout(() => {
+      // Force a re-render to ensure navigation state is properly updated
+      window.dispatchEvent(new Event('resize'))
+    }, 100)
+  }, [])
 
   return (
     <nav className="navigation">
@@ -26,20 +25,10 @@ export default function Navigation() {
         <LogoButton isExpanded={isExpanded} onToggle={handleToggle} />
         <NavLinks isExpanded={isExpanded} onLinkClick={handleLinkClick} />
       </div>
-      {/* Debug info */}
-      <div style={{ 
-        position: 'fixed', 
-        top: '100px', 
-        left: '20px', 
-        color: 'white', 
-        background: 'rgba(0,0,0,0.8)', 
-        padding: '10px', 
-        zIndex: 9999,
-        borderRadius: '5px'
-      }}>
-        <div>State: {isExpanded ? 'Expanded' : 'Collapsed'}</div>
-        <div>Container class: {isExpanded ? 'nav-container expanded' : 'nav-container'}</div>
-      </div>
     </nav>
   )
-}
+})
+
+Navigation.displayName = 'Navigation'
+
+export default Navigation

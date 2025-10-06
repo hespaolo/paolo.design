@@ -3,6 +3,8 @@
   width: 64px;
   height: 64px;
   flex-shrink: 0;
+  pointer-events: auto;
+  z-index: 10001;
 }
 
 .logo-button {
@@ -18,20 +20,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  z-index: 10;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 10001;
   outline: none;
+  pointer-events: auto;
 }
 
 .logo-button:hover {
   background: rgba(255, 255, 255, 0.2);
   transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 
 .hamburger-icon {
   width: 46px;
   height: 44px;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
@@ -41,7 +45,7 @@
 
 /* Mobile responsiveness */
 @media (max-width: 768px) {
-  .logo-button-container.expanded {
-    width: 320px;
+  .logo-button-container {
+    flex-shrink: 0;
   }
 }

@@ -3,8 +3,16 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react({
+      // Enable JSX runtime
+      jsxRuntime: 'automatic',
+    })
+  ],
   build: {
+    // Enable minification
+    minify: 'esbuild',
+    // Optimize chunk splitting
     rollupOptions: {
       output: {
         manualChunks: {
@@ -13,10 +21,31 @@ export default defineConfig({
           'react-three': ['@react-three/fiber', '@react-three/drei'],
           // Keep React and React Router separate
           'react-vendor': ['react', 'react-dom', 'react-router-dom']
-        }
+        },
+        // Optimize chunk naming
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     },
     // Increase chunk size warning limit to 1000kb for Three.js chunks
-    chunkSizeWarningLimit: 1000
+    chunkSizeWarningLimit: 1000,
+    // Enable source maps for debugging
+    sourcemap: false,
+    // Optimize CSS
+    cssCodeSplit: true,
+    // Target modern browsers
+    target: 'esnext'
+  },
+  // Optimize dependencies
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-router-dom', 'three', '@react-three/fiber', '@react-three/drei'],
+    exclude: []
+  },
+  // Server configuration
+  server: {
+    hmr: {
+      overlay: false
+    }
   }
 })

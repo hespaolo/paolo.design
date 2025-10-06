@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import './LogoButton.css'
 import paoloLogo from '../assets/paolodotdesign.svg'
 
@@ -6,13 +7,10 @@ interface LogoButtonProps {
   onToggle: () => void
 }
 
-export default function LogoButton({ isExpanded, onToggle }: LogoButtonProps) {
+const LogoButton = memo(({ isExpanded, onToggle }: LogoButtonProps) => {
   const handleClick = () => {
-    console.log('LogoButton: Clicked, current state:', isExpanded)
     onToggle()
   }
-
-  console.log('LogoButton: Rendering with isExpanded:', isExpanded)
 
   return (
     <div className={`logo-button-container ${isExpanded ? 'expanded' : ''}`}>
@@ -29,4 +27,8 @@ export default function LogoButton({ isExpanded, onToggle }: LogoButtonProps) {
       </button>
     </div>
   )
-}
+})
+
+LogoButton.displayName = 'LogoButton'
+
+export default LogoButton

@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import { Text } from '@react-three/drei'
 import ThreeScene from '../components/ThreeScene'
 
-function Scene() {
+const Scene = memo(() => {
   return (
     <>
       <ambientLight intensity={0.5} />
@@ -12,17 +13,24 @@ function Scene() {
         color="#ffffff"
         anchorX="center"
         anchorY="middle"
+        material-toneMapped={false}
       >
         do we match
       </Text>
     </>
   )
-}
+})
 
-export default function Match() {
+Scene.displayName = 'Scene'
+
+const Match = memo(() => {
   return (
     <ThreeScene enableZoom={false}>
       <Scene />
     </ThreeScene>
   )
-}
+})
+
+Match.displayName = 'Match'
+
+export default Match

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import './NavLinks.css'
 
@@ -6,16 +7,11 @@ interface NavLinksProps {
   onLinkClick: () => void
 }
 
-export default function NavLinks({ isExpanded, onLinkClick }: NavLinksProps) {
+const NavLinks = memo(({ isExpanded, onLinkClick }: NavLinksProps) => {
   const location = useLocation()
-
-  console.log('NavLinks: Rendering with isExpanded:', isExpanded)
 
   return (
     <div className={`nav-links ${isExpanded ? 'expanded' : ''}`}>
-      <div style={{ color: 'red', fontSize: '12px', position: 'absolute', top: '-20px' }}>
-        NavLinks: {isExpanded ? 'EXPANDED' : 'collapsed'}
-      </div>
       <Link 
         to="/home" 
         className={`nav-link ${location.pathname === '/home' ? 'active' : ''}`}
@@ -39,4 +35,8 @@ export default function NavLinks({ isExpanded, onLinkClick }: NavLinksProps) {
       </Link>
     </div>
   )
-}
+})
+
+NavLinks.displayName = 'NavLinks'
+
+export default NavLinks

@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import { Text } from '@react-three/drei'
 import ThreeScene from '../components/ThreeScene'
 
-function Scene() {
+const Scene = memo(() => {
   return (
     <>
       <ambientLight intensity={0.5} />
@@ -12,17 +13,24 @@ function Scene() {
         color="#ffffff"
         anchorX="center"
         anchorY="middle"
+        material-toneMapped={false}
       >
         PAOLO.DESIGN
       </Text>
     </>
   )
-}
+})
 
-export default function Home() {
+Scene.displayName = 'Scene'
+
+const Home = memo(() => {
   return (
     <ThreeScene enableZoom={false}>
       <Scene />
     </ThreeScene>
   )
-}
+})
+
+Home.displayName = 'Home'
+
+export default Home

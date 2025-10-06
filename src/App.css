@@ -1,3 +1,4 @@
+/* Reset and base styles */
 * {
   margin: 0;
   padding: 0;
@@ -21,9 +22,18 @@ html, body {
   color: #fff;
 }
 
-/* Three.js canvas styling */
+/* Three.js canvas styling - optimized for performance */
 canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
+  /* Enable hardware acceleration */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

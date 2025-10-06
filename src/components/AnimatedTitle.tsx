@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
-import { useTitleAnimation } from '../hooks/useTitleAnimation'
+import { useEffect, memo } from 'react'
+import { useTitleAnimation } from '../hooks/useTitleAnimation.ts'
 
-const AnimatedTitle = () => {
+const AnimatedTitle = memo(() => {
   const { currentTitle } = useTitleAnimation(1000)
 
   useEffect(() => {
@@ -9,7 +9,9 @@ const AnimatedTitle = () => {
   }, [currentTitle])
 
   return null // This component doesn't render anything visible
-}
+})
+
+AnimatedTitle.displayName = 'AnimatedTitle'
 
 export default AnimatedTitle
 
