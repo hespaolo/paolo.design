@@ -1,4 +1,5 @@
 import './LogoButton.css'
+import paoloLogo from '../assets/paolodotdesign.svg'
 
 interface LogoButtonProps {
   isExpanded: boolean
@@ -20,11 +21,11 @@ export default function LogoButton({ isExpanded, onToggle }: LogoButtonProps) {
         onClick={handleClick}
         aria-label="Toggle navigation"
       >
-        <div className="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <img 
+          src={paoloLogo} 
+          alt="Paolo Design Logo" 
+          className="hamburger-icon"
+        />
       </button>
     </div>
   )

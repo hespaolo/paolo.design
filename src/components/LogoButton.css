@@ -1,7 +1,7 @@
 .logo-button-container {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
 }
 
@@ -9,8 +9,8 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
@@ -28,36 +28,15 @@
   transform: scale(1.05);
 }
 
-.hamburger {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 20px;
-  height: 16px;
+.hamburger-icon {
+  width: 46px;
+  height: 44px;
   transition: all 0.3s ease;
+  filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
-.hamburger span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: #ffffff;
-  border-radius: 1px;
-  transition: all 0.3s ease;
-  transform-origin: center;
-}
-
-.logo-button-container.expanded .hamburger span:nth-child(1) {
-  transform: rotate(45deg) translate(6px, 6px);
-}
-
-.logo-button-container.expanded .hamburger span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-.logo-button-container.expanded .hamburger span:nth-child(3) {
-  transform: rotate(-45deg) translate(6px, -6px);
+.logo-button-container.expanded .hamburger-icon {
+  transform: rotate(90deg) scale(1.1);
 }
 
 /* Mobile responsiveness */

@@ -1,5 +1,5 @@
-import { Canvas } from '@react-three/fiber'
-import { OrbitControls, Text } from '@react-three/drei'
+import { Text } from '@react-three/drei'
+import ThreeScene from '../components/ThreeScene'
 
 function Scene() {
   return (
@@ -15,17 +15,14 @@ function Scene() {
       >
         do we match
       </Text>
-      <OrbitControls enableZoom={false} />
     </>
   )
 }
 
 export default function Match() {
   return (
-    <div style={{ width: '100vw', height: '100vh', background: '#000' }}>
-      <Canvas>
-        <Scene />
-      </Canvas>
-    </div>
+    <ThreeScene enableZoom={false}>
+      <Scene />
+    </ThreeScene>
   )
 }
