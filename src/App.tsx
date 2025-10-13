@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { Suspense, lazy, memo, useEffect } from 'react'
 import Navigation from './components/Navigation'
+import SecondaryNavbar from './components/SecondaryNavbar'
 import AnimatedTitle from './components/AnimatedTitle'
 import ErrorBoundary from './components/ErrorBoundary'
 import './App.css'
@@ -72,6 +73,7 @@ const App = memo(() => {
         <div className="app">
           <AnimatedTitle />
           <Navigation />
+          <SecondaryNavbar />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
               <Route path="/" element={<Navigate to="/home" replace />} />
