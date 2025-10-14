@@ -26,6 +26,12 @@
   pointer-events: auto;
 }
 
+.logo-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
 .paolo-design-logo {
   width: 46px;
   height: 44px;
@@ -61,7 +67,30 @@
   }
 }
 
-.paolo-design-logo.world-page,
+/* Dark and light logo variants */
+.dark-paolo-design-logo {
+  filter: brightness(0) invert(0); /* Makes the SVG black */
+}
+
+.light-paolo-design-logo {
+  filter: brightness(0) invert(1); /* Makes the SVG white */
+}
+
+/* Dark and light close icon variants */
+.dark-close-icon {
+  filter: brightness(0) invert(0); /* Makes the SVG black */
+}
+
+.light-close-icon {
+  filter: brightness(0) invert(1); /* Makes the SVG white */
+}
+
+
+
+.paolo-design-logo.world-page {
+  filter: brightness(0) invert(1); /* Makes the SVG white */
+}
+
 .close-icon.world-page {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }

@@ -14,8 +14,6 @@ const Scene = memo(() => {
         anchorX="center"
         anchorY="middle"
         material-toneMapped={false}
-        material-transparent={true}
-        material-opacity={1}
       >
         PAOLO.DESIGN
       </Text>

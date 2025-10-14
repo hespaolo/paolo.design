@@ -85,13 +85,11 @@
 }
 
 /* Page-specific link styles */
-.nav-links.home-page .nav-link,
-.nav-links.match-page .nav-link {
+.nav-links.home-page .nav-link {
   color: #2c2c2c;
 }
 
-.nav-links.home-page .nav-link:hover,
-.nav-links.match-page .nav-link:hover {
+.nav-links.home-page .nav-link:hover {
   background: rgba(62, 59, 64, 0.26);
   color: #1a1a1a;
   transform: translateY(-1px) scale(1.01);
@@ -103,6 +101,19 @@
   background: rgba(62, 59, 64, 0.26);
   color: #1a1a1a;
   border: var(--stroke);
+}
+
+/* Match page specific styles - copied from home page */
+.nav-links.match-page .nav-link {
+  color: #2c2c2c;
+}
+
+.nav-links.match-page .nav-link:hover {
+  background: rgba(62, 59, 64, 0.26);
+  color: #1a1a1a;
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.1s ease-out !important;
 }
 
 .nav-links.match-page .nav-link.active {

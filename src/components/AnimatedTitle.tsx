@@ -1,27 +1,25 @@
-import { useEffect, memo, useRef } from 'react'
-import { useTitleAnimation } from '../hooks/useTitleAnimation'
+import { useEffect, memo } from 'react'
+import { useTitleAnimation } from '../hooks/useTitleAnimation.ts'
 
 const AnimatedTitle = memo(() => {
   const { currentTitle } = useTitleAnimation(1000)
-  const lastTitleRef = useRef<string>('')
 
   useEffect(() => {
-    // Only update title if it actually changed to prevent unnecessary reflows
-    if (currentTitle !== lastTitleRef.current) {
-      lastTitleRef.current = currentTitle
-      // Use requestAnimationFrame to batch DOM updates and prevent forced reflows
-      requestAnimationFrame(() => {
-        document.title = currentTitle
-      })
-    }
+    document.title = currentTitle
   }, [currentTitle])
 
-  return null
+  return null // This component doesn't render anything visible
 })
 
 AnimatedTitle.displayName = 'AnimatedTitle'
 
 export default AnimatedTitle
+
+
+
+
+
+
 
 
 

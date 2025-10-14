@@ -26,6 +26,11 @@ const Navigation = memo(() => {
 
   const handleLinkClick = useCallback(() => {
     setIsExpanded(false)
+    // Add a small delay to ensure smooth transition
+    setTimeout(() => {
+      // Force a re-render to ensure navigation state is properly updated
+      window.dispatchEvent(new Event('resize'))
+    }, 100)
   }, [])
 
   return (

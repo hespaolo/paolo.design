@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef, useMemo } from 'react'
+import { useEffect, useState, useMemo, useCallback, useRef } from 'react'
 
 // Exact frame data from the provided animation sequence
 const animationFrames = [
@@ -37,38 +37,23 @@ const animationFrames = [
 ] as const
 
 export const useTitleAnimation = (interval: number = 1000) => {
-  const [currentTitle, setCurrentTitle] = useState<string>(animationFrames[0])
+  const [currentTitle, setCurrentTitle] = useState('')
   const frameIndexRef = useRef(0)
-  const intervalRef = useRef<number | null>(null)
+
+  const memoizedFrames = useMemo(() => animationFrames, [])
 
   const updateTitle = useCallback(() => {
-    const newIndex = (frameIndexRef.current + 1) % animationFrames.length
-    const newTitle = animationFrames[newIndex]
-    
-    // Only update if the title actually changed
-    if (newTitle !== currentTitle) {
-      frameIndexRef.current = newIndex
-      setCurrentTitle(newTitle)
-    }
-  }, [currentTitle])
+    setCurrentTitle(memoizedFrames[frameIndexRef.current])
+    frameIndexRef.current = (frameIndexRef.current + 1) % memoizedFrames.length
+  }, [memoizedFrames])
 
   useEffect(() => {
-    // Clear any existing interval
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current)
-    }
+    // Set initial title
+    setCurrentTitle(memoizedFrames[0])
     
-    // Set up new interval
-    intervalRef.current = window.setInterval(updateTitle, interval)
-    
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current)
-        intervalRef.current = null
-      }
-    }
-  }, [interval, updateTitle])
+    const timer = setInterval(updateTitle, interval)
+    return () => clearInterval(timer)
+  }, [interval, updateTitle, memoizedFrames])
 
-  // Memoize the return value to prevent unnecessary re-renders
-  return useMemo(() => ({ currentTitle }), [currentTitle])
+  return { currentTitle }
 }
