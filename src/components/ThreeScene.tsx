@@ -1,7 +1,6 @@
-import { memo, useRef, useEffect, useState } from 'react'
+import { memo, useRef, useCallback } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
-import { useWebGLContext } from '../hooks/useWebGLContext'
 import { Color } from 'three'
 import type { ReactNode } from 'react'
 
@@ -21,79 +20,15 @@ const ThreeScene = memo(({
   backgroundColor = '#000'
 }: ThreeSceneProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const [isContextLost, setIsContextLost] = useState(false)
-  const { restoreContext } = useWebGLContext(canvasRef)
 
-  useEffect(() => {
-    const handleContextLost = (event: Event) => {
-      event.preventDefault()
-      setIsContextLost(true)
-      console.warn('WebGL context lost, attempting to restore...')
-    }
-
-    const handleContextRestored = () => {
-      setIsContextLost(false)
-      console.log('WebGL context restored')
-    }
-
-    const canvas = canvasRef.current
-    if (canvas) {
-      canvas.addEventListener('webglcontextlost', handleContextLost, { passive: false })
-      canvas.addEventListener('webglcontextrestored', handleContextRestored, { passive: true })
-    }
-
-    return () => {
-      if (canvas) {
-        canvas.removeEventListener('webglcontextlost', handleContextLost)
-        canvas.removeEventListener('webglcontextrestored', handleContextRestored)
-      }
-    }
+  const handleContextLost = useCallback((event: Event) => {
+    event.preventDefault()
+    console.warn('WebGL context lost, attempting to restore...')
   }, [])
 
-  // Show fallback when context is lost
-  if (isContextLost) {
-    return (
-      <div style={{ 
-        width: '100vw', 
-        height: '100vh', 
-        background: backgroundColor,
-        position: 'relative',
-        zIndex: 1,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: backgroundColor === '#000' ? 'white' : '#2c2c2c',
-        fontSize: '18px'
-      }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            width: '40px',
-            height: '40px',
-            border: 'var(--stroke)',
-            borderTop: '3px solid white',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite',
-            margin: '0 auto 1rem'
-          }} />
-          <p>Restoring 3D scene...</p>
-          <button 
-            onClick={restoreContext}
-            style={{
-              marginTop: '1rem',
-              padding: '0.5rem 1rem',
-              background: 'rgba(255,255,255,0.1)',
-              border: 'var(--stroke)',
-              borderRadius: '4px',
-              color: 'white',
-              cursor: 'pointer'
-            }}
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    )
-  }
+  const handleContextRestored = useCallback(() => {
+    console.log('WebGL context restored')
+  }, [])
 
   return (
     <div style={{ 
@@ -101,41 +36,40 @@ const ThreeScene = memo(({
       height: '100vh', 
       background: backgroundColor,
       position: 'relative',
-      zIndex: 1, // Ensure it's below navigation
-      marginTop: '0' // Ensure no margin that could cause issues
+      zIndex: 1,
+      marginTop: '0',
+      transform: 'translateZ(0)',
+      willChange: 'transform',
+      contain: 'layout style paint',
+      backfaceVisibility: 'hidden'
     }}>
       <Canvas 
         ref={canvasRef}
         camera={{ position: cameraPosition, fov }}
-        dpr={[1, 2]} // Limit device pixel ratio for better performance
-        performance={{ min: 0.5 }} // Enable performance monitoring
+        dpr={[1, 2]}
+        performance={{ min: 0.5 }}
         gl={{ 
           antialias: true,
           alpha: false,
           powerPreference: "high-performance",
-          preserveDrawingBuffer: true, // Preserve drawing buffer to prevent context loss
-          failIfMajorPerformanceCaveat: false // Don't fail if performance is poor
+          preserveDrawingBuffer: true,
+          failIfMajorPerformanceCaveat: false
         }}
         scene={{ background: new Color(backgroundColor) }}
         style={{ 
           display: 'block',
           width: '100%',
           height: '100%',
-          pointerEvents: 'auto' // Allow pointer events for the canvas
+          pointerEvents: 'auto',
+          transform: 'translateZ(0)',
+          willChange: 'transform',
+          contain: 'layout style paint',
+          backfaceVisibility: 'hidden'
         }}
-        onPointerMissed={() => {}} // Prevent event bubbling issues
+        onPointerMissed={() => {}}
         onCreated={({ gl }) => {
-          // Handle context loss more gracefully
-          gl.domElement.addEventListener('webglcontextlost', (event) => {
-            event.preventDefault()
-            console.warn('WebGL context lost, attempting to restore...')
-          }, { passive: false })
-          
-          gl.domElement.addEventListener('webglcontextrestored', () => {
-            console.log('WebGL context restored')
-            // Force a re-render when context is restored
-            gl.resetState()
-          }, { passive: true })
+          gl.domElement.addEventListener('webglcontextlost', handleContextLost, { passive: false })
+          gl.domElement.addEventListener('webglcontextrestored', handleContextRestored, { passive: true })
         }}
       >
         {children}
@@ -144,11 +78,11 @@ const ThreeScene = memo(({
           enableDamping={true}
           dampingFactor={0.05}
           enablePan={false}
-          enableRotate={enableZoom} // Only enable rotation when zoom is enabled
-          makeDefault={false} // Don't make it the default controller
+          enableRotate={enableZoom}
+          makeDefault={false}
           touches={{
-            ONE: enableZoom ? 1 : 0, // Only allow single touch when zoom is enabled
-            TWO: enableZoom ? 2 : 0  // Only allow two-finger touch when zoom is enabled
+            ONE: enableZoom ? 1 : 0,
+            TWO: enableZoom ? 2 : 0
           }}
         />
       </Canvas>

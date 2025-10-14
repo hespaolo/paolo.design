@@ -1,12 +1,12 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { Suspense, lazy, memo, useEffect } from 'react'
+import { Suspense, lazy, memo } from 'react'
 import Navigation from './components/Navigation'
 import SecondaryNavbar from './components/SecondaryNavbar'
 import AnimatedTitle from './components/AnimatedTitle'
 import ErrorBoundary from './components/ErrorBoundary'
 import './App.css'
 
-// Lazy load pages with Three.js components
+// Lazy load pages with Three.js components - using dynamic imports for better code splitting
 const Home = lazy(() => import('./pages/Home'))
 const Match = lazy(() => import('./pages/Match'))
 const World = lazy(() => import('./pages/World'))
@@ -44,29 +44,6 @@ const LoadingFallback = memo(() => (
 LoadingFallback.displayName = 'LoadingFallback'
 
 const App = memo(() => {
-  useEffect(() => {
-    // Global WebGL context loss handling
-    const handleContextLost = (event: Event) => {
-      event.preventDefault()
-      console.warn('Global WebGL context lost detected')
-    }
-
-    const handleContextRestored = () => {
-      console.log('Global WebGL context restored')
-      // Force a page refresh to ensure everything is properly restored
-      window.location.reload()
-    }
-
-    // Listen for global WebGL context events
-    document.addEventListener('webglcontextlost', handleContextLost, { passive: false })
-    document.addEventListener('webglcontextrestored', handleContextRestored, { passive: true })
-
-    return () => {
-      document.removeEventListener('webglcontextlost', handleContextLost)
-      document.removeEventListener('webglcontextrestored', handleContextRestored)
-    }
-  }, [])
-
   return (
     <ErrorBoundary>
       <Router>

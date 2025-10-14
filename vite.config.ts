@@ -1,51 +1,74 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react({
-      // Enable JSX runtime
-      jsxRuntime: 'automatic',
+      jsxRuntime: 'automatic'
     })
   ],
   build: {
-    // Enable minification
     minify: 'esbuild',
-    // Optimize chunk splitting
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Separate Three.js and related libraries into their own chunk
-          'three': ['three'],
-          'react-three': ['@react-three/fiber', '@react-three/drei'],
-          // Keep React and React Router separate
-          'react-vendor': ['react', 'react-dom', 'react-router-dom']
+        manualChunks: (id) => {
+          // Core React libraries
+          if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
+            return 'react-vendor'
+          }
+          // Three.js and related libraries
+          if (id.includes('three') || id.includes('@react-three')) {
+            return 'three-vendor'
+          }
+          // Page components
+          if (id.includes('/pages/')) {
+            return 'pages'
+          }
+          // UI components
+          if (id.includes('/components/')) {
+            return 'components'
+          }
+          // Utils and hooks
+          if (id.includes('/utils/') || id.includes('/hooks/')) {
+            return 'utils'
+          }
+          // Default chunk for everything else
+          return 'vendor'
         },
-        // Optimize chunk naming
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]'
+      },
+      treeshake: {
+        moduleSideEffects: false
       }
     },
-    // Increase chunk size warning limit to 1000kb for Three.js chunks
-    chunkSizeWarningLimit: 1000,
-    // Enable source maps for debugging
+    chunkSizeWarningLimit: 500,
     sourcemap: false,
-    // Optimize CSS
     cssCodeSplit: true,
-    // Target modern browsers
-    target: 'esnext'
+    target: 'esnext',
+    reportCompressedSize: false
   },
-  // Optimize dependencies
   optimizeDeps: {
-    include: ['react', 'react-dom', 'react-router-dom', 'three', '@react-three/fiber', '@react-three/drei'],
-    exclude: []
+    include: [
+      'react', 
+      'react-dom', 
+      'react-router-dom'
+    ],
+    exclude: [
+      'three',
+      '@react-three/fiber',
+      '@react-three/drei'
+    ]
   },
-  // Server configuration
   server: {
     hmr: {
       overlay: false
     }
+  },
+  esbuild: {
+    drop: ['console', 'debugger'],
+    // Enable tree shaking
+    treeShaking: true
   }
 })

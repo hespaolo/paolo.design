@@ -20,11 +20,24 @@
   overflow: visible;
   height: 64px;
   width: 64px;
-  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              width 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              height 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              padding 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-radius 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              backdrop-filter 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   flex-wrap: nowrap;
   pointer-events: auto;
   z-index: 10000;
   justify-content: flex-start;
+  transform: translateZ(0) scale(0.96);
+  opacity: 0.9;
+  will-change: transform, opacity, width, height, padding, border-radius, backdrop-filter, background;
+  contain: layout style paint;
+  backface-visibility: hidden;
 }
 
 /* Default Navigation States */
@@ -42,10 +55,28 @@
   padding: 1rem;
   border-radius: 25px;
   border: var(--stroke);
+  transform: translateZ(0) scale(1);
+  opacity: 1;
+  animation: navExpand 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
-/* Home Page Variations */
-.nav-container.home-page {
+@keyframes navExpand {
+  0% {
+    transform: translateZ(0) scale(0.96);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translateZ(0) scale(1.015);
+  }
+  100% {
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Home and Match Page Variations */
+.nav-container.home-page,
+.nav-container.match-page {
   background: transparent;
   backdrop-filter: none;
   border: none;
@@ -55,13 +86,6 @@
   background: transparent;
   backdrop-filter: blur(20px);
   border: var(--stroke);
-}
-
-/* Match Page Variations - copied from home page */
-.nav-container.match-page {
-  background: transparent;
-  backdrop-filter: none;
-  border: none;
 }
 
 .nav-container.match-page.expanded {
@@ -80,6 +104,15 @@
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(15px);
   border: var(--stroke);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .nav-container,
+  .nav-container.expanded {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* Mobile responsiveness */
