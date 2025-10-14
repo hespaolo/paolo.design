@@ -48,7 +48,7 @@ const SecondaryNavbar = memo(() => {
         >
           <div className={`hamburger ${isMenuOpen ? 'open' : ''}`}>
             <span></span>
-            <span></span>
+            <div className="menu-text">Menu</div>
             <span></span>
           </div>
         </button>
