@@ -12,11 +12,12 @@ const NavLinks = memo(({ isExpanded, onLinkClick, pageType = '' }: NavLinksProps
   const location = useLocation()
 
   return (
-    <div className={`nav-links ${isExpanded ? 'expanded' : ''} ${pageType}`}>
+    <div id="primary-navigation" className={`nav-links ${isExpanded ? 'expanded' : ''} ${pageType}`}>
       <Link 
         to="/home" 
         className={`nav-link ${location.pathname === '/home' ? 'active' : ''} ${pageType}`}
         onClick={onLinkClick}
+        aria-current={location.pathname === '/home' ? 'page' : undefined}
       >
         PAOLO.DESIGN
       </Link>
@@ -24,6 +25,7 @@ const NavLinks = memo(({ isExpanded, onLinkClick, pageType = '' }: NavLinksProps
         to="/match" 
         className={`nav-link ${location.pathname === '/match' ? 'active' : ''} ${pageType}`}
         onClick={onLinkClick}
+        aria-current={location.pathname === '/match' ? 'page' : undefined}
       >
         do we match
       </Link>
@@ -31,6 +33,7 @@ const NavLinks = memo(({ isExpanded, onLinkClick, pageType = '' }: NavLinksProps
         to="/world" 
         className={`nav-link ${location.pathname === '/world' ? 'active' : ''} ${pageType}`}
         onClick={onLinkClick}
+        aria-current={location.pathname === '/world' ? 'page' : undefined}
       >
         My World
       </Link>

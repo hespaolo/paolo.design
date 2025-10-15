@@ -1,8 +1,7 @@
 import { memo, useRef, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
 import { useWebGLContext } from '../hooks/useWebGLContext'
-import { Color } from 'three'
 import type { ReactNode } from 'react'
 
 interface ThreeSceneProps {
@@ -113,10 +112,9 @@ const ThreeScene = memo(({
           antialias: true,
           alpha: false,
           powerPreference: "high-performance",
-          preserveDrawingBuffer: true, // Preserve drawing buffer to prevent context loss
+          // Removed preserveDrawingBuffer for better performance
           failIfMajorPerformanceCaveat: false // Don't fail if performance is poor
         }}
-        scene={{ background: new Color(backgroundColor) }}
         style={{ 
           display: 'block',
           width: '100%',
@@ -138,19 +136,24 @@ const ThreeScene = memo(({
           }, { passive: true })
         }}
       >
+        {/* Set scene background color */}
+        <color attach="background" args={[backgroundColor]} />
+        <AdaptiveDpr />
         {children}
-        <OrbitControls 
-          enableZoom={enableZoom}
-          enableDamping={true}
-          dampingFactor={0.05}
-          enablePan={false}
-          enableRotate={enableZoom} // Only enable rotation when zoom is enabled
-          makeDefault={false} // Don't make it the default controller
-          touches={{
-            ONE: enableZoom ? 1 : 0, // Only allow single touch when zoom is enabled
-            TWO: enableZoom ? 2 : 0  // Only allow two-finger touch when zoom is enabled
-          }}
-        />
+        {enableZoom && (
+          <OrbitControls 
+            enableZoom={true}
+            enableDamping={true}
+            dampingFactor={0.05}
+            enablePan={false}
+            enableRotate={true}
+            makeDefault={false}
+            touches={{
+              ONE: 1,
+              TWO: 2
+            }}
+          />
+        )}
       </Canvas>
     </div>
   )

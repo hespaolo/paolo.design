@@ -34,7 +34,7 @@ const Navigation = memo(() => {
   }, [])
 
   return (
-    <nav className="navigation">
+    <nav className="navigation" aria-label="Primary">
       <div className={`nav-container ${isExpanded ? 'expanded' : ''} ${pageType}`}>
         <LogoButton 
           isExpanded={isExpanded} 

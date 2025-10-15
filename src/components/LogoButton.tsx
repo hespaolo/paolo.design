@@ -21,6 +21,8 @@ const LogoButton = memo(({ isExpanded, onToggle, pageType = '', theme }: LogoBut
         className="logo-button"
         onClick={handleClick}
         aria-label="Toggle navigation"
+        aria-expanded={isExpanded}
+        aria-controls="primary-navigation"
       >
         {isExpanded ? (
           <img 

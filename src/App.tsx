@@ -1,15 +1,16 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { Suspense, lazy, memo, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { memo, useEffect } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import Navigation from './components/Navigation'
 import SecondaryNavbar from './components/SecondaryNavbar'
 import AnimatedTitle from './components/AnimatedTitle'
 import ErrorBoundary from './components/ErrorBoundary'
 import './App.css'
 
-// Lazy load pages with Three.js components
-const Home = lazy(() => import('./pages/Home'))
-const Match = lazy(() => import('./pages/Match'))
-const World = lazy(() => import('./pages/World'))
+// Eager imports to avoid Suspense hanging during initial load
+import Home from './pages/Home'
+import Match from './pages/Match'
+import World from './pages/World'
 
 // Optimized loading component
 const LoadingFallback = memo(() => (
@@ -43,28 +44,47 @@ const LoadingFallback = memo(() => (
 
 LoadingFallback.displayName = 'LoadingFallback'
 
+const AnimatedRoutes = memo(() => {
+  const location = useLocation()
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Navigate to="/home" replace />} />
+        <Route
+          path="/home"
+          element={
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <Home />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/match"
+          element={
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <Match />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/world"
+          element={
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <World />
+            </motion.div>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
+  )
+})
+
+AnimatedRoutes.displayName = 'AnimatedRoutes'
+
 const App = memo(() => {
   useEffect(() => {
-    // Global WebGL context loss handling
-    const handleContextLost = (event: Event) => {
-      event.preventDefault()
-      console.warn('Global WebGL context lost detected')
-    }
-
-    const handleContextRestored = () => {
-      console.log('Global WebGL context restored')
-      // Force a page refresh to ensure everything is properly restored
-      window.location.reload()
-    }
-
-    // Listen for global WebGL context events
-    document.addEventListener('webglcontextlost', handleContextLost, { passive: false })
-    document.addEventListener('webglcontextrestored', handleContextRestored, { passive: true })
-
-    return () => {
-      document.removeEventListener('webglcontextlost', handleContextLost)
-      document.removeEventListener('webglcontextrestored', handleContextRestored)
-    }
+    // Removed global WebGL context listeners to avoid interfering with initial render
   }, [])
 
   return (
@@ -74,14 +94,7 @@ const App = memo(() => {
           <AnimatedTitle />
           <Navigation />
           <SecondaryNavbar />
-          <Suspense fallback={<LoadingFallback />}>
-            <Routes>
-              <Route path="/" element={<Navigate to="/home" replace />} />
-              <Route path="/home" element={<Home />} />
-              <Route path="/match" element={<Match />} />
-              <Route path="/world" element={<World />} />
-            </Routes>
-          </Suspense>
+          <AnimatedRoutes />
         </div>
       </Router>
     </ErrorBoundary>

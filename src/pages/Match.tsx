@@ -1,33 +1,22 @@
 import { memo } from 'react'
-import { Text } from '@react-three/drei'
-import ThreeScene from '../components/ThreeScene'
-
-const Scene = memo(() => {
-  return (
-    <>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[10, 10, 10]} />
-      <Text
-        position={[0, 0, 0]}
-        fontSize={2}
-        color="#000000"
-        anchorX="center"
-        anchorY="middle"
-        material-toneMapped={false}
-      >
-        do we match
-      </Text>
-    </>
-  )
-})
-
-Scene.displayName = 'Scene'
+import SwipeTinder, { type SwipeItem } from '../components/SwipeTinder'
 
 const Match = memo(() => {
+  const items: SwipeItem[] = [
+    { id: 1, title: 'Alex, 28', subtitle: 'Designer', imageUrl: 'https://picsum.photos/id/1011/800/1200' },
+    { id: 2, title: 'Sam, 31', subtitle: 'Engineer', imageUrl: 'https://picsum.photos/id/1012/800/1200' },
+    { id: 3, title: 'Jamie, 26', subtitle: 'Artist', imageUrl: 'https://picsum.photos/id/1015/800/1200' },
+    { id: 4, title: 'Taylor, 29', subtitle: 'Chef', imageUrl: 'https://picsum.photos/id/1016/800/1200' },
+  ]
+
   return (
-    <ThreeScene enableZoom={false} backgroundColor="#FFFFFF">
-      <Scene />
-    </ThreeScene>
+    <div style={{ width: '100vw', height: '100vh', background: '#fff', position: 'relative' }}>
+      <SwipeTinder
+        items={items}
+        onSwipeLeft={(item) => console.log('Nope', item)}
+        onSwipeRight={(item) => console.log('Like', item)}
+      />
+    </div>
   )
 })
 

@@ -1,4 +1,5 @@
-import { useState, useCallback, memo } from 'react'
+import { useState, useCallback, memo, type KeyboardEvent } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 import './SecondaryNavbar.css'
 
@@ -38,17 +39,18 @@ const SecondaryNavbar = memo(() => {
   ]
 
   return (
-    <nav className={`secondary-navbar ${pageType}`}>
+    <nav className={`secondary-navbar ${pageType}`} aria-label="Secondary">
       <div className="secondary-nav-container">
         {/* Menu Toggle on the left */}
         <button 
           className="menu-toggle"
           onClick={handleMenuToggle}
           aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
         >
           <div className={`hamburger ${isMenuOpen ? 'open' : ''}`}>
             <span></span>
-            <div className="menu-text">Menu</div>
+            <p className="menu-text">Menu</p>
             <span></span>
           </div>
         </button>
@@ -59,6 +61,9 @@ const SecondaryNavbar = memo(() => {
             className="language-button"
             onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
             aria-label="Select language"
+            aria-haspopup="listbox"
+            aria-expanded={isLanguageDropdownOpen}
+            aria-controls="language-listbox"
           >
             <span className="language-code">{selectedLanguage}</span>
             <svg 
@@ -78,20 +83,37 @@ const SecondaryNavbar = memo(() => {
             </svg>
           </button>
           
-          {isLanguageDropdownOpen && (
-            <div className="language-dropdown">
-              {languages.map((lang) => (
-                <button
-                  key={lang.code}
-                  className={`language-option ${selectedLanguage === lang.code ? 'selected' : ''}`}
-                  onClick={() => handleLanguageChange(lang.code)}
-                >
-                  <span className="language-code">{lang.code}</span>
-                  <span className="language-name">{lang.name}</span>
-                </button>
-              ))}
-            </div>
-          )}
+          <AnimatePresence>
+            {isLanguageDropdownOpen && (
+              <motion.div
+                id="language-listbox"
+                className="language-dropdown"
+                role="listbox"
+                aria-label="Language options"
+                tabIndex={-1}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ type: 'tween', duration: 0.18 }}
+                onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+                  if (e.key === 'Escape') setIsLanguageDropdownOpen(false)
+                }}
+              >
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    className={`language-option ${selectedLanguage === lang.code ? 'selected' : ''}`}
+                    onClick={() => handleLanguageChange(lang.code)}
+                    role="option"
+                    aria-selected={selectedLanguage === lang.code}
+                  >
+                    <span className="language-code">{lang.code}</span>
+                    <span className="language-name">{lang.name}</span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </nav>
