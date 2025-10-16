@@ -13,8 +13,8 @@ const Match = memo(() => {
     <div style={{ width: '100vw', height: '100vh', background: '#fff', position: 'relative' }}>
       <SwipeTinder
         items={items}
-        onSwipeLeft={(item) => console.log('Nope', item)}
-        onSwipeRight={(item) => console.log('Like', item)}
+        onSwipeLeft={() => {}}
+        onSwipeRight={() => {}}
       />
     </div>
   )

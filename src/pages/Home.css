@@ -16,6 +16,7 @@
   position: relative;
   z-index: 1;
   padding: 80px 16px;
+  min-height: 100vh; /* Ensure page is tall enough to scroll */
   color: var(--color-text);
 }
 

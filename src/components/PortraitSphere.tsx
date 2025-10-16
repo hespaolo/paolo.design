@@ -31,16 +31,11 @@ export default function PortraitSphere({
   const [textureOk, setTextureOk] = useState<boolean>(true)
   const { scrollProgress } = useScroll()
 
-  useEffect(() => {
-    console.log('[PortraitSphere] Scroll progress:', (scrollProgress * 100).toFixed(2) + '%')
-  }, [scrollProgress])
-
   const texture = useMemo(() => {
     const loader = new THREE.TextureLoader()
     const tex = loader.load(
       imageSrc,
       () => {
-        console.log('[PortraitSphere] texture loaded:', imageSrc)
         setTextureOk(true)
       },
       undefined,

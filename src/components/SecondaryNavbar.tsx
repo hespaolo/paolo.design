@@ -1,4 +1,4 @@
-import { useState, useCallback, memo, useEffect } from 'react'
+import { useState, useCallback, memo, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import './SecondaryNavbar.css'
 import { useI18n } from '../i18n'
@@ -6,7 +6,7 @@ import { useI18n } from '../i18n'
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [lastY, setLastY] = useState(0)
+  const lastYRef = useRef(0)
   const [selectedLanguage, setSelectedLanguage] = useState('en')
   const location = useLocation()
   const navigate = useNavigate()
@@ -40,17 +40,22 @@ const SecondaryNavbar = memo(() => {
   useEffect(() => {
     const onScroll = () => {
       if (isMenuOpen) return
+      
       const y = window.scrollY || document.documentElement.scrollTop
+      const lastY = lastYRef.current
+      
       if (y > lastY + 4) {
         setHidden(true)
       } else if (y < lastY - 4) {
         setHidden(false)
       }
-      setLastY(y)
+      
+      lastYRef.current = y
     }
+    
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [lastY, isMenuOpen])
+  }, [isMenuOpen])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

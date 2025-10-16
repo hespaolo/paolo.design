@@ -12,7 +12,6 @@ export const useWebGLContext = (canvasRef: React.RefObject<HTMLCanvasElement | n
 
   const handleContextRestored = useCallback(() => {
     contextLostRef.current = false
-    console.log('WebGL context restored')
     if (restoreCallbackRef.current) {
       restoreCallbackRef.current()
     }

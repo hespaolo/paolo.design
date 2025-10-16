@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect, useState, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import LogoButton from './LogoButton'
 import './Navigation.css'
@@ -6,7 +6,7 @@ import './Navigation.css'
 const Navigation = memo(() => {
   const location = useLocation()
   const [hidden, setHidden] = useState(false)
-  const [lastY, setLastY] = useState(0)
+  const lastYRef = useRef(0)
   
   // Determine page type
   const getPageType = () => {
@@ -23,16 +23,20 @@ const Navigation = memo(() => {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY || document.documentElement.scrollTop
+      const lastY = lastYRef.current
+      
       if (y > lastY + 4) {
         setHidden(true)
       } else if (y < lastY - 4) {
         setHidden(false)
       }
-      setLastY(y)
+      
+      lastYRef.current = y
     }
+    
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [lastY])
+  }, [])
 
   
 

@@ -17,9 +17,6 @@ export const usePerformance = (enabled: boolean = import.meta.env.DEV) => {
         fps.current = Math.round((frameCount.current * 1000) / (now - lastTime.current))
         frameCount.current = 0
         lastTime.current = now
-
-        // Log performance metrics in development
-        console.log(`Performance: FPS: ${fps.current}`)
         
         // Check for performance issues
         if (fps.current < 30) {
