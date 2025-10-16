@@ -7,6 +7,12 @@
   z-index: 3;
 }
 
+/* Hide on scroll: slide up */
+.navigation.hidden {
+  transform: translate(-50%, -150%);
+  transition: transform 0.3s ease;
+}
+
 .nav-container {
   position: relative;
   display: flex;

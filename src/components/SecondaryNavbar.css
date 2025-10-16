@@ -11,6 +11,11 @@
   padding: 0 24px;
 }
 
+/* Hide on scroll: slide up */
+.secondary-navbar.hidden {
+  transform: translateY(-150%);
+}
+
 /* Responsive max-width adjustments */
 @media (min-width: 1440px) {
   .secondary-navbar {

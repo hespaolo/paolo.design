@@ -5,6 +5,8 @@ import { useI18n } from '../i18n'
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [lastY, setLastY] = useState(0)
   const [selectedLanguage, setSelectedLanguage] = useState('en')
   const location = useLocation()
   const navigate = useNavigate()
@@ -34,6 +36,21 @@ const SecondaryNavbar = memo(() => {
     }
     return () => { document.body.style.overflow = '' }
   }, [isMenuOpen])
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (isMenuOpen) return
+      const y = window.scrollY || document.documentElement.scrollTop
+      if (y > lastY + 4) {
+        setHidden(true)
+      } else if (y < lastY - 4) {
+        setHidden(false)
+      }
+      setLastY(y)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [lastY, isMenuOpen])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -67,7 +84,7 @@ const SecondaryNavbar = memo(() => {
   ]
 
   return (
-    <nav className={`secondary-navbar ${pageType}`} aria-label={t('aria.secondary_nav')}>
+    <nav className={`secondary-navbar ${pageType} ${hidden ? 'hidden' : ''}`} aria-label={t('aria.secondary_nav')}>
       <div className="secondary-nav-container">
         {/* Menu Toggle on the left */}
         <button 

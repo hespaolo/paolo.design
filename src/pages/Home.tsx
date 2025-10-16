@@ -32,9 +32,10 @@ const Home = memo(() => {
   const { t } = useI18n()
   return (
     <>
-      <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground>
+      <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
         <PortraitSphere imageSrc="bono.jpg" />
       </ThreeScene>
+
       <div className="home-overlay">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -80,6 +81,13 @@ const Home = memo(() => {
         buttonTo="/world"
         buttonHighlight
       />
+      <section className="home-about-section">
+        <div className="home-about-inner">
+          <h2 className="home-about-title">{t('home.about.title')}</h2>
+          <p className="home-about-subtitle">{t('home.about.subtitle')}</p>
+        </div>
+      </section>
+      
     </>
   )
 })

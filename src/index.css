@@ -57,7 +57,7 @@
 
 html, body {
   height: 100%;
-  overflow: hidden;
+  overflow: auto; /* Changed from hidden to allow page scrolling */
 }
 
 body {
@@ -65,9 +65,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: #000;
-  /* Enable hardware acceleration */
-  transform: translateZ(0);
-  will-change: transform;
+  /* transform and will-change removed - they create a containing block that breaks position: fixed */
 }
 
 h1, h2, h3, h4, h5, h6 {

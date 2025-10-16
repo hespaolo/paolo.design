@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
+import { useScroll } from '../contexts/ScrollContext'
 
 interface PortraitSphereProps {
   imageSrc: string
@@ -28,6 +29,11 @@ export default function PortraitSphere({
   const groupRef = useRef<THREE.Group>(null)
   const activePlanes = useRef<THREE.Mesh[]>([])
   const [textureOk, setTextureOk] = useState<boolean>(true)
+  const { scrollProgress } = useScroll()
+
+  useEffect(() => {
+    console.log('[PortraitSphere] Scroll progress:', (scrollProgress * 100).toFixed(2) + '%')
+  }, [scrollProgress])
 
   const texture = useMemo(() => {
     const loader = new THREE.TextureLoader()
@@ -186,10 +192,15 @@ export default function PortraitSphere({
     return () => cancelAnimationFrame(rafId)
   }, [minPlanes, fadeDurationMs, lifetimeMsRange, minDistance])
 
-  // Continuous rotation
+  // Continuous rotation + scroll-based rotation
   useFrame(() => {
     if (groupRef.current) {
+      // Base rotation speed
       groupRef.current.rotation.y += rotationSpeed
+      
+      // Add scroll-based rotation and tilt (subtle effects)
+      groupRef.current.rotation.z = scrollProgress * Math.PI * 0.1 // Subtle Z rotation based on scroll
+      groupRef.current.rotation.x = Math.sin(scrollProgress * Math.PI) * 0.2 // Subtle tilt
     }
   })
 

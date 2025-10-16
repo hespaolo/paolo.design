@@ -1,7 +1,9 @@
 import { memo, useRef, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
 import { useWebGLContext } from '../hooks/useWebGLContext'
+import { ScrollContext } from '../contexts/ScrollContext'
 import type { ReactNode } from 'react'
 
 interface ThreeSceneProps {
@@ -11,6 +13,7 @@ interface ThreeSceneProps {
   fov?: number
   backgroundColor?: string
   asBackground?: boolean
+  trackScroll?: boolean
 }
 
 const ThreeScene = memo(({ 
@@ -19,11 +22,47 @@ const ThreeScene = memo(({
   cameraPosition = [0, 0, 5],
   fov = 60,
   backgroundColor = '#000',
-  asBackground = false
+  asBackground = false,
+  trackScroll = false
 }: ThreeSceneProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [isContextLost, setIsContextLost] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
   const { restoreContext } = useWebGLContext(canvasRef)
+
+  // Debug positioning
+  useEffect(() => {
+    console.log('[ThreeScene] Rendered with:', {
+      asBackground,
+      position: asBackground ? 'fixed' : 'absolute',
+      trackScroll,
+      zIndex: asBackground ? 0 : 1
+    })
+  }, [asBackground, trackScroll])
+
+  // Track scroll position for animations
+  useEffect(() => {
+    if (!trackScroll) return
+
+    const handleScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0
+      
+      console.log('[ThreeScene] Scroll:', {
+        scrollTop,
+        docHeight,
+        progress: (progress * 100).toFixed(2) + '%'
+      })
+      
+      setScrollProgress(progress)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll() // Initial call
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [trackScroll])
 
   useEffect(() => {
     const handleContextLost = (event: Event) => {
@@ -58,8 +97,10 @@ const ThreeScene = memo(({
         width: '100vw', 
         height: '100vh', 
         background: backgroundColor,
-        position: 'relative',
-        zIndex: 1,
+        position: asBackground ? 'fixed' : 'absolute',
+        top: 0,
+        left: 0,
+        zIndex: asBackground ? 0 : 1,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -96,16 +137,32 @@ const ThreeScene = memo(({
     )
   }
 
-  return (
-    <div style={{ 
-      width: '100vw', 
-      height: '100vh', 
-      background: backgroundColor,
-      position: asBackground ? 'fixed' : 'relative',
-      inset: asBackground ? 0 : undefined,
-      zIndex: asBackground ? 0 : 1,
-      marginTop: '0'
-    }}>
+  const content = (
+    <div 
+      ref={(el) => {
+        if (el) {
+          const style = window.getComputedStyle(el)
+          console.log('[ThreeScene] Wrapper div computed:', {
+            position: style.position,
+            top: style.top,
+            left: style.left,
+            width: style.width,
+            height: style.height,
+            zIndex: style.zIndex,
+            transform: style.transform
+          })
+        }
+      }}
+      style={{
+        position: asBackground ? 'fixed' : 'absolute',
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
+        zIndex: asBackground ? 0 : 1,
+        pointerEvents: asBackground ? 'none' : 'auto',
+      }}
+    >
       <Canvas 
         ref={canvasRef}
         camera={{ position: cameraPosition, fov }}
@@ -118,14 +175,42 @@ const ThreeScene = memo(({
           // Removed preserveDrawingBuffer for better performance
           failIfMajorPerformanceCaveat: false // Don't fail if performance is poor
         }}
-        style={{ 
+        style={{
           display: 'block',
           width: '100%',
           height: '100%',
-          pointerEvents: asBackground ? 'none' : 'auto'
         }}
         onPointerMissed={() => {}} // Prevent event bubbling issues
         onCreated={({ gl }) => {
+          const canvas = gl.domElement
+          const computedStyle = window.getComputedStyle(canvas)
+          
+          console.log('[ThreeScene] Canvas created')
+          console.log('[ThreeScene] - Inline style position:', canvas.style.position)
+          console.log('[ThreeScene] - Computed position:', computedStyle.position)
+          console.log('[ThreeScene] - Computed top:', computedStyle.top)
+          console.log('[ThreeScene] - Computed left:', computedStyle.left)
+          console.log('[ThreeScene] - Computed width:', computedStyle.width)
+          console.log('[ThreeScene] - Computed height:', computedStyle.height)
+          console.log('[ThreeScene] - Computed z-index:', computedStyle.zIndex)
+          console.log('[ThreeScene] - Computed transform:', computedStyle.transform)
+          
+          // Check parent chain for positioning context
+          let parent = canvas.parentElement
+          let level = 0
+          while (parent && level < 5) {
+            const parentStyle = window.getComputedStyle(parent)
+            console.log(`[ThreeScene] Parent ${level} (${parent.tagName}):`, {
+              position: parentStyle.position,
+              transform: parentStyle.transform,
+              willChange: parentStyle.willChange,
+              filter: parentStyle.filter,
+              perspective: parentStyle.perspective
+            })
+            parent = parent.parentElement
+            level++
+          }
+          
           // Handle context loss more gracefully
           gl.domElement.addEventListener('webglcontextlost', (event) => {
             event.preventDefault()
@@ -142,7 +227,9 @@ const ThreeScene = memo(({
         {/* Set scene background color */}
         <color attach="background" args={[backgroundColor]} />
         <AdaptiveDpr />
-        {children}
+        <ScrollContext.Provider value={{ scrollProgress }}>
+          {children}
+        </ScrollContext.Provider>
         {enableZoom && (
           <OrbitControls 
             enableZoom={true}
@@ -160,6 +247,12 @@ const ThreeScene = memo(({
       </Canvas>
     </div>
   )
+
+  if (asBackground) {
+    return createPortal(content, document.body)
+  }
+
+  return content
 })
 
 ThreeScene.displayName = 'ThreeScene'

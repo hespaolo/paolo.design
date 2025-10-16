@@ -7,16 +7,16 @@
 
 html, body {
   height: 100%;
-  overflow: hidden;
+  overflow: auto;
 }
 
 #root {
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
 }
 
 .app {
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
   background: transparent;
   color: #fff;
@@ -27,9 +27,7 @@ canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  /* Enable hardware acceleration */
-  transform: translateZ(0);
-  will-change: transform;
+  /* transform and will-change removed to prevent containing block issues with position: fixed */
 }
 
 /* Loading spinner animation */
