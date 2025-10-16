@@ -2,8 +2,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react'
 import en from './en.json'
 import dk from './dk.json'
+import it from './it.json'
 
-type Lang = 'en' | 'dk'
+type Lang = 'en' | 'dk' | 'it'
 
 type Resources = Record<string, string>
 
@@ -11,7 +12,8 @@ type Catalog = Record<Lang, Resources>
 
 const catalog: Catalog = {
   en,
-  dk
+  dk,
+  it
 }
 
 type I18nContextValue = {
@@ -25,7 +27,7 @@ const I18nContext = createContext<I18nContextValue | null>(null)
 
 function getStoredLang(): Lang | null {
   const v = localStorage.getItem('lang')
-  return v === 'en' || v === 'dk' ? v : null
+  return v === 'en' || v === 'dk' || v === 'it' ? (v as Lang) : null
 }
 
 type ProviderProps = {
@@ -34,7 +36,7 @@ type ProviderProps = {
   available?: Lang[]
 }
 
-export function I18nProvider({ children, defaultLang = 'en', available = ['en', 'dk'] }: ProviderProps) {
+export function I18nProvider({ children, defaultLang = 'en', available = ['en', 'dk', 'it'] }: ProviderProps) {
   const [lang, setLangState] = useState<Lang>(() => getStoredLang() ?? defaultLang)
 
   useEffect(() => {

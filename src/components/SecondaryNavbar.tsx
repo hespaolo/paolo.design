@@ -5,10 +5,10 @@ import { useI18n } from '../i18n'
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [selectedLanguage, setSelectedLanguage] = useState('EN')
+  const [selectedLanguage, setSelectedLanguage] = useState('en')
   const location = useLocation()
   const navigate = useNavigate()
-  const { t } = useI18n()
+  const { t, lang, setLang, available } = useI18n()
   
   // Determine page type for styling
   const getPageType = () => {
@@ -43,15 +43,19 @@ const SecondaryNavbar = memo(() => {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const handleLanguageChange = useCallback((language: string) => {
-    setSelectedLanguage(language)
-  }, [])
+  const handleLanguageChange = useCallback((languageCode: string) => {
+    const code = languageCode.toLowerCase()
+    setSelectedLanguage(code)
+    if (code === 'en' || code === 'dk' || code === 'it') {
+      setLang(code as 'en' | 'dk' | 'it')
+    }
+  }, [setLang])
 
-  const languages = [
-    { code: 'IT', name: 'Italiano' },
-    { code: 'EN', name: 'English' },
-    { code: 'DK', name: 'Dansk' }
-  ]
+  const languages = available.map((l) => ({ code: l, name: t(`lang.${l}`) }))
+
+  useEffect(() => {
+    setSelectedLanguage(lang)
+  }, [lang])
 
   const menuItems: { key: string; path: string | null; gradient?: 'world' | 'match' }[] = [
     { key: 'nav.home', path: '/home' },
@@ -63,18 +67,18 @@ const SecondaryNavbar = memo(() => {
   ]
 
   return (
-    <nav className={`secondary-navbar ${pageType}`} aria-label="Secondary">
+    <nav className={`secondary-navbar ${pageType}`} aria-label={t('aria.secondary_nav')}>
       <div className="secondary-nav-container">
         {/* Menu Toggle on the left */}
         <button 
           className="menu-toggle"
           onClick={handleMenuToggle}
-          aria-label="Toggle menu"
+          aria-label={t('aria.menu_toggle')}
           aria-expanded={isMenuOpen}
         >
           <div className={`hamburger ${isMenuOpen ? 'open' : ''}`}>
             <span></span>
-            <p className="menu-text">Menu</p>
+            <p className="menu-text">{t('nav.menu')}</p>
             <span></span>
           </div>
         </button>
@@ -82,7 +86,7 @@ const SecondaryNavbar = memo(() => {
         {/* Center Home Ghost Button */}
         <button
           className="center-home-btn"
-          aria-label="Go to home"
+          aria-label={t('aria.go_home')}
           onClick={() => navigate('/home')}
         />
 

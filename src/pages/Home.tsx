@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { useI18n } from '../i18n'
 import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import ThreeScene from '../components/ThreeScene'
@@ -28,6 +29,7 @@ const Scene = memo(() => {
 Scene.displayName = 'Scene'
 
 const Home = memo(() => {
+  const { t } = useI18n()
   return (
     <>
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground>
@@ -55,7 +57,7 @@ const Home = memo(() => {
             transition={{ delay: 0.35, duration: 0.7, ease: 'easeOut' }}
             className="home-subtitle"
           >
-            I design in 3D for the web. Not for all, but perfect for the{' '}
+            {t('home.tagline.prefix')}{' '}
             <motion.strong
               style={{ fontWeight: 800 }}
               initial={{ scale: 0.96 }}
@@ -66,15 +68,15 @@ const Home = memo(() => {
                 ease: 'easeOut',
               }}
             >
-              bold
+              {t('home.tagline.bold')}
             </motion.strong>
             .
           </motion.p>
         </motion.div>
       </div>
       <HomeBottomBar 
-        leftText={"scroll on,\n your reward’s\n at the end."}
-        buttonLabel="Come Into My World"
+        leftText={t('home.scroll_hint')}
+        buttonLabel={t('home.cta_world')}
         buttonTo="/world"
         buttonHighlight
       />
