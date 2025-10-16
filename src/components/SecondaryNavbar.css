@@ -1,11 +1,11 @@
 /* Secondary Navbar Base Styles */
 .secondary-navbar {
-  position: absolute;
-  top:22px;
-  
-  z-index: 2; /* Under main navigation (9999) */
+  position: fixed;
+  top: 22px;
+  left: 0;
+  right: 0;
+  z-index: 10002; /* Above overlay (10000) */
   pointer-events: auto;
-  
   transition: all 0.3s ease;
   width: 100vw;
   padding: 0 24px;
@@ -237,5 +237,87 @@
   
   .language-option:not(:last-child) {
     margin-right: 6px;
+  }
+}
+
+/* ========================= */
+/* Fullscreen Menu Overlay   */
+/* ========================= */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #ecece7; /* neutral light background */
+  color: #2c2c2c;
+  transform: translateY(-100%);
+  transition: transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.menu-overlay.open {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.menu-overlay-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 96px 24px 48px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.menu-overlay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+
+.menu-overlay-link {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  font-size: clamp(22px, 5vw, 40px);
+  line-height: 1.15;
+}
+
+.menu-overlay-link:hover,
+.menu-overlay-link:focus {
+  text-decoration: underline;
+}
+
+/* Page-specific variants (colors mirror navbar items) */
+.secondary-navbar.home-page .menu-overlay {
+  background: #ecece7;
+  color: #2c2c2c;
+}
+
+.secondary-navbar.match-page .menu-overlay {
+  background: #f5f5f5;
+  color: #000;
+}
+
+.secondary-navbar.world-page .menu-overlay {
+  background: #0c2340;
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .menu-overlay-inner {
+    padding: 80px 16px 32px;
+  }
+  .menu-overlay-list {
+    gap: 14px;
   }
 }

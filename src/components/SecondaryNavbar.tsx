@@ -1,4 +1,4 @@
-import { useState, useCallback, memo } from 'react'
+import { useState, useCallback, memo, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import './SecondaryNavbar.css'
 
@@ -23,6 +23,23 @@ const SecondaryNavbar = memo(() => {
     setIsMenuOpen(prev => !prev)
   }, [])
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => { document.body.style.overflow = '' }
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   const handleLanguageChange = useCallback((language: string) => {
     setSelectedLanguage(language)
   }, [])
@@ -31,6 +48,15 @@ const SecondaryNavbar = memo(() => {
     { code: 'IT', name: 'Italiano' },
     { code: 'EN', name: 'English' },
     { code: 'DK', name: 'Dansk' }
+  ]
+
+  const menuLinks = [
+    'Home',
+    'About',
+    'Websites',
+    'Contacts & CV',
+    'My World',
+    'Do we Match?'
   ]
 
   return (
@@ -65,6 +91,20 @@ const SecondaryNavbar = memo(() => {
               </button>
             ))}
           </div>
+        </div>
+      </div>
+
+      <div className={`menu-overlay ${isMenuOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
+        <div className="menu-overlay-inner">
+          <ul className="menu-overlay-list">
+            {menuLinks.map((label) => (
+              <li key={label} className="menu-overlay-item">
+                <button className="menu-overlay-link" onClick={() => setIsMenuOpen(false)}>
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </nav>
