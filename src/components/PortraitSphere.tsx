@@ -110,6 +110,24 @@ export default function PortraitSphere({
     }
   }
 
+  function repositionPlane(plane: THREE.Mesh) {
+    if (!groupRef.current) return
+
+    let placed = false
+    while (!placed) {
+      const phi = Math.acos(-1 + 2 * Math.random())
+      const theta = Math.random() * Math.PI * 2
+      const x = radius * Math.sin(phi) * Math.cos(theta)
+      const y = radius * Math.cos(phi)
+      const z = radius * Math.sin(phi) * Math.sin(theta)
+
+      plane.position.set(x, y, z)
+      plane.lookAt(0, 0, 0)
+
+      placed = activePlanes.current.every(p => p === plane || plane.position.distanceTo(p.position) >= (minDistance || 0))
+    }
+  }
+
   function removePlane(plane: THREE.Mesh) {
     const idx = activePlanes.current.indexOf(plane)
     if (idx >= 0) activePlanes.current.splice(idx, 1)
@@ -147,9 +165,17 @@ export default function PortraitSphere({
         const mat = plane.material as THREE.MeshBasicMaterial
         mat.opacity = data.fade === 'in' ? t : 1 - t
 
-        // remove when fully faded out and over min planes
-        if (data.fade === 'out' && t >= 1 && activePlanes.current.length > minPlanes) {
-          removePlane(plane)
+        // on full fade-out, either remove (if above min) or recycle by reappearing elsewhere
+        if (data.fade === 'out' && t >= 1) {
+          if (activePlanes.current.length > minPlanes) {
+            removePlane(plane)
+          } else {
+            repositionPlane(plane)
+            mat.opacity = 0
+            data.fade = 'in'
+            data.fadeStart = now
+            data.deathAt = now + (lifetimeMsRange[0] + Math.random() * (lifetimeMsRange[1] - lifetimeMsRange[0]))
+          }
         }
       }
 

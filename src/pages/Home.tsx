@@ -27,8 +27,7 @@ Scene.displayName = 'Scene'
 const Home = memo(() => {
   return (
     <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground>
-      <PortraitSphere imageSrc="src/assets/bono.jpg" />
-      <Scene />
+      <PortraitSphere imageSrc="bono.jpg" />
     </ThreeScene>
   )
 })
