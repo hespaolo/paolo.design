@@ -383,6 +383,9 @@ const MyRoomScene = memo(() => {
     <div className="my-room-scene">
       <div ref={containerRef} className="scene-container" onClick={handleClick} />
       
+      {/* Gradient overlay */}
+      <div className="gradient-overlay" />
+      
       {loading && (
         <div className="loading-overlay">
           <h2>Loading... {loadingProgress}%</h2>
