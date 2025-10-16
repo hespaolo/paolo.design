@@ -1,7 +1,11 @@
 {
   "app.title": "Paolo Design",
   "nav.home": "Home",
+  "nav.about": "About",
+  "nav.websites": "Websites",
+  "nav.contacts_cv": "Contacts & CV",
   "nav.match": "Match",
-  "nav.world": "World",
+  "nav.do_we_match": "Do we Match?",
+  "nav.world": "My World",
   "common.loading": "Loading..."
 }

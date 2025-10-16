@@ -14,23 +14,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      // Workaround: disable React DevTools hook in dev to avoid semver crashes from some devtools builds
-      try {
-        if (typeof window !== 'undefined') {
-          // Only disable during development
-          var isProd = (function(){ try { return import.meta && import.meta.env && import.meta.env.PROD } catch(e){ return false } })()
-          if (!isProd) {
-            // Ensure the hook is a harmless object and marked disabled
-            Object.defineProperty(window, '__REACT_DEVTOOLS_GLOBAL_HOOK__', {
-              value: { isDisabled: true },
-              writable: false,
-              configurable: true
-            })
-          }
-        }
-      } catch (e) { /* noop */ }
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

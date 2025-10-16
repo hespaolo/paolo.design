@@ -1,7 +1,11 @@
 {
   "app.title": "Paolo Design",
   "nav.home": "Hjem",
+  "nav.about": "Om",
+  "nav.websites": "Websites",
+  "nav.contacts_cv": "Kontakt & CV",
   "nav.match": "Match",
-  "nav.world": "Verden",
+  "nav.do_we_match": "Matcher vi?",
+  "nav.world": "Min Verden",
   "common.loading": "Indlæser..."
 }

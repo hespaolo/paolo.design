@@ -24,6 +24,7 @@
   align-items: center;
   width: 100%;
   height: 48px;
+  position: relative; /* anchor for center button */
 }
 
 /* Menu Toggle Styles */
@@ -198,10 +199,7 @@
   color: #000000;
 }
 
-/* World Page Style */
-.secondary-navbar.world-page .menu-toggle {
-  color: #4a90e2;
-}
+
 
 .secondary-navbar.world-page .language-option {
   color: #ffffff;
@@ -268,6 +266,7 @@
   padding: 96px 24px 48px;
   display: flex;
   align-items: flex-end;
+  position: relative;
 }
 
 .menu-overlay-list {
@@ -288,14 +287,79 @@
   cursor: pointer;
   padding: 0;
   text-align: left;
-  font-size: clamp(22px, 5vw, 40px);
+  font-size: clamp(22px, 5vw, 30px);
   line-height: 1.15;
+}
+
+.menu-overlay-link.gradient-text {
+  background-image: linear-gradient(90deg, rgba(109, 45, 142, 1), rgba(170, 100, 206, 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent; /* Safari */
+}
+
+.menu-overlay-link.gradient-text-match {
+  background-image: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent; /* Safari */
+}
+
+.menu-overlay-link.active {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+.menu-overlay-link.gradient-text.active {
+  text-decoration-color: rgba(170, 100, 206, 1);
+}
+
+.menu-overlay-link.gradient-text-match.active {
+  text-decoration-color: rgba(254, 114, 86, 1);
 }
 
 .menu-overlay-link:hover,
 .menu-overlay-link:focus {
   text-decoration: underline;
 }
+
+/* Center Home Ghost Button */
+.center-home-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  padding: 0;
+  z-index: 1; /* above background, below overlays */
+  transition: opacity 0.2s ease;
+}
+
+
+
+/* Vertical right-side title */
+.menu-overlay-vertical-title {
+    position: absolute;
+    right: -7px;
+    font-size: 5rem;
+    transform: rotate(180deg);
+    writing-mode: vertical-rl;
+    font-family: var(--font-futurbol);
+    font-weight: 800;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.1;
+}
+
+
 
 /* Page-specific variants (colors mirror navbar items) */
 .secondary-navbar.home-page .menu-overlay {
@@ -304,12 +368,17 @@
 }
 
 .secondary-navbar.match-page .menu-overlay {
-  background: #f5f5f5;
+  background: #ecd4d0;
   color: #000;
 }
 
+/* Center button page-specific color (uses currentColor for border) */
+.secondary-navbar.home-page .center-home-btn { color: #2c2c2c; }
+.secondary-navbar.match-page .center-home-btn { color: #000000; }
+.secondary-navbar.world-page .center-home-btn { color: #ffffff; }
+
 .secondary-navbar.world-page .menu-overlay {
-  background: #0c2340;
+  background: #250e30;
   color: #ffffff;
 }
 
