@@ -3,6 +3,7 @@ import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import ThreeScene from '../components/ThreeScene'
 import PortraitSphere from '../components/PortraitSphere'
+import HomeBottomBar from '../components/HomeBottomBar'
 import './Home.css'
 
 const Scene = memo(() => {
@@ -71,6 +72,12 @@ const Home = memo(() => {
           </motion.p>
         </motion.div>
       </div>
+      <HomeBottomBar 
+        leftText={"scroll on,\n your reward’s\n at the end."}
+        buttonLabel="Come Into My World"
+        buttonTo="/world"
+        buttonHighlight
+      />
     </>
   )
 })
