@@ -20,7 +20,7 @@
 }
 
 .home-title {
-  font-size: 96px;
+  font-size: 85px;
   letter-spacing: 0.03em;
   font-weight: 800;
   margin: 0;
@@ -31,11 +31,22 @@
 
 .home-subtitle {
   font-size: 29px;
-  padding-right: 80px;
+  padding-right: 30px;
   margin-top: 50px;
   line-height: 1.5;
   font-weight: 500;
   color: var(--color-text);
   text-align: left;
   padding-left: 5px;
+}
+
+/* Landscape smartphone optimizations */
+@media (orientation: landscape) {
+  .home-overlay {
+    padding-top: clamp(73px, 12vh, 160px);
+  }
+
+  .home-subtitle {
+    margin-top: 10px;
+  }
 }
