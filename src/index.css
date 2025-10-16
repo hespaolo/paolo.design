@@ -38,6 +38,10 @@
   --stroke-width: 2px;
   --stroke: var(--stroke-width) solid rgba(91, 90, 84, var(--stroke-opacity));
 
+  /* Global color variables */
+  --color-title: #121212;
+  --color-text: #4A4A4A;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -69,3 +73,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-futurbol);
 }
+
+h1 { font-size: 96px; }
+h2 { font-size: 70px; }
+h3 { font-size: 50px; }
+h4 { font-size: 40px; }

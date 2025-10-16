@@ -1,7 +1,9 @@
 import { memo } from 'react'
 import { Text } from '@react-three/drei'
+import { motion } from 'framer-motion'
 import ThreeScene from '../components/ThreeScene'
 import PortraitSphere from '../components/PortraitSphere'
+import './Home.css'
 
 const Scene = memo(() => {
   return (
@@ -26,9 +28,50 @@ Scene.displayName = 'Scene'
 
 const Home = memo(() => {
   return (
-    <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground>
-      <PortraitSphere imageSrc="bono.jpg" />
-    </ThreeScene>
+    <>
+      <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground>
+        <PortraitSphere imageSrc="bono.jpg" />
+      </ThreeScene>
+      <div className="home-overlay">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="home-overlay-inner"
+        >
+          <motion.h1
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.7, ease: 'easeOut' }}
+            className="home-title"
+          >
+            PAOLO.<br />
+            DESIGN
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.7, ease: 'easeOut' }}
+            className="home-subtitle"
+          >
+            I design in 3D for the web. Not for all, but perfect for the{' '}
+            <motion.strong
+              style={{ fontWeight: 800 }}
+              initial={{ scale: 0.96 }}
+              animate={{ scale: 1 }}
+              transition={{
+                delay: 0.9,
+                duration: 0.6,
+                ease: 'easeOut',
+              }}
+            >
+              bold
+            </motion.strong>
+            .
+          </motion.p>
+        </motion.div>
+      </div>
+    </>
   )
 })
 
