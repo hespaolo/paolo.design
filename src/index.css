@@ -2,8 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+:root, :host {
+  --font-sf-pro: "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-futurbol: "FuturBol", var(--font-sf-pro);
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FuturBol";
+  src: url("/fonts/FuturBol.otf") format("opentype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sf-pro);
   line-height: 1.5;
   font-weight: 400;
 
@@ -43,4 +64,8 @@ body {
   /* Enable hardware acceleration */
   transform: translateZ(0);
   will-change: transform;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-futurbol);
 }
