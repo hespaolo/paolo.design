@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Text } from '@react-three/drei'
 import ThreeScene from '../components/ThreeScene'
+import PortraitSphere from '../components/PortraitSphere'
 
 const Scene = memo(() => {
   return (
@@ -25,7 +26,8 @@ Scene.displayName = 'Scene'
 
 const Home = memo(() => {
   return (
-    <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)">
+    <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground>
+      <PortraitSphere imageSrc="src/assets/bono.jpg" />
       <Scene />
     </ThreeScene>
   )

@@ -1,42 +1,31 @@
 import { memo } from 'react'
 import './LogoButton.css'
 import paoloLogo from '../assets/paolodotdesign.svg'
-import closeIcon from '../assets/close-icon.svg'
+import { useNavigate } from 'react-router-dom'
 
-interface LogoButtonProps {
-  isExpanded: boolean
-  onToggle: () => void
-  pageType?: string
-  theme?: string
-}
 
-const LogoButton = memo(({ isExpanded, onToggle, pageType = '', theme }: LogoButtonProps) => {
+
+const LogoButton = memo(() => {
+  const navigate = useNavigate()
   const handleClick = () => {
-    onToggle()
+    navigate('/home')
   }
 
   return (
-    <div className={`logo-button-container ${isExpanded ? 'expanded' : ''} ${pageType}`}>
+    <div className={`logo-button-container`}>
       <button 
         className="logo-button"
         onClick={handleClick}
-        aria-label="Toggle navigation"
-        aria-expanded={isExpanded}
+        aria-label="Go to homepage"
         aria-controls="primary-navigation"
       >
-        {isExpanded ? (
-          <img 
-            src={closeIcon} 
-            alt="Close navigation" 
-            className={`close-icon ${pageType} ${theme || ''}`}
-          />
-        ) : (
+        
           <img 
             src={paoloLogo} 
             alt="Paolo Design Logo" 
-            className={`paolo-design-logo ${pageType} ${theme || ''}`}
+            className={`paolo-design-logo`}
           />
-        )}
+        
       </button>
     </div>
   )

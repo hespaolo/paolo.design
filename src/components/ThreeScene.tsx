@@ -10,6 +10,7 @@ interface ThreeSceneProps {
   cameraPosition?: [number, number, number]
   fov?: number
   backgroundColor?: string
+  asBackground?: boolean
 }
 
 const ThreeScene = memo(({ 
@@ -17,7 +18,8 @@ const ThreeScene = memo(({
   enableZoom = false, 
   cameraPosition = [0, 0, 5],
   fov = 60,
-  backgroundColor = '#000'
+  backgroundColor = '#000',
+  asBackground = false
 }: ThreeSceneProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [isContextLost, setIsContextLost] = useState(false)
@@ -99,9 +101,10 @@ const ThreeScene = memo(({
       width: '100vw', 
       height: '100vh', 
       background: backgroundColor,
-      position: 'relative',
-      zIndex: 1, // Ensure it's below navigation
-      marginTop: '0' // Ensure no margin that could cause issues
+      position: asBackground ? 'fixed' : 'relative',
+      inset: asBackground ? 0 : undefined,
+      zIndex: asBackground ? 0 : 1,
+      marginTop: '0'
     }}>
       <Canvas 
         ref={canvasRef}
@@ -119,7 +122,7 @@ const ThreeScene = memo(({
           display: 'block',
           width: '100%',
           height: '100%',
-          pointerEvents: 'auto' // Allow pointer events for the canvas
+          pointerEvents: asBackground ? 'none' : 'auto'
         }}
         onPointerMissed={() => {}} // Prevent event bubbling issues
         onCreated={({ gl }) => {
@@ -162,3 +165,23 @@ const ThreeScene = memo(({
 ThreeScene.displayName = 'ThreeScene'
 
 export default ThreeScene
+
+export const HomeThreeScene = memo(({ children }: { children: ReactNode }) => {
+  return (
+    <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)">
+      {children}
+    </ThreeScene>
+  )
+})
+
+HomeThreeScene.displayName = 'HomeThreeScene'
+
+export const WorldThreeScene = memo(({ children }: { children: ReactNode }) => {
+  return (
+    <ThreeScene enableZoom={true} cameraPosition={[5, 5, 5]} fov={60}>
+      {children}
+    </ThreeScene>
+  )
+})
+
+WorldThreeScene.displayName = 'WorldThreeScene'

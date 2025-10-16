@@ -95,10 +95,10 @@
 
 
 .menu-text{
-  font-size: 16px;
+  font-size: 1rem;
   text-transform: lowercase;
   position: relative;
-  bottom: 3px;
+  bottom: 1.5px;
   left: 0;
   align-self: flex-start;
 }
@@ -136,7 +136,7 @@
 }
 
 .lang-text {
-  font-size: 16px;
+  font-size: 1rem;
   text-transform: lowercase;
   position: relative;
   bottom: 2px;

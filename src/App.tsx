@@ -6,6 +6,7 @@ import SecondaryNavbar from './components/SecondaryNavbar'
 import AnimatedTitle from './components/AnimatedTitle'
 import ErrorBoundary from './components/ErrorBoundary'
 import './App.css'
+import { useI18n } from './i18n'
 
 // Eager imports to avoid Suspense hanging during initial load
 import Home from './pages/Home'
@@ -13,34 +14,37 @@ import Match from './pages/Match'
 import World from './pages/World'
 
 // Optimized loading component
-const LoadingFallback = memo(() => (
-  <div style={{ 
-    display: 'flex', 
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    height: '100vh', 
-    color: 'white', 
-    fontSize: '18px',
-    background: '#000'
-  }}>
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: '1rem'
+const LoadingFallback = memo(() => {
+  const { t } = useI18n()
+  return (
+    <div style={{ 
+      display: 'flex', 
+      justifyContent: 'center', 
+      alignItems: 'center', 
+      height: '100vh', 
+      color: 'white', 
+      fontSize: '18px',
+      background: '#000'
     }}>
       <div style={{
-        width: '40px',
-        height: '40px',
-        border: 'var(--stroke)',
-        borderTop: '3px solid white',
-        borderRadius: '50%',
-        animation: 'spin 1s linear infinite'
-      }} />
-      <span>Loading...</span>
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '1rem'
+      }}>
+        <div style={{
+          width: '40px',
+          height: '40px',
+          border: 'var(--stroke)',
+          borderTop: '3px solid white',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite'
+        }} />
+        <span>{t('common.loading')}</span>
+      </div>
     </div>
-  </div>
-))
+  )
+})
 
 LoadingFallback.displayName = 'LoadingFallback'
 
