@@ -1,40 +1,25 @@
 .logo-button-container {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: 100%;
+  height:100%;
   flex-shrink: 0;
   pointer-events: auto;
   z-index: 10001;
 }
 
 .logo-button {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 64px;
-  height: 64px;
-  background: rgba(255, 255, 255, 0.1);
   border: var(--stroke);
   border-radius: 50%;
-  cursor: pointer;
+  width: 100%;
+  height:100%;
   display: flex;
-  align-items: center;
   justify-content: center;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  z-index: 10001;
-  outline: none;
-  pointer-events: auto;
 }
 
-.logo-button:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-}
 
 .paolo-design-logo {
-  width: 46px;
-  height: 44px;
+  width: 40px;
+  height: auto;
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 

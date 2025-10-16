@@ -1,13 +1,10 @@
 /* Base Navigation Styles */
 .navigation {
   position: fixed;
-  top: 2rem;
+  top: 1rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 9999;
-  pointer-events: auto;
-  width: auto;
-  max-width: calc(100vw - 4rem);
+  z-index: 2;
 }
 
 .nav-container {
@@ -18,8 +15,8 @@
   border-radius: 50px;
   padding: 0;
   overflow: visible;
-  height: 64px;
-  width: 64px;
+  height: 56px;
+  width: 56px;
   transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   flex-wrap: nowrap;
   pointer-events: auto;
