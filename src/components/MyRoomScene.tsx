@@ -1,9 +1,10 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import gsap from 'gsap';
+import Button from './Button';
 import { createVideoPlane } from '../utils/video';
 import './MyRoomScene.css';
 
@@ -58,6 +59,7 @@ const MyRoomScene = memo(() => {
   const [isZoomedIn, setIsZoomedIn] = useState(false);
   const [debugMode] = useState(false);
   const [cameraTilt, setCameraTilt] = useState(0); // -1: left, 0: center, 1: right
+  const [clickedOrbName, setClickedOrbName] = useState<string | null>(null);
 
   const orbObjectsRef = useRef<THREE.Object3D[]>([]);
   const nonOrbObjectsRef = useRef<THREE.Object3D[]>([]);
@@ -296,6 +298,7 @@ const MyRoomScene = memo(() => {
         controls.enableRotate = false;
         controls.enablePan = false;
         setIsZoomedIn(true);
+        setClickedOrbName(clickedObject.name);
         updateClickableObjects();
 
         // Hide orb when clicked
@@ -343,21 +346,11 @@ const MyRoomScene = memo(() => {
 
     const timeline = gsap.timeline({
       onStart: () => {
-        controls.enableRotate = false;
-        controls.enablePan = false;
         setIsZoomedIn(false);
-        updateClickableObjects();
-        
-        // Show all orbs
-        orbObjectsRef.current.forEach(orb => orb.visible = true);
-      },
-      onComplete: () => {
-        controls.enableRotate = true;
-        controls.enablePan = true;
-        controls.minPolarAngle = Math.PI / 2.2;
-        controls.maxPolarAngle = Math.PI / 1.99;
+        setClickedOrbName(null);
         controls.minAzimuthAngle = -Math.PI / 12.5;
         controls.maxAzimuthAngle = Math.PI / 12.5;
+        updateClickableObjects();
       }
     });
 
@@ -427,10 +420,27 @@ const MyRoomScene = memo(() => {
         </div>
       )}
 
-      {isZoomedIn && (
-        <button className="back-button" onClick={returnToOriginalView}>
-          Back
-        </button>
+      {/* Bottom Action Bar - Shows when orb is clicked */}
+      {isZoomedIn && clickedOrbName && (
+        <div className="orb-action-bar">
+          <Button 
+            variant="outline-dark"
+            onClick={returnToOriginalView}
+            aria-label="Go back"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 18L12 6M12 18L6 12M12 18L18 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <span style={{ whiteSpace: 'nowrap' }}>Go Back</span>
+          </Button>
+          <Button 
+            variant="primary"
+            onClick={() => window.location.href = `/project/${clickedOrbName.toLowerCase()}`}
+            aria-label={`View ${clickedOrbName} project`}
+          >
+            View Project
+          </Button>
+        </div>
       )}
 
       {/* Navigation arrows - Mobile only */}

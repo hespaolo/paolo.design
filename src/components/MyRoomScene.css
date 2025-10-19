@@ -121,6 +121,36 @@
   display: block;
 }
 
+/* Orb Action Bar */
+.orb-action-bar {
+  position: fixed;
+  justify-content: center;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 100;
+  animation: slideUp 0.4s ease-out;
+  width: 100%;
+  padding: 0 16px;
+}
+
+.orb-action-bar .btn-wrap:last-child {
+  min-width: 210px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
 @media (max-width: 768px) {
   .world-nav-buttons {
     display: flex; /* Show on mobile */
@@ -148,4 +178,18 @@
   .world-nav-btn img {
     width: 18px;
   }
+
+  .orb-action-bar {
+    bottom: 30px;
+    gap: 12px;
+  }
+
+  .orb-action-bar .btn-wrap:last-child {
+    flex: 1;
+  }
+  
 }
+
+.btn-primary{
+    width: 100%;
+  }
