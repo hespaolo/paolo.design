@@ -6,45 +6,32 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import gsap from 'gsap';
 import Button from './Button';
 import { createVideoPlane } from '../utils/video';
+import orbsData from '../data/orbs.json';
 import './MyRoomScene.css';
 
-interface ObjectCoordinates {
-  origin: { x: number; y: number; z: number };
-  target: { x: number; y: number; z: number };
-  polar: { min: number; max: number };
-  azimuth: { min: number; max: number };
+interface OrbData {
+  id: string;
+  name: string;
+  position: { x: number; y: number; z: number };
+  camera: {
+    origin: { x: number; y: number; z: number };
+    target: { x: number; y: number; z: number };
+    polar: { min: number; max: number };
+    azimuth: { min: number; max: number };
+  };
+  button: {
+    text: string;
+    link: string;
+  };
 }
 
-const objectCoordinates: { [key: string]: ObjectCoordinates } = {
-  'TV_TV_0': {
-    origin: { x: 2.45, y: 0.09, z: 2.65 },
-    target: { x: 0.71, y: 0.06, z: 3 },
-    polar: { min: Math.PI / 2.5, max: Math.PI / 1.99 },
-    azimuth: { min: -Math.PI / 2.3, max: -Math.PI / 18 }
-  },
-  'AbstractArt_AbstractArt_0': {
-    origin: { x: 0.83, y: 0.31, z: 0.01 },
-    target: { x: 0.86, y: 0.55, z: 2.09 },
-    polar: { min: Math.PI / 3, max: Math.PI / 2 },
-    azimuth: { min: -Math.PI / 4, max: Math.PI / 4 }
-  },
-  'CoffeeTable_CoffeeTable_0': {
-    origin: { x: -0.01, y: -1.09, z: 2.46 },
-    target: { x: -0.03, y: -0.35, z: 4.14 },
-    polar: { min: Math.PI / 3, max: Math.PI / 2 },
-    azimuth: { min: -Math.PI / 4, max: Math.PI / 4 }
-  },
-  'Pillows_Pillows_0': {
-    origin: { x: -1.76, y: -0.82, z: 0.79 },
-    target: { x: -0.29, y: -0.37, z: 2.41 },
-    polar: { min: Math.PI / 3, max: Math.PI / 2 },
-    azimuth: { min: 0, max: Math.PI / 2 }
-  }
-};
-
-// Add ORB entries dynamically
-['TV_TV_0', 'AbstractArt_AbstractArt_0', 'CoffeeTable_CoffeeTable_0', 'Pillows_Pillows_0'].forEach(key => {
-  objectCoordinates[`${key}_ORB`] = objectCoordinates[key];
+// Create a lookup map for quick access by orb name
+const orbsMap = new Map<string, OrbData>();
+(orbsData as OrbData[]).forEach(orb => {
+  orbsMap.set(orb.name, orb);
+  // Also add non-ORB version for backward compatibility
+  const baseName = orb.name.replace('_ORB', '');
+  orbsMap.set(baseName, orb);
 });
 
 const MyRoomScene = memo(() => {
@@ -163,17 +150,11 @@ const MyRoomScene = memo(() => {
     });
     const orbLight = new THREE.PointLight(0x4d00b9, 1, 1);
 
-    const orbPositions = [
-      { name: 'AbstractArt_AbstractArt_0_ORB', pos: [0.8, 0.18, 0.1] },
-      { name: 'CoffeeTable_CoffeeTable_0_ORB', pos: [0, -1, 2.5] },
-      { name: 'TV_TV_0_ORB', pos: [2.4, 0.18, 3] },
-      { name: 'Pillows_Pillows_0_ORB', pos: [-1.76, -0.82, 0.79] }
-    ];
-
-    orbPositions.forEach(({ name, pos }) => {
+    (orbsData as OrbData[]).forEach((orbData) => {
+      const { name, position } = orbData;
       const orb = new THREE.Mesh(orbGeometry, orbMaterial);
       orb.name = name;
-      orb.position.set(pos[0], pos[1], pos[2]);
+      orb.position.set(position.x, position.y, position.z);
       scene.add(orb);
       orbObjectsRef.current.push(orb);
 
@@ -191,7 +172,7 @@ const MyRoomScene = memo(() => {
       // Add light
       const light = orbLight.clone();
       light.name = name;
-      light.position.set(pos[0], pos[1], pos[2]);
+      light.position.set(position.x, position.y, position.z);
       scene.add(light);
     });
   };
@@ -221,7 +202,7 @@ const MyRoomScene = memo(() => {
       // Categorize objects
       model.traverse((child: THREE.Object3D) => {
         if ((child as THREE.Mesh).isMesh) {
-          if (objectCoordinates[child.name]) {
+          if (orbsMap.has(child.name)) {
             nonOrbObjectsRef.current.push(child);
           }
         }
@@ -281,11 +262,12 @@ const MyRoomScene = memo(() => {
   };
 
   const handleObjectClick = (clickedObject: THREE.Object3D) => {
-    const coords = objectCoordinates[clickedObject.name];
-    if (!coords || !controlsRef.current || !cameraRef.current) return;
+    const orbData = orbsMap.get(clickedObject.name);
+    if (!orbData || !controlsRef.current || !cameraRef.current) return;
 
     const controls = controlsRef.current;
     const camera = cameraRef.current;
+    const coords = orbData.camera;
 
     // Reset angle limits
     controls.minPolarAngle = 0;
@@ -348,6 +330,7 @@ const MyRoomScene = memo(() => {
       onStart: () => {
         setIsZoomedIn(false);
         setClickedOrbName(null);
+        setCameraTilt(0); // Reset tilt to center
         controls.minAzimuthAngle = -Math.PI / 12.5;
         controls.maxAzimuthAngle = Math.PI / 12.5;
         updateClickableObjects();
@@ -390,7 +373,7 @@ const MyRoomScene = memo(() => {
     setCameraTilt(newTilt);
 
     // Move the focus point (target) left or right
-    const panDistance = 2; // Distance to pan the focus point
+    const panDistance = 2.5; // Distance to pan the focus point
     const targetX = newTilt * panDistance;
 
     // Disable controls during animation to prevent wobbling
@@ -421,27 +404,32 @@ const MyRoomScene = memo(() => {
       )}
 
       {/* Bottom Action Bar - Shows when orb is clicked */}
-      {isZoomedIn && clickedOrbName && (
-        <div className="orb-action-bar">
-          <Button 
-            variant="outline-dark"
-            onClick={returnToOriginalView}
-            aria-label="Go back"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 18L12 6M12 18L6 12M12 18L18 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            <span style={{ whiteSpace: 'nowrap' }}>Go Back</span>
-          </Button>
-          <Button 
-            variant="primary"
-            onClick={() => window.location.href = `/project/${clickedOrbName.toLowerCase()}`}
-            aria-label={`View ${clickedOrbName} project`}
-          >
-            View Project
-          </Button>
-        </div>
-      )}
+      {isZoomedIn && clickedOrbName && (() => {
+        const orbData = orbsMap.get(clickedOrbName);
+        if (!orbData) return null;
+        
+        return (
+          <div className="orb-action-bar">
+            <Button 
+              variant="outline-dark"
+              onClick={returnToOriginalView}
+              aria-label="Go back"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 18L12 6M12 18L6 12M12 18L18 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span style={{ whiteSpace: 'nowrap' }}>Go Back</span>
+            </Button>
+            <Button 
+              variant="primary"
+              onClick={() => window.location.href = orbData.button.link}
+              aria-label={`${orbData.button.text} for ${orbData.id}`}
+            >
+              {orbData.button.text}
+            </Button>
+          </div>
+        );
+      })()}
 
       {/* Navigation arrows - Mobile only */}
       {!isZoomedIn && (

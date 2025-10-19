@@ -1,0 +1,134 @@
+[
+  {
+    "id": "abstract-art",
+    "name": "AbstractArt_AbstractArt_0_ORB",
+    "position": {
+      "x": 0.8,
+      "y": 0.18,
+      "z": 0.1
+    },
+    "camera": {
+      "origin": {
+        "x": 0.83,
+        "y": 0.31,
+        "z": 0.01
+      },
+      "target": {
+        "x": 0.86,
+        "y": 0.55,
+        "z": 2.09
+      },
+      "polar": {
+        "min": 1.0471975511965976,
+        "max": 1.5707963267948966
+      },
+      "azimuth": {
+        "min": -0.7853981633974483,
+        "max": 0.7853981633974483
+      }
+    },
+    "button": {
+      "text": "PDF Portfolio",
+      "link": "/project/abstract-art"
+    }
+  },
+  {
+    "id": "coffee-table",
+    "name": "CoffeeTable_CoffeeTable_0_ORB",
+    "position": {
+      "x": 0,
+      "y": -1,
+      "z": 2.5
+    },
+    "camera": {
+      "origin": {
+        "x": -0.01,
+        "y": -1.09,
+        "z": 2.46
+      },
+      "target": {
+        "x": -0.03,
+        "y": -0.35,
+        "z": 4.14
+      },
+      "polar": {
+        "min": 1.0471975511965976,
+        "max": 1.5707963267948966
+      },
+      "azimuth": {
+        "min": -0.7853981633974483,
+        "max": 0.7853981633974483
+      }
+    },
+    "button": {
+      "text": "Discover CHESS-O",
+      "link": "https://chess-3d-deploy.onrender.com/"
+    }
+  },
+  {
+    "id": "tv",
+    "name": "TV_TV_0_ORB",
+    "position": {
+      "x": 2.4,
+      "y": 0.18,
+      "z": 3
+    },
+    "camera": {
+      "origin": {
+        "x": 2.45,
+        "y": 0.09,
+        "z": 2.65
+      },
+      "target": {
+        "x": 0.71,
+        "y": 0.06,
+        "z": 3
+      },
+      "polar": {
+        "min": 1.2566370614359172,
+        "max": 1.5783185659596595
+      },
+      "azimuth": {
+        "min": -1.3658946726107624,
+        "max": -0.17453292519943295
+      }
+    },
+    "button": {
+      "text": "My Videos",
+      "link": "/project/tv"
+    }
+  },
+  {
+    "id": "pillows",
+    "name": "Pillows_Pillows_0_ORB",
+    "position": {
+      "x": -1.76,
+      "y": -0.82,
+      "z": 0.79
+    },
+    "camera": {
+      "origin": {
+        "x": -1.76,
+        "y": -0.82,
+        "z": 0.79
+      },
+      "target": {
+        "x": -0.29,
+        "y": -0.37,
+        "z": 2.41
+      },
+      "polar": {
+        "min": 1.0471975511965976,
+        "max": 1.5707963267948966
+      },
+      "azimuth": {
+        "min": 0,
+        "max": 1.5707963267948966
+      }
+    },
+    "button": {
+      "text": "MyContemporary",
+      "link": "https://mycontemporary.onrender.com/"
+    }
+  }
+]
