@@ -57,6 +57,7 @@ const MyRoomScene = memo(() => {
   const [sceneClickable, setSceneClickable] = useState(false);
   const [isZoomedIn, setIsZoomedIn] = useState(false);
   const [debugMode] = useState(false);
+  const [cameraTilt, setCameraTilt] = useState(0); // -1: left, 0: center, 1: right
 
   const orbObjectsRef = useRef<THREE.Object3D[]>([]);
   const nonOrbObjectsRef = useRef<THREE.Object3D[]>([]);
@@ -379,6 +380,40 @@ const MyRoomScene = memo(() => {
     }, "-=2");
   };
 
+  const tiltCamera = (direction: 'left' | 'right') => {
+    if (!controlsRef.current || !cameraRef.current || isZoomedIn) return;
+
+    const controls = controlsRef.current;
+    
+    let newTilt = cameraTilt;
+    if (direction === 'left') {
+      newTilt = Math.max(-1, cameraTilt - 1);
+    } else {
+      newTilt = Math.min(1, cameraTilt + 1);
+    }
+
+    if (newTilt === cameraTilt) return; // Already at limit
+    
+    setCameraTilt(newTilt);
+
+    // Move the focus point (target) left or right
+    const panDistance = 2; // Distance to pan the focus point
+    const targetX = newTilt * panDistance;
+
+    // Disable controls during animation to prevent wobbling
+    controls.enabled = false;
+
+    gsap.to(controls.target, {
+      duration: 0.8,
+      x: targetX,
+      ease: "power2.inOut",
+      onUpdate: () => { controls.update(); },
+      onComplete: () => { 
+        controls.enabled = true; // Re-enable after animation
+      }
+    });
+  };
+
   return (
     <div className="my-room-scene">
       <div ref={containerRef} className="scene-container" onClick={handleClick} />
@@ -396,6 +431,28 @@ const MyRoomScene = memo(() => {
         <button className="back-button" onClick={returnToOriginalView}>
           Back
         </button>
+      )}
+
+      {/* Navigation arrows - Mobile only */}
+      {!isZoomedIn && (
+        <div className="world-nav-buttons">
+          <button 
+            className="world-nav-btn" 
+            onClick={() => tiltCamera('left')}
+            disabled={cameraTilt === -1}
+            aria-label="Tilt left"
+          >
+            <img src="/icons-world/left-arrow.svg" alt="Tilt left" />
+          </button>
+          <button 
+            className="world-nav-btn" 
+            onClick={() => tiltCamera('right')}
+            disabled={cameraTilt === 1}
+            aria-label="Tilt right"
+          >
+            <img src="/icons-world/right-arrow.svg" alt="Tilt right" />
+          </button>
+        </div>
       )}
     </div>
   );
