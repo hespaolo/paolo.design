@@ -54,7 +54,7 @@ const AnimatedRoutes = memo(() => {
   return (
     <AnimatePresence mode="wait" initial={false}>
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Navigate to="/home" replace />} />
+        <Route path="/" element={<Navigate to="/match" replace />} />
         <Route
           path="/home"
           element={

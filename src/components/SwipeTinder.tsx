@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
-import { motion, useMotionValue, useTransform, useSpring, type PanInfo } from 'framer-motion'
+import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
 
 export interface SwipeItem {
   id: string | number
@@ -8,18 +8,29 @@ export interface SwipeItem {
   imageUrls?: string[] // Array of image URLs for story-like navigation
   subtitle?: string
   description?: string
+  // Project-specific fields
+  year?: string | number
+  company?: string
+  companyLink?: string
+  projectDetails?: {
+    description?: string
+    technologies?: string[]
+    achievements?: string[]
+    role?: string
+  }
 }
 
 interface SwipeTinderProps {
   items: SwipeItem[]
   onSwipeLeft?: (item: SwipeItem) => void
   onSwipeRight?: (item: SwipeItem) => void
+  onExpand?: (item: SwipeItem) => void
   threshold?: number
   stackSize?: number
   className?: string
 }
 
-const Card = memo(({ item, onImageChange }: { item: SwipeItem; onImageChange?: (index: number) => void }) => {
+const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImageChange?: (index: number) => void; onExpand?: () => void }) => {
   // Support both imageUrls array and legacy imageUrl
   const images = item.imageUrls || (item.imageUrl ? [item.imageUrl] : [])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -197,15 +208,58 @@ const Card = memo(({ item, onImageChange }: { item: SwipeItem; onImageChange?: (
       <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
         <div className="text-lg font-semibold drop-shadow-sm">{item.title}</div>
         {item.subtitle && <div className="text-sm opacity-90">{item.subtitle}</div>}
+        {(item.year || item.company) && (
+          <div className="text-xs opacity-80 mt-1 flex items-center gap-2">
+            {item.year && <span>{item.year}</span>}
+            {item.company && (
+              item.companyLink ? (
+                <a 
+                  href={item.companyLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="underline hover:opacity-100 transition-opacity"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {item.company}
+                </a>
+              ) : (
+                <span>{item.company}</span>
+              )
+            )}
+          </div>
+        )}
         {item.description && <div className="text-xs opacity-80 mt-1">{item.description}</div>}
       </div>
+
+      {/* Expand button */}
+      {onExpand && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            onExpand()
+          }}
+          className="absolute top-4 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2.5 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
+          aria-label="Expand project"
+        >
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            strokeWidth={2} 
+            stroke="currentColor" 
+            className="w-5 h-5"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+          </svg>
+        </button>
+      )}
     </div>
   )
 })
 
 Card.displayName = 'Card'
 
-const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, threshold, stackSize = 3, className = '' }: SwipeTinderProps) => {
+const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshold, stackSize = 3, className = '' }: SwipeTinderProps) => {
   const [index, setIndex] = useState(0)
   const canSwipe = index < items.length
   const stack = useMemo(() => items.slice(index, index + stackSize), [items, index, stackSize])
@@ -221,16 +275,17 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, threshold, stackSi
 
   const inFlight = useRef(false)
   const containerRef = useRef<HTMLDivElement | null>(null)
-  const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 120)
+  const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 200)
 
-  // Measure container to adapt threshold to width (approx 25% of width)
+  // Measure container to adapt threshold to width (approx 40-50% of width for decisive swipe)
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
     const ro = new ResizeObserver(entries => {
       for (const entry of entries) {
         const w = entry.contentRect.width
-        const dynamic = Math.max(80, Math.min(220, Math.round(w * 0.25)))
+        // Require 40% of card width for a decisive swipe (iOS Tinder-like)
+        const dynamic = Math.max(150, Math.min(300, Math.round(w * 0.4)))
         setEffectiveThreshold(typeof threshold === 'number' ? threshold : dynamic)
       }
     })
@@ -267,16 +322,30 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, threshold, stackSi
     const offsetX = info.offset.x
     const velocityX = info.velocity.x
     
-    // Velocity-based and distance-based decision
-    if (velocityX > 500 || offsetX > effectiveThreshold) {
+    // iOS Tinder-like: Require both significant distance AND velocity for decisive swipe
+    // Higher thresholds make it feel more natural and prevent accidental swipes
+    const velocityThreshold = 800 // Higher velocity required (was 500)
+    const distanceThreshold = effectiveThreshold
+    
+    // Check if swipe is decisive enough (both distance and velocity matter)
+    const isDecisiveRight = (offsetX > distanceThreshold && velocityX > 300) || velocityX > velocityThreshold
+    const isDecisiveLeft = (offsetX < -distanceThreshold && velocityX < -300) || velocityX < -velocityThreshold
+    
+    if (isDecisiveRight) {
       return handleSwipe('right')
     }
-    if (velocityX < -500 || offsetX < -effectiveThreshold) {
+    if (isDecisiveLeft) {
       return handleSwipe('left')
     }
     
-    // snap back
-    x.set(0)
+    // Always snap back to center with strong magnetic effect (iOS Tinder behavior)
+    animate(x, 0, {
+      type: 'spring',
+      stiffness: 500, // Higher stiffness for snappier return
+      damping: 30, // Higher damping to reduce bounce
+      restDelta: 0.01,
+      restSpeed: 0.01
+    })
   }, [handleSwipe, effectiveThreshold, x])
 
   // Basic keyboard support
@@ -310,8 +379,14 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, threshold, stackSi
                   }}
                   drag="x"
                   dragConstraints={{ left: -500, right: 500 }}
-                  dragElastic={0.2}
+                  dragElastic={0.05}
                   dragMomentum={false}
+                  dragTransition={{ 
+                    bounceStiffness: 400, 
+                    bounceDamping: 30,
+                    power: 0.3,
+                    timeConstant: 200
+                  }}
                   onDragEnd={onDragEnd}
                   whileDrag={{ 
                     scale: 1.02,
@@ -323,7 +398,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, threshold, stackSi
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ type: 'spring', damping: 20, stiffness: 300 }}
                 >
-                  <Card item={item} />
+                  <Card item={item} onExpand={() => onExpand?.(item)} />
 
                   {/* Badges */}
                   <div className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
