@@ -1,0 +1,144 @@
+.contacts-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 120px 16px;
+  background: linear-gradient(to bottom, transparent 0%, hsl(48, 26%, 96%) 10%, hsl(48, 26%, 96%) 90%, transparent 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contacts-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contacts-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.contacts-title {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-title);
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.contacts-tagline {
+  font-size: clamp(18px, 2.5vw, 24px);
+  line-height: 1.6;
+  color: var(--color-text);
+  font-weight: 400;
+  margin: 0;
+  text-align: center;
+}
+
+.contacts-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.contacts-button-link {
+  display: inline-block;
+  position: relative;
+}
+
+.contacts-button-link-dm {
+  align-self: center;
+  margin-left: -5%;
+}
+
+.contacts-button-link-email {
+  align-self: center;
+  margin-left: 5%;
+}
+
+/* Custom styling for Instagram DM button - white background with gray border */
+.contacts-btn-dm {
+  --btn-bg: white;
+  --btn-fg: var(--color-text);
+  --btn-bg-hover: #f5f5f5;
+  --btn-border: 1px solid rgba(91, 90, 84, 0.3);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: var(--btn-border);
+}
+
+.contacts-btn-dm:hover {
+  background: var(--btn-bg-hover);
+  border-color: rgba(91, 90, 84, 0.5);
+}
+
+/* Ensure icons are properly styled and aligned */
+.contacts-btn-dm .btn-content,
+.contacts-button-link-email .btn .btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contacts-btn-dm svg,
+.contacts-button-link-email .btn svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contacts-section {
+    padding: 80px 16px;
+  }
+
+  .contacts-header {
+    margin-bottom: 60px;
+  }
+
+  .contacts-buttons {
+    gap: 20px;
+    max-width: 100%;
+  }
+
+  .contacts-button-link-dm {
+    margin-left: 0;
+    align-self: center;
+  }
+
+  .contacts-button-link-email {
+    margin-left: 0;
+    align-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .contacts-section {
+    padding: 60px 16px;
+  }
+
+  .contacts-header {
+    margin-bottom: 40px;
+  }
+
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .contacts-button-link {
+    transition: none;
+  }
+}
+

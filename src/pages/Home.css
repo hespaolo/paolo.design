@@ -12,31 +12,6 @@
 }
 
 /* Ensure subsequent sections appear above fixed Three.js background */
-.home-about-section {
-  position: relative;
-  z-index: 1;
-  padding: 80px 16px;
-  min-height: 100vh; /* Ensure page is tall enough to scroll */
-  color: var(--color-text);
-}
-
-.home-about-inner {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.home-about-title {
-  font-size: 36px;
-  font-weight: 800;
-  color: var(--color-title);
-  margin-bottom: 12px;
-}
-
-.home-about-subtitle {
-  font-size: 20px;
-  line-height: 1.6;
-  color: var(--color-text);
-}
 
 .home-overlay-inner {
   text-align: center;

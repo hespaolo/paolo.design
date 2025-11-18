@@ -1,0 +1,379 @@
+.whoami-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 120px 16px;
+  background: linear-gradient(to bottom, transparent 0%, hsl(48, 26%, 96%) 10%, hsl(48, 26%, 96%) 90%, transparent 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whoami-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.whoami-header {
+  text-align: left;
+  margin-bottom: 80px;
+}
+
+.whoami-title {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-title);
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.whoami-subtitle {
+  font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.6;
+  color: var(--color-text);
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0;
+}
+
+.whoami-circles-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 60px;
+  perspective: 1000px;
+  padding-right: 5%;
+}
+
+.whoami-circle {
+  position: relative;
+  border-radius: 50%;
+  border: var(--stroke);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Design circle - 2x bigger than IT circle */
+.whoami-circle-design {
+  width: 800px;
+  height: 800px;
+  padding: 80px;
+  background: linear-gradient(135deg, rgba(230, 220, 250, 0.7), rgba(255, 255, 255, 0.6));
+}
+
+/* IT circle - base size */
+.whoami-circle-it {
+  width: 400px;
+  height: 400px;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(220, 240, 255, 0.7), rgba(255, 255, 255, 0.6));
+}
+
+.whoami-circle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+}
+
+.whoami-circle-label {
+  position: absolute;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--color-title);
+  text-transform: uppercase;
+  font-family: var(--font-futurbol);
+}
+
+.whoami-circle-design .whoami-circle-label {
+  top: 60px;
+  font-size: 48px;
+}
+
+.whoami-circle-it .whoami-circle-label {
+  top: 30px;
+  font-size: 24px;
+}
+
+.whoami-circle-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px;
+  position: relative;
+  /* Hide scrollbars completely */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.whoami-circle-content::-webkit-scrollbar {
+  display: none;
+}
+
+.whoami-circle-design .whoami-circle-content {
+  gap: 32px;
+  margin-top: 80px;
+  max-height: 560px;
+}
+
+.whoami-circle-it .whoami-circle-content {
+  gap: 16px;
+  margin-top: 40px;
+  max-height: 280px;
+}
+
+/* Auto-scrolling animation wrapper */
+.whoami-circle-content-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: scrollContent 20s linear infinite;
+}
+
+.whoami-circle-design .whoami-circle-content-inner {
+  gap: 32px;
+}
+
+.whoami-circle-it .whoami-circle-content-inner {
+  gap: 16px;
+}
+
+@keyframes scrollContent {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.whoami-circle-item {
+  color: var(--color-text);
+  font-weight: 500;
+  text-align: center;
+  opacity: 1;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.whoami-circle-design .whoami-circle-item {
+  font-size: 32px;
+  padding: 16px 32px;
+}
+
+.whoami-circle-it .whoami-circle-item {
+  font-size: 16px;
+  padding: 8px 16px;
+}
+
+.whoami-circle-item:hover {
+  color: var(--color-title);
+  transform: translateX(4px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design - Following Nielsen Heuristics */
+@media (max-width: 1024px) {
+  .whoami-circles-container {
+    flex-direction: row;
+    gap: 40px;
+    height: 600px;
+  }
+
+  .whoami-circle-design {
+    width: 600px;
+    height: 600px;
+    padding: 60px;
+  }
+
+  .whoami-circle-design .whoami-circle-label {
+    font-size: 36px;
+    top: 45px;
+  }
+
+  .whoami-circle-design .whoami-circle-content {
+    gap: 24px;
+    margin-top: 60px;
+    max-height: 420px;
+  }
+
+  .whoami-circle-design .whoami-circle-item {
+    font-size: 24px;
+    padding: 12px 24px;
+  }
+
+  .whoami-circle-it {
+    width: 300px;
+    height: 300px;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .whoami-section {
+    padding: 80px 16px;
+  }
+
+  .whoami-header {
+    margin-bottom: 60px;
+  }
+
+  .whoami-circles-container {
+    height: 500px;
+  }
+
+  .whoami-circle-design {
+    width: 500px;
+    height: 500px;
+    padding: 50px;
+  }
+
+  .whoami-circle-design .whoami-circle-label {
+    font-size: 30px;
+    top: 35px;
+  }
+
+  .whoami-circle-design .whoami-circle-content {
+    gap: 20px;
+    margin-top: 50px;
+    max-height: 350px;
+  }
+
+  .whoami-circle-design .whoami-circle-item {
+    font-size: 20px;
+    padding: 10px 20px;
+  }
+
+  .whoami-circle-it {
+    width: 250px;
+    height: 250px;
+    padding: 25px;
+  }
+
+  .whoami-circle-it .whoami-circle-label {
+    font-size: 18px;
+    top: 20px;
+  }
+
+  .whoami-circle-it .whoami-circle-content {
+    gap: 12px;
+    margin-top: 30px;
+    max-height: 180px;
+  }
+
+  .whoami-circle-it .whoami-circle-item {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .whoami-section {
+    padding: 60px 16px;
+  }
+
+  .whoami-circles-container {
+    height: 400px;
+  }
+
+  .whoami-circle-design {
+    width: 400px;
+    height: 400px;
+    padding: 40px;
+  }
+
+  .whoami-circle-design .whoami-circle-label {
+    font-size: 24px;
+    top: 30px;
+  }
+
+  .whoami-circle-design .whoami-circle-content {
+    gap: 16px;
+    margin-top: 40px;
+    max-height: 280px;
+  }
+
+  .whoami-circle-design .whoami-circle-item {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+
+  .whoami-circle-it {
+    width: 200px;
+    height: 200px;
+    padding: 20px;
+  }
+
+  .whoami-circle-it .whoami-circle-label {
+    font-size: 16px;
+    top: 15px;
+  }
+
+  .whoami-circle-it .whoami-circle-content {
+    margin-top: 25px;
+    max-height: 140px;
+  }
+
+  .whoami-circle-it .whoami-circle-item {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+
+/* Accessibility - High contrast mode support */
+@media (prefers-contrast: high) {
+  .whoami-circle {
+    border-width: 3px;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .whoami-circle-item {
+    font-weight: 600;
+  }
+}
+
+/* Reduced motion support - Nielsen Heuristic: User Control */
+@media (prefers-reduced-motion: reduce) {
+  .whoami-circle {
+    transition: none;
+  }
+
+  .whoami-circle-content-inner {
+    animation: none;
+  }
+
+  .whoami-circle-item {
+    opacity: 1;
+  }
+
+  .whoami-circle-item:hover {
+    transform: none;
+  }
+}
+

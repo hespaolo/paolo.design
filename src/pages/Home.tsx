@@ -5,6 +5,9 @@ import { motion } from 'framer-motion'
 import ThreeScene from '../components/ThreeScene'
 import PortraitSphere from '../components/PortraitSphere'
 import HomeBottomBar from '../components/HomeBottomBar'
+import WhoAmISection from '../components/WhoAmISection'
+import ProjectsSection from '../components/ProjectsSection'
+import ContactsSection from '../components/ContactsSection'
 import './Home.css'
 
 const Scene = memo(() => {
@@ -81,13 +84,9 @@ const Home = memo(() => {
         buttonTo="/world"
         buttonHighlight
       />
-      <section className="home-about-section">
-        <div className="home-about-inner">
-          <h2 className="home-about-title">{t('home.about.title')}</h2>
-          <p className="home-about-subtitle">{t('home.about.subtitle')}</p>
-        </div>
-      </section>
-      
+      <WhoAmISection />
+      <ProjectsSection />
+      <ContactsSection />
     </>
   )
 })
