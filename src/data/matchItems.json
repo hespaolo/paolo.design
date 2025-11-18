@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "year": 2001,
+    "company": "PAOLO.DESIGN",
+    "companyLink": "https://paolo.design",
+    "imageUrls": [
+      "/bono1.jpeg",
+      "/bono2.JPG",
+      "/bono3.JPG"
+    ]
+  },
+  {
+    "id": 2,
+    "year": 2022,
+    "company": "FinTech Solutions",
+    "companyLink": "https://fintechsolutions.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1012/800/1200",
+      "https://picsum.photos/id/1019/800/1200",
+      "https://picsum.photos/id/1021/800/1200"
+    ]
+  },
+  {
+    "id": 3,
+    "year": 2021,
+    "company": "State University",
+    "companyLink": "https://university.edu",
+    "imageUrls": [
+      "https://picsum.photos/id/1015/800/1200",
+      "https://picsum.photos/id/1022/800/1200",
+      "https://picsum.photos/id/1026/800/1200",
+      "https://picsum.photos/id/1035/800/1200",
+      "https://picsum.photos/id/1039/800/1200"
+    ]
+  },
+  {
+    "id": 4,
+    "year": 2020,
+    "company": "Creative Agency",
+    "companyLink": "https://creativeagency.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1016/800/1200",
+      "https://picsum.photos/id/1023/800/1200"
+    ]
+  }
+]
+
