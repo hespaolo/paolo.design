@@ -4,7 +4,8 @@ import { motion, useMotionValue, useTransform, useSpring, type PanInfo } from 'f
 export interface SwipeItem {
   id: string | number
   title: string
-  imageUrl: string
+  imageUrl?: string // Deprecated, use imageUrls instead
+  imageUrls?: string[] // Array of image URLs for story-like navigation
   subtitle?: string
   description?: string
 }
@@ -18,17 +19,182 @@ interface SwipeTinderProps {
   className?: string
 }
 
-const Card = memo(({ item }: { item: SwipeItem }) => {
+const Card = memo(({ item, onImageChange }: { item: SwipeItem; onImageChange?: (index: number) => void }) => {
+  // Support both imageUrls array and legacy imageUrl
+  const images = item.imageUrls || (item.imageUrl ? [item.imageUrl] : [])
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const imageContainerRef = useRef<HTMLDivElement>(null)
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
+
+  const goToNextImage = useCallback(() => {
+    if (currentImageIndex < images.length - 1) {
+      const newIndex = currentImageIndex + 1
+      setCurrentImageIndex(newIndex)
+      onImageChange?.(newIndex)
+    }
+  }, [currentImageIndex, images.length, onImageChange])
+
+  const goToPreviousImage = useCallback(() => {
+    if (currentImageIndex > 0) {
+      const newIndex = currentImageIndex - 1
+      setCurrentImageIndex(newIndex)
+      onImageChange?.(newIndex)
+    }
+  }, [currentImageIndex, onImageChange])
+
+  // Handle touch start to track position
+  const handleTouchStart = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return
+    const touch = e.touches[0]
+    if (touch) {
+      touchStartRef.current = {
+        x: touch.clientX,
+        y: touch.clientY,
+        time: Date.now()
+      }
+    }
+  }, [images.length])
+
+  // Handle touch move to track if it's a drag
+  const handleTouchMove = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current) return
+    const touch = e.touches[0]
+    if (!touch) return
+    
+    const deltaX = Math.abs(touch.clientX - touchStartRef.current.x)
+    const deltaY = Math.abs(touch.clientY - touchStartRef.current.y)
+    
+    // If movement is significant, it's a drag, not a tap
+    if (deltaX > 15 || deltaY > 15) {
+      touchStartRef.current = null // Cancel tap detection
+    }
+  }, [])
+
+  // Handle touch end to detect taps (not drags)
+  const handleTouchEnd = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (images.length <= 1 || !touchStartRef.current) return
+    
+    const touch = e.changedTouches[0]
+    if (!touch) return
+
+    const rect = imageContainerRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const deltaX = Math.abs(touch.clientX - touchStartRef.current.x)
+    const deltaY = Math.abs(touch.clientY - touchStartRef.current.y)
+    const deltaTime = Date.now() - touchStartRef.current.time
+    
+    // Only treat as tap if movement is small and time is short (tap, not drag)
+    if (deltaX < 15 && deltaY < 15 && deltaTime < 300) {
+      e.stopPropagation() // Prevent drag from completing
+      e.preventDefault()
+      
+      const clickX = touch.clientX - rect.left
+      const cardWidth = rect.width
+      const isRightHalf = clickX > cardWidth / 2
+
+      if (isRightHalf) {
+        goToNextImage()
+      } else {
+        goToPreviousImage()
+      }
+    }
+    
+    touchStartRef.current = null
+  }, [images.length, goToNextImage, goToPreviousImage])
+
+  // Handle mouse click
+  const handleClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return
+    e.stopPropagation() // Prevent any parent handlers
+    
+    const rect = imageContainerRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const clickX = e.clientX - rect.left
+    const cardWidth = rect.width
+    const isRightHalf = clickX > cardWidth / 2
+
+    if (isRightHalf) {
+      goToNextImage()
+    } else {
+      goToPreviousImage()
+    }
+  }, [images.length, goToNextImage, goToPreviousImage])
+
+  // Reset image index when item changes
+  useEffect(() => {
+    setCurrentImageIndex(0)
+  }, [item.id])
+
   return (
-    <div className="relative w-full h-full rounded-xl overflow-hidden border-stroke border-stroke shadow-[0_8px_30px_rgba(0,0,0,0.12)] bg-white pointer-events-none">
-      <img
-        src={item.imageUrl}
-        alt={item.title}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        draggable={false}
-      />
+    <div 
+      ref={imageContainerRef}
+      className="relative w-full h-full rounded-xl overflow-hidden border-stroke border-stroke shadow-[0_8px_30px_rgba(0,0,0,0.12)] bg-white"
+    >
+      {/* Progress pills at the top */}
+      {images.length > 1 && (
+        <div className="absolute top-3 left-3 right-3 z-20 flex gap-1.5 pointer-events-none">
+          {images.map((_, index) => (
+            <div
+              key={index}
+              className="flex-1 h-0.5 rounded-full overflow-hidden bg-white/30"
+            >
+              <motion.div
+                className="h-full bg-white rounded-full"
+                initial={{ width: index === 0 ? '100%' : '0%' }}
+                animate={{ width: index === currentImageIndex ? '100%' : index < currentImageIndex ? '100%' : '0%' }}
+                transition={{ duration: 0.2 }}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Image container with transitions */}
+      <div className="relative w-full h-full overflow-hidden pointer-events-none">
+        {images.map((imageUrl, index) => (
+          <motion.img
+            key={`${item.id}-${index}`}
+            src={imageUrl}
+            alt={`${item.title} - Image ${index + 1}`}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            draggable={false}
+            initial={{ opacity: index === 0 ? 1 : 0 }}
+            animate={{ 
+              opacity: index === currentImageIndex ? 1 : 0,
+              scale: index === currentImageIndex ? 1 : 1.05
+            }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+          />
+        ))}
+      </div>
+
+      {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none">
+      
+      {/* Touch targets - invisible but clickable for image navigation */}
+      {images.length > 1 && (
+        <>
+          <div 
+            className="absolute left-0 top-0 bottom-0 w-1/2 z-10 cursor-pointer"
+            onClick={handleClick}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          />
+          <div 
+            className="absolute right-0 top-0 bottom-0 w-1/2 z-10 cursor-pointer"
+            onClick={handleClick}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          />
+        </>
+      )}
+
+      {/* Content overlay */}
+      <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
         <div className="text-lg font-semibold drop-shadow-sm">{item.title}</div>
         {item.subtitle && <div className="text-sm opacity-90">{item.subtitle}</div>}
         {item.description && <div className="text-xs opacity-80 mt-1">{item.description}</div>}
