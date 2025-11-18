@@ -1,9 +1,9 @@
 import { memo, useRef, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree, useFrame } from '@react-three/fiber'
 import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
 import { useWebGLContext } from '../hooks/useWebGLContext'
-import { ScrollContext } from '../contexts/ScrollContext'
+import { ScrollContext, useScroll } from '../contexts/ScrollContext'
 import type { ReactNode } from 'react'
 
 interface ThreeSceneProps {
@@ -161,6 +161,7 @@ const ThreeScene = memo(({
         <color attach="background" args={[backgroundColor]} />
         <AdaptiveDpr />
         <ScrollContext.Provider value={{ scrollProgress }}>
+          {trackScroll && <ScrollCameraController />}
           {children}
         </ScrollContext.Provider>
         {enableZoom && (
@@ -188,6 +189,48 @@ const ThreeScene = memo(({
 })
 
 ThreeScene.displayName = 'ThreeScene'
+
+// Component to handle camera zoom out based on scroll
+const ScrollCameraController = memo(() => {
+  const { camera } = useThree()
+  const { scrollProgress } = useScroll()
+  const initialZRef = useRef<number | null>(null)
+  
+  // Store initial camera Z position on first frame
+  useEffect(() => {
+    if (initialZRef.current === null) {
+      initialZRef.current = camera.position.z
+    }
+  }, [camera])
+  
+  // Final camera position (far away - making sphere look small and distant)
+  const finalZ = 200
+  
+  useFrame(() => {
+    if (initialZRef.current === null) {
+      initialZRef.current = camera.position.z
+    }
+    
+    const initialZ = initialZRef.current
+    
+    // Smoothly interpolate camera Z position based on scroll progress
+    // Using easeOutCubic for smooth deceleration
+    const easedProgress = 1 - Math.pow(1 - scrollProgress, 3)
+    camera.position.z = initialZ + (finalZ - initialZ) * easedProgress
+    
+    // Optionally adjust FOV to make it feel more distant
+    if ('fov' in camera && typeof camera.fov === 'number') {
+      // Slightly reduce FOV as we zoom out for a more telephoto/distant feel
+      const initialFov = 60
+      camera.fov = initialFov - (easedProgress * 25) // From 60 to 35 degrees
+      camera.updateProjectionMatrix()
+    }
+  })
+  
+  return null
+})
+
+ScrollCameraController.displayName = 'ScrollCameraController'
 
 export default ThreeScene
 

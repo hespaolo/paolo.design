@@ -61,7 +61,7 @@ const ContactsSection = memo(() => {
         >
           {/* Instagram DM Button */}
           <motion.a
-            href="https://instagram.com"
+            href="https://www.instagram.com/http.paolo.design/"
             target="_blank"
             rel="noopener noreferrer"
             className="contacts-button-link contacts-button-link-dm"
@@ -88,7 +88,7 @@ const ContactsSection = memo(() => {
 
           {/* Email Button */}
           <motion.a
-            href="mailto:contact@example.com"
+            href="mailto:paolo.frassato@gmail.com"
             className="contacts-button-link contacts-button-link-email"
             style={{ textDecoration: 'none' }}
             initial={{ opacity: 0, y: 20 }}

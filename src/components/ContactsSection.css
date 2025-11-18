@@ -51,6 +51,7 @@
   position: relative;
   width: 100%;
   max-width: 500px;
+  padding: 0 30px;
 }
 
 .contacts-button-link {
@@ -59,13 +60,11 @@
 }
 
 .contacts-button-link-dm {
-  align-self: center;
-  margin-left: -5%;
+  align-self: flex-start;
 }
 
 .contacts-button-link-email {
-  align-self: center;
-  margin-left: 5%;
+  align-self: flex-end;
 }
 
 /* Custom styling for Instagram DM button - white background with gray border */
@@ -115,12 +114,10 @@
 
   .contacts-button-link-dm {
     margin-left: 0;
-    align-self: center;
   }
 
   .contacts-button-link-email {
     margin-left: 0;
-    align-self: center;
   }
 }
 

@@ -8,7 +8,11 @@
   justify-content: center;
   pointer-events: none;
   padding-top: clamp(100px, 12vh, 160px);
-  backdrop-filter: grayscale(1);
+  
+}
+
+canvas {
+  filter: grayscale(1);
 }
 
 /* Ensure subsequent sections appear above fixed Three.js background */
