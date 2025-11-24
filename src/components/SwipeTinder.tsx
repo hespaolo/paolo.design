@@ -453,44 +453,47 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
           className="absolute left-0 right-0 flex items-center justify-center z-20"
           style={{ 
             bottom: SPACING.lg,
-            gap: SPACING['2xl'],
+            gap: '12px',
           }}
         >
           <button
             type="button"
             onClick={() => handleSwipe('left')}
-            className="w-14 h-14 rounded-full border border-gray-200 text-rose-600 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
+            className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
             style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
             aria-label="Nope"
           >
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              strokeWidth={2.5} 
-              stroke="currentColor" 
+            <img 
+              src="/icons-match/x-icon-dislike.svg" 
+              alt="Dislike" 
+              className="w-8 h-8"
+            />
+          </button>
+          <button
+            type="button"
+            onClick={() => window.location.href = 'mailto:paolo.frassato@gmail.com'}
+            className="rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
+            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '50px', height: '50px' }}
+            aria-label="Email"
+          >
+            <img 
+              src="/icons-match/email-icon.svg" 
+              alt="Email" 
               className="w-6 h-6"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            />
           </button>
           <button
             type="button"
             onClick={() => handleSwipe('right')}
-            className="w-14 h-14 rounded-full border border-gray-200 text-emerald-600 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
+            className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
             style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
             aria-label="Like"
           >
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              strokeWidth={2.5} 
-              stroke="currentColor" 
-              className="w-6 h-6"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-            </svg>
+            <img 
+              src="/icons-match/heart-icon-like.svg" 
+              alt="Like" 
+              className="w-8 h-8"
+            />
           </button>
         </div>
       )}
