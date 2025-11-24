@@ -238,7 +238,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
             e.stopPropagation()
             onExpand()
           }}
-          className="absolute top-4 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2.5 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
+          className="absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2.5 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
           aria-label="Expand project"
         >
           <svg 

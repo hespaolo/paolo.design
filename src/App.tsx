@@ -5,6 +5,7 @@ import Navigation from './components/Navigation'
 import SecondaryNavbar from './components/SecondaryNavbar'
 import AnimatedTitle from './components/AnimatedTitle'
 import ErrorBoundary from './components/ErrorBoundary'
+import { ExpansionProvider } from './contexts/ExpansionContext'
 import './App.css'
 import { useI18n } from './i18n'
 
@@ -98,14 +99,16 @@ const App = memo(() => {
 
   return (
     <ErrorBoundary>
-      <Router>
-        <div className="app">
-          <AnimatedTitle />
-          <Navigation />
-          <SecondaryNavbar />
-          <AnimatedRoutes />
-        </div>
-      </Router>
+      <ExpansionProvider>
+        <Router>
+          <div className="app">
+            <AnimatedTitle />
+            <Navigation />
+            <SecondaryNavbar />
+            <AnimatedRoutes />
+          </div>
+        </Router>
+      </ExpansionProvider>
     </ErrorBoundary>
   )
 })

@@ -1,7 +1,8 @@
-import { memo, useState, useMemo } from 'react'
+import { memo, useState, useMemo, useEffect } from 'react'
 import SwipeTinder, { type SwipeItem } from '../components/SwipeTinder'
 import ExpandedProjectView from '../components/ExpandedProjectView'
 import { useI18n } from '../i18n'
+import { useExpansion } from '../contexts/ExpansionContext'
 import matchItemsData from '../data/matchItems.json'
 
 interface MatchItemData {
@@ -14,7 +15,13 @@ interface MatchItemData {
 
 const Match = memo(() => {
   const [expandedProject, setExpandedProject] = useState<SwipeItem | null>(null)
+  const { setIsExpanded } = useExpansion()
   const { t } = useI18n()
+
+  // Update expansion context when project is expanded/collapsed
+  useEffect(() => {
+    setIsExpanded(expandedProject !== null)
+  }, [expandedProject, setIsExpanded])
 
   // Helper function to collect array items from translations
   const getArrayFromTranslations = (baseKey: string, maxItems: number = 10): string[] => {

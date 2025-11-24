@@ -2,6 +2,7 @@ import { useState, useCallback, memo, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import './SecondaryNavbar.css'
 import { useI18n } from '../i18n'
+import { useExpansion } from '../contexts/ExpansionContext'
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -11,6 +12,7 @@ const SecondaryNavbar = memo(() => {
   const location = useLocation()
   const navigate = useNavigate()
   const { t, lang, setLang, available } = useI18n()
+  const { isExpanded } = useExpansion()
   
   // Determine page type for styling
   const getPageType = () => {
@@ -89,7 +91,7 @@ const SecondaryNavbar = memo(() => {
   ]
 
   return (
-    <nav className={`secondary-navbar ${pageType} ${hidden ? 'hidden' : ''}`} aria-label={t('aria.secondary_nav')}>
+    <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hidden' : ''}`} aria-label={t('aria.secondary_nav')}>
       <div className="secondary-nav-container">
         {/* Menu Toggle on the left */}
         <button 
