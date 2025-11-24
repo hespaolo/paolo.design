@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
 import { useI18n } from '../i18n'
 import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
@@ -33,8 +33,16 @@ Scene.displayName = 'Scene'
 
 const Home = memo(() => {
   const { t } = useI18n()
+  
+  useEffect(() => {
+    document.body.classList.add('home-page')
+    return () => {
+      document.body.classList.remove('home-page')
+    }
+  }, [])
+  
   return (
-    <>
+    <div className="home-page">
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
         <PortraitSphere imageSrc="bono.jpg" />
       </ThreeScene>
@@ -87,7 +95,7 @@ const Home = memo(() => {
       <WhoAmISection />
       <ProjectsSection />
       <ContactsSection />
-    </>
+    </div>
   )
 })
 

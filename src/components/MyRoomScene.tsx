@@ -42,6 +42,8 @@ const MyRoomScene = memo(() => {
   const controlsRef = useRef<OrbitControls | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadingProgress, setLoadingProgress] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [modelLoaded, setModelLoaded] = useState(false);
   const [sceneClickable, setSceneClickable] = useState(false);
   const [isZoomedIn, setIsZoomedIn] = useState(false);
   const [debugMode] = useState(false);
@@ -52,6 +54,9 @@ const MyRoomScene = memo(() => {
   const nonOrbObjectsRef = useRef<THREE.Object3D[]>([]);
   const clickableObjectsRef = useRef<THREE.Object3D[]>([]);
   const animationFrameRef = useRef<number | undefined>(undefined);
+  const gsapAnimationsRef = useRef<gsap.core.Tween[]>([]);
+  const modelRef = useRef<THREE.Group | null>(null);
+  const videoPlaneRef = useRef<THREE.Mesh | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -127,13 +132,121 @@ const MyRoomScene = memo(() => {
     // Cleanup
     return () => {
       window.removeEventListener('resize', handleResize);
+      
+      // Cancel animation frame
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
-      if (containerRef.current && renderer.domElement) {
-        containerRef.current.removeChild(renderer.domElement);
+      
+      // Kill all GSAP animations
+      gsapAnimationsRef.current.forEach(animation => {
+        animation.kill();
+      });
+      gsapAnimationsRef.current = [];
+      
+      // Dispose of geometries and materials
+      if (sceneRef.current) {
+        sceneRef.current.traverse((object) => {
+          if (object instanceof THREE.Mesh) {
+            // Dispose geometry
+            if (object.geometry) {
+              object.geometry.dispose();
+            }
+            
+            // Dispose materials
+            if (Array.isArray(object.material)) {
+              object.material.forEach(material => {
+                if (material instanceof THREE.Material) {
+                  material.dispose();
+                }
+              });
+            } else if (object.material instanceof THREE.Material) {
+              object.material.dispose();
+            }
+          }
+        });
+        
+        // Dispose of textures
+        sceneRef.current.traverse((object) => {
+          if (object instanceof THREE.Mesh) {
+            const material = object.material;
+            
+            // Handle MeshBasicMaterial (only has map and envMap)
+            if (material instanceof THREE.MeshBasicMaterial) {
+              if (material.map) {
+                // Special handling for video textures
+                if (material.map instanceof THREE.VideoTexture) {
+                  material.map.image.pause?.();
+                  material.map.image.src = '';
+                }
+                material.map.dispose();
+              }
+              if (material.envMap) material.envMap.dispose();
+            }
+            
+            // Handle MeshStandardMaterial (has all texture maps)
+            if (material instanceof THREE.MeshStandardMaterial) {
+              if (material.map) {
+                // Special handling for video textures
+                if (material.map instanceof THREE.VideoTexture) {
+                  material.map.image.pause?.();
+                  material.map.image.src = '';
+                }
+                material.map.dispose();
+              }
+              if (material.normalMap) material.normalMap.dispose();
+              if (material.roughnessMap) material.roughnessMap.dispose();
+              if (material.metalnessMap) material.metalnessMap.dispose();
+              if (material.aoMap) material.aoMap.dispose();
+              if (material.emissiveMap) material.emissiveMap.dispose();
+              if (material.bumpMap) material.bumpMap.dispose();
+              if (material.displacementMap) material.displacementMap.dispose();
+              if (material.envMap) material.envMap.dispose();
+            }
+          }
+        });
+        
+        // Dispose of lights
+        sceneRef.current.children.forEach(child => {
+          if (child instanceof THREE.Light) {
+            child.dispose();
+          }
+        });
+        
+        // Clear scene
+        while (sceneRef.current.children.length > 0) {
+          sceneRef.current.remove(sceneRef.current.children[0]);
+        }
       }
+      
+      // Dispose controls
+      if (controlsRef.current) {
+        controlsRef.current.dispose();
+      }
+      
+      // Remove renderer DOM element
+      if (containerRef.current && renderer.domElement) {
+        try {
+          containerRef.current.removeChild(renderer.domElement);
+        } catch (e) {
+          // Element may have already been removed
+          console.warn('Renderer DOM element already removed:', e);
+        }
+      }
+      
+      // Dispose renderer (this also disposes the WebGL context)
       renderer.dispose();
+      
+      // Clear refs
+      sceneRef.current = null;
+      cameraRef.current = null;
+      rendererRef.current = null;
+      controlsRef.current = null;
+      modelRef.current = null;
+      videoPlaneRef.current = null;
+      orbObjectsRef.current = [];
+      nonOrbObjectsRef.current = [];
+      clickableObjectsRef.current = [];
     };
   }, []);
 
@@ -159,7 +272,7 @@ const MyRoomScene = memo(() => {
       orbObjectsRef.current.push(orb);
 
       // Pulsing animation
-      gsap.to(orb.scale, {
+      const animation = gsap.to(orb.scale, {
         duration: 2,
         x: 1.2,
         y: 1.2,
@@ -168,6 +281,7 @@ const MyRoomScene = memo(() => {
         repeat: -1,
         ease: "power1.inOut"
       });
+      gsapAnimationsRef.current.push(animation);
 
       // Add light
       const light = orbLight.clone();
@@ -198,6 +312,7 @@ const MyRoomScene = memo(() => {
       const model = gltf.scene;
       model.rotation.y = -Math.PI / 2;
       scene.add(model);
+      modelRef.current = model;
 
       // Categorize objects
       model.traverse((child: THREE.Object3D) => {
@@ -209,14 +324,23 @@ const MyRoomScene = memo(() => {
       });
 
       // Add video plane
-      scene.add(createVideoPlane('/room/tempvideo.mp4'));
+      const videoPlane = createVideoPlane('/room/tempvideo.mp4');
+      scene.add(videoPlane);
+      videoPlaneRef.current = videoPlane;
 
+      setModelLoaded(true);
       updateClickableObjects();
       setLoading(false);
       setSceneClickable(true);
+      setError(null); // Clear any previous errors
     } catch (error) {
       console.error('Error loading model:', error);
+      const errorMessage = error instanceof Error 
+        ? `Failed to load 3D model: ${error.message}` 
+        : 'Failed to load 3D model. Please refresh the page.';
+      setError(errorMessage);
       setLoading(false);
+      setModelLoaded(false);
     }
   };
 
@@ -397,9 +521,93 @@ const MyRoomScene = memo(() => {
       {/* Gradient overlay */}
       <div className="gradient-overlay" />
       
-      {loading && (
+      {loading && !error && (
         <div className="loading-overlay">
-          <h2>Loading... {loadingProgress}%</h2>
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '1rem'
+          }}>
+            <div style={{
+              width: '40px',
+              height: '40px',
+              border: '3px solid rgba(255, 255, 255, 0.3)',
+              borderTop: '3px solid white',
+              borderRadius: '50%',
+              animation: 'spin 1s linear infinite'
+            }} />
+            <h2>Loading 3D scene... {loadingProgress}%</h2>
+            {!modelLoaded && loadingProgress < 100 && (
+              <p style={{ fontSize: '14px', opacity: 0.8 }}>Loading model...</p>
+            )}
+            {modelLoaded && loadingProgress === 100 && (
+              <p style={{ fontSize: '14px', opacity: 0.8 }}>Finalizing scene...</p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {error && (
+        <div className="loading-overlay" style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '1.5rem',
+          background: 'rgba(0, 0, 0, 0.9)'
+        }}>
+          <div style={{
+            textAlign: 'center',
+            color: 'white',
+            maxWidth: '400px',
+            padding: '2rem'
+          }}>
+            <svg 
+              width="48" 
+              height="48" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2"
+              style={{ marginBottom: '1rem', opacity: 0.8 }}
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <h2 style={{ marginBottom: '0.5rem', fontSize: '1.25rem' }}>Loading Error</h2>
+            <p style={{ marginBottom: '1.5rem', opacity: 0.9, fontSize: '0.9rem' }}>{error}</p>
+            <button
+              onClick={() => {
+                setError(null);
+                setLoading(true);
+                setLoadingProgress(0);
+                setModelLoaded(false);
+                if (sceneRef.current) {
+                  loadModel(sceneRef.current);
+                }
+              }}
+              style={{
+                padding: '0.75rem 1.5rem',
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
+                borderRadius: '4px',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                transition: 'all 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+              }}
+            >
+              Retry
+            </button>
+          </div>
         </div>
       )}
 

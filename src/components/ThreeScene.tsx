@@ -195,11 +195,17 @@ const ScrollCameraController = memo(() => {
   const { camera } = useThree()
   const { scrollProgress } = useScroll()
   const initialZRef = useRef<number | null>(null)
+  const prevScrollProgressRef = useRef<number>(0)
+  const easedProgressRef = useRef<number>(0)
+  const initialFovRef = useRef<number | null>(null)
   
-  // Store initial camera Z position on first frame
+  // Store initial camera Z position and FOV on first frame
   useEffect(() => {
     if (initialZRef.current === null) {
       initialZRef.current = camera.position.z
+    }
+    if (initialFovRef.current === null && 'fov' in camera && typeof camera.fov === 'number') {
+      initialFovRef.current = camera.fov
     }
   }, [camera])
   
@@ -207,22 +213,40 @@ const ScrollCameraController = memo(() => {
   const finalZ = 200
   
   useFrame(() => {
+    // Initialize refs if needed
     if (initialZRef.current === null) {
       initialZRef.current = camera.position.z
     }
+    if (initialFovRef.current === null && 'fov' in camera && typeof camera.fov === 'number') {
+      initialFovRef.current = camera.fov
+    }
+    
+    // Early return if scroll hasn't changed and we're at initial position
+    if (scrollProgress === prevScrollProgressRef.current && 
+        scrollProgress === 0 && 
+        camera.position.z === initialZRef.current) {
+      return
+    }
+    
+    // Only recalculate eased progress if scroll changed
+    if (scrollProgress !== prevScrollProgressRef.current) {
+      // Smoothly interpolate camera Z position based on scroll progress
+      // Using easeOutCubic for smooth deceleration
+      easedProgressRef.current = 1 - Math.pow(1 - scrollProgress, 3)
+      prevScrollProgressRef.current = scrollProgress
+    }
     
     const initialZ = initialZRef.current
+    const easedProgress = easedProgressRef.current
     
-    // Smoothly interpolate camera Z position based on scroll progress
-    // Using easeOutCubic for smooth deceleration
-    const easedProgress = 1 - Math.pow(1 - scrollProgress, 3)
+    // Update camera position
     camera.position.z = initialZ + (finalZ - initialZ) * easedProgress
     
     // Optionally adjust FOV to make it feel more distant
-    if ('fov' in camera && typeof camera.fov === 'number') {
+    if ('fov' in camera && typeof camera.fov === 'number' && initialFovRef.current !== null) {
       // Slightly reduce FOV as we zoom out for a more telephoto/distant feel
-      const initialFov = 60
-      camera.fov = initialFov - (easedProgress * 25) // From 60 to 35 degrees
+      const initialFov = initialFovRef.current
+      camera.fov = initialFov - (easedProgress * 25) // From initial to 35 degrees
       camera.updateProjectionMatrix()
     }
   })
