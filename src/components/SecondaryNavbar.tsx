@@ -111,7 +111,7 @@ const SecondaryNavbar = memo(() => {
         <button
           className="center-home-btn"
           aria-label={t('aria.go_home')}
-          onClick={() => navigate('/home')}
+          onClick={() => navigate('/match')}
         />
 
         {/* Language Selector on the right */}
