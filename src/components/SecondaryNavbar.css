@@ -206,11 +206,26 @@
 
 /* Match Page Style */
 .secondary-navbar.match-page .menu-toggle {
-  color: #000000;
+  color: #FC456D;
 }
 
 .secondary-navbar.match-page .language-option {
-  color: #000000;
+  color: #FC456D;
+}
+
+/* Match Page: Selected language full opacity, non-selected desaturated */
+.secondary-navbar.match-page .language-option.active .lang-text {
+  opacity: 1;
+  color: #FC456D;
+}
+
+.secondary-navbar.match-page .language-option:not(.active) .lang-text {
+  opacity: 0.4;
+  color: #FC456D;
+}
+
+.secondary-navbar.match-page .language-option:hover:not(.active) .lang-text {
+  opacity: 0.7;
 }
 
 
@@ -393,7 +408,7 @@
 
 /* Center button page-specific color (uses currentColor for border) */
 .secondary-navbar.home-page .center-home-btn { color: #2c2c2c; }
-.secondary-navbar.match-page .center-home-btn { color: #000000; }
+.secondary-navbar.match-page .center-home-btn { color: #FC456D; }
 .secondary-navbar.world-page .center-home-btn { color: #ffffff; }
 
 .secondary-navbar.world-page .menu-overlay {

@@ -61,7 +61,7 @@ const Match = memo(() => {
   }, [t])
 
   return (
-    <div style={{ width: '100vw', height: '100vh', background: '#fff', position: 'relative' }}>
+    <div style={{ width: '100vw', height: '100vh', background: 'hsl(8 40% 98% / 1)', position: 'relative' }}>
       <SwipeTinder
         items={items}
         onSwipeLeft={() => {}}

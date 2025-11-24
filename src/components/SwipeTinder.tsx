@@ -1,6 +1,22 @@
 import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
 
+// Spacing constants in 4px increments
+const SPACING = {
+  xs: '4px',    // 1 * 4px
+  sm: '8px',    // 2 * 4px
+  md: '12px',   // 3 * 4px
+  lg: '16px',   // 4 * 4px
+  xl: '20px',   // 5 * 4px
+  '2xl': '24px', // 6 * 4px
+  '3xl': '32px', // 8 * 4px
+  '4xl': '40px', // 10 * 4px
+} as const
+
+// Card positioning constants (all in 4px increments)
+const CARD_TOP_MOBILE = '80px'  // 20 * 4px (navbar ~60px + 20px spacing)
+const CARD_BOTTOM_PADDING = '40px' // 10 * 4px (to make card less tall)
+
 export interface SwipeItem {
   id: string | number
   title: string
@@ -141,15 +157,15 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
   return (
     <div 
       ref={imageContainerRef}
-      className="relative w-full h-full rounded-xl overflow-hidden border-stroke border-stroke shadow-[0_8px_30px_rgba(0,0,0,0.12)] bg-white"
+      className="relative w-full h-full rounded-xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] bg-white"
     >
       {/* Progress pills at the top */}
       {images.length > 1 && (
-        <div className="absolute top-3 left-3 right-3 z-20 flex gap-1.5 pointer-events-none">
+        <div className="absolute top-3 left-3 right-3 z-20 flex gap-2 pointer-events-none">
           {images.map((_, index) => (
             <div
               key={index}
-              className="flex-1 h-0.5 rounded-full overflow-hidden bg-white/30"
+              className="flex-1 h-1 rounded-full overflow-hidden bg-white/30"
             >
               <motion.div
                 className="h-full bg-white rounded-full"
@@ -207,7 +223,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
       {/* Content overlay */}
       <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
         <div className="text-lg font-semibold drop-shadow-sm">{item.title}</div>
-        {item.subtitle && <div className="text-sm opacity-90">{item.subtitle}</div>}
+        {item.subtitle && <div className="text-sm opacity-90 mt-1">{item.subtitle}</div>}
         {(item.year || item.company) && (
           <div className="text-xs opacity-80 mt-1 flex items-center gap-2">
             {item.year && <span>{item.year}</span>}
@@ -238,7 +254,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
             e.stopPropagation()
             onExpand()
           }}
-          className="absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2.5 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
+          className="absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
           aria-label="Expand project"
         >
           <svg 
@@ -361,9 +377,19 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
 
   return (
     <div className={`relative w-full h-full ${className}`}>
-      <div className="absolute inset-0 flex items-end justify-center pb-32">
+      <div 
+        className="absolute inset-0 flex justify-center md:px-0 bottom-0"
+        style={{ 
+          top: CARD_TOP_MOBILE,
+          paddingBottom: CARD_BOTTOM_PADDING,
+        }}
+      >
         {/* Stack container */}
-        <div ref={containerRef} className="relative w-[min(95vw,580px)] h-[min(70vh,680px)]">
+        <div 
+          ref={containerRef} 
+          className="relative w-full max-w-[500px]"
+          style={{ height: `calc(100% - ${CARD_BOTTOM_PADDING})` }}
+        >
           {stack
             .filter((_, i) => i === 0)
             .map((item) => {
@@ -403,13 +429,13 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
                   {/* Badges */}
                   <div className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
                     <motion.div
-                      className="text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border-stroke border-stroke"
+                      className="text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
                       style={{ opacity: opacityLike }}
                     >
                       LIKE
                     </motion.div>
                     <motion.div
-                      className="text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border-stroke border-stroke"
+                      className="text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
                       style={{ opacity: opacityNope }}
                     >
                       NOPE
@@ -423,20 +449,48 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
 
       {/* Controls (optional) */}
       {canSwipe && (
-        <div className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-6 z-20">
+        <div 
+          className="absolute left-0 right-0 flex items-center justify-center z-20"
+          style={{ 
+            bottom: SPACING.lg,
+            gap: SPACING['2xl'],
+          }}
+        >
           <button
             type="button"
             onClick={() => handleSwipe('left')}
-            className="px-4 py-2 rounded-full bg-white border-stroke border-stroke text-rose-600 shadow-sm hover:bg-rose-50 active:scale-95 transition-transform"
+            className="w-14 h-14 rounded-full border border-gray-200 text-rose-600 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
+            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
+            aria-label="Nope"
           >
-            Nope
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              strokeWidth={2.5} 
+              stroke="currentColor" 
+              className="w-6 h-6"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
           <button
             type="button"
             onClick={() => handleSwipe('right')}
-            className="px-4 py-2 rounded-full bg-white border-stroke border-stroke text-emerald-600 shadow-sm hover:bg-emerald-50 active:scale-95 transition-transform"
+            className="w-14 h-14 rounded-full border border-gray-200 text-emerald-600 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
+            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
+            aria-label="Like"
           >
-            Like
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              strokeWidth={2.5} 
+              stroke="currentColor" 
+              className="w-6 h-6"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
           </button>
         </div>
       )}
