@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useScroll } from '../contexts/ScrollContext'
+import { useScroll } from '../../contexts/ScrollContext'
 
 interface PortraitSphereProps {
   imageSrc: string

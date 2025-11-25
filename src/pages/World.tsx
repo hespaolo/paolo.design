@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import MyRoomScene from '../components/MyRoomScene'
+import MyRoomScene from '../components/world/MyRoomScene'
 
 const World = memo(() => {
   return <MyRoomScene />

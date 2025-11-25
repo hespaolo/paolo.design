@@ -1,8 +1,8 @@
 import { useState, useCallback, memo, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import './SecondaryNavbar.css'
-import { useI18n } from '../i18n'
-import { useExpansion } from '../contexts/ExpansionContext'
+import { useI18n } from '../../i18n'
+import { useExpansion } from '../../contexts/ExpansionContext'
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)

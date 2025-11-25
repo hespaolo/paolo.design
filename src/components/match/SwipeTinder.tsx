@@ -1,6 +1,6 @@
 import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
-import { preloadImage } from '../utils/preload'
+import { preloadImage } from '../../utils/preload'
 
 // Spacing constants in 4px increments
 const SPACING = {

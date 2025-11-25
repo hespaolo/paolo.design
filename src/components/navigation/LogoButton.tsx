@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import './LogoButton.css'
-import paoloLogo from '../assets/paolodotdesign.svg'
+import paoloLogo from '../../assets/paolodotdesign.svg'
 import { useNavigate } from 'react-router-dom'
 
 

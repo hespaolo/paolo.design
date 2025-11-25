@@ -2,8 +2,8 @@ import { memo, useRef, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
 import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
-import { useWebGLContext } from '../hooks/useWebGLContext'
-import { ScrollContext, useScroll } from '../contexts/ScrollContext'
+import { useWebGLContext } from '../../hooks/useWebGLContext'
+import { ScrollContext, useScroll } from '../../contexts/ScrollContext'
 import type { ReactNode } from 'react'
 
 interface ThreeSceneProps {

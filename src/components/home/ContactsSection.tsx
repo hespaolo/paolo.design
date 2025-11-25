@@ -1,6 +1,6 @@
 import { memo, useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import Button from './Button'
+import Button from '../common/Button'
 import './ContactsSection.css'
 
 const ContactsSection = memo(() => {

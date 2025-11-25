@@ -1,6 +1,6 @@
 import { memo, useState, useMemo, useEffect } from 'react'
-import SwipeTinder, { type SwipeItem } from '../components/SwipeTinder'
-import ExpandedProjectView from '../components/ExpandedProjectView'
+import SwipeTinder, { type SwipeItem } from '../components/match/SwipeTinder'
+import ExpandedProjectView from '../components/match/ExpandedProjectView'
 import { useI18n } from '../i18n'
 import { useExpansion } from '../contexts/ExpansionContext'
 import matchItemsData from '../data/matchItems.json'

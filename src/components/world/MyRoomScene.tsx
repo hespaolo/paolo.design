@@ -4,9 +4,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import gsap from 'gsap';
-import Button from './Button';
-import { createVideoPlane } from '../utils/video';
-import orbsData from '../data/orbs.json';
+import Button from '../common/Button';
+import { createVideoPlane } from '../../utils/video';
+import orbsData from '../../data/orbs.json';
 import './MyRoomScene.css';
 
 interface OrbData {

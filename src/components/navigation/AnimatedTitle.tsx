@@ -1,5 +1,5 @@
 import { useEffect, memo } from 'react'
-import { useTitleAnimation } from '../hooks/useTitleAnimation.ts'
+import { useTitleAnimation } from '../../hooks/useTitleAnimation'
 
 const AnimatedTitle = memo(() => {
   const { currentTitle } = useTitleAnimation(1000)
