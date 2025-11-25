@@ -18,14 +18,8 @@ export const preloadCriticalAssets = async () => {
     // Preload the logo (non-blocking)
     preloadImage('/src/assets/paolodotdesign.svg')
     
-    // Preload critical pages (non-blocking)
-    Promise.all([
-      preloadModule(() => import('../pages/Home')),
-      preloadModule(() => import('../pages/Match')),
-      preloadModule(() => import('../pages/World'))
-    ]).catch(() => {
-      // Silently handle errors
-    })
+    // Note: Pages (Home, Match, World) are statically imported in App.tsx
+    // so they don't need to be dynamically preloaded here
   } catch (error) {
     // Silently handle errors to not block the app
   }

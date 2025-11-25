@@ -1,5 +1,6 @@
 import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
+import { preloadImage } from '../utils/preload'
 
 // Spacing constants in 4px increments
 const SPACING = {
@@ -50,8 +51,22 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
   // Support both imageUrls array and legacy imageUrl
   const images = item.imageUrls || (item.imageUrl ? [item.imageUrl] : [])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set())
   const imageContainerRef = useRef<HTMLDivElement>(null)
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
+
+  // Preload all images for this card
+  useEffect(() => {
+    const loadImages = async () => {
+      const promises = images.map((imageUrl, index) => 
+        preloadImage(imageUrl).then(() => {
+          setLoadedImages(prev => new Set([...prev, index]))
+        })
+      )
+      await Promise.all(promises)
+    }
+    loadImages()
+  }, [images, item.id])
 
   const goToNextImage = useCallback(() => {
     if (currentImageIndex < images.length - 1) {
@@ -149,9 +164,10 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
     }
   }, [images.length, goToNextImage, goToPreviousImage])
 
-  // Reset image index when item changes
+  // Reset image index and loaded images when item changes
   useEffect(() => {
     setCurrentImageIndex(0)
+    setLoadedImages(new Set())
   }, [item.id])
 
   return (
@@ -180,21 +196,34 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
 
       {/* Image container with transitions */}
       <div className="relative w-full h-full overflow-hidden pointer-events-none">
-        {images.map((imageUrl, index) => (
-          <motion.img
-            key={`${item.id}-${index}`}
-            src={imageUrl}
-            alt={`${item.title} - Image ${index + 1}`}
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-            draggable={false}
-            initial={{ opacity: index === 0 ? 1 : 0 }}
-            animate={{ 
-              opacity: index === currentImageIndex ? 1 : 0,
-              scale: index === currentImageIndex ? 1 : 1.05
-            }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-          />
-        ))}
+        {images.map((imageUrl, index) => {
+          const isLoaded = loadedImages.has(index)
+          const isCurrent = index === currentImageIndex
+          
+          return (
+            <div key={`${item.id}-${index}`} className="absolute inset-0">
+              {isLoaded ? (
+                <motion.img
+                  src={imageUrl}
+                  alt={`${item.title} - Image ${index + 1}`}
+                  className="w-full h-full object-cover pointer-events-none"
+                  draggable={false}
+                  initial={{ opacity: index === 0 ? 1 : 0 }}
+                  animate={{ 
+                    opacity: isCurrent ? 1 : 0,
+                    scale: isCurrent ? 1 : 1.05
+                  }}
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                />
+              ) : (
+                // Loading placeholder - only show for current image
+                isCurrent && (
+                  <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse" />
+                )
+              )}
+            </div>
+          )
+        })}
       </div>
 
       {/* Gradient overlay */}
@@ -275,23 +304,235 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
 
 Card.displayName = 'Card'
 
+interface DraggableCardProps {
+  item: SwipeItem
+  onSwipeLeft: () => void
+  onSwipeRight: () => void
+  onExpand: () => void
+  effectiveThreshold: number
+}
+
+const DraggableCard = memo(({ item, onSwipeLeft, onSwipeRight, onExpand, effectiveThreshold }: DraggableCardProps) => {
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const rotate = useMotionValue(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const inFlight = useRef(false)
+  
+  // Use spring for smooth snap-back animations (not during drag for immediate response)
+  const springConfig = { 
+    stiffness: 300, 
+    damping: 28,
+    mass: 0.6
+  }
+  const xSpring = useSpring(x, springConfig)
+  const ySpring = useSpring(y, springConfig)
+  const rotateSpring = useSpring(rotate, springConfig)
+  
+  // Opacity for badges based on horizontal movement (like/nope still based on X)
+  // Use direct x value for immediate response during drag
+  const opacityLike = useTransform(x, [0, 100], [0, 1])
+  const opacityNope = useTransform(x, [-100, 0], [1, 0])
+
+  const onDragStart = useCallback(() => {
+    setIsDragging(true)
+  }, [])
+
+  const onDrag = useCallback((_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    // Update motion values directly during drag for immediate response
+    const offsetX = info.offset.x
+    const offsetY = info.offset.y
+    
+    x.set(offsetX)
+    y.set(offsetY)
+    
+    // Simple rotation based on X position: clockwise (positive) when going right, counterclockwise (negative) when going left
+    // Max rotation of 20 degrees, smoothly proportional to X distance
+    const maxRotation = 20
+    const rotationFactor = 0.15 // Adjust this to control rotation sensitivity
+    const rotationValue = Math.max(-maxRotation, Math.min(maxRotation, offsetX * rotationFactor))
+    rotate.set(rotationValue)
+  }, [x, y, rotate])
+
+  const handleSwipe = useCallback((dir: 'left' | 'right') => {
+    if (inFlight.current) return
+    inFlight.current = true
+
+    const toX = dir === 'right' ? 1000 : -1000
+    const toY = y.get() // Keep current Y position for natural exit
+    
+    // Smooth animate out with spring physics
+    animate(x, toX, {
+      type: 'spring',
+      stiffness: 200,
+      damping: 25,
+      restDelta: 1,
+      restSpeed: 1
+    })
+    
+    animate(y, toY, {
+      type: 'spring',
+      stiffness: 200,
+      damping: 25,
+      restDelta: 1,
+      restSpeed: 1
+    })
+
+    setTimeout(() => {
+      if (dir === 'right') onSwipeRight()
+      else onSwipeLeft()
+      inFlight.current = false
+    }, 400)
+  }, [x, y, onSwipeLeft, onSwipeRight])
+
+  const onDragEnd = useCallback((_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (inFlight.current) return
+    
+    setIsDragging(false)
+    
+    const offsetX = info.offset.x
+    const velocityX = info.velocity.x
+    
+    // Tinder-like swipe detection: require significant horizontal distance OR high velocity
+    const velocityThreshold = 500
+    const distanceThreshold = effectiveThreshold
+    
+    // Check if swipe is decisive enough
+    const isDecisiveRight = (offsetX > distanceThreshold) || (velocityX > velocityThreshold && offsetX > 50)
+    const isDecisiveLeft = (offsetX < -distanceThreshold) || (velocityX < -velocityThreshold && offsetX < -50)
+    
+    if (isDecisiveRight) {
+      return handleSwipe('right')
+    }
+    if (isDecisiveLeft) {
+      return handleSwipe('left')
+    }
+    
+    // Always snap back to center when finger is lifted (Tinder behavior)
+    // Use smoother spring animations for natural bounce-back
+    const snapBackConfig = {
+      type: 'spring' as const,
+      stiffness: 350,
+      damping: 28,
+      mass: 0.6,
+      restDelta: 0.5,
+      restSpeed: 0.5
+    }
+    
+    // Animate all values back with synchronized spring physics
+    animate(rotate, 0, snapBackConfig)
+    animate(x, 0, snapBackConfig)
+    animate(y, 0, snapBackConfig)
+  }, [handleSwipe, effectiveThreshold, x, y, rotate])
+
+  // Reset position when item changes
+  useEffect(() => {
+    x.set(0)
+    y.set(0)
+    rotate.set(0)
+  }, [item.id, x, y, rotate])
+
+  return (
+    <motion.div
+      className="absolute inset-0 cursor-grab active:cursor-grabbing"
+      style={{ 
+        // Use direct values during drag for immediate response, springs for smooth snap-back
+        x: isDragging ? x : xSpring,
+        y: isDragging ? y : ySpring,
+        rotate: isDragging ? rotate : rotateSpring, 
+        zIndex: 10,
+        touchAction: 'none',
+      }}
+      drag={true}
+      dragConstraints={{ 
+        left: -600, 
+        right: 600,
+        top: -600,
+        bottom: 600
+      }}
+      dragElastic={0.9}
+      dragMomentum={false}
+      dragTransition={{
+        bounceStiffness: 300,
+        bounceDamping: 25,
+        power: 0.2,
+        timeConstant: 150
+      }}
+      onDragStart={onDragStart}
+      onDrag={onDrag}
+      onDragEnd={onDragEnd}
+      whileDrag={{ 
+        scale: 1.02,
+        cursor: 'grabbing',
+        transition: { type: 'spring', stiffness: 400, damping: 30 }
+      }}
+      whileTap={{ scale: 0.98 }}
+      initial={{ scale: 0.98, opacity: 0 }}
+      animate={{ 
+        scale: 1, 
+        opacity: 1
+      }}
+      exit={{ 
+        opacity: 0, 
+        scale: 0.8,
+        transition: { duration: 0.2, ease: 'easeInOut' }
+      }}
+      transition={{ 
+        type: 'spring', 
+        damping: 28, 
+        stiffness: 350,
+        mass: 0.6
+      }}
+    >
+      <Card item={item} onExpand={onExpand} />
+
+      {/* Badges */}
+      <div className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
+        <motion.div
+          className="text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
+          style={{ opacity: opacityLike }}
+        >
+          LIKE
+        </motion.div>
+        <motion.div
+          className="text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
+          style={{ opacity: opacityNope }}
+        >
+          NOPE
+        </motion.div>
+      </div>
+    </motion.div>
+  )
+})
+
+DraggableCard.displayName = 'DraggableCard'
+
 const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshold, stackSize = 3, className = '' }: SwipeTinderProps) => {
   const [index, setIndex] = useState(0)
   const canSwipe = index < items.length
   const stack = useMemo(() => items.slice(index, index + stackSize), [items, index, stackSize])
 
-  const x = useMotionValue(0)
-  const rotate = useTransform(x, [-300, 0, 300], [-18, 0, 18])
-  const opacityLike = useTransform(x, [0, 120], [0, 1])
-  const opacityNope = useTransform(x, [-120, 0], [1, 0])
-  
-  // Use spring for smooth animation
-  const springConfig = { damping: 20, stiffness: 300 }
-  const xSpring = useSpring(x, springConfig)
-
-  const inFlight = useRef(false)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 200)
+
+  // Preload images for current and next cards
+  useEffect(() => {
+    const preloadCardImages = async () => {
+      // Preload current card
+      if (items[index]) {
+        const currentImages = items[index].imageUrls || (items[index].imageUrl ? [items[index].imageUrl] : [])
+        await Promise.all(currentImages.filter((img): img is string => Boolean(img)).map(img => preloadImage(img)))
+      }
+      
+      // Preload next card in background (non-blocking)
+      if (items[index + 1]) {
+        const nextImages = items[index + 1].imageUrls || (items[index + 1].imageUrl ? [items[index + 1].imageUrl] : [])
+        nextImages.filter((img): img is string => Boolean(img)).forEach(img => preloadImage(img))
+      }
+    }
+    
+    preloadCardImages()
+  }, [index, items])
 
   // Measure container to adapt threshold to width (approx 40-50% of width for decisive swipe)
   useEffect(() => {
@@ -309,65 +550,20 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
     return () => ro.disconnect()
   }, [threshold])
 
-  useEffect(() => {
-    // reset motion when index changes
-    x.set(0)
-  }, [index, x])
-
   const handleSwipe = useCallback((dir: 'left' | 'right') => {
-    if (!canSwipe || inFlight.current) return
-    inFlight.current = true
+    if (!canSwipe) return
     const item = items[index]
-
-    const to = dir === 'right' ? 1000 : -1000
     
-    // Animate out
-    x.set(to)
-
-    setTimeout(() => {
-      if (dir === 'right') onSwipeRight?.(item)
-      else onSwipeLeft?.(item)
-      setIndex(prev => prev + 1)
-      inFlight.current = false
-    }, 300)
-  }, [canSwipe, index, items, onSwipeLeft, onSwipeRight, x])
-
-  const onDragEnd = useCallback((_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (inFlight.current) return
+    if (dir === 'right') onSwipeRight?.(item)
+    else onSwipeLeft?.(item)
     
-    const offsetX = info.offset.x
-    const velocityX = info.velocity.x
-    
-    // iOS Tinder-like: Require both significant distance AND velocity for decisive swipe
-    // Higher thresholds make it feel more natural and prevent accidental swipes
-    const velocityThreshold = 800 // Higher velocity required (was 500)
-    const distanceThreshold = effectiveThreshold
-    
-    // Check if swipe is decisive enough (both distance and velocity matter)
-    const isDecisiveRight = (offsetX > distanceThreshold && velocityX > 300) || velocityX > velocityThreshold
-    const isDecisiveLeft = (offsetX < -distanceThreshold && velocityX < -300) || velocityX < -velocityThreshold
-    
-    if (isDecisiveRight) {
-      return handleSwipe('right')
-    }
-    if (isDecisiveLeft) {
-      return handleSwipe('left')
-    }
-    
-    // Always snap back to center with strong magnetic effect (iOS Tinder behavior)
-    animate(x, 0, {
-      type: 'spring',
-      stiffness: 500, // Higher stiffness for snappier return
-      damping: 30, // Higher damping to reduce bounce
-      restDelta: 0.01,
-      restSpeed: 0.01
-    })
-  }, [handleSwipe, effectiveThreshold, x])
+    setIndex(prev => prev + 1)
+  }, [canSwipe, index, items, onSwipeLeft, onSwipeRight])
 
   // Basic keyboard support
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!canSwipe || inFlight.current) return
+      if (!canSwipe) return
       if (e.key === 'ArrowRight') handleSwipe('right')
       if (e.key === 'ArrowLeft') handleSwipe('left')
     }
@@ -392,58 +588,16 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
         >
           {stack
             .filter((_, i) => i === 0)
-            .map((item) => {
-              return (
-                <motion.div
-                  key={item.id}
-                  className="absolute inset-0 cursor-grab active:cursor-grabbing"
-                  style={{ 
-                    x: xSpring, 
-                    rotate, 
-                    zIndex: 10,
-                    touchAction: 'none',
-                  }}
-                  drag="x"
-                  dragConstraints={{ left: -500, right: 500 }}
-                  dragElastic={0.05}
-                  dragMomentum={false}
-                  dragTransition={{ 
-                    bounceStiffness: 400, 
-                    bounceDamping: 30,
-                    power: 0.3,
-                    timeConstant: 200
-                  }}
-                  onDragEnd={onDragEnd}
-                  whileDrag={{ 
-                    scale: 1.02,
-                    cursor: 'grabbing',
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                  initial={{ scale: 0.98, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-                >
-                  <Card item={item} onExpand={() => onExpand?.(item)} />
-
-                  {/* Badges */}
-                  <div className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
-                    <motion.div
-                      className="text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
-                      style={{ opacity: opacityLike }}
-                    >
-                      LIKE
-                    </motion.div>
-                    <motion.div
-                      className="text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
-                      style={{ opacity: opacityNope }}
-                    >
-                      NOPE
-                    </motion.div>
-                  </div>
-                </motion.div>
-              )
-            })}
+            .map((item) => (
+              <DraggableCard
+                key={item.id}
+                item={item}
+                onSwipeLeft={() => handleSwipe('left')}
+                onSwipeRight={() => handleSwipe('right')}
+                onExpand={() => onExpand?.(item)}
+                effectiveThreshold={effectiveThreshold}
+              />
+            ))}
         </div>
       </div>
 
