@@ -1,9 +1,9 @@
 .whoami-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--dt-layout-zIndex-base);
   min-height: 100vh;
-  padding: 120px 16px;
-  background: linear-gradient(to bottom, transparent 0%, hsl(48, 26%, 96%) 10%, hsl(48, 26%, 96%) 90%, transparent 100%);
+  padding: var(--dt-spacing-24) var(--dt-spacing-5);
+  background: linear-gradient(to bottom, transparent 0%, var(--dt-color-semantic-background-secondary) 10%, var(--dt-color-semantic-background-secondary) 90%, transparent 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -11,30 +11,30 @@
 }
 
 .whoami-container {
-  max-width: 1400px;
+  max-width: var(--dt-layout-container-maxWidth);
   width: 100%;
   margin: 0 auto;
 }
 
 .whoami-header {
   text-align: left;
-  margin-bottom: 80px;
+  margin-bottom: var(--dt-spacing-18);
 }
 
 .whoami-title {
-  font-size: clamp(48px, 8vw, 96px);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: var(--color-title);
-  margin-bottom: 24px;
-  line-height: 1.1;
+  font-size: var(--dt-typography-fontSize-responsive-title-clamp);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+  color: var(--dt-color-semantic-text-primary);
+  margin-bottom: var(--dt-spacing-8);
+  line-height: var(--dt-typography-lineHeight-snug);
 }
 
 .whoami-subtitle {
-  font-size: clamp(20px, 3vw, 32px);
-  line-height: 1.6;
-  color: var(--color-text);
-  font-weight: 400;
+  font-size: var(--dt-typography-fontSize-responsive-subtitleLarge-clamp);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--dt-color-semantic-text-secondary);
+  font-weight: var(--dt-typography-fontWeight-normal);
   max-width: 600px;
   margin: 0;
 }
@@ -54,16 +54,16 @@
 
 .whoami-circle {
   position: relative;
-  border-radius: 50%;
+  border-radius: var(--dt-border-radius-circle);
   border: var(--stroke);
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px);
+  background: var(--dt-color-semantic-background-card);
+  backdrop-filter: blur(var(--dt-effect-blur-md));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--dt-shadow-md);
+  transition: transform var(--dt-transition-duration-medium) var(--dt-transition-easing-default), box-shadow var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -86,14 +86,14 @@
 
 .whoami-circle:hover {
   transform: scale(1.05);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--dt-shadow-lg);
 }
 
 .whoami-circle-label {
   position: absolute;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--color-title);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
+  color: var(--dt-color-semantic-text-primary);
   text-transform: uppercase;
   font-family: var(--font-futurbol);
 }
@@ -164,11 +164,11 @@
 }
 
 .whoami-circle-item {
-  color: var(--color-text);
-  font-weight: 500;
+  color: var(--dt-color-semantic-text-secondary);
+  font-weight: var(--dt-typography-fontWeight-medium);
   text-align: center;
-  opacity: 1;
-  transition: color 0.2s ease;
+  opacity: var(--dt-effect-opacity-full);
+  transition: color var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
   white-space: nowrap;
 }
 
@@ -183,8 +183,8 @@
 }
 
 .whoami-circle-item:hover {
-  color: var(--color-title);
-  transform: translateX(4px);
+  color: var(--dt-color-semantic-text-primary);
+  transform: translateX(var(--dt-spacing-1));
 }
 
 @keyframes fadeInUp {
@@ -237,11 +237,11 @@
 
 @media (max-width: 768px) {
   .whoami-section {
-    padding: 80px 16px;
+    padding: var(--dt-spacing-18) var(--dt-spacing-5);
   }
 
   .whoami-header {
-    margin-bottom: 60px;
+    margin-bottom: var(--dt-spacing-15);
   }
 
   .whoami-circles-container {
@@ -295,7 +295,7 @@
 
 @media (max-width: 480px) {
   .whoami-section {
-    padding: 60px 16px;
+    padding: var(--dt-spacing-15) var(--dt-spacing-5);
   }
 
   .whoami-circles-container {

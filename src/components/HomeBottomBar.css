@@ -2,18 +2,18 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 16px;
+  bottom: var(--dt-spacing-5);
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 0 var(--dt-spacing-5);
   pointer-events: auto;
 }
 
 .home-bottom-text {
-  color: var(--color-text);
-  font-size: 16px;
+  color: var(--dt-color-semantic-text-secondary);
+  font-size: var(--dt-typography-fontSize-base);
   white-space: pre-line;
   line-height: 90%;
 }

@@ -1,6 +1,6 @@
 .home-overlay {
   position: relative;
-  z-index: 1;
+  z-index: var(--dt-layout-zIndex-base);
   width: 100vw;
   height: 100vh;
   display: flex;
@@ -19,31 +19,31 @@ body.home-page canvas {
 
 .home-overlay-inner {
   text-align: center;
-  color: var(--color-text);
-  padding: 0 1rem;
+  color: var(--dt-color-semantic-text-secondary);
+  padding: 0 var(--dt-spacing-5);
   max-width: 900px;
   margin: 0 auto;
 }
 
 .home-title {
-  font-size: 85px;
-  letter-spacing: 0.03em;
-  font-weight: 800;
+  font-size: var(--dt-typography-fontSize-9xl);
+  letter-spacing: var(--dt-typography-letterSpacing-normal);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
   margin: 0;
-  line-height: 0.95;
+  line-height: var(--dt-typography-lineHeight-tight);
   text-align: left;
-  color: var(--color-title);
+  color: var(--dt-color-semantic-text-primary);
 }
 
 .home-subtitle {
-  font-size: 29px;
-  padding-right: 30px;
-  margin-top: 50px;
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--color-text);
+  font-size: var(--dt-typography-fontSize-3xl);
+  padding-right: var(--dt-spacing-9);
+  margin-top: var(--dt-spacing-14);
+  line-height: var(--dt-typography-lineHeight-normal);
+  font-weight: var(--dt-typography-fontWeight-medium);
+  color: var(--dt-color-semantic-text-secondary);
   text-align: left;
-  padding-left: 5px;
+  padding-left: var(--dt-spacing-1);
 }
 
 /* Landscape smartphone optimizations */
@@ -53,6 +53,6 @@ body.home-page canvas {
   }
 
   .home-subtitle {
-    margin-top: 10px;
+    margin-top: var(--dt-spacing-3);
   }
 }

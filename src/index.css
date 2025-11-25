@@ -32,15 +32,196 @@
   color: rgba(255, 255, 255, 0.87);
   background-color: #000000;
 
-  /* Stroke color variable */
-  --stroke-color: #5B5A54;
-  --stroke-opacity: 0.8;
-  --stroke-width: 2px;
-  --stroke: var(--stroke-width) solid rgba(91, 90, 84, var(--stroke-opacity));
+  /* Design Tokens - Colors */
+  --dt-color-base-black: #000000;
+  --dt-color-base-white: #FFFFFF;
+  --dt-color-base-transparent: transparent;
+  
+  --dt-color-semantic-background-primary: #000000;
+  --dt-color-semantic-background-secondary: hsl(48, 26%, 96%);
+  --dt-color-semantic-background-tertiary: #ecece7;
+  --dt-color-semantic-background-overlay: rgba(0, 0, 0, 0.8);
+  --dt-color-semantic-background-overlayLight: rgba(0, 0, 0, 0.4);
+  --dt-color-semantic-background-card: rgba(255, 255, 255, 0.6);
+  --dt-color-semantic-background-cardHover: rgba(255, 255, 255, 0.7);
+  
+  --dt-color-semantic-background-button-primary: #121212;
+  --dt-color-semantic-background-button-primaryHover: #1e1e1e;
+  --dt-color-semantic-background-button-secondary: transparent;
+  --dt-color-semantic-background-button-outlineDark: rgba(42, 42, 42, 0.8);
+  --dt-color-semantic-background-button-outlineDarkHover: rgba(42, 42, 42, 1);
+  --dt-color-semantic-background-button-instagram: white;
+  --dt-color-semantic-background-button-instagramHover: #f5f5f5;
+  --dt-color-semantic-background-button-logo: rgba(248, 247, 243, 0.85);
+  --dt-color-semantic-background-button-world: rgba(42, 42, 42, 0.8);
+  
+  --dt-color-semantic-background-match-page: hsl(8 40% 98% / 1);
+  --dt-color-semantic-background-match-overlay: #ecd4d0;
+  --dt-color-semantic-background-world-overlay: #250e30;
+  --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
+  --dt-color-semantic-background-error: rgba(36, 36, 36, 0.9);
+  
+  --dt-color-semantic-text-primary: #121212;
+  --dt-color-semantic-text-secondary: #4A4A4A;
+  --dt-color-semantic-text-tertiary: #2c2c2c;
+  --dt-color-semantic-text-inverse: rgba(255, 255, 255, 0.87);
+  --dt-color-semantic-text-white: #FFFFFF;
+  --dt-color-semantic-text-match: #FC456D;
+  --dt-color-semantic-text-world: #ffffff;
+  
+  --dt-color-semantic-border-default: #5B5A54;
+  --dt-color-semantic-border-opacity: 0.8;
+  --dt-color-semantic-border-width: 2px;
+  --dt-color-semantic-border-instagram: rgba(91, 90, 84, 0.3);
+  --dt-color-semantic-border-instagramHover: rgba(91, 90, 84, 0.5);
+  --dt-color-semantic-border-world: #F8F7F3;
+  --dt-color-semantic-border-stroke: rgba(91, 90, 84, 0.8);
 
-  /* Global color variables */
-  --color-title: #121212;
-  --color-text: #4A4A4A;
+  /* Legacy variables for backward compatibility */
+  --stroke-color: var(--dt-color-semantic-border-default);
+  --stroke-opacity: var(--dt-color-semantic-border-opacity);
+  --stroke-width: var(--dt-color-semantic-border-width);
+  --stroke: var(--stroke-width) solid var(--dt-color-semantic-border-stroke);
+  --color-title: var(--dt-color-semantic-text-primary);
+  --color-text: var(--dt-color-semantic-text-secondary);
+
+  /* Design Tokens - Typography */
+  --dt-typography-fontFamily-primary: "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dt-typography-fontFamily-heading: "FuturBol", var(--font-sf-pro);
+  
+  --dt-typography-fontSize-xs: 12px;
+  --dt-typography-fontSize-sm: 14px;
+  --dt-typography-fontSize-base: 16px;
+  --dt-typography-fontSize-lg: 18px;
+  --dt-typography-fontSize-xl: 20px;
+  --dt-typography-fontSize-2xl: 24px;
+  --dt-typography-fontSize-3xl: 29px;
+  --dt-typography-fontSize-4xl: 32px;
+  --dt-typography-fontSize-5xl: 40px;
+  --dt-typography-fontSize-6xl: 48px;
+  --dt-typography-fontSize-7xl: 50px;
+  --dt-typography-fontSize-8xl: 70px;
+  --dt-typography-fontSize-9xl: 85px;
+  --dt-typography-fontSize-10xl: 96px;
+  
+  --dt-typography-fontSize-responsive-title-clamp: clamp(48px, 8vw, 96px);
+  --dt-typography-fontSize-responsive-subtitle-clamp: clamp(18px, 2.5vw, 28px);
+  --dt-typography-fontSize-responsive-subtitleLarge-clamp: clamp(20px, 3vw, 32px);
+  --dt-typography-fontSize-responsive-tagline-clamp: clamp(18px, 2.5vw, 24px);
+  --dt-typography-fontSize-responsive-menu-clamp: clamp(22px, 5vw, 30px);
+  --dt-typography-fontSize-responsive-verticalTitle: 5rem;
+  
+  --dt-typography-fontWeight-normal: 400;
+  --dt-typography-fontWeight-medium: 500;
+  --dt-typography-fontWeight-semibold: 600;
+  --dt-typography-fontWeight-bold: 700;
+  --dt-typography-fontWeight-extrabold: 800;
+  
+  --dt-typography-lineHeight-tight: 0.95;
+  --dt-typography-lineHeight-snug: 1.1;
+  --dt-typography-lineHeight-normal: 1.5;
+  --dt-typography-lineHeight-relaxed: 1.6;
+  --dt-typography-lineHeight-loose: 1.15;
+  
+  --dt-typography-letterSpacing-tight: 0.02em;
+  --dt-typography-letterSpacing-normal: 0.03em;
+  --dt-typography-letterSpacing-wide: 0.1em;
+
+  /* Design Tokens - Spacing */
+  --dt-spacing-0: 0;
+  --dt-spacing-1: 4px;
+  --dt-spacing-2: 8px;
+  --dt-spacing-3: 10px;
+  --dt-spacing-4: 12px;
+  --dt-spacing-5: 16px;
+  --dt-spacing-6: 18px;
+  --dt-spacing-7: 20px;
+  --dt-spacing-8: 24px;
+  --dt-spacing-9: 30px;
+  --dt-spacing-10: 32px;
+  --dt-spacing-12: 40px;
+  --dt-spacing-14: 50px;
+  --dt-spacing-15: 60px;
+  --dt-spacing-16: 64px;
+  --dt-spacing-18: 80px;
+  --dt-spacing-20: 96px;
+  --dt-spacing-24: 120px;
+
+  /* Design Tokens - Layout */
+  --dt-layout-zIndex-base: 1;
+  --dt-layout-zIndex-navigation: 3;
+  --dt-layout-zIndex-secondaryNavigation: 10002;
+  --dt-layout-zIndex-logoButton: 10001;
+  --dt-layout-zIndex-overlay: 10000;
+  --dt-layout-zIndex-menuOverlay: -1;
+  --dt-layout-zIndex-expanded: 50;
+  --dt-layout-zIndex-expandedClose: 60;
+  --dt-layout-zIndex-worldNav: 100;
+  --dt-layout-zIndex-loading: 9999;
+  
+  --dt-layout-breakpoint-mobile: 480px;
+  --dt-layout-breakpoint-tablet: 768px;
+  --dt-layout-breakpoint-desktop: 1024px;
+  --dt-layout-breakpoint-large: 1440px;
+  
+  --dt-layout-container-maxWidth: 1400px;
+  --dt-layout-container-maxWidthMenu: 1440px;
+
+  /* Design Tokens - Border */
+  --dt-border-radius-none: 0;
+  --dt-border-radius-sm: 8px;
+  --dt-border-radius-md: 50px;
+  --dt-border-radius-lg: 50px;
+  --dt-border-radius-full: 50%;
+  --dt-border-radius-button: 999px;
+  --dt-border-radius-pill: 50px;
+  --dt-border-radius-circle: 50%;
+  
+  --dt-border-width-thin: 1px;
+  --dt-border-width-default: 2px;
+  --dt-border-width-thick: 3px;
+
+  /* Design Tokens - Shadow */
+  --dt-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --dt-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --dt-shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.15);
+  --dt-shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --dt-shadow-button: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --dt-shadow-buttonHover: 0 6px 16px rgba(0, 0, 0, 0.2);
+  --dt-shadow-projectNode: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --dt-shadow-projectNodeHover: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Design Tokens - Effect */
+  --dt-effect-blur-sm: 6px;
+  --dt-effect-blur-md: 10px;
+  --dt-effect-blur-lg: 15px;
+  --dt-effect-blur-xl: 20px;
+  --dt-effect-blur-buttonHighlight: 16px;
+  
+  --dt-effect-opacity-disabled: 0.3;
+  --dt-effect-opacity-subtle: 0.4;
+  --dt-effect-opacity-medium: 0.6;
+  --dt-effect-opacity-high: 0.7;
+  --dt-effect-opacity-veryHigh: 0.8;
+  --dt-effect-opacity-full: 1;
+
+  /* Design Tokens - Transition */
+  --dt-transition-duration-fast: 0.1s;
+  --dt-transition-duration-normal: 0.2s;
+  --dt-transition-duration-medium: 0.3s;
+  --dt-transition-duration-slow: 0.4s;
+  --dt-transition-duration-slower: 0.5s;
+  --dt-transition-duration-slowest: 0.6s;
+  --dt-transition-duration-menu: 2.05s;
+  
+  --dt-transition-easing-default: ease;
+  --dt-transition-easing-easeOut: ease-out;
+  --dt-transition-easing-easeIn: ease-in;
+  --dt-transition-easing-easeInOut: ease-in-out;
+  --dt-transition-easing-cubic: cubic-bezier(0.16, 1, 0.3, 1);
+  --dt-transition-easing-cubicFast: cubic-bezier(0.4, 0.0, 1, 1);
+  --dt-transition-easing-cubicSmooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dt-transition-easing-cubicBounce: cubic-bezier(.2,.8,.2,1);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -72,7 +253,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-futurbol);
 }
 
-h1 { font-size: 96px; }
-h2 { font-size: 70px; }
-h3 { font-size: 50px; }
-h4 { font-size: 40px; }
+h1 { font-size: var(--dt-typography-fontSize-10xl); }
+h2 { font-size: var(--dt-typography-fontSize-8xl); }
+h3 { font-size: var(--dt-typography-fontSize-7xl); }
+h4 { font-size: var(--dt-typography-fontSize-5xl); }

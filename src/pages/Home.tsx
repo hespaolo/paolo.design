@@ -8,6 +8,7 @@ import HomeBottomBar from '../components/HomeBottomBar'
 import WhoAmISection from '../components/WhoAmISection'
 import ProjectsSection from '../components/ProjectsSection'
 import ContactsSection from '../components/ContactsSection'
+import tokens from '../utils/designTokens'
 import './Home.css'
 
 const Scene = memo(() => {
@@ -71,7 +72,7 @@ const Home = memo(() => {
           >
             {t('home.tagline.prefix')}{' '}
             <motion.strong
-              style={{ fontWeight: 800 }}
+              style={{ fontWeight: tokens.typography.fontWeight.extrabold }}
               initial={{ scale: 0.96 }}
               animate={{ scale: 1 }}
               transition={{

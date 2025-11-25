@@ -4,6 +4,7 @@ import ExpandedProjectView from '../components/ExpandedProjectView'
 import { useI18n } from '../i18n'
 import { useExpansion } from '../contexts/ExpansionContext'
 import matchItemsData from '../data/matchItems.json'
+import tokens from '../utils/designTokens'
 
 interface MatchItemData {
   id: number
@@ -61,7 +62,12 @@ const Match = memo(() => {
   }, [t])
 
   return (
-    <div style={{ width: '100vw', height: '100vh', background: 'hsl(8 40% 98% / 1)', position: 'relative' }}>
+    <div style={{ 
+      width: '100vw', 
+      height: '100vh', 
+      background: tokens.color.semantic.background.match.page, 
+      position: 'relative' 
+    }}>
       <SwipeTinder
         items={items}
         onSwipeLeft={() => {}}

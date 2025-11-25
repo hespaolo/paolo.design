@@ -6,6 +6,7 @@ import SecondaryNavbar from './components/SecondaryNavbar'
 import AnimatedTitle from './components/AnimatedTitle'
 import ErrorBoundary from './components/ErrorBoundary'
 import { ExpansionProvider } from './contexts/ExpansionContext'
+import tokens from './utils/designTokens'
 import './App.css'
 import { useI18n } from './i18n'
 
@@ -23,22 +24,22 @@ const LoadingFallback = memo(() => {
       justifyContent: 'center', 
       alignItems: 'center', 
       height: '100vh', 
-      color: 'white', 
-      fontSize: '18px',
-      background: '#000'
+      color: tokens.color.base.white, 
+      fontSize: tokens.typography.fontSize.lg,
+      background: tokens.color.base.black
     }}>
       <div style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: '1rem'
+        gap: tokens.spacing.scale['5']
       }}>
         <div style={{
-          width: '40px',
-          height: '40px',
+          width: tokens.spacing.scale['12'],
+          height: tokens.spacing.scale['12'],
           border: 'var(--stroke)',
-          borderTop: '3px solid white',
-          borderRadius: '50%',
+          borderTop: `${tokens.border.width.thick} solid ${tokens.color.base.white}`,
+          borderRadius: tokens.border.radius.circle,
           animation: 'spin 1s linear infinite'
         }} />
         <span>{t('common.loading')}</span>
@@ -63,7 +64,7 @@ const AnimatedRoutes = memo(() => {
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }}
-              style={{ position: 'relative', zIndex: 1 }}
+              style={{ position: 'relative', zIndex: tokens.layout.zIndex.base }}
             >
               <Home />
             </motion.div>

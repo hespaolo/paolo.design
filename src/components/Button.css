@@ -5,14 +5,14 @@
 }
 
 .btn {
-  --btn-radius: 999px;
-  --btn-padding-y: 12px;
-  --btn-padding-x: 20px;
-  --btn-font-size: 16px;
-  --btn-weight: 700;
-  --btn-bg: var(--color-title);
-  --btn-fg: #fff;
-  --btn-bg-hover: #1e1e1e;
+  --btn-radius: var(--dt-border-radius-button);
+  --btn-padding-y: var(--dt-spacing-3);
+  --btn-padding-x: var(--dt-spacing-7);
+  --btn-font-size: var(--dt-typography-fontSize-base);
+  --btn-weight: var(--dt-typography-fontWeight-bold);
+  --btn-bg: var(--dt-color-semantic-background-button-primary);
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-primaryHover);
   --btn-border: var(--stroke);
 
   appearance: none;
@@ -23,11 +23,11 @@
   border-radius: var(--btn-radius);
   font-size: var(--btn-font-size);
   font-weight: var(--btn-weight);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
   cursor: pointer;
-  transition: background-color .2s ease, transform .1s ease;
+  transition: background-color var(--dt-transition-duration-normal) var(--dt-transition-easing-default), transform var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
   line-height: 1;
-  height: 64px;
+  height: var(--dt-spacing-16);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,16 +46,16 @@
 }
 
 .btn-secondary {
-  --btn-bg: transparent;
-  --btn-fg: var(--color-title);
+  --btn-bg: var(--dt-color-semantic-background-button-secondary);
+  --btn-fg: var(--dt-color-semantic-text-primary);
 }
 
 .btn-outline-dark {
-  --btn-bg: rgba(42, 42, 42, 0.8);
+  --btn-bg: var(--dt-color-semantic-background-button-outlineDark);
   --btn-fg: rgba(248, 247, 243, 1);
-  --btn-bg-hover: rgba(42, 42, 42, 1);
-  --btn-border: 2px solid rgba(248, 247, 243, 1);
-  gap: 8px;
+  --btn-bg-hover: var(--dt-color-semantic-background-button-outlineDarkHover);
+  --btn-border: var(--dt-border-width-default) solid rgba(248, 247, 243, 1);
+  gap: var(--dt-spacing-2);
   white-space: nowrap;
 }
 
@@ -81,8 +81,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  filter: blur(16px);
-  opacity: 0.7;
+  filter: blur(var(--dt-effect-blur-buttonHighlight));
+  opacity: var(--dt-effect-opacity-high);
 }
 
 .btn-highlight-blur1 {
