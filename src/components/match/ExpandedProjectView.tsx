@@ -118,7 +118,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     {/* Role */}
                     {project.projectDetails.role && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4">My Role</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-black">My Role</h2>
                         <p className="text-gray-700 leading-relaxed">
                           {project.projectDetails.role}
                         </p>

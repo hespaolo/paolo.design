@@ -26,9 +26,9 @@ const ThreeScene = memo(({
   trackScroll = false
 }: ThreeSceneProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const [isContextLost, setIsContextLost] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
-  const { restoreContext } = useWebGLContext(canvasRef)
+  const [key, setKey] = useState(0) // Force re-render key for context restoration
+  const { isContextLost, restoreContext, setRestoreCallback } = useWebGLContext(canvasRef)
 
   // Track scroll position for animations
   useEffect(() => {
@@ -48,30 +48,13 @@ const ThreeScene = memo(({
     return () => window.removeEventListener('scroll', handleScroll)
   }, [trackScroll])
 
+  // Set up restore callback to force re-render when context is restored
   useEffect(() => {
-    const handleContextLost = (event: Event) => {
-      event.preventDefault()
-      setIsContextLost(true)
-      console.warn('WebGL context lost, attempting to restore...')
-    }
-
-    const handleContextRestored = () => {
-      setIsContextLost(false)
-    }
-
-    const canvas = canvasRef.current
-    if (canvas) {
-      canvas.addEventListener('webglcontextlost', handleContextLost, { passive: false })
-      canvas.addEventListener('webglcontextrestored', handleContextRestored, { passive: true })
-    }
-
-    return () => {
-      if (canvas) {
-        canvas.removeEventListener('webglcontextlost', handleContextLost)
-        canvas.removeEventListener('webglcontextrestored', handleContextRestored)
-      }
-    }
-  }, [])
+    setRestoreCallback(() => {
+      console.log('Forcing Three.js scene reinitialization...')
+      setKey(prev => prev + 1) // Force Canvas to remount
+    })
+  }, [setRestoreCallback])
 
   // Show fallback when context is lost
   if (isContextLost) {
@@ -121,8 +104,8 @@ const ThreeScene = memo(({
   }
 
   const content = (
-   
       <Canvas 
+        key={key} // Force remount on context restore
         ref={canvasRef}
         camera={{ position: cameraPosition, fov }}
         dpr={[1, 2]} // Limit device pixel ratio for better performance
@@ -148,12 +131,15 @@ const ThreeScene = memo(({
           // Handle context loss more gracefully
           gl.domElement.addEventListener('webglcontextlost', (event) => {
             event.preventDefault()
-            console.warn('WebGL context lost, attempting to restore...')
+            console.warn('WebGL context lost in Three.js Canvas, attempting to restore...')
           }, { passive: false })
           
           gl.domElement.addEventListener('webglcontextrestored', () => {
-            // Force a re-render when context is restored
-            gl.resetState()
+            console.log('WebGL context restored in Three.js Canvas, resetting state...')
+            // Reset WebGL state when context is restored
+            if (gl.resetState) {
+              gl.resetState()
+            }
           }, { passive: true })
         }}
       >

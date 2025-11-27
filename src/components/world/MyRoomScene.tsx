@@ -49,6 +49,7 @@ const MyRoomScene = memo(() => {
   const [debugMode] = useState(false);
   const [cameraTilt, setCameraTilt] = useState(0); // -1: left, 0: center, 1: right
   const [clickedOrbName, setClickedOrbName] = useState<string | null>(null);
+  const [isContextLost, setIsContextLost] = useState(false);
 
   const orbObjectsRef = useRef<THREE.Object3D[]>([]);
   const nonOrbObjectsRef = useRef<THREE.Object3D[]>([]);
@@ -82,6 +83,41 @@ const MyRoomScene = memo(() => {
     renderer.setPixelRatio(window.devicePixelRatio);
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
+
+    // Handle WebGL context loss
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setIsContextLost(true);
+      console.warn('WebGL context lost in MyRoomScene, attempting to restore...');
+      
+      // Stop animation loop
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = undefined;
+      }
+    };
+
+    const handleContextRestored = () => {
+      console.log('WebGL context restored in MyRoomScene, reinitializing scene...');
+      setIsContextLost(false);
+      
+      // Reinitialize the scene
+      // The useEffect will run again when the component re-renders
+      // For now, we'll just restart the animation loop
+      if (renderer && scene && camera) {
+        const animate = () => {
+          animationFrameRef.current = requestAnimationFrame(animate);
+          if (controlsRef.current) {
+            controlsRef.current.update();
+          }
+          renderer.render(scene, camera);
+        };
+        animate();
+      }
+    };
+
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost, { passive: false });
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, { passive: true });
 
     // Controls setup
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -132,6 +168,12 @@ const MyRoomScene = memo(() => {
     // Cleanup
     return () => {
       window.removeEventListener('resize', handleResize);
+      
+      // Remove context loss listeners
+      if (renderer.domElement) {
+        renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+        renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
+      }
       
       // Cancel animation frame
       if (animationFrameRef.current) {
@@ -606,6 +648,66 @@ const MyRoomScene = memo(() => {
               }}
             >
               Retry
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isContextLost && (
+        <div className="loading-overlay" style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '1.5rem',
+          background: 'rgba(0, 0, 0, 0.9)',
+          zIndex: 1000
+        }}>
+          <div style={{
+            textAlign: 'center',
+            color: 'white',
+            maxWidth: '400px',
+            padding: '2rem'
+          }}>
+            <div style={{
+              width: '48px',
+              height: '48px',
+              border: '3px solid rgba(255, 255, 255, 0.3)',
+              borderTop: '3px solid white',
+              borderRadius: '50%',
+              animation: 'spin 1s linear infinite',
+              margin: '0 auto 1rem'
+            }} />
+            <h2 style={{ marginBottom: '0.5rem', fontSize: '1.25rem' }}>WebGL Context Lost</h2>
+            <p style={{ marginBottom: '1.5rem', opacity: 0.9, fontSize: '0.9rem' }}>
+              The 3D graphics context was lost. The scene will automatically restore when the browser recovers.
+            </p>
+            <p style={{ marginBottom: '1.5rem', opacity: 0.7, fontSize: '0.85rem' }}>
+              This can happen due to GPU driver issues, system sleep, or too many WebGL contexts.
+            </p>
+            <button
+              onClick={() => {
+                // Force page reload to reinitialize everything
+                window.location.reload();
+              }}
+              style={{
+                padding: '0.75rem 1.5rem',
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
+                borderRadius: '4px',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                transition: 'all 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+              }}
+            >
+              Reload Page
             </button>
           </div>
         </div>
