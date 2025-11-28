@@ -1,6 +1,7 @@
 import { memo, useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Button from '../common/Button'
+import { getMailtoUrl, CONTACT } from '../../config/contact'
 import './ContactsSection.css'
 
 const ContactsSection = memo(() => {
@@ -61,7 +62,7 @@ const ContactsSection = memo(() => {
         >
           {/* Instagram DM Button */}
           <motion.a
-            href="https://www.instagram.com/http.paolo.design/"
+            href={CONTACT.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className="contacts-button-link contacts-button-link-dm"
@@ -88,7 +89,7 @@ const ContactsSection = memo(() => {
 
           {/* Email Button */}
           <motion.a
-            href="mailto:paolo.frassato@gmail.com"
+            href={getMailtoUrl()}
             className="contacts-button-link contacts-button-link-email"
             style={{ textDecoration: 'none' }}
             initial={{ opacity: 0, y: 20 }}

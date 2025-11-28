@@ -1,6 +1,9 @@
 import { memo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { type SwipeItem } from './SwipeTinder'
+import { useI18n } from '../../i18n'
+import Button from '../common/Button'
+import { getMailtoUrl } from '../../config/contact'
 
 interface ExpandedProjectViewProps {
   project: SwipeItem | null
@@ -8,6 +11,8 @@ interface ExpandedProjectViewProps {
 }
 
 const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps) => {
+  const { t } = useI18n()
+  
   useEffect(() => {
     if (project) {
       document.body.style.overflow = 'hidden'
@@ -108,8 +113,8 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     {/* Description */}
                     {project.projectDetails.description && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4">About</h2>
-                        <p className="text-gray-700 leading-relaxed text-lg">
+                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.about')}</h2>
+                        <p className="text-gray-700 leading-relaxed text-lg whitespace-pre-line">
                           {project.projectDetails.description}
                         </p>
                       </div>
@@ -118,8 +123,8 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     {/* Role */}
                     {project.projectDetails.role && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-black">My Role</h2>
-                        <p className="text-gray-700 leading-relaxed">
+                        <h2 className="text-2xl font-semibold mb-4 text-black">{t('match.expanded.section.role')}</h2>
+                        <p className="text-gray-700 leading-relaxed whitespace-pre-line">
                           {project.projectDetails.role}
                         </p>
                       </div>
@@ -128,7 +133,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     {/* Technologies */}
                     {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4">Technologies</h2>
+                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.technologies')}</h2>
                         <div className="flex flex-wrap gap-2">
                           {project.projectDetails.technologies.map((tech, index) => (
                             <span
@@ -145,7 +150,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     {/* Achievements */}
                     {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4">Key Achievements</h2>
+                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.achievements')}</h2>
                         <ul className="space-y-3">
                           {project.projectDetails.achievements.map((achievement, index) => (
                             <li key={index} className="flex items-start gap-3">
@@ -166,7 +171,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     {/* Additional images */}
                     {images.length > 1 && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4">Gallery</h2>
+                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.gallery')}</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           {images.slice(1).map((imageUrl, index) => (
                             <motion.img
@@ -187,15 +192,28 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
                 {/* CTA Section */}
                 <div className="mt-16 mb-12 text-center border-t border-gray-200 pt-12">
-                  <h2 className="text-3xl font-semibold mb-4">Interested in this project?</h2>
+                  <h2 className="text-3xl font-semibold mb-4">{t('match.expanded.cta.title')}</h2>
                   <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                    Let's discuss how we can work together or if you'd like to know more about this project.
+                    {t('match.expanded.cta.description')}
                   </p>
                   <a
-                    href="mailto:hello@paolodesign.com?subject=Inquiry about project"
-                    className="inline-block px-8 py-4 bg-black text-white rounded-full font-semibold text-lg hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all"
+                    href={getMailtoUrl()}
+                    style={{ textDecoration: 'none' }}
                   >
-                    Send me an email
+                    <Button variant="primary">
+                      <svg 
+                        width="20" 
+                        height="20" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{ marginRight: '8px' }}
+                      >
+                        <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      <span>{t('match.expanded.cta.button')}</span>
+                    </Button>
                   </a>
                 </div>
               </div>

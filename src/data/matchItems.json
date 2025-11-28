@@ -5,20 +5,23 @@
     "company": "PAOLO.DESIGN",
     "companyLink": "https://paolo.design",
     "imageUrls": [
-      "/bono1.jpeg",
-      "/bono2.JPG",
-      "/bono3.JPG"
+      "/matchprojects/1paolofrassato/bono1.jpeg",
+      "/matchprojects/1paolofrassato/bono2.JPG",
+      "/matchprojects/1paolofrassato/bono3.JPG"
     ]
   },
   {
     "id": 2,
-    "year": 2022,
-    "company": "FinTech Solutions",
-    "companyLink": "https://fintechsolutions.com",
+    "year": 2024,
+    "company": "PAOLO.DESIGN",
+    "companyLink": "https://paolo.design",
     "imageUrls": [
-      "https://picsum.photos/id/1012/800/1200",
-      "https://picsum.photos/id/1019/800/1200",
-      "https://picsum.photos/id/1021/800/1200"
+      "/matchprojects/2teethportrait/teeth1-min.jpg",
+      "/matchprojects/2teethportrait/teeth2-min.jpg",
+      "/matchprojects/2teethportrait/bonoMockup.jpg",
+      "/matchprojects/2teethportrait/def-mipiace.jpg",
+      "/matchprojects/2teethportrait/warholNOSE.jpg",
+      "/bono.jpg"
     ]
   },
   {

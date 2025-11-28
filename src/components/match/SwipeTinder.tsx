@@ -1,6 +1,7 @@
 import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
 import { preloadImage } from '../../utils/preload'
+import { getMailtoUrl } from '../../config/contact'
 
 // Spacing constants in 4px increments
 const SPACING = {
@@ -251,28 +252,24 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
 
       {/* Content overlay */}
       <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
-        <div className="text-lg font-semibold drop-shadow-sm">{item.title}</div>
+        {/* Title and Year on first line */}
+        <div className="text-2xl font-semibold drop-shadow-sm flex items-center gap-2">
+          <span>{item.title}</span>
+          {item.year && (
+            <>
+              <span className="opacity-90 font-light">{item.year}</span>
+              <img 
+                src="/icons-match/verified-icon.svg" 
+                alt="Verified" 
+                className="w-5 h-5"
+              />
+            </>
+          )}
+        </div>
+        {/* Subtitle (description) on second line */}
         {item.subtitle && <div className="text-sm opacity-90 mt-1">{item.subtitle}</div>}
-        {(item.year || item.company) && (
-          <div className="text-xs opacity-80 mt-1 flex items-center gap-2">
-            {item.year && <span>{item.year}</span>}
-            {item.company && (
-              item.companyLink ? (
-                <a 
-                  href={item.companyLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="underline hover:opacity-100 transition-opacity"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {item.company}
-                </a>
-              ) : (
-                <span>{item.company}</span>
-              )
-            )}
-          </div>
-        )}
+        {/* Company info on third line if exists */}
+        
         {item.description && <div className="text-xs opacity-80 mt-1">{item.description}</div>}
       </div>
 
@@ -625,7 +622,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
           </button>
           <button
             type="button"
-            onClick={() => window.location.href = 'mailto:paolo.frassato@gmail.com'}
+            onClick={() => window.location.href = getMailtoUrl()}
             className="rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
             style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '50px', height: '50px' }}
             aria-label="Email"

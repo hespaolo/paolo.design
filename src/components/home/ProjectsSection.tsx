@@ -260,7 +260,7 @@ const ProjectsSection = memo(() => {
             OTHER PROJECTS
           </h2>
           <p className="projects-subtitle">
-            Everything I can do that doesn't start with <strong>HTTPS://</strong>.
+            Everything I can do that doesn't start with <strong>HTTPS://</strong>
           </p>
         </motion.div>
 
