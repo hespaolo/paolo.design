@@ -1,11 +1,15 @@
-import { memo, useRef, useState, useEffect } from 'react'
+import { memo, useRef, useState, useEffect, forwardRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Button from '../common/Button'
 import { getMailtoUrl, CONTACT } from '../../config/contact'
+import { useI18n } from '../../i18n'
 import './ContactsSection.css'
 
-const ContactsSection = memo(() => {
-  const sectionRef = useRef<HTMLDivElement>(null)
+const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
+  const { t } = useI18n()
+  const internalRef = useRef<HTMLElement>(null)
+  // Use external ref if provided, otherwise use internal ref
+  const sectionRef = (ref && typeof ref !== 'function') ? ref : internalRef
   const [isVisible, setIsVisible] = useState(false)
   
   const { scrollYProgress } = useScroll({
@@ -37,8 +41,9 @@ const ContactsSection = memo(() => {
 
   return (
     <section 
-      ref={sectionRef}
+      ref={sectionRef as React.RefObject<HTMLElement>}
       className="contacts-section"
+      id="contacts-section"
       aria-labelledby="contacts-title"
     >
       <div className="contacts-container">
@@ -49,10 +54,10 @@ const ContactsSection = memo(() => {
           className="contacts-header"
         >
           <h2 id="contacts-title" className="contacts-title">
-            CONTACTS
+            {t('home.contacts.title')}
           </h2>
           <p className="contacts-tagline">
-            No forms. No spam. Just me.
+            {t('home.contacts.tagline')}
           </p>
         </motion.div>
 
@@ -83,7 +88,7 @@ const ContactsSection = memo(() => {
                 <path d="M16 11.37C16.1234 12.2022 15.9813 13.0522 15.5938 13.799C15.2063 14.5458 14.5932 15.1514 13.8416 15.5297C13.0901 15.9079 12.2385 16.0396 11.4078 15.9059C10.5771 15.7723 9.80976 15.3801 9.21484 14.7852C8.61992 14.1902 8.22768 13.4229 8.09402 12.5922C7.96035 11.7615 8.09202 10.9099 8.47028 10.1584C8.84854 9.40685 9.45414 8.79374 10.2009 8.40624C10.9477 8.01874 11.7977 7.87659 12.63 8C13.4789 8.12588 14.2649 8.52146 14.8717 9.1283C15.4785 9.73514 15.8741 10.5211 16 11.37Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
               </svg>
-              <span>send me a DM</span>
+              <span>{t('common.cta.dm')}</span>
             </Button>
           </motion.a>
 
@@ -107,14 +112,14 @@ const ContactsSection = memo(() => {
                 <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <span>e-mail me</span>
+              <span>{t('common.cta.email')}</span>
             </Button>
           </motion.a>
         </motion.div>
       </div>
     </section>
   )
-})
+}))
 
 ContactsSection.displayName = 'ContactsSection'
 

@@ -67,6 +67,10 @@
   transform: scale(0.95);
 }
 
+.btn-match {
+  /* Match variant uses same styles as primary, only the glow changes */
+}
+
 /* Highlight structure: two blurred layers behind the button */
 .btn-highlight-layer {
   position: absolute;
@@ -74,6 +78,11 @@
   border-radius: inherit;
   z-index: 0;
   pointer-events: none;
+  /* Force hardware acceleration for Safari */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  /* Create a new stacking context for better Safari support */
+  will-change: transform;
 }
 
 .btn-highlight-blur1,
@@ -81,8 +90,16 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
   filter: blur(var(--dt-effect-blur-buttonHighlight));
   opacity: var(--dt-effect-opacity-high);
+  /* Force hardware acceleration for Safari */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: filter;
+  /* Prevent Safari rendering issues */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .btn-highlight-blur1 {
@@ -92,6 +109,24 @@
 .btn-highlight-blur2 {
   background: #6d2d8e;
   mix-blend-mode: screen;
+  /* Safari fix: ensure proper layer composition */
+  -webkit-transform: translateZ(0) translate3d(0, 0, 0);
+  transform: translateZ(0) translate3d(0, 0, 0);
+}
+
+/* Match variant highlight (red gradient) - Safari-friendly approach */
+.btn-wrap-match.has-highlight .btn-highlight-layer {
+  /* Use gradient directly instead of two separate layers with blend mode for better Safari support */
+  background: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
+  filter: blur(var(--dt-effect-blur-buttonHighlight));
+  opacity: var(--dt-effect-opacity-high);
+  -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
+}
+
+.btn-wrap-match.has-highlight .btn-highlight-layer .btn-highlight-blur1,
+.btn-wrap-match.has-highlight .btn-highlight-layer .btn-highlight-blur2 {
+  /* Hide individual layers for match variant, use parent gradient instead */
+  display: none;
 }
 
 .btn .btn-content {

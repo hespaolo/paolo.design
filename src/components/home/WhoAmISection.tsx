@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { useI18n } from '../../i18n'
 import './WhoAmISection.css'
 
 interface CircleItem {
@@ -35,11 +36,21 @@ const defaultItItems: CircleItem[] = [
 ]
 
 const WhoAmISection = memo(({ 
-  designItems = defaultDesignItems,
-  itItems = defaultItItems 
+  designItems: _designItems = defaultDesignItems,
+  itItems: _itItems = defaultItItems 
 }: WhoAmISectionProps) => {
+  const { t } = useI18n()
   const sectionRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
+  
+  // Get translated items from i18n
+  const translatedDesignItems = Array.from({ length: 8 }, (_, i) => ({
+    label: t(`home.about.items.design.${i}`)
+  }))
+  
+  const translatedItItems = Array.from({ length: 8 }, (_, i) => ({
+    label: t(`home.about.items.it.${i}`)
+  }))
   
   // Use Framer Motion's scroll tracking
   const { scrollYProgress } = useScroll({
@@ -94,11 +105,10 @@ const WhoAmISection = memo(({
           className="whoami-header"
         >
           <h2 id="whoami-title" className="whoami-title">
-            WHO AM I?
+            {t('home.about.title')}
           </h2>
           <p className="whoami-subtitle">
-            Half nerd, half designer.<br />
-            100% into creating stories.
+            {t('home.about.subtitle')}
           </p>
         </motion.div>
 
@@ -114,10 +124,10 @@ const WhoAmISection = memo(({
             animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
           >
-            <div className="whoami-circle-label">DESIGN</div>
+            <div className="whoami-circle-label">{t('home.about.label.design')}</div>
             <div className="whoami-circle-content">
               <div className="whoami-circle-content-inner">
-                {designItems.map((item, index) => (
+                {translatedDesignItems.map((item, index) => (
                   <div 
                     key={`design-${index}`} 
                     className="whoami-circle-item"
@@ -126,7 +136,7 @@ const WhoAmISection = memo(({
                   </div>
                 ))}
                 {/* Duplicate for seamless loop */}
-                {designItems.map((item, index) => (
+                {translatedDesignItems.map((item, index) => (
                   <div 
                     key={`design-dup-${index}`} 
                     className="whoami-circle-item"
@@ -146,10 +156,10 @@ const WhoAmISection = memo(({
             animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
           >
-            <div className="whoami-circle-label">IT</div>
+            <div className="whoami-circle-label">{t('home.about.label.it')}</div>
             <div className="whoami-circle-content">
               <div className="whoami-circle-content-inner">
-                {itItems.map((item, index) => (
+                {translatedItItems.map((item, index) => (
                   <div 
                     key={`it-${index}`} 
                     className="whoami-circle-item"
@@ -158,7 +168,7 @@ const WhoAmISection = memo(({
                   </div>
                 ))}
                 {/* Duplicate for seamless loop */}
-                {itItems.map((item, index) => (
+                {translatedItItems.map((item, index) => (
                   <div 
                     key={`it-dup-${index}`} 
                     className="whoami-circle-item"

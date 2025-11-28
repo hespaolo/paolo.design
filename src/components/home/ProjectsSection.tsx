@@ -1,5 +1,6 @@
 import { memo, useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { useI18n } from '../../i18n'
 import './ProjectsSection.css'
 
 interface Project {
@@ -80,6 +81,7 @@ const otherProjects: Project[] = [
 ]
 
 const ProjectsSection = memo(() => {
+  const { t } = useI18n()
   const sectionRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   
@@ -127,10 +129,10 @@ const ProjectsSection = memo(() => {
           className="projects-header"
         >
           <h2 id="projects-title" className="projects-title">
-            MY WEBSITES
+            {t('home.projects.websites.title')}
           </h2>
           <p className="projects-subtitle">
-            Sites that don't play by the template rules.
+            {t('home.projects.websites.subtitle')}
           </p>
         </motion.div>
 
@@ -257,10 +259,10 @@ const ProjectsSection = memo(() => {
           className="projects-header projects-header-other"
         >
           <h2 className="projects-title">
-            OTHER PROJECTS
+            {t('home.projects.other.title')}
           </h2>
           <p className="projects-subtitle">
-            Everything I can do that doesn't start with <strong>HTTPS://</strong>
+            {t('home.projects.other.subtitle')} <strong>{t('home.projects.other.subtitle.https')}</strong>
           </p>
         </motion.div>
 

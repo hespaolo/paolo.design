@@ -4,7 +4,7 @@ import './Button.css'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'outline-dark'
+  variant?: 'primary' | 'secondary' | 'outline-dark' | 'match'
   showHighlight?: boolean
 }
 
@@ -15,8 +15,14 @@ const Button = memo(({ children, variant = 'primary', showHighlight = false, cla
     className
   ].filter(Boolean).join(' ')
 
+  const wrapClasses = [
+    'btn-wrap',
+    showHighlight ? 'has-highlight' : '',
+    variant === 'match' ? 'btn-wrap-match' : ''
+  ].filter(Boolean).join(' ')
+
   return (
-    <span className={showHighlight ? 'btn-wrap has-highlight' : 'btn-wrap'}>
+    <span className={wrapClasses}>
       {showHighlight && (
         <div className="btn-highlight-layer" aria-hidden="true">
           <div className="btn-highlight-blur1" />

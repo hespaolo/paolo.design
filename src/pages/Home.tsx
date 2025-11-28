@@ -1,4 +1,4 @@
-import { memo, useEffect } from 'react'
+import { memo, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
@@ -34,11 +34,40 @@ Scene.displayName = 'Scene'
 
 const Home = memo(() => {
   const { t } = useI18n()
+  const [isAtBottom, setIsAtBottom] = useState(false)
   
   useEffect(() => {
     document.body.classList.add('home-page')
     return () => {
       document.body.classList.remove('home-page')
+    }
+  }, [])
+
+  // Detect when ContactsSection is visible (scrolled to bottom)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
+          setIsAtBottom(true)
+        } else if (!entry.isIntersecting || entry.intersectionRatio < 0.3) {
+          setIsAtBottom(false)
+        }
+      },
+      { 
+        threshold: [0, 0.3, 0.5, 1],
+        rootMargin: '-50px 0px 0px 0px' // Trigger slightly before fully visible
+      }
+    )
+
+    const element = document.getElementById('contacts-section')
+    if (element) {
+      observer.observe(element)
+    }
+
+    return () => {
+      if (element) {
+        observer.unobserve(element)
+      }
     }
   }, [])
   
@@ -88,10 +117,12 @@ const Home = memo(() => {
         </motion.div>
       </div>
       <HomeBottomBar 
-        leftText={t('home.scroll_hint')}
-        buttonLabel={t('home.cta_world')}
-        buttonTo="/world"
+        leftText={isAtBottom ? t('home.scroll_hint.bottom') : t('home.scroll_hint')}
+        buttonLabel={isAtBottom ? t('home.cta_match') : t('home.cta_world')}
+        buttonTo={isAtBottom ? '/match' : '/world'}
         buttonHighlight
+        buttonVariant={isAtBottom ? 'match' : 'primary'}
+        showLeftText={true}
       />
       <WhoAmISection />
       <ProjectsSection />
