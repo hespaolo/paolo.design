@@ -47,5 +47,10 @@ export default defineConfig({
     hmr: {
       overlay: false
     }
+  },
+  // Preview configuration for production builds
+  preview: {
+    port: 4173,
+    strictPort: true
   }
 })

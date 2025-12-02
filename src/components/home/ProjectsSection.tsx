@@ -117,6 +117,7 @@ const ProjectsSection = memo(() => {
   return (
     <section 
       ref={sectionRef}
+      id="websites-section"
       className="projects-section"
       aria-labelledby="projects-title"
     >

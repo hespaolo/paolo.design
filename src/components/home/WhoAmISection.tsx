@@ -94,6 +94,7 @@ const WhoAmISection = memo(({
   return (
     <section 
       ref={sectionRef}
+      id="about-section"
       className="whoami-section"
       aria-labelledby="whoami-title"
     >

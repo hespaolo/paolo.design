@@ -56,6 +56,66 @@
       "https://picsum.photos/id/1016/800/1200",
       "https://picsum.photos/id/1023/800/1200"
     ]
+  },
+  {
+    "id": 6,
+    "year": 2023,
+    "company": "Design Studio",
+    "companyLink": "https://designstudio.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1025/800/1200",
+      "https://picsum.photos/id/1028/800/1200"
+    ]
+  },
+  {
+    "id": 7,
+    "year": 2022,
+    "company": "Tech Startup",
+    "companyLink": "https://techstartup.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1035/800/1200",
+      "https://picsum.photos/id/1036/800/1200"
+    ]
+  },
+  {
+    "id": 8,
+    "year": 2021,
+    "company": "Brand Agency",
+    "companyLink": "https://brandagency.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1037/800/1200",
+      "https://picsum.photos/id/1038/800/1200"
+    ]
+  },
+  {
+    "id": 9,
+    "year": 2023,
+    "company": "Digital Studio",
+    "companyLink": "https://digitalstudio.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1039/800/1200",
+      "https://picsum.photos/id/1040/800/1200"
+    ]
+  },
+  {
+    "id": 10,
+    "year": 2022,
+    "company": "Creative Lab",
+    "companyLink": "https://creativelab.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1041/800/1200",
+      "https://picsum.photos/id/1042/800/1200"
+    ]
+  },
+  {
+    "id": 11,
+    "year": 2024,
+    "company": "Innovation Hub",
+    "companyLink": "https://innovationhub.com",
+    "imageUrls": [
+      "https://picsum.photos/id/1043/800/1200",
+      "https://picsum.photos/id/1044/800/1200"
+    ]
   }
 ]
 

@@ -1,0 +1,98 @@
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dt-color-semantic-background-primary);
+  padding: var(--dt-spacing-5);
+  position: relative;
+  z-index: var(--dt-layout-zIndex-base);
+}
+
+.not-found-container {
+  max-width: var(--dt-layout-container-maxWidth);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found-content {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.not-found-title {
+  font-family: var(--font-futurbol);
+  font-size: var(--dt-typography-fontSize-responsive-title-clamp);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  color: var(--dt-color-base-white);
+  line-height: var(--dt-typography-lineHeight-tight);
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.not-found-subtitle {
+  font-family: var(--font-futurbol);
+  font-size: var(--dt-typography-fontSize-responsive-subtitleLarge-clamp);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  color: var(--dt-color-semantic-text-inverse);
+  line-height: var(--dt-typography-lineHeight-snug);
+  letter-spacing: var(--dt-typography-letterSpacing-normal);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.not-found-description {
+  font-size: var(--dt-typography-fontSize-lg);
+  color: var(--dt-color-semantic-text-inverse);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  margin-bottom: var(--dt-spacing-12);
+  opacity: 0.8;
+}
+
+.not-found-actions {
+  display: flex;
+  gap: var(--dt-spacing-5);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .not-found-title {
+    font-size: clamp(40px, 12vw, 70px);
+  }
+
+  .not-found-subtitle {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+
+  .not-found-description {
+    font-size: var(--dt-typography-fontSize-base);
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .not-found-actions .btn-wrap {
+    width: 100%;
+  }
+
+  .not-found-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Override secondary button text color for 404 page */
+.not-found-actions .btn-secondary {
+  --btn-fg: var(--dt-color-semantic-text-inverse);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-stroke);
+}
+
+.not-found-actions .btn-secondary:hover {
+  --btn-fg: var(--dt-color-base-white);
+  opacity: 1;
+}
+

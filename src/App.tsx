@@ -14,6 +14,7 @@ import { useI18n } from './i18n'
 import Home from './pages/Home'
 import Match from './pages/Match'
 import World from './pages/World'
+import NotFound from './pages/NotFound'
 
 // Optimized loading component
 const LoadingFallback = memo(() => {
@@ -83,6 +84,14 @@ const AnimatedRoutes = memo(() => {
           element={
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <World />
+            </motion.div>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <NotFound />
             </motion.div>
           }
         />

@@ -13,6 +13,7 @@ const SecondaryNavbar = memo(() => {
   const navigate = useNavigate()
   const { t, lang, setLang, available } = useI18n()
   const { isExpanded } = useExpansion()
+  const pendingSectionRef = useRef<string | null>(null)
   
   // Determine page type for styling
   const getPageType = () => {
@@ -81,14 +82,60 @@ const SecondaryNavbar = memo(() => {
     setSelectedLanguage(lang)
   }, [lang])
 
-  const menuItems: { key: string; path: string | null; gradient?: 'world' | 'match' }[] = [
+  const scrollToSection = useCallback((sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (element) {
+      const offset = 80 // Offset for navbar
+      const elementPosition = element.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - offset
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      })
+    }
+  }, [])
+
+  // Handle scrolling to section after navigation to home page
+  useEffect(() => {
+    if (location.pathname === '/home' && pendingSectionRef.current) {
+      // Wait for DOM to update, then scroll
+      const timer = setTimeout(() => {
+        scrollToSection(pendingSectionRef.current!)
+        pendingSectionRef.current = null
+      }, 300)
+      return () => clearTimeout(timer)
+    }
+  }, [location.pathname, scrollToSection])
+
+  const menuItems: { key: string; path: string | null; sectionId?: string; gradient?: 'world' | 'match' }[] = [
     { key: 'nav.home', path: '/home' },
-    { key: 'nav.about', path: null },
-    { key: 'nav.websites', path: null },
-    { key: 'nav.contacts_cv', path: null },
+    { key: 'nav.about', path: null, sectionId: 'about-section' },
+    { key: 'nav.websites', path: null, sectionId: 'websites-section' },
+    { key: 'nav.contacts_cv', path: null, sectionId: 'contacts-section' },
     { key: 'nav.world', path: '/world', gradient: 'world' },
     { key: 'nav.do_we_match', path: '/match', gradient: 'match' }
   ]
+
+  const handleMenuItemClick = useCallback((item: { key: string; path: string | null; sectionId?: string }) => {
+    if (item.sectionId) {
+      // If we're on the home page, scroll to section immediately
+      if (location.pathname === '/home') {
+        scrollToSection(item.sectionId)
+        setIsMenuOpen(false)
+      } else {
+        // Navigate to home first, store section ID for scrolling after navigation
+        pendingSectionRef.current = item.sectionId
+        navigate('/home')
+        setIsMenuOpen(false)
+      }
+    } else if (item.path) {
+      navigate(item.path)
+      setIsMenuOpen(false)
+    } else {
+      setIsMenuOpen(false)
+    }
+  }, [location.pathname, navigate, scrollToSection])
 
   return (
     <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hidden' : ''}`} aria-label={t('aria.secondary_nav')}>
@@ -143,10 +190,7 @@ const SecondaryNavbar = memo(() => {
                   <button
                     className={`menu-overlay-link ${gradientClass} ${isActive ? 'active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => {
-                      if (item.path) navigate(item.path)
-                      setIsMenuOpen(false)
-                    }}
+                    onClick={() => handleMenuItemClick(item)}
                   >
                     {t(item.key)}
                   </button>
