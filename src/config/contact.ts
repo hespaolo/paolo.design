@@ -15,3 +15,6 @@ export const getMailtoUrl = () => {
   return `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.subject)}`
 }
 
+
+
+
