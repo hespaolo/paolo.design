@@ -1,10 +1,12 @@
 import { memo, useEffect, useState, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import LogoButton from './LogoButton'
+import { useI18n } from '../../i18n'
 import './Navigation.css'
 
 const Navigation = memo(() => {
   const location = useLocation()
+  const { t } = useI18n()
   const [hidden, setHidden] = useState(false)
   const lastYRef = useRef(0)
   
@@ -41,7 +43,7 @@ const Navigation = memo(() => {
   
 
   return (
-    <nav className={`navigation ${hidden ? 'hidden' : ''}`} aria-label="Primary">
+    <nav className={`navigation ${hidden ? 'hidden' : ''}`} aria-label={t('aria.primary_nav')}>
       <div className={`nav-container ${pageType}`}>
         <LogoButton 
           

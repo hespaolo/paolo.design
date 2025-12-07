@@ -56,7 +56,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               <button
                 onClick={onClose}
                 className="fixed top-6 right-6 z-[60] bg-white/90 hover:bg-white text-gray-900 rounded-full p-3 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
-                aria-label="Close"
+                aria-label={t('aria.close')}
               >
                 <svg 
                   xmlns="http://www.w3.org/2000/svg" 
@@ -178,7 +178,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                             <motion.img
                               key={index}
                               src={imageUrl}
-                              alt={`${project.title} - Image ${index + 2}`}
+                              alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
                               className="w-full h-auto rounded-lg shadow-md object-cover"
                               initial={{ opacity: 0, y: 20 }}
                               animate={{ opacity: 1, y: 0 }}

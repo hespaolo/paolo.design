@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import Button from '../common/Button';
 import { createVideoPlane } from '../../utils/video';
 import orbsData from '../../data/orbs.json';
+import { useI18n } from '../../i18n';
 import './MyRoomScene.css';
 
 interface OrbData {
@@ -35,6 +36,7 @@ const orbsMap = new Map<string, OrbData>();
 });
 
 const MyRoomScene = memo(() => {
+  const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -707,7 +709,7 @@ const MyRoomScene = memo(() => {
                 e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
               }}
             >
-              Reload Page
+              {t('world.reload_page')}
             </button>
           </div>
         </div>
@@ -723,12 +725,12 @@ const MyRoomScene = memo(() => {
             <Button 
               variant="outline-dark"
               onClick={returnToOriginalView}
-              aria-label="Go back"
+              aria-label={t('aria.go_back')}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 18L12 6M12 18L6 12M12 18L18 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <span style={{ whiteSpace: 'nowrap' }}>Go Back</span>
+              <span style={{ whiteSpace: 'nowrap' }}>{t('world.go_back')}</span>
             </Button>
             <Button 
               variant="primary"
@@ -748,17 +750,17 @@ const MyRoomScene = memo(() => {
             className="world-nav-btn" 
             onClick={() => tiltCamera('left')}
             disabled={cameraTilt === -1}
-            aria-label="Tilt left"
+            aria-label={t('aria.tilt_left')}
           >
-            <img src="/icons-world/left-arrow.svg" alt="Tilt left" />
+            <img src="/icons-world/left-arrow.svg" alt={t('aria.tilt_left')} />
           </button>
           <button 
             className="world-nav-btn" 
             onClick={() => tiltCamera('right')}
             disabled={cameraTilt === 1}
-            aria-label="Tilt right"
+            aria-label={t('aria.tilt_right')}
           >
-            <img src="/icons-world/right-arrow.svg" alt="Tilt right" />
+            <img src="/icons-world/right-arrow.svg" alt={t('aria.tilt_right')} />
           </button>
         </div>
       )}

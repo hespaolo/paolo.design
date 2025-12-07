@@ -2,6 +2,7 @@ import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
 import { preloadImage } from '../../utils/preload'
 import { getMailtoUrl } from '../../config/contact'
+import { useI18n } from '../../i18n'
 
 // Spacing constants in 4px increments
 const SPACING = {
@@ -49,6 +50,7 @@ interface SwipeTinderProps {
 }
 
 const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImageChange?: (index: number) => void; onExpand?: () => void }) => {
+  const { t } = useI18n()
   // Support both imageUrls array and legacy imageUrl
   const images = item.imageUrls || (item.imageUrl ? [item.imageUrl] : [])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -207,7 +209,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
               {isLoaded ? (
                 <motion.img
                   src={imageUrl}
-                  alt={`${item.title} - Image ${index + 1}`}
+                  alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
                   className="w-full h-full object-cover pointer-events-none"
                   draggable={false}
                   initial={{ opacity: index === 0 ? 1 : 0 }}
@@ -261,7 +263,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
               <span className="opacity-90 font-light">{item.year}</span>
               <img 
                 src="/icons-match/verified-icon.svg" 
-                alt="Verified" 
+                alt={t('aria.verified')} 
                 className="w-5 h-5"
               />
             </>
@@ -282,7 +284,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
             onExpand()
           }}
           className="absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
-          aria-label="Expand project"
+          aria-label={t('aria.expand_project')}
         >
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
@@ -311,6 +313,7 @@ interface DraggableCardProps {
 }
 
 const DraggableCard = memo(({ item, onSwipeLeft, onSwipeRight, onExpand, effectiveThreshold }: DraggableCardProps) => {
+  const { t } = useI18n()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const rotate = useMotionValue(0)
@@ -490,13 +493,13 @@ const DraggableCard = memo(({ item, onSwipeLeft, onSwipeRight, onExpand, effecti
           className="text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
           style={{ opacity: opacityLike }}
         >
-          LIKE
+          {t('match.badge.like')}
         </motion.div>
         <motion.div
           className="text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
           style={{ opacity: opacityNope }}
         >
-          NOPE
+          {t('match.badge.nope')}
         </motion.div>
       </div>
     </motion.div>
@@ -506,6 +509,7 @@ const DraggableCard = memo(({ item, onSwipeLeft, onSwipeRight, onExpand, effecti
 DraggableCard.displayName = 'DraggableCard'
 
 const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshold, stackSize = 3, className = '' }: SwipeTinderProps) => {
+  const { t } = useI18n()
   const [index, setIndex] = useState(0)
   const canSwipe = index < items.length
   const stack = useMemo(() => items.slice(index, index + stackSize), [items, index, stackSize])
@@ -616,11 +620,11 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
             onClick={() => handleSwipe('left')}
             className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
             style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
-            aria-label="Nope"
+            aria-label={t('aria.nope')}
           >
             <img 
               src="/icons-match/x-icon-dislike.svg" 
-              alt="Dislike" 
+              alt={t('aria.dislike')} 
               className="w-8 h-8"
             />
           </button>
@@ -629,11 +633,11 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
             onClick={() => window.location.href = getMailtoUrl()}
             className="rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
             style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '50px', height: '50px' }}
-            aria-label="Email"
+            aria-label={t('aria.email')}
           >
             <img 
               src="/icons-match/email-icon.svg" 
-              alt="Email" 
+              alt={t('aria.email')} 
               className="w-6 h-6"
             />
           </button>
@@ -642,11 +646,11 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
             onClick={() => handleSwipe('right')}
             className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
             style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
-            aria-label="Like"
+            aria-label={t('aria.like')}
           >
             <img 
               src="/icons-match/heart-icon-like.svg" 
-              alt="Like" 
+              alt={t('aria.like')} 
               className="w-8 h-8"
             />
           </button>
@@ -655,7 +659,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
 
       {!canSwipe && (
         <div id="swipe-tinder-empty-state" className="absolute inset-0 flex items-center justify-center">
-          <div id="swipe-tinder-empty-message" className="px-4 py-2 rounded border-stroke border-stroke bg-white text-slate-700">No more cards</div>
+          <div id="swipe-tinder-empty-message" className="px-4 py-2 rounded border-stroke border-stroke bg-white text-slate-700">{t('match.no_more_cards')}</div>
         </div>
       )}
     </div>

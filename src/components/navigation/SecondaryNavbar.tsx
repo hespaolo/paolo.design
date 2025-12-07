@@ -248,7 +248,7 @@ const SecondaryNavbar = memo(() => {
         <button
           className="center-home-btn"
           aria-label={t('aria.go_home')}
-          onClick={() => navigate('/match')}
+          onClick={() => navigate('/home')}
         />
 
         {/* Language Selector on the right */}
@@ -259,7 +259,7 @@ const SecondaryNavbar = memo(() => {
                 key={lang.code}
                 className={`language-option ${selectedLanguage === lang.code ? 'active' : ''}`}
                 onClick={() => handleLanguageChange(lang.code)}
-                aria-label={`Select ${lang.name}`}
+                aria-label={t('aria.select_language').replace('{language}', lang.name)}
               >
                 <span className="lang-text">{lang.code.toLowerCase()}</span>
                 <span className="underline"></span>
