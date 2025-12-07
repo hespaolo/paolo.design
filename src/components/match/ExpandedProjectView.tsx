@@ -43,6 +43,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
           {/* Expanded content */}
           <motion.div
+            id="expanded-project-view-container"
             initial={{ scale: 0.9, opacity: 0, y: 50 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 50 }}
@@ -50,7 +51,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
             className="fixed inset-0 z-50 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="min-h-full bg-white">
+            <div id="expanded-project-view-content" className="min-h-full bg-white">
               {/* Close button */}
               <button
                 onClick={onClose}
@@ -71,7 +72,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
               {/* Hero image section */}
               {images.length > 0 && (
-                <div className="relative w-full h-[60vh] min-h-[400px] overflow-hidden">
+                <div id="expanded-project-hero-section" className="relative w-full h-[60vh] min-h-[400px] overflow-hidden">
                   <img
                     src={images[0]}
                     alt={project.title}
@@ -80,7 +81,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                   
                   {/* Project title overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
+                  <div id="expanded-project-title-overlay" className="absolute bottom-0 left-0 right-0 p-8 text-white">
                     <h1 className="text-4xl md:text-5xl font-bold mb-2 drop-shadow-lg">{project.title}</h1>
                     {(project.year || project.company) && (
                       <div className="text-lg opacity-90 flex items-center gap-3">
@@ -106,7 +107,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               )}
 
               {/* Content section */}
-              <div className="max-w-4xl mx-auto px-6 py-12">
+              <div id="expanded-project-content-section" className="max-w-4xl mx-auto px-6 py-12">
                 {/* Project details */}
                 {project.projectDetails && (
                   <div className="space-y-8">
@@ -191,7 +192,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 )}
 
                 {/* CTA Section */}
-                <div className="mt-16 mb-12 text-center border-t border-gray-200 pt-12">
+                <div id="expanded-project-cta-section" className="mt-16 mb-12 text-center border-t border-gray-200 pt-12">
                   <h2 className="text-3xl font-semibold mb-4">{t('match.expanded.cta.title')}</h2>
                   <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
                     {t('match.expanded.cta.description')}

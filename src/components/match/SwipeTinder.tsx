@@ -173,12 +173,13 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
 
   return (
     <div 
+      id={`swipe-card-${item.id}`}
       ref={imageContainerRef}
       className="relative w-full h-full rounded-xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] bg-white"
     >
       {/* Progress pills at the top */}
       {images.length > 1 && (
-        <div className="absolute top-3 left-3 right-3 z-20 flex gap-2 pointer-events-none">
+        <div id={`swipe-card-${item.id}-progress-pills`} className="absolute top-3 left-3 right-3 z-20 flex gap-2 pointer-events-none">
           {images.map((_, index) => (
             <div
               key={index}
@@ -196,7 +197,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
       )}
 
       {/* Image container with transitions */}
-      <div className="relative w-full h-full overflow-hidden pointer-events-none">
+      <div id={`swipe-card-${item.id}-image-container`} className="relative w-full h-full overflow-hidden pointer-events-none">
         {images.map((imageUrl, index) => {
           const isLoaded = loadedImages.has(index)
           const isCurrent = index === currentImageIndex
@@ -228,7 +229,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
       </div>
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 pointer-events-none" />
+      <div id={`swipe-card-${item.id}-gradient-overlay`} className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 pointer-events-none" />
       
       {/* Touch targets - invisible but clickable for image navigation */}
       {images.length > 1 && (
@@ -251,7 +252,7 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
       )}
 
       {/* Content overlay */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
+      <div id={`swipe-card-${item.id}-content-overlay`} className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
         {/* Title and Year on first line */}
         <div className="text-2xl font-semibold drop-shadow-sm flex items-center gap-2">
           <span>{item.title}</span>
@@ -484,7 +485,7 @@ const DraggableCard = memo(({ item, onSwipeLeft, onSwipeRight, onExpand, effecti
       <Card item={item} onExpand={onExpand} />
 
       {/* Badges */}
-      <div className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
+      <div id={`swipe-card-${item.id}-badges`} className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
         <motion.div
           className="text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
           style={{ opacity: opacityLike }}
@@ -569,8 +570,9 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
   }, [canSwipe, handleSwipe])
 
   return (
-    <div className={`relative w-full h-full ${className}`}>
+    <div id="swipe-tinder-container" className={`relative w-full h-full ${className}`}>
       <div 
+        id="swipe-tinder-card-wrapper"
         className="absolute inset-0 flex justify-center md:px-0 bottom-0"
         style={{ 
           top: CARD_TOP_MOBILE,
@@ -579,6 +581,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
       >
         {/* Stack container */}
         <div 
+          id="swipe-tinder-stack-container"
           ref={containerRef} 
           className="relative w-full max-w-[500px]"
           style={{ height: `calc(100% - ${CARD_BOTTOM_PADDING})` }}
@@ -601,6 +604,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
       {/* Controls (optional) */}
       {canSwipe && (
         <div 
+          id="swipe-tinder-controls"
           className="absolute left-0 right-0 flex items-center justify-center z-20"
           style={{ 
             bottom: SPACING.lg,
@@ -650,8 +654,8 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
       )}
 
       {!canSwipe && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="px-4 py-2 rounded border-stroke border-stroke bg-white text-slate-700">No more cards</div>
+        <div id="swipe-tinder-empty-state" className="absolute inset-0 flex items-center justify-center">
+          <div id="swipe-tinder-empty-message" className="px-4 py-2 rounded border-stroke border-stroke bg-white text-slate-700">No more cards</div>
         </div>
       )}
     </div>

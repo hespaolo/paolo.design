@@ -62,12 +62,15 @@ const Match = memo(() => {
   }, [t])
 
   return (
-    <div style={{ 
-      width: '100vw', 
-      height: '100vh', 
-      background: tokens.color.semantic.background.match.page, 
-      position: 'relative' 
-    }}>
+    <div 
+      id="match-page-container"
+      style={{ 
+        width: '100vw', 
+        height: '100vh', 
+        background: tokens.color.semantic.background.match.page, 
+        position: 'relative' 
+      }}
+    >
       <SwipeTinder
         items={items}
         onSwipeLeft={() => {}}

@@ -55,13 +55,14 @@ const AnimatedRoutes = memo(() => {
   const location = useLocation()
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence mode="popLayout" initial={false}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Navigate to="/match" replace />} />
         <Route
           path="/home"
           element={
             <motion.div 
+              key={`home-${location.key}`}
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }}
@@ -74,7 +75,12 @@ const AnimatedRoutes = memo(() => {
         <Route
           path="/match"
           element={
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <motion.div 
+              key={`match-${location.key}`}
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }}
+            >
               <Match />
             </motion.div>
           }
