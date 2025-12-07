@@ -54,55 +54,75 @@ LoadingFallback.displayName = 'LoadingFallback'
 const AnimatedRoutes = memo(() => {
   const location = useLocation()
 
+  // Render route component based on pathname - AnimatePresence tracks these directly
+  const getRouteComponent = () => {
+    const path = location.pathname
+    
+    if (path === '/home') {
+      return (
+        <motion.div 
+          key="home"
+          initial={{ opacity: 0 }} 
+          animate={{ opacity: 1 }} 
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          style={{ position: 'relative', zIndex: tokens.layout.zIndex.base }}
+        >
+          <Home />
+        </motion.div>
+      )
+    }
+    
+    if (path === '/match') {
+      return (
+        <motion.div 
+          key="match"
+          initial={{ opacity: 0 }} 
+          animate={{ opacity: 1 }} 
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <Match />
+        </motion.div>
+      )
+    }
+    
+    if (path === '/world') {
+      return (
+        <motion.div 
+          key="world"
+          initial={{ opacity: 0 }} 
+          animate={{ opacity: 1 }} 
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <World />
+        </motion.div>
+      )
+    }
+    
+    return (
+      <motion.div 
+        key="not-found"
+        initial={{ opacity: 0 }} 
+        animate={{ opacity: 1 }} 
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        <NotFound />
+      </motion.div>
+    )
+  }
+
   return (
-    <AnimatePresence mode="popLayout" initial={false}>
-      <Routes location={location} key={location.pathname}>
+    <>
+      <Routes location={location}>
         <Route path="/" element={<Navigate to="/match" replace />} />
-        <Route
-          path="/home"
-          element={
-            <motion.div 
-              key={`home-${location.key}`}
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }}
-              style={{ position: 'relative', zIndex: tokens.layout.zIndex.base }}
-            >
-              <Home />
-            </motion.div>
-          }
-        />
-        <Route
-          path="/match"
-          element={
-            <motion.div 
-              key={`match-${location.key}`}
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }}
-            >
-              <Match />
-            </motion.div>
-          }
-        />
-        <Route
-          path="/world"
-          element={
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <World />
-            </motion.div>
-          }
-        />
-        <Route
-          path="*"
-          element={
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <NotFound />
-            </motion.div>
-          }
-        />
       </Routes>
-    </AnimatePresence>
+      <AnimatePresence mode="popLayout" initial={false}>
+        {getRouteComponent()}
+      </AnimatePresence>
+    </>
   )
 })
 
