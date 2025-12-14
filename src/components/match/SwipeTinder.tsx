@@ -58,18 +58,35 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
   const imageContainerRef = useRef<HTMLDivElement>(null)
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
 
-  // Preload all images for this card
+  // Progressive image preloading: preload current, next, and previous images only
   useEffect(() => {
     const loadImages = async () => {
-      const promises = images.map((imageUrl, index) => 
-        preloadImage(imageUrl).then(() => {
+      const indicesToPreload = new Set<number>()
+      
+      // Always preload current image
+      indicesToPreload.add(currentImageIndex)
+      
+      // Preload next image if exists
+      if (currentImageIndex < images.length - 1) {
+        indicesToPreload.add(currentImageIndex + 1)
+      }
+      
+      // Preload previous image if exists
+      if (currentImageIndex > 0) {
+        indicesToPreload.add(currentImageIndex - 1)
+      }
+      
+      // Preload only the needed images
+      const promises = Array.from(indicesToPreload).map((index) => 
+        preloadImage(images[index]).then(() => {
           setLoadedImages(prev => new Set([...prev, index]))
         })
       )
+      
       await Promise.all(promises)
     }
     loadImages()
-  }, [images, item.id])
+  }, [images, item.id, currentImageIndex])
 
   const goToNextImage = useCallback(() => {
     if (currentImageIndex < images.length - 1) {
@@ -198,36 +215,45 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
         </div>
       )}
 
-      {/* Image container with transitions */}
+      {/* Image container with transitions - only render visible images */}
       <div id={`swipe-card-${item.id}-image-container`} className="relative w-full h-full overflow-hidden pointer-events-none">
-        {images.map((imageUrl, index) => {
-          const isLoaded = loadedImages.has(index)
-          const isCurrent = index === currentImageIndex
+        {(() => {
+          // Determine which images to render: current, previous, and next only
+          const indicesToRender = new Set<number>()
+          indicesToRender.add(currentImageIndex)
+          if (currentImageIndex > 0) indicesToRender.add(currentImageIndex - 1)
+          if (currentImageIndex < images.length - 1) indicesToRender.add(currentImageIndex + 1)
           
-          return (
-            <div key={`${item.id}-${index}`} className="absolute inset-0">
-              {isLoaded ? (
-                <motion.img
-                  src={imageUrl}
-                  alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
-                  className="w-full h-full object-cover pointer-events-none"
-                  draggable={false}
-                  initial={{ opacity: index === 0 ? 1 : 0 }}
-                  animate={{ 
-                    opacity: isCurrent ? 1 : 0,
-                    scale: isCurrent ? 1 : 1.05
-                  }}
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                />
-              ) : (
-                // Loading placeholder - only show for current image
-                isCurrent && (
-                  <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse" />
-                )
-              )}
-            </div>
-          )
-        })}
+          return Array.from(indicesToRender).map((index) => {
+            const imageUrl = images[index]
+            const isLoaded = loadedImages.has(index)
+            const isCurrent = index === currentImageIndex
+            
+            return (
+              <div key={`${item.id}-${index}`} className="absolute inset-0">
+                {isLoaded ? (
+                  <motion.img
+                    src={imageUrl}
+                    alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
+                    className="w-full h-full object-cover pointer-events-none"
+                    draggable={false}
+                    initial={{ opacity: index === currentImageIndex ? 1 : 0 }}
+                    animate={{ 
+                      opacity: isCurrent ? 1 : 0,
+                      scale: isCurrent ? 1 : 1.05
+                    }}
+                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  />
+                ) : (
+                  // Loading placeholder - only show for current image
+                  isCurrent && (
+                    <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse" />
+                  )
+                )}
+              </div>
+            )
+          })
+        })()}
       </div>
 
       {/* Gradient overlay */}
@@ -517,19 +543,24 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 200)
 
-  // Preload images for current and next cards
+  // Progressive preload: only first image of current card and next card
   useEffect(() => {
     const preloadCardImages = async () => {
-      // Preload current card
+      // Preload only first image of current card (Card component handles the rest progressively)
       if (items[index]) {
         const currentImages = items[index].imageUrls || (items[index].imageUrl ? [items[index].imageUrl] : [])
-        await Promise.all(currentImages.filter((img): img is string => Boolean(img)).map(img => preloadImage(img)))
+        if (currentImages.length > 0) {
+          await preloadImage(currentImages[0])
+        }
       }
       
-      // Preload next card in background (non-blocking)
+      // Preload only first image of next card in background (non-blocking)
       if (items[index + 1]) {
         const nextImages = items[index + 1].imageUrls || (items[index + 1].imageUrl ? [items[index + 1].imageUrl] : [])
-        nextImages.filter((img): img is string => Boolean(img)).forEach(img => preloadImage(img))
+        const firstImage = nextImages[0]
+        if (firstImage) {
+          preloadImage(firstImage).catch(() => {}) // Non-blocking
+        }
       }
     }
     

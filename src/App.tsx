@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { memo, useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { motion } from 'framer-motion'
 import Navigation from './components/navigation/Navigation'
 import SecondaryNavbar from './components/navigation/SecondaryNavbar'
 import AnimatedTitle from './components/navigation/AnimatedTitle'
@@ -51,78 +52,63 @@ const LoadingFallback = memo(() => {
 
 LoadingFallback.displayName = 'LoadingFallback'
 
+// Animated wrapper component for routes
+const AnimatedRouteWrapper = memo(({ children, routeKey }: { children: ReactNode; routeKey: string }) => {
+  return (
+    <motion.div
+      key={routeKey}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      style={routeKey === 'home' ? { position: 'relative', zIndex: tokens.layout.zIndex.base } : undefined}
+    >
+      {children}
+    </motion.div>
+  )
+})
+
+AnimatedRouteWrapper.displayName = 'AnimatedRouteWrapper'
+
 const AnimatedRoutes = memo(() => {
   const location = useLocation()
 
-  // Render route component based on pathname - AnimatePresence tracks these directly
-  const getRouteComponent = () => {
-    const path = location.pathname
-    
-    if (path === '/home') {
-      return (
-        <motion.div 
-          key="home"
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          style={{ position: 'relative', zIndex: tokens.layout.zIndex.base }}
-        >
-          <Home />
-        </motion.div>
-      )
-    }
-    
-    if (path === '/match') {
-      return (
-        <motion.div 
-          key="match"
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <Match />
-        </motion.div>
-      )
-    }
-    
-    if (path === '/world') {
-      return (
-        <motion.div 
-          key="world"
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <World />
-        </motion.div>
-      )
-    }
-    
-    return (
-      <motion.div 
-        key="not-found"
-        initial={{ opacity: 0 }} 
-        animate={{ opacity: 1 }} 
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <NotFound />
-      </motion.div>
-    )
-  }
-
   return (
-    <>
-      <Routes location={location}>
-        <Route path="/" element={<Navigate to="/match" replace />} />
-      </Routes>
-      <AnimatePresence mode="popLayout" initial={false}>
-        {getRouteComponent()}
-      </AnimatePresence>
-    </>
+    <Routes location={location}>
+      <Route path="/" element={<Navigate to="/match" replace />} />
+      <Route 
+        path="/home" 
+        element={
+          <AnimatedRouteWrapper routeKey="home">
+            <Home />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
+        path="/match" 
+        element={
+          <AnimatedRouteWrapper routeKey="match">
+            <Match />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
+        path="/world" 
+        element={
+          <AnimatedRouteWrapper routeKey="world">
+            <World />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
+        path="*" 
+        element={
+          <AnimatedRouteWrapper routeKey="not-found">
+            <NotFound />
+          </AnimatedRouteWrapper>
+        } 
+      />
+    </Routes>
   )
 })
 

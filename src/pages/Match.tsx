@@ -1,4 +1,4 @@
-import { memo, useState, useMemo, useEffect } from 'react'
+import { memo, useState, useMemo, useEffect, useCallback } from 'react'
 import SwipeTinder, { type SwipeItem } from '../components/match/SwipeTinder'
 import ExpandedProjectView from '../components/match/ExpandedProjectView'
 import { useI18n } from '../i18n'
@@ -25,7 +25,7 @@ const Match = memo(() => {
   }, [expandedProject, setIsExpanded])
 
   // Helper function to collect array items from translations
-  const getArrayFromTranslations = (baseKey: string, maxItems: number = 10): string[] => {
+  const getArrayFromTranslations = useCallback((baseKey: string, maxItems: number = 10): string[] => {
     const items: string[] = []
     for (let i = 0; i < maxItems; i++) {
       const key = `${baseKey}.${i}`
@@ -35,7 +35,7 @@ const Match = memo(() => {
       items.push(value)
     }
     return items
-  }
+  }, [t])
 
   const items: SwipeItem[] = useMemo(() => {
     return (matchItemsData as MatchItemData[]).map((itemData) => {
@@ -59,7 +59,7 @@ const Match = memo(() => {
         }
       }
     })
-  }, [t])
+  }, [t, getArrayFromTranslations])
 
   return (
     <div 

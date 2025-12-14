@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, useMemo } from 'react'
 import type { ReactNode } from 'react'
 
 interface ExpansionContextType {
@@ -11,8 +11,10 @@ const ExpansionContext = createContext<ExpansionContextType | undefined>(undefin
 export const ExpansionProvider = ({ children }: { children: ReactNode }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
+  const value = useMemo(() => ({ isExpanded, setIsExpanded }), [isExpanded, setIsExpanded])
+
   return (
-    <ExpansionContext.Provider value={{ isExpanded, setIsExpanded }}>
+    <ExpansionContext.Provider value={value}>
       {children}
     </ExpansionContext.Provider>
   )

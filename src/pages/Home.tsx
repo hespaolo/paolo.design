@@ -45,26 +45,43 @@ const Home = memo(() => {
 
   // Detect when ContactsSection is visible (scrolled to bottom)
   useEffect(() => {
+    let hasScrolled = false
+    
+    // Track if user has scrolled at all
+    const handleScroll = () => {
+      hasScrolled = true
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
+        // Only set to true if:
+        // 1. Section is significantly visible (more than 50% visible)
+        // 2. User has scrolled (not immediately on page load)
+        if (entry.isIntersecting && entry.intersectionRatio > 0.5 && hasScrolled) {
           setIsAtBottom(true)
-        } else if (!entry.isIntersecting || entry.intersectionRatio < 0.3) {
+        } else {
           setIsAtBottom(false)
         }
       },
       { 
-        threshold: [0, 0.3, 0.5, 1],
-        rootMargin: '-50px 0px 0px 0px' // Trigger slightly before fully visible
+        threshold: [0, 0.5, 0.7, 1],
+        rootMargin: '-150px 0px 0px 0px' // Trigger only when section is well into viewport
       }
     )
 
-    const element = document.getElementById('contacts-section')
-    if (element) {
-      observer.observe(element)
-    }
+    // Wait a bit to ensure DOM is ready and page has rendered
+    const timeoutId = setTimeout(() => {
+      const element = document.getElementById('contacts-section')
+      if (element) {
+        observer.observe(element)
+      }
+    }, 200)
 
     return () => {
+      clearTimeout(timeoutId)
+      window.removeEventListener('scroll', handleScroll)
+      const element = document.getElementById('contacts-section')
       if (element) {
         observer.unobserve(element)
       }
@@ -117,7 +134,11 @@ const Home = memo(() => {
         </motion.div>
       </div>
       <HomeBottomBar 
-        leftText={isAtBottom ? t('home.scroll_hint.bottom') : t('home.scroll_hint')}
+        leftText={
+          isAtBottom 
+            ? t('home.scroll_hint.bottom')
+            : t('home.scroll_hint')
+        }
         buttonLabel={isAtBottom ? t('home.cta_match') : t('home.cta_world')}
         buttonTo={isAtBottom ? '/match' : '/world'}
         buttonHighlight

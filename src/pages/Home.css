@@ -16,8 +16,12 @@ body.home-page canvas {
 }
 
 /* Ensure subsequent sections appear above fixed Three.js background */
+.home-page {
+  position: relative;
+}
 
 .home-overlay-inner {
+  position: relative;
   text-align: center;
   color: var(--dt-color-semantic-text-secondary);
   padding: 0 var(--dt-spacing-5);
