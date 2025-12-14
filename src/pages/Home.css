@@ -15,10 +15,7 @@ body.home-page canvas {
   filter: grayscale(1);
 }
 
-/* Ensure subsequent sections appear above fixed Three.js background */
-.home-page {
-  position: relative;
-}
+
 
 .home-overlay-inner {
   position: relative;
