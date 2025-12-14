@@ -3,24 +3,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--dt-color-semantic-background-primary);
+  background: var(--dt-color-semantic-background-button-primary);
   padding: var(--dt-spacing-5);
-  position: relative;
-  z-index: var(--dt-layout-zIndex-base);
-}
-
-.not-found-container {
-  max-width: var(--dt-layout-container-maxWidth);
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .not-found-content {
   text-align: center;
   max-width: 600px;
-  width: 100%;
 }
 
 .not-found-title {
@@ -53,10 +42,22 @@
 
 .not-found-actions {
   display: flex;
-  gap: var(--dt-spacing-5);
-  justify-content: center;
-  flex-wrap: wrap;
+
 }
+
+.not-found-actions .btn-secondary {
+  --btn-fg: rgba(248, 247, 243, 1);
+  --btn-bg: transparent;
+  --btn-bg-hover: rgba(248, 247, 243, 0.1);
+}
+
+.not-found-actions .btn-secondary:hover {
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: rgba(248, 247, 243, 0.2);
+}
+
+
+
 
 @media (max-width: 768px) {
   .not-found-title {
@@ -72,27 +73,12 @@
   }
 
   .not-found-actions {
-    flex-direction: column;
-    align-items: stretch;
+    bottom: 30px;
+    gap: 12px;
   }
 
-  .not-found-actions .btn-wrap {
-    width: 100%;
-  }
-
+  .not-found-actions .btn-wrap,
   .not-found-actions .btn {
     width: 100%;
   }
 }
-
-/* Override secondary button text color for 404 page */
-.not-found-actions .btn-secondary {
-  --btn-fg: var(--dt-color-semantic-text-inverse);
-  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-stroke);
-}
-
-.not-found-actions .btn-secondary:hover {
-  --btn-fg: var(--dt-color-base-white);
-  opacity: 1;
-}
-

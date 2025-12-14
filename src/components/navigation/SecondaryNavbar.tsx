@@ -23,7 +23,7 @@ const SecondaryNavbar = memo(() => {
       case '/home': return 'home-page'
       case '/match': return 'match-page'
       case '/world': return 'world-page'
-      default: return ''
+      default: return 'world-page' // 404 pages use world-page styling
     }
   }
   
@@ -49,11 +49,14 @@ const SecondaryNavbar = memo(() => {
       const y = window.scrollY || document.documentElement.scrollTop
       const lastY = lastYRef.current
       
-      if (y > lastY + 4) {
-        setHidden(true)
-      } else if (y < lastY - 4) {
-        setHidden(false)
-      }
+      // Use requestAnimationFrame to ensure smooth transitions
+      requestAnimationFrame(() => {
+        if (y > lastY + 4) {
+          setHidden(true)
+        } else if (y < lastY - 4) {
+          setHidden(false)
+        }
+      })
       
       lastYRef.current = y
     }
@@ -228,7 +231,7 @@ const SecondaryNavbar = memo(() => {
   }, [location.pathname, navigate, scrollToSection])
 
   return (
-    <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hidden' : ''}`} aria-label={t('aria.secondary_nav')}>
+    <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.secondary_nav')}>
       <div className="secondary-nav-container">
         {/* Menu Toggle on the left */}
         <button 

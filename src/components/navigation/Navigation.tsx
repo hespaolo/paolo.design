@@ -16,7 +16,7 @@ const Navigation = memo(() => {
       case '/home': return 'home-page'
       case '/match': return 'match-page'
       case '/world': return 'world-page'
-      default: return ''
+      default: return 'world-page' // 404 pages use world-page styling
     }
   }
   
@@ -27,11 +27,14 @@ const Navigation = memo(() => {
       const y = window.scrollY || document.documentElement.scrollTop
       const lastY = lastYRef.current
       
-      if (y > lastY + 4) {
-        setHidden(true)
-      } else if (y < lastY - 4) {
-        setHidden(false)
-      }
+      // Use requestAnimationFrame to ensure smooth transitions
+      requestAnimationFrame(() => {
+        if (y > lastY + 4) {
+          setHidden(true)
+        } else if (y < lastY - 4) {
+          setHidden(false)
+        }
+      })
       
       lastYRef.current = y
     }
@@ -43,7 +46,7 @@ const Navigation = memo(() => {
   
 
   return (
-    <nav className={`navigation ${hidden ? 'hidden' : ''}`} aria-label={t('aria.primary_nav')}>
+    <nav className={`navigation ${hidden ? 'hide-nav' : ''}`} aria-label={t('aria.primary_nav')}>
       <div className={`nav-container ${pageType}`}>
         <LogoButton 
           

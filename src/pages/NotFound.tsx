@@ -48,18 +48,19 @@ const NotFound = memo(() => {
             transition={{ delay: 0.4, duration: 0.6, ease: 'easeOut' }}
             className="not-found-actions"
           >
+            
+            <Button
+              variant="secondary"
+              onClick={() => navigate(-1)}
+            >
+              ← {t('notFound.goBack')}
+            </Button>
             <Button
               variant="primary"
               onClick={() => navigate('/home')}
               showHighlight
             >
               {t('notFound.goHome')}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => navigate(-1)}
-            >
-              {t('notFound.goBack')}
             </Button>
           </motion.div>
         </motion.div>
