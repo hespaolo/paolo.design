@@ -19,11 +19,29 @@ const Match = memo(() => {
   const { setIsExpanded } = useExpansion()
   const { t } = useI18n()
 
-  // Add body class for match page styling
+  // Add body class for match page styling and block iOS Safari scroll
   useEffect(() => {
     document.body.classList.add('match-page')
+    
+    // Prevent touchmove on document for iOS Safari
+    const preventScroll = (e: TouchEvent) => {
+      // Allow scrolling inside scrollable elements
+      const target = e.target as HTMLElement
+      const scrollableParent = target.closest('[data-scrollable="true"]')
+      
+      // If inside a scrollable container, allow the scroll
+      if (scrollableParent) {
+        return
+      }
+      
+      e.preventDefault()
+    }
+    
+    document.addEventListener('touchmove', preventScroll, { passive: false })
+    
     return () => {
       document.body.classList.remove('match-page')
+      document.removeEventListener('touchmove', preventScroll)
     }
   }, [])
 

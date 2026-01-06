@@ -44,11 +44,17 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
           {/* Expanded content */}
           <motion.div
             id="expanded-project-view-container"
+            data-scrollable="true"
             initial={{ scale: 0.9, opacity: 0, y: 50 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 50 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 overflow-y-auto"
+            style={{ 
+              WebkitOverflowScrolling: 'touch',
+              touchAction: 'pan-y',
+              overscrollBehavior: 'contain'
+            }}
             onClick={(e) => e.stopPropagation()}
           >
             <div id="expanded-project-view-content" className="min-h-full bg-white">
