@@ -1,0 +1,126 @@
+.footer {
+  background-color: var(--dt-color-semantic-background-button-primary);
+  color: var(--dt-color-semantic-text-inverse);
+  padding: 80px 24px 40px;
+}
+
+.footer-container {
+  max-width: var(--dt-layout-container-maxWidth);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer-heading {
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-size: var(--dt-typography-fontSize-xl);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
+  color: var(--dt-color-semantic-text-white);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-link {
+  color: var(--dt-color-semantic-text-inverse);
+  text-decoration: none;
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  transition: opacity var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-link:hover {
+  opacity: 0.7;
+}
+
+.footer-link-label {
+  font-size: var(--dt-typography-fontSize-sm);
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
+}
+
+.footer-link-value {
+  font-weight: var(--dt-typography-fontWeight-medium);
+}
+
+.footer-bottom {
+  max-width: var(--dt-layout-container-maxWidth);
+  margin: 60px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-copyright {
+  font-size: var(--dt-typography-fontSize-sm);
+  opacity: 0.5;
+  margin: 0;
+}
+
+/* Tablet and smaller */
+@media (max-width: 768px) {
+  .footer {
+    padding: 60px 20px 32px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .footer-heading {
+    font-size: var(--dt-typography-fontSize-lg);
+  }
+
+  .footer-bottom {
+    margin-top: 48px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .footer {
+    padding: 48px 16px 24px;
+  }
+
+  .footer-container {
+    gap: 40px;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+
+  .footer-link {
+    font-size: var(--dt-typography-fontSize-sm);
+  }
+
+  .footer-link-label {
+    font-size: var(--dt-typography-fontSize-xs);
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+    padding-top: 20px;
+  }
+}
+

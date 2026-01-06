@@ -54,7 +54,7 @@
   "home.projects.other.subtitle": "Alt jeg kan gøre, der ikke starter med",
   "home.projects.other.subtitle.https": "HTTPS://",
   "home.contacts.title": "KONTAKTER",
-  "home.contacts.tagline": "Ingen formularer. Ingen spam. Bare mig.",
+  "home.contacts.tagline": "Ingen formularer. Ingen spam.\n Bare mig.",
   "common.cta.email": "Send mig en email",
   "common.cta.dm": "Send mig en DM",
   "match.items.1.title": "Paolo Frassato",
@@ -204,5 +204,14 @@
   "match.badge.like": "SYNES GODT OM",
   "match.badge.nope": "NIKS",
   "world.reload_page": "Genindlæs Side",
-  "world.go_back": "Gå Tilbage"
+  "world.go_back": "Gå Tilbage",
+
+  "footer.contacts.title": "Kontakt Mig",
+  "footer.contacts.instagram": "Instagram",
+  "footer.contacts.email": "E-mail",
+  "footer.contacts.linkedin": "LinkedIn",
+  "footer.misc.title": "Udforsk Mere",
+  "footer.misc.old_website": "Besøg paolo.design v1 (den gamle side)",
+  "footer.misc.download_cv": "Download mit CV",
+  "footer.misc.hobbies": "Opdag mine hobbyer"
 }

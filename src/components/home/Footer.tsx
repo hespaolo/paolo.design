@@ -1,0 +1,95 @@
+import { memo } from 'react'
+import { useI18n } from '../../i18n'
+import { CONTACT } from '../../config/contact'
+import './Footer.css'
+
+const Footer = memo(() => {
+  const { t } = useI18n()
+  
+  return (
+    <footer className="footer">
+      <div className="footer-container">
+        <div className="footer-column">
+          <h3 className="footer-heading">{t('footer.contacts.title')}</h3>
+          <ul className="footer-links">
+            <li>
+              <a 
+                href={CONTACT.instagram} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                <span className="footer-link-label">{t('footer.contacts.instagram')}</span>
+                <span className="footer-link-value">@http.paolo.design</span>
+              </a>
+            </li>
+            <li>
+              <a 
+                href={`mailto:${CONTACT.email}`}
+                className="footer-link"
+              >
+                <span className="footer-link-label">{t('footer.contacts.email')}</span>
+                <span className="footer-link-value">{CONTACT.email}</span>
+              </a>
+            </li>
+            <li>
+              <a 
+                href={CONTACT.linkedin} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                <span className="footer-link-label">{t('footer.contacts.linkedin')}</span>
+                <span className="footer-link-value">Paolo Frassato</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div className="footer-column">
+          <h3 className="footer-heading">{t('footer.misc.title')}</h3>
+          <ul className="footer-links">
+            <li>
+              <a 
+                href="https://paolo.design" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                {t('footer.misc.old_website')}
+              </a>
+            </li>
+            <li>
+              <a 
+                href="/cv/paolo-frassato-cv.pdf" 
+                download
+                className="footer-link"
+              >
+                {t('footer.misc.download_cv')}
+              </a>
+            </li>
+            <li>
+              <a 
+                href="/world" 
+                className="footer-link"
+              >
+                {t('footer.misc.hobbies')}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div className="footer-bottom">
+        <p className="footer-copyright">
+          © {new Date().getFullYear()} Paolo Frassato
+        </p>
+      </div>
+    </footer>
+  )
+})
+
+Footer.displayName = 'Footer'
+
+export default Footer
+

@@ -54,7 +54,7 @@
   "home.projects.other.subtitle": "Tutto ciò che posso fare che non inizia con",
   "home.projects.other.subtitle.https": "HTTPS://",
   "home.contacts.title": "CONTATTI",
-  "home.contacts.tagline": "Niente form. Niente spam. Semplicemente me.",
+  "home.contacts.tagline": "Niente form. Niente spam.\n Semplicemente me.",
   "common.cta.email": "Mandami un'email",
   "common.cta.dm": "Mandami un DM",
   "match.items.1.title": "Paolo Frassato",
@@ -204,5 +204,14 @@
   "match.badge.like": "MI PIACE",
   "match.badge.nope": "NO",
   "world.reload_page": "Ricarica Pagina",
-  "world.go_back": "Indietro"
+  "world.go_back": "Indietro",
+
+  "footer.contacts.title": "Contattami",
+  "footer.contacts.instagram": "Instagram",
+  "footer.contacts.email": "Email",
+  "footer.contacts.linkedin": "LinkedIn",
+  "footer.misc.title": "Esplora",
+  "footer.misc.old_website": "Visita paolo.design v1 (il vecchio sito)",
+  "footer.misc.download_cv": "Scarica il mio CV",
+  "footer.misc.hobbies": "Scopri i miei hobby"
 }

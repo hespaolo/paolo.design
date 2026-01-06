@@ -1,7 +1,7 @@
 .contacts-section {
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
-  min-height: 100vh;
+  min-height: 140vh;
   padding: var(--dt-spacing-24) var(--dt-spacing-5);
   background: linear-gradient(to bottom, transparent 0%, var(--dt-color-semantic-background-secondary) 10%, var(--dt-color-semantic-background-secondary) 90%, transparent 100%);
   overflow: hidden;
@@ -39,6 +39,7 @@
   font-size: var(--dt-typography-fontSize-responsive-tagline-clamp);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-secondary);
+  white-space: pre-line;
   font-weight: var(--dt-typography-fontWeight-normal);
   margin: 0;
   text-align: center;

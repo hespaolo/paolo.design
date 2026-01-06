@@ -8,6 +8,7 @@ import HomeBottomBar from '../components/home/HomeBottomBar'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
+import Footer from '../components/home/Footer'
 import tokens from '../utils/designTokens'
 import './Home.css'
 
@@ -35,6 +36,7 @@ Scene.displayName = 'Scene'
 const Home = memo(() => {
   const { t } = useI18n()
   const [isAtBottom, setIsAtBottom] = useState(false)
+  const [isFooterVisible, setIsFooterVisible] = useState(false)
   
   useEffect(() => {
     document.body.classList.add('home-page')
@@ -84,6 +86,34 @@ const Home = memo(() => {
       const element = document.getElementById('contacts-section')
       if (element) {
         observer.unobserve(element)
+      }
+    }
+  }, [])
+
+  // Detect when Footer enters viewport to hide bottom bar
+  useEffect(() => {
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => {
+        setIsFooterVisible(entry.isIntersecting)
+      },
+      { 
+        threshold: 0.1,
+        rootMargin: '0px 0px 0px 0px'
+      }
+    )
+
+    const timeoutId = setTimeout(() => {
+      const footer = document.querySelector('.footer')
+      if (footer) {
+        footerObserver.observe(footer)
+      }
+    }, 200)
+
+    return () => {
+      clearTimeout(timeoutId)
+      const footer = document.querySelector('.footer')
+      if (footer) {
+        footerObserver.unobserve(footer)
       }
     }
   }, [])
@@ -144,10 +174,12 @@ const Home = memo(() => {
         buttonHighlight
         buttonVariant={isAtBottom ? 'match' : 'primary'}
         showLeftText={true}
+        isVisible={!isFooterVisible}
       />
       <WhoAmISection />
       <ProjectsSection />
       <ContactsSection />
+      <Footer />
     </div>
   )
 })

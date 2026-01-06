@@ -56,7 +56,7 @@
   "home.projects.other.subtitle": "Everything I can do that doesn't start with",
   "home.projects.other.subtitle.https": "HTTPS://",
   "home.contacts.title": "CONTACTS",
-  "home.contacts.tagline": "No forms. No spam. Just me.",
+  "home.contacts.tagline": "No forms. No spam.\n Just me.",
   "common.cta.email": "Send me an email",
   "common.cta.dm": "Send me a DM",
 
@@ -217,5 +217,14 @@
   "match.badge.like": "LIKE",
   "match.badge.nope": "NOPE",
   "world.reload_page": "Reload Page",
-  "world.go_back": "Go Back"
+  "world.go_back": "Go Back",
+
+  "footer.contacts.title": "Get in Touch",
+  "footer.contacts.instagram": "Instagram",
+  "footer.contacts.email": "Email",
+  "footer.contacts.linkedin": "LinkedIn",
+  "footer.misc.title": "Explore More",
+  "footer.misc.old_website": "Visit paolo.design v1 (the old site)",
+  "footer.misc.download_cv": "Download my CV",
+  "footer.misc.hobbies": "Discover my hobbies"
 }
