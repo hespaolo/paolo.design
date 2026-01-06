@@ -103,15 +103,18 @@ const ThreeScene = memo(({
     )
   }
 
+  // Detect mobile for DPR optimization
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+
   const content = (
       <Canvas 
         key={key} // Force remount on context restore
         ref={canvasRef}
         camera={{ position: cameraPosition, fov }}
-        dpr={[1, 2]} // Limit device pixel ratio for better performance
+        dpr={isMobile ? [1, 1.5] : [1, 2]} // Lower DPR cap on mobile for smoother 60fps
         performance={{ min: 0.5 }} // Enable performance monitoring
         gl={{ 
-          antialias: true,
+          antialias: !isMobile, // Disable antialiasing on mobile for performance
           alpha: false,
           powerPreference: "high-performance",
           // Removed preserveDrawingBuffer for better performance
@@ -119,12 +122,12 @@ const ThreeScene = memo(({
         }}
         style={{
           position: asBackground ? 'fixed' : 'absolute',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        zIndex: asBackground ? 0 : 1,
-        pointerEvents: asBackground ? 'none' : 'auto',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100dvh', // iOS dynamic viewport height
+          zIndex: asBackground ? 0 : 1,
+          pointerEvents: asBackground ? 'none' : 'auto',
         }}
         onPointerMissed={() => {}} // Prevent event bubbling issues
         onCreated={({ gl }) => {

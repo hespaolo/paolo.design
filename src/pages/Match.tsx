@@ -19,6 +19,14 @@ const Match = memo(() => {
   const { setIsExpanded } = useExpansion()
   const { t } = useI18n()
 
+  // Add body class for match page styling
+  useEffect(() => {
+    document.body.classList.add('match-page')
+    return () => {
+      document.body.classList.remove('match-page')
+    }
+  }, [])
+
   // Update expansion context when project is expanded/collapsed
   useEffect(() => {
     setIsExpanded(expandedProject !== null)

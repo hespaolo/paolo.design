@@ -78,11 +78,7 @@
   border-radius: inherit;
   z-index: 0;
   pointer-events: none;
-  /* Force hardware acceleration for Safari */
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  /* Create a new stacking context for better Safari support */
-  will-change: transform;
+  /* Removed will-change - causes compositing overhead on iOS */
 }
 
 .btn-highlight-blur1,
@@ -93,11 +89,7 @@
   -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
   filter: blur(var(--dt-effect-blur-buttonHighlight));
   opacity: var(--dt-effect-opacity-high);
-  /* Force hardware acceleration for Safari */
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  will-change: filter;
-  /* Prevent Safari rendering issues */
+  /* Removed will-change and excessive transforms - simpler is better for iOS perf */
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
@@ -109,24 +101,27 @@
 .btn-highlight-blur2 {
   background: #6d2d8e;
   mix-blend-mode: screen;
-  /* Safari fix: ensure proper layer composition */
-  -webkit-transform: translateZ(0) translate3d(0, 0, 0);
-  transform: translateZ(0) translate3d(0, 0, 0);
 }
 
-/* Match variant highlight (red gradient) - Safari-friendly approach */
-.btn-wrap-match.has-highlight .btn-highlight-layer {
+/* Default highlight (purple gradient) - Safari-friendly approach */
+/* Applies to all variants with showHighlight, match variant overrides below */
+.btn-wrap.has-highlight .btn-highlight-layer {
   /* Use gradient directly instead of two separate layers with blend mode for better Safari support */
-  background: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
+  background: linear-gradient(90deg, #6d2d8e, #847bd5);
   filter: blur(var(--dt-effect-blur-buttonHighlight));
   opacity: var(--dt-effect-opacity-high);
   -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
 }
 
-.btn-wrap-match.has-highlight .btn-highlight-layer .btn-highlight-blur1,
-.btn-wrap-match.has-highlight .btn-highlight-layer .btn-highlight-blur2 {
-  /* Hide individual layers for match variant, use parent gradient instead */
+.btn-wrap.has-highlight .btn-highlight-layer .btn-highlight-blur1,
+.btn-wrap.has-highlight .btn-highlight-layer .btn-highlight-blur2 {
+  /* Hide individual layers, use parent gradient instead */
   display: none;
+}
+
+/* Match variant highlight (red gradient) - overrides default purple */
+.btn-wrap-match.has-highlight .btn-highlight-layer {
+  background: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
 }
 
 .btn .btn-content {

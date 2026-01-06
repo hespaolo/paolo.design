@@ -223,6 +223,16 @@
   --dt-transition-easing-cubicSmooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --dt-transition-easing-cubicBounce: cubic-bezier(.2,.8,.2,1);
 
+  /* iOS Safe Area Insets - for liquid glass and notch/dynamic island */
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  
+  /* iOS Dynamic Viewport Height - accounts for address bar */
+  --vh-full: 100vh;
+  --vh-dynamic: 100dvh;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -236,16 +246,33 @@
   box-sizing: border-box;
 }
 
+html {
+  /* iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
+  /* Prevent iOS text size adjustment */
+  -webkit-text-size-adjust: 100%;
+  /* Background color shows through iOS liquid glass */
+  background-color: #000;
+}
+
 html, body {
   min-height: 100%; /* Allow page to grow beyond viewport */
+  min-height: 100dvh; /* Use dynamic viewport height on iOS */
   overflow: auto; /* Changed from hidden to allow page scrolling */
+  /* Smooth touch interactions */
+  touch-action: manipulation;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for iOS */
   background: #000;
+  /* Padding for iOS safe areas - content flows under liquid glass but stays readable */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   /* transform and will-change removed - they create a containing block that breaks position: fixed */
 }
 

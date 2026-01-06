@@ -1,14 +1,24 @@
+body.home-page {
+  background-color: #F8F7F2;
+}
+
+body.match-page {
+  background-color: #FCF9F8;
+}
+
 .home-overlay {
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* iOS dynamic viewport height - accounts for address bar */
   display: flex;
   align-items: flex-start;
   justify-content: center;
   pointer-events: none;
+  /* Account for iOS safe area at top */
   padding-top: clamp(100px, 12vh, 160px);
-  
+  padding-top: calc(clamp(100px, 12dvh, 160px) + env(safe-area-inset-top, 0px));
 }
 
 body.home-page canvas {
@@ -51,6 +61,7 @@ body.home-page canvas {
 @media (orientation: landscape) {
   .home-overlay {
     padding-top: clamp(73px, 12vh, 160px);
+    padding-top: calc(clamp(73px, 12dvh, 160px) + env(safe-area-inset-top, 0px));
   }
 
   .home-subtitle {
