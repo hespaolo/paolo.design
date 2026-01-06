@@ -689,8 +689,31 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
       )}
 
       {!canSwipe && (
-        <div id="swipe-tinder-empty-state" className="absolute inset-0 flex items-center justify-center">
-          <div id="swipe-tinder-empty-message" className="px-4 py-2 rounded border-stroke border-stroke bg-white text-slate-700">{t('match.no_more_cards')}</div>
+        <div id="swipe-tinder-empty-state" className="absolute inset-0 flex items-center justify-center px-6">
+          <motion.div 
+            id="swipe-tinder-empty-message" 
+            className="bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-8 max-w-sm w-full text-center"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+          >
+            <div className="text-4xl mb-4">✨</div>
+            <h3 className="text-xl font-semibold text-slate-800 mb-2">{t('match.empty_state.title')}</h3>
+            <p className="text-slate-600 text-sm leading-relaxed mb-6">{t('match.empty_state.message')}</p>
+            <button
+              type="button"
+              onClick={() => window.location.href = getMailtoUrl()}
+              className="w-full py-3 px-6 rounded-full font-medium text-white transition-all hover:opacity-90 active:scale-95 flex items-center justify-center gap-2"
+              style={{ backgroundColor: 'rgba(36, 36, 36, 0.95)' }}
+            >
+              <img 
+                src="/icons-match/email-icon.svg" 
+                alt="" 
+                className="w-5 h-5"
+              />
+              {t('match.empty_state.cta')}
+            </button>
+          </motion.div>
         </div>
       )}
     </div>
