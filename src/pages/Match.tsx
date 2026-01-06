@@ -66,7 +66,7 @@ const Match = memo(() => {
       id="match-page-container"
       style={{ 
         width: '100vw', 
-        height: '100vh', 
+        height: '100dvh', 
         background: tokens.color.semantic.background.match.page, 
         position: 'relative' 
       }}
