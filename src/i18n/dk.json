@@ -1,5 +1,7 @@
 {
   "app.title": "Paolo Design",
+  "banner.alpha": "Hjemmeside i Alpha — Nogle funktioner kan være ufuldstændige eller under opbygning",
+  "banner.alpha.aria": "Alpha version meddelelse banner",
   "nav.home": "Hjem",
   "nav.about": "Om",
   "nav.websites": "Websites",

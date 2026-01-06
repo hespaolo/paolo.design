@@ -1,5 +1,7 @@
 {
   "app.title": "Paolo Design",
+  "banner.alpha": "Sito in Alpha — Alcune funzionalità potrebbero essere incomplete o in costruzione",
+  "banner.alpha.aria": "Banner di avviso versione alpha",
   "nav.home": "Home",
   "nav.about": "Chi sono",
   "nav.websites": "Siti web",
