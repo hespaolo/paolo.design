@@ -308,16 +308,17 @@ const Card = memo(({ item, onImageChange, onExpand }: { item: SwipeItem; onImage
             e.stopPropagation()
             onExpand()
           }}
-          className="absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full p-2 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
+          className="absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full px-3 py-2 shadow-lg border border-gray-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
           aria-label={t('aria.expand_project')}
         >
+          <span className="text-sm font-medium">{t('match.open_project')}</span>
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
             fill="none" 
             viewBox="0 0 24 24" 
             strokeWidth={2} 
             stroke="currentColor" 
-            className="w-5 h-5"
+            className="w-4 h-4"
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
           </svg>
@@ -661,6 +662,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
           }}
         >
           <button
+            id="swipe-dislike-button"
             type="button"
             onClick={() => handleSwipe('left')}
             className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
@@ -674,19 +676,21 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
             />
           </button>
           <button
+            id="swipe-email-button"
             type="button"
             onClick={() => window.location.href = getMailtoUrl()}
             className="rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
-            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '50px', height: '50px' }}
+            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '44px', height: '44px' }}
             aria-label={t('aria.email')}
           >
             <img 
               src="/icons-match/email-icon.svg" 
               alt={t('aria.email')} 
-              className="w-6 h-6"
+              className="w-5 h-5"
             />
           </button>
           <button
+            id="swipe-like-button"
             type="button"
             onClick={() => handleSwipe('right')}
             className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
