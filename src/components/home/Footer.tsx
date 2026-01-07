@@ -51,7 +51,7 @@ const Footer = memo(() => {
           <ul className="footer-links">
             <li>
               <a 
-                href="https://paolo.design" 
+                href="https://paolofrassato.onrender.com" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="footer-link"
