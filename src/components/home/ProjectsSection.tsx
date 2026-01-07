@@ -18,7 +18,7 @@ const websitesProjects: Project[] = [
     id: 'contemporary', 
     title: 'My Contemporary', 
     shape: 'rect',
-    image: 'bono.jpg' // Using existing image as placeholder
+    image: 'bono.webp' // Using existing image as placeholder
   },
   { 
     id: 'chess', 

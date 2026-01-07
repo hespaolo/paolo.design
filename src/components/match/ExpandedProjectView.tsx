@@ -84,6 +84,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     src={images[0]}
                     alt={project.title}
                     className="w-full h-full object-cover"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                   
@@ -187,6 +188,8 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                               src={imageUrl}
                               alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
                               className="w-full h-auto rounded-lg shadow-md object-cover"
+                              loading="lazy"
+                              decoding="async"
                               initial={{ opacity: 0, y: 20 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: index * 0.1 }}

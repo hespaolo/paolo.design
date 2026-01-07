@@ -121,7 +121,7 @@ const Home = memo(() => {
   return (
     <div className="home-page">
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PortraitSphere imageSrc="bono.jpg" />
+        <PortraitSphere imageSrc="bono.webp" />
       </ThreeScene>
 
       <div className="home-overlay">

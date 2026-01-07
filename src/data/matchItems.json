@@ -5,12 +5,12 @@
     "company": "PAOLO.DESIGN",
     "companyLink": "https://paolo.design",
     "imageUrls": [
-      "/matchprojects/2teethportrait/bono-mockup.jpg",
-      "/matchprojects/2teethportrait/cheese1-mockup.jpg",
-      "/matchprojects/2teethportrait/cheese2-mockup.jpg",
-      "/matchprojects/2teethportrait/def-mipiace.jpg",
-      "/matchprojects/2teethportrait/warholNOSE.jpg",
-      "/bono.jpg"
+      "/matchprojects/2teethportrait/bono-mockup.webp",
+      "/matchprojects/2teethportrait/cheese1-mockup.webp",
+      "/matchprojects/2teethportrait/cheese2-mockup.webp",
+      "/matchprojects/2teethportrait/def-mipiace.webp",
+      "/matchprojects/2teethportrait/warholNOSE.webp",
+      "/bono.webp"
     ]
   },
   {
@@ -19,11 +19,11 @@
     "company": "NOBS TATTOO",
     "companyLink": "https://teal-english-661720.framer.app/",
     "imageUrls": [
-      "/matchprojects/3nobstattookiosk/1vertical nobs.png",
-      "/matchprojects/3nobstattookiosk/2.homeDEF.jpg",
-      "/matchprojects/3nobstattookiosk/3.dhenDEF.jpg",
-      "/matchprojects/3nobstattookiosk/4.halleyDEF.jpg",
-      "/matchprojects/3nobstattookiosk/5.roadmapDEF.jpg"
+      "/matchprojects/3nobstattookiosk/1vertical nobs.webp",
+      "/matchprojects/3nobstattookiosk/2.homeDEF.webp",
+      "/matchprojects/3nobstattookiosk/3.dhenDEF.webp",
+      "/matchprojects/3nobstattookiosk/4.halleyDEF.webp",
+      "/matchprojects/3nobstattookiosk/5.roadmapDEF.webp"
     ]
   },
   {
@@ -32,9 +32,9 @@
     "company": "OPEN WORKING PROTOTYPE",
     "companyLink": "https://www.figma.com/proto/hOQzKvbpfCj6VPO7wS7N8N/B-wave-GLOBO-DIG2.2-App-donazione-Sangue-Mila?node-id=18-12&p=f&viewport=8152%2C-9571%2C0.61&t=rF1sBXkIasZTcQJG-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=599%3A6108&show-proto-sidebar=1",
     "imageUrls": [
-      "/matchprojects/4b-wave/1-v2.jpg",
-      "/matchprojects/4b-wave/2-v2.jpg",
-      "/matchprojects/4b-wave/3-v2.jpg"
+      "/matchprojects/4b-wave/1-v2.webp",
+      "/matchprojects/4b-wave/2-v2.webp",
+      "/matchprojects/4b-wave/3-v2.webp"
     ]
   },
   {
@@ -43,28 +43,28 @@
     "company": "WUNDERKAMMER",
     "companyLink": "",
     "imageUrls": [
-      "/matchprojects/5WUNDERKAMMER/image 11.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 12.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 13.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 14.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 15.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 16.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 17.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 18.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 19.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 20.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 21.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 22.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 23.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 24.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 25.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 26.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 27.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 28.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 29.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 30.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 31.jpg",
-      "/matchprojects/5WUNDERKAMMER/image 32.jpg"
+      "/matchprojects/5WUNDERKAMMER/image 11.webp",
+      "/matchprojects/5WUNDERKAMMER/image 12.webp",
+      "/matchprojects/5WUNDERKAMMER/image 13.webp",
+      "/matchprojects/5WUNDERKAMMER/image 14.webp",
+      "/matchprojects/5WUNDERKAMMER/image 15.webp",
+      "/matchprojects/5WUNDERKAMMER/image 16.webp",
+      "/matchprojects/5WUNDERKAMMER/image 17.webp",
+      "/matchprojects/5WUNDERKAMMER/image 18.webp",
+      "/matchprojects/5WUNDERKAMMER/image 19.webp",
+      "/matchprojects/5WUNDERKAMMER/image 20.webp",
+      "/matchprojects/5WUNDERKAMMER/image 21.webp",
+      "/matchprojects/5WUNDERKAMMER/image 22.webp",
+      "/matchprojects/5WUNDERKAMMER/image 23.webp",
+      "/matchprojects/5WUNDERKAMMER/image 24.webp",
+      "/matchprojects/5WUNDERKAMMER/image 25.webp",
+      "/matchprojects/5WUNDERKAMMER/image 26.webp",
+      "/matchprojects/5WUNDERKAMMER/image 27.webp",
+      "/matchprojects/5WUNDERKAMMER/image 28.webp",
+      "/matchprojects/5WUNDERKAMMER/image 29.webp",
+      "/matchprojects/5WUNDERKAMMER/image 30.webp",
+      "/matchprojects/5WUNDERKAMMER/image 31.webp",
+      "/matchprojects/5WUNDERKAMMER/image 32.webp"
     ]
   },
   {
@@ -73,11 +73,11 @@
     "company": "Design Studio",
     "companyLink": "https://designstudio.com",
     "imageUrls": [
-      "/matchprojects/6photographyexam/1_Valigia-min.jpg",
-      "/matchprojects/6photographyexam/2_scale-min.jpg",
-      "/matchprojects/6photographyexam/3_Cena-min.jpg",
-      "/matchprojects/6photographyexam/4_Switch-min.jpg",
-      "/matchprojects/6photographyexam/5_PaccodaGiù-min.jpg"
+      "/matchprojects/6photographyexam/1_Valigia-min.webp",
+      "/matchprojects/6photographyexam/2_scale-min.webp",
+      "/matchprojects/6photographyexam/3_Cena-min.webp",
+      "/matchprojects/6photographyexam/4_Switch-min.webp",
+      "/matchprojects/6photographyexam/5_PaccodaGiù-min.webp"
     ]
   },
   {
@@ -136,10 +136,9 @@
     "company": "PAOLO.DESIGN",
     "companyLink": "https://paolo.design",
     "imageUrls": [
-      "/matchprojects/1paolofrassato/pfp.JPG",
-      "/matchprojects/1paolofrassato/bono1.jpeg",
-      "/matchprojects/1paolofrassato/bono3.JPG"
+      "/matchprojects/1paolofrassato/pfp.webp",
+      "/matchprojects/1paolofrassato/bono1.webp",
+      "/matchprojects/1paolofrassato/bono3.webp"
     ]
   }
 ]
-
