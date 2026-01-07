@@ -61,7 +61,8 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               {/* Close button */}
               <button
                 onClick={onClose}
-                className="fixed top-6 right-6 z-[60] bg-white/90 hover:bg-white text-gray-900 rounded-full p-3 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
+                className="fixed right-6 z-[60] bg-white/90 hover:bg-white text-gray-900 rounded-full p-3 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
+                style={{ top: 'calc(1.5rem + var(--alpha-banner-height, 0px))' }}
                 aria-label={t('aria.close')}
               >
                 <svg 

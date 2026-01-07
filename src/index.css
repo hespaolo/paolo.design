@@ -284,3 +284,24 @@ h1 { font-size: var(--dt-typography-fontSize-10xl); }
 h2 { font-size: var(--dt-typography-fontSize-8xl); }
 h3 { font-size: var(--dt-typography-fontSize-7xl); }
 h4 { font-size: var(--dt-typography-fontSize-5xl); }
+
+/* ========================================
+   MATCH PAGE - FORCE LIGHT MODE
+   ======================================== */
+
+/* When match-page class is on body, force light color scheme */
+body.match-page {
+  color-scheme: light only !important;
+}
+
+html[data-darkreader-mode="disabled"],
+html[data-darkreader-mode="disabled"] body {
+  color-scheme: light only !important;
+}
+
+/* Block Dark Reader inline style overrides on match page */
+body.match-page,
+body.match-page * {
+  --darkreader-bg--dt-color-semantic-background-match-page: unset !important;
+  --darkreader-text--dt-color-semantic-text-primary: unset !important;
+}

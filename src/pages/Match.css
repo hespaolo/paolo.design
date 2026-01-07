@@ -1,0 +1,465 @@
+/* Match Page Styles - Responsive Cards & Dark Mode Blocking */
+
+/* ========================================
+   DARK MODE BLOCKING
+   ======================================== */
+
+/* Force light mode on match page */
+.match-page,
+.match-page * {
+  color-scheme: light only !important;
+}
+
+/* Block Dark Reader and other dark mode extensions */
+#match-page-container,
+#match-page-container * {
+  --darkreader-inline-bgcolor: unset !important;
+  --darkreader-inline-bgimage: unset !important;
+  --darkreader-inline-color: unset !important;
+  --darkreader-inline-border: unset !important;
+  --darkreader-inline-boxshadow: unset !important;
+  --darkreader-inline-outline: unset !important;
+  --darkreader-inline-fill: unset !important;
+  --darkreader-inline-stroke: unset !important;
+}
+
+/* Explicit color overrides to prevent dark mode inversions */
+#match-page-container {
+  background-color: hsl(8 40% 98% / 1) !important;
+}
+
+/* Base controls styling */
+#swipe-tinder-controls {
+  padding-bottom: 10px;
+}
+
+/* Smartphone container padding */
+@media screen and (max-width: 639px) {
+  #swipe-tinder-container {
+    padding-bottom: 15px !important;
+  }
+}
+
+/* ========================================
+   RESPONSIVE CARD SIZING
+   ======================================== */
+
+/* Mobile - Extra Small (< 375px) */
+@media screen and (max-width: 374px) {
+  #swipe-tinder-card-wrapper {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  
+  /* Smaller control buttons for very small screens */
+  #swipe-tinder-controls {
+    gap: 8px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  
+  /* Card content adjustments */
+  [id^="swipe-card-"][id$="-content-overlay"] {
+    padding: 12px !important;
+  }
+  
+  [id^="swipe-card-"][id$="-content-overlay"] .text-2xl {
+    font-size: 1.125rem !important;
+  }
+  
+  [id^="swipe-card-"][id$="-content-overlay"] .text-sm {
+    font-size: 0.75rem !important;
+  }
+}
+
+/* Mobile - Small (375px - 479px) */
+@media screen and (min-width: 375px) and (max-width: 479px) {
+  #swipe-tinder-card-wrapper {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  
+  #swipe-tinder-controls {
+    gap: 10px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+/* Mobile - Standard (480px - 639px) */
+@media screen and (min-width: 480px) and (max-width: 639px) {
+  #swipe-tinder-container {
+    padding-top: 75px !important;
+  }
+  
+  #swipe-tinder-card-wrapper {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  
+  #swipe-tinder-controls {
+    gap: 12px !important;
+  }
+}
+
+/* Tablet (640px - 767px) */
+@media screen and (min-width: 640px) and (max-width: 767px) {
+  #swipe-tinder-container {
+    padding-top: 80px !important;
+  }
+  
+  #swipe-tinder-card-wrapper {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  
+  #swipe-tinder-controls {
+    gap: 14px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 58px !important;
+    height: 58px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}
+
+/* Tablet - Large (768px - 899px) */
+@media screen and (min-width: 768px) and (max-width: 899px) {
+  #swipe-tinder-container {
+    padding-top: 85px !important;
+  }
+  
+  #swipe-tinder-card-wrapper {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+  
+  #swipe-tinder-controls {
+    gap: 16px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 54px !important;
+    height: 54px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* Desktop (900px - 1439px) */
+@media screen and (min-width: 900px) and (max-width: 1439px) {
+  #swipe-tinder-container {
+    padding-top: 90px !important;
+  }
+  
+  #swipe-tinder-card-wrapper {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+  
+  #swipe-tinder-stack-container {
+    max-width: 600px !important;
+  }
+  
+  #swipe-tinder-controls {
+    gap: 16px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 64px !important;
+    height: 64px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  #swipe-tinder-controls button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] img {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+/* Desktop - Large (1440px+) */
+@media screen and (min-width: 1440px) {
+  #swipe-tinder-container {
+    padding-top: 90px !important;
+  }
+  
+  #swipe-tinder-card-wrapper {
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+  
+  #swipe-tinder-stack-container {
+    max-width: 650px !important;
+  }
+  
+  #swipe-tinder-controls {
+    gap: 18px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 68px !important;
+    height: 68px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  #swipe-tinder-controls button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
+/* ========================================
+   EXPANDED VIEW RESPONSIVE
+   ======================================== */
+
+/* Mobile adjustments for expanded view */
+@media screen and (max-width: 479px) {
+  #expanded-project-hero-section {
+    height: 45vh !important;
+    min-height: 280px !important;
+  }
+  
+  #expanded-project-title-overlay {
+    padding: 16px !important;
+  }
+  
+  #expanded-project-title-overlay h1 {
+    font-size: 1.75rem !important;
+  }
+  
+  #expanded-project-content-section {
+    padding: 16px !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+  
+  #expanded-project-content-section h2 {
+    font-size: 1.25rem !important;
+  }
+  
+  #expanded-project-cta-section h2 {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Tablet adjustments */
+@media screen and (min-width: 480px) and (max-width: 767px) {
+  #expanded-project-hero-section {
+    height: 50vh !important;
+    min-height: 320px !important;
+  }
+  
+  #expanded-project-title-overlay h1 {
+    font-size: 2rem !important;
+  }
+  
+  #expanded-project-content-section {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* ========================================
+   EMPTY STATE RESPONSIVE
+   ======================================== */
+
+#swipe-tinder-empty-state {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media screen and (max-width: 374px) {
+  #swipe-tinder-empty-message {
+    padding: 20px !important;
+  }
+  
+  #swipe-tinder-empty-message h3 {
+    font-size: 1rem !important;
+  }
+  
+  #swipe-tinder-empty-message p {
+    font-size: 0.75rem !important;
+  }
+  
+  #swipe-tinder-empty-message button {
+    padding: 10px 16px !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+@media screen and (min-width: 375px) and (max-width: 479px) {
+  #swipe-tinder-empty-message {
+    padding: 24px !important;
+  }
+  
+  #swipe-tinder-empty-message h3 {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* ========================================
+   CARD BADGES RESPONSIVE
+   ======================================== */
+
+@media screen and (max-width: 479px) {
+  [id^="swipe-card-"][id$="-badges"] > div {
+    font-size: 0.875rem !important;
+    padding: 4px 10px !important;
+    letter-spacing: 0.1em !important;
+  }
+}
+
+/* ========================================
+   TOUCH OPTIMIZATION FOR MOBILE
+   ======================================== */
+
+@media screen and (max-width: 899px) {
+  /* Larger touch targets for mobile */
+  #swipe-tinder-controls button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Disable hover effects on touch devices */
+  #swipe-tinder-controls button:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  #swipe-tinder-controls button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ========================================
+   LANDSCAPE MODE ADJUSTMENTS
+   ======================================== */
+
+@media screen and (max-height: 600px) and (orientation: landscape) {
+  #swipe-tinder-container {
+    padding-top: 50px !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  
+  #swipe-tinder-controls button {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  
+  #swipe-tinder-controls button[aria-label*="email"] {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  
+  #swipe-tinder-controls button img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+
+/* ========================================
+   HIGH DPI / RETINA OPTIMIZATIONS
+   ======================================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  #swipe-tinder-controls button {
+    border-width: 0.5px;
+  }
+}
+

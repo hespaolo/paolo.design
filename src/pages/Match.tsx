@@ -5,6 +5,7 @@ import { useI18n } from '../i18n'
 import { useExpansion } from '../contexts/ExpansionContext'
 import matchItemsData from '../data/matchItems.json'
 import tokens from '../utils/designTokens'
+import './Match.css'
 
 interface MatchItemData {
   id: number
@@ -19,9 +20,13 @@ const Match = memo(() => {
   const { setIsExpanded } = useExpansion()
   const { t } = useI18n()
 
-  // Add body class for match page styling and block iOS Safari scroll
+  // Add body class for match page styling, block iOS Safari scroll, and block dark mode
   useEffect(() => {
     document.body.classList.add('match-page')
+    
+    // Block dark mode on match page
+    document.documentElement.setAttribute('data-darkreader-mode', 'disabled')
+    document.documentElement.style.colorScheme = 'light only'
     
     // Prevent touchmove on document for iOS Safari
     const preventScroll = (e: TouchEvent) => {
@@ -42,6 +47,9 @@ const Match = memo(() => {
     return () => {
       document.body.classList.remove('match-page')
       document.removeEventListener('touchmove', preventScroll)
+      // Reset dark mode blocking when leaving match page
+      document.documentElement.removeAttribute('data-darkreader-mode')
+      document.documentElement.style.colorScheme = ''
     }
   }, [])
 
@@ -90,12 +98,15 @@ const Match = memo(() => {
   return (
     <div 
       id="match-page-container"
+      data-darkreader-mode="disabled"
+      data-theme="light"
       style={{ 
         width: '100vw', 
         height: '99dvh', 
         background: tokens.color.semantic.background.match.page, 
         position: 'relative',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        colorScheme: 'light only'
       }}
     >
       <SwipeTinder

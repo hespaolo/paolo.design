@@ -18,7 +18,6 @@ const SPACING = {
 
 // Card positioning constants (all in 4px increments)
 const CARD_TOP_MOBILE = '80px'  // 20 * 4px (navbar ~60px + 20px spacing)
-const CARD_BOTTOM_PADDING = '40px' // 10 * 4px (to make card less tall)
 
 export interface SwipeItem {
   id: string | number
@@ -605,20 +604,36 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
   }, [canSwipe, handleSwipe])
 
   return (
-    <div id="swipe-tinder-container" className={`relative w-full h-full ${className}`}>
+    <div 
+      id="swipe-tinder-container" 
+      className={`relative w-full h-full ${className}`}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: SPACING.md,
+        paddingTop: CARD_TOP_MOBILE,
+        paddingBottom: SPACING.lg,
+      }}
+    >
       <div 
         id="swipe-tinder-card-wrapper"
-        className="absolute inset-0 flex justify-center md:px-0 bottom-0"
+        className="flex justify-center items-center md:px-0"
         style={{ 
-          top: CARD_TOP_MOBILE,
-          paddingBottom: CARD_BOTTOM_PADDING,
+          flex: 1,
+          minHeight: 0,
         }}
       >
-        {/* Stack container - maintains 3:4 aspect ratio on big screens */}
+        {/* Stack container - fills available space while maintaining 3:4 aspect ratio */}
         <div 
           id="swipe-tinder-stack-container"
           ref={containerRef} 
-          className="relative w-full max-w-[500px] mx-auto h-[calc(100%-40px)] lg:h-auto lg:aspect-[3/4] lg:max-h-[700px]"
+          className="relative mx-auto"
+          style={{
+            height: '100%',
+            aspectRatio: '3/4',
+            width: 'auto',
+            maxWidth: '100%',
+          }}
         >
           {stack
             .filter((_, i) => i === 0)
@@ -639,9 +654,9 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
       {canSwipe && (
         <div 
           id="swipe-tinder-controls"
-          className="absolute left-0 right-0 flex items-center justify-center z-20"
+          className="flex items-center justify-center z-20"
           style={{ 
-            bottom: SPACING.lg,
+            flexShrink: 0,
             gap: '12px',
           }}
         >
