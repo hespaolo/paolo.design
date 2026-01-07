@@ -79,7 +79,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
               {/* Hero image section */}
               {images.length > 0 && (
-                <div id="expanded-project-hero-section" className="relative w-full h-[60vh] min-h-[400px] overflow-hidden">
+                <div id="expanded-project-hero-section" className="relative w-full h-[60vh] min-h-[500px] overflow-hidden">
                   <img
                     src={images[0]}
                     alt={project.title}
@@ -90,112 +90,108 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                   
                   {/* Project title overlay */}
                   <div id="expanded-project-title-overlay" className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-2 drop-shadow-lg">{project.title}</h1>
-                    {(project.year || project.company) && (
-                      <div className="text-lg opacity-90 flex items-center gap-3">
-                        {project.year && <span>{project.year}</span>}
-                        {project.company && (
-                          project.companyLink ? (
-                            <a 
-                              href={project.companyLink} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="underline hover:opacity-100 transition-opacity"
-                            >
-                              {project.company}
-                            </a>
-                          ) : (
-                            <span>{project.company}</span>
-                          )
-                        )}
+                    <div className="flex items-baseline justify-between gap-4 mb-2">
+                      <h1 className="text-4xl md:text-5xl font-bold drop-shadow-lg">{project.title}</h1>
+                      {project.year && (
+                        <span className="text-xl md:text-2xl font-medium opacity-90 drop-shadow-lg shrink-0">{project.year}</span>
+                      )}
+                    </div>
+                    {project.company && !project.companyLink && (
+                      <div className="text-lg opacity-90">
+                        <span>{project.company}</span>
                       </div>
+                    )}
+                    {project.companyLink && (
+                      <a 
+                        href={project.companyLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full text-sm font-medium text-white transition-all hover:scale-105 active:scale-95 border border-white/30"
+                      >
+                        <span>{project.company || 'Visit Project'}</span>
+                        <svg 
+                          xmlns="http://www.w3.org/2000/svg" 
+                          fill="none" 
+                          viewBox="0 0 24 24" 
+                          strokeWidth={2} 
+                          stroke="currentColor" 
+                          className="w-4 h-4"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                        </svg>
+                      </a>
                     )}
                   </div>
                 </div>
               )}
 
               {/* Content section */}
-              <div id="expanded-project-content-section" className="max-w-4xl mx-auto px-6 py-12">
+              <div id="expanded-project-content-section" className="max-w-4xl mx-auto px-6 pt-8 pb-12">
                 {/* Project details */}
                 {project.projectDetails && (
-                  <div className="space-y-8">
+                  <div className="space-y-10">
                     {/* Description */}
                     {project.projectDetails.description && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.about')}</h2>
-                        <p className="text-gray-700 leading-relaxed text-lg whitespace-pre-line">
-                          {project.projectDetails.description}
-                        </p>
-                      </div>
+                      <p className="text-gray-700 leading-relaxed text-lg whitespace-pre-line">
+                        {project.projectDetails.description}
+                      </p>
                     )}
 
                     {/* Role */}
                     {project.projectDetails.role && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-black">{t('match.expanded.section.role')}</h2>
-                        <p className="text-gray-700 leading-relaxed whitespace-pre-line">
-                          {project.projectDetails.role}
-                        </p>
-                      </div>
+                      <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+                        {project.projectDetails.role}
+                      </p>
                     )}
 
                     {/* Technologies */}
                     {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.technologies')}</h2>
-                        <div className="flex flex-wrap gap-2">
-                          {project.projectDetails.technologies.map((tech, index) => (
-                            <span
-                              key={index}
-                              className="px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-700"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
+                      <div className="flex flex-wrap gap-2">
+                        {project.projectDetails.technologies.map((tech, index) => (
+                          <span
+                            key={index}
+                            className="px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-700"
+                          >
+                            {tech}
+                          </span>
+                        ))}
                       </div>
                     )}
 
                     {/* Achievements */}
                     {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.achievements')}</h2>
-                        <ul className="space-y-3">
-                          {project.projectDetails.achievements.map((achievement, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                              <svg 
-                                className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" 
-                                fill="currentColor" 
-                                viewBox="0 0 20 20"
-                              >
-                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                              </svg>
-                              <span className="text-gray-700 leading-relaxed">{achievement}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <ul className="space-y-3">
+                        {project.projectDetails.achievements.map((achievement, index) => (
+                          <li key={index} className="flex items-start gap-3">
+                            <svg 
+                              className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" 
+                              fill="currentColor" 
+                              viewBox="0 0 20 20"
+                            >
+                              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                            </svg>
+                            <span className="text-gray-700 leading-relaxed">{achievement}</span>
+                          </li>
+                        ))}
+                      </ul>
                     )}
 
                     {/* Additional images */}
                     {images.length > 1 && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4">{t('match.expanded.section.gallery')}</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {images.slice(1).map((imageUrl, index) => (
-                            <motion.img
-                              key={index}
-                              src={imageUrl}
-                              alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
-                              className="w-full h-auto rounded-lg shadow-md object-cover"
-                              loading="lazy"
-                              decoding="async"
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ delay: index * 0.1 }}
-                            />
-                          ))}
-                        </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        {images.slice(1).map((imageUrl, index) => (
+                          <motion.img
+                            key={index}
+                            src={imageUrl}
+                            alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
+                            className="w-full h-auto rounded-lg shadow-md object-cover"
+                            loading="lazy"
+                            decoding="async"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                          />
+                        ))}
                       </div>
                     )}
                   </div>
