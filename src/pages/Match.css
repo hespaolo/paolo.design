@@ -143,20 +143,14 @@
     gap: 14px !important;
   }
   
-  #swipe-tinder-controls button {
-    width: 58px !important;
-    height: 58px !important;
-  }
+ 
   
   #swipe-tinder-controls button[aria-label*="email"] {
     width: 52px !important;
     height: 52px !important;
   }
   
-  #swipe-tinder-controls button img {
-    width: 30px !important;
-    height: 30px !important;
-  }
+  
   
  
 }
@@ -232,10 +226,7 @@
     height: 45px !important;
   }
   
-  #swipe-tinder-controls button[aria-label*="email"] img {
-    width: 30px !important;
-    height: 30px !important;
-  }
+  
 }
 
 /* Desktop - Large (1440px+) */
@@ -258,21 +249,13 @@
   }
   
   #swipe-tinder-controls button {
-    width: 68px !important;
-    height: 68px !important;
+    
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   
   #swipe-tinder-controls button:hover {
     transform: scale(1.1);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-  }
-  
-  
-  
-  #swipe-tinder-controls button img {
-    width: 38px !important;
-    height: 38px !important;
   }
   
   

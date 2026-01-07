@@ -206,6 +206,7 @@
   "aria.dislike": "Dislike",
   "aria.email": "Email",
   "aria.like": "Like",
+  "aria.back": "Go back to previous card",
   "aria.go_back": "Go back",
   "aria.tilt_left": "Tilt left",
   "aria.tilt_right": "Tilt right",

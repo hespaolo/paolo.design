@@ -593,6 +593,12 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
     setIndex(prev => prev + 1)
   }, [canSwipe, index, items, onSwipeLeft, onSwipeRight])
 
+  const handleGoBack = useCallback(() => {
+    if (index > 0) {
+      setIndex(prev => prev - 1)
+    }
+  }, [index])
+
   // Basic keyboard support
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -655,54 +661,85 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
       {canSwipe && (
         <div 
           id="swipe-tinder-controls"
-          className="flex items-center justify-center z-20"
+          className="flex items-center z-20 mx-auto"
           style={{ 
             flexShrink: 0,
-            gap: '12px',
+            position: 'relative',
+            minWidth: '300px',
+            maxWidth: '430px',
+            width: '100%',
           }}
         >
-          <button
-            id="swipe-dislike-button"
-            type="button"
-            onClick={() => handleSwipe('left')}
-            className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
-            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
-            aria-label={t('aria.nope')}
+          {/* Back button - left aligned */}
+          <div className="flex-1 flex justify-start pl-4">
+            <button
+              id="back-button"
+              type="button"
+              onClick={handleGoBack}
+              disabled={index === 0}
+              className="rounded-full border border-gray-200 shadow-lg  active:scale-95 transition-all flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+              style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '44px', height: '44px' }}
+              aria-label={t('aria.back')}
+            >
+              <img 
+                src="/icons-match/back-icon.svg" 
+                alt={t('aria.back')} 
+                className="w-5 h-5"
+              />
+            </button>
+          </div>
+          
+          {/* Center controls */}
+          <div 
+            className="flex items-center justify-center"
+            style={{ gap: '12px' }}
           >
-            <img 
-              src="/icons-match/x-icon-dislike.svg" 
-              alt={t('aria.dislike')} 
-              className="w-8 h-8"
-            />
-          </button>
-          <button
-            id="swipe-email-button"
-            type="button"
-            onClick={() => window.location.href = getMailtoUrl()}
-            className="rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
-            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '44px', height: '44px' }}
-            aria-label={t('aria.email')}
-          >
-            <img 
-              src="/icons-match/email-icon.svg" 
-              alt={t('aria.email')} 
-              className="w-5 h-5"
-            />
-          </button>
-          <button
-            id="swipe-like-button"
-            type="button"
-            onClick={() => handleSwipe('right')}
-            className="w-14 h-14 rounded-full border border-gray-200 shadow-lg hover:opacity-80 active:scale-95 transition-all flex items-center justify-center"
-            style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
-            aria-label={t('aria.like')}
-          >
-            <img 
-              src="/icons-match/heart-icon-like.svg" 
-              alt={t('aria.like')} 
-              className="w-8 h-8"
-            />
-          </button>
+            <button
+              id="swipe-dislike-button"
+              type="button"
+              onClick={() => handleSwipe('left')}
+              className="w-14 h-14 rounded-full border border-gray-200 shadow-lg  active:scale-95 transition-all flex items-center justify-center"
+              style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
+              aria-label={t('aria.nope')}
+            >
+              <img 
+                src="/icons-match/x-icon-dislike.svg" 
+                alt={t('aria.dislike')} 
+                className="w-8 h-8"
+              />
+            </button>
+            <button
+              id="swipe-email-button"
+              type="button"
+              onClick={() => window.location.href = getMailtoUrl()}
+              className="rounded-full border border-gray-200 shadow-lg  active:scale-95 transition-all flex items-center justify-center"
+              style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)', width: '44px', height: '44px' }}
+              aria-label={t('aria.email')}
+            >
+              <img 
+                src="/icons-match/email-icon.svg" 
+                alt={t('aria.email')} 
+                className="w-5 h-5"
+              />
+            </button>
+            <button
+              id="swipe-like-button"
+              type="button"
+              onClick={() => handleSwipe('right')}
+              className="w-14 h-14 rounded-full border border-gray-200 shadow-lg  active:scale-95 transition-all flex items-center justify-center"
+              style={{ backgroundColor: 'rgba(36, 36, 36, 0.9)' }}
+              aria-label={t('aria.like')}
+            >
+              <img 
+                src="/icons-match/heart-icon-like.svg" 
+                alt={t('aria.like')} 
+                className="w-8 h-8"
+              />
+            </button>
+          </div>
+          
+          {/* Right spacer for balance */}
+          <div className="flex-1"></div>
         </div>
       )}
 
