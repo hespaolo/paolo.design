@@ -92,9 +92,10 @@ const Match = memo(() => {
       id="match-page-container"
       style={{ 
         width: '100vw', 
-        height: '100dvh', 
+        height: '99dvh', 
         background: tokens.color.semantic.background.match.page, 
-        position: 'relative' 
+        position: 'relative',
+        overflow: 'hidden'
       }}
     >
       <SwipeTinder

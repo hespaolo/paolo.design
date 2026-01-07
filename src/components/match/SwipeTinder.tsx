@@ -614,12 +614,11 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
           paddingBottom: CARD_BOTTOM_PADDING,
         }}
       >
-        {/* Stack container */}
+        {/* Stack container - maintains 3:4 aspect ratio on big screens */}
         <div 
           id="swipe-tinder-stack-container"
           ref={containerRef} 
-          className="relative w-full max-w-[500px]"
-          style={{ height: `calc(100% - ${CARD_BOTTOM_PADDING})` }}
+          className="relative w-full max-w-[500px] mx-auto h-[calc(100%-40px)] lg:h-auto lg:aspect-[3/4] lg:max-h-[700px]"
         >
           {stack
             .filter((_, i) => i === 0)
