@@ -1,5 +1,6 @@
 import { memo, useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, animate, type PanInfo } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { preloadImage } from '../../utils/preload'
 import { getMailtoUrl } from '../../config/contact'
 import { useI18n } from '../../i18n'
@@ -536,6 +537,7 @@ DraggableCard.displayName = 'DraggableCard'
 
 const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshold, stackSize = 3, className = '' }: SwipeTinderProps) => {
   const { t } = useI18n()
+  const navigate = useNavigate()
   const [index, setIndex] = useState(0)
   const canSwipe = index < items.length
   const stack = useMemo(() => items.slice(index, index + stackSize), [items, index, stackSize])
@@ -755,6 +757,7 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
             <div className="text-4xl mb-4">✨</div>
             <h3 className="text-xl font-semibold text-slate-800 mb-2">{t('match.empty_state.title')}</h3>
             <p className="text-slate-600 text-sm leading-relaxed mb-6">{t('match.empty_state.message')}</p>
+            <div className="flex flex-col gap-3">
             <button
               type="button"
               onClick={() => window.location.href = getMailtoUrl()}
@@ -768,6 +771,30 @@ const SwipeTinder = memo(({ items, onSwipeLeft, onSwipeRight, onExpand, threshol
               />
               {t('match.empty_state.cta')}
             </button>
+            <button
+              type="button"
+              onClick={() => navigate('/home')}
+              className="w-full py-3 px-6 rounded-full font-medium transition-all hover:opacity-90 active:scale-95 flex items-center justify-center gap-2 border-2"
+              style={{ 
+                backgroundColor: 'white',
+                color: 'rgba(36, 36, 36, 0.95)',
+                borderColor: 'rgba(36, 36, 36, 0.95)'
+              }}
+              aria-label={t('aria.go_to_homepage')}
+            >
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                fill="none" 
+                viewBox="0 0 24 24" 
+                strokeWidth={2} 
+                stroke="currentColor" 
+                className="w-5 h-5"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+              </svg>
+              {t('match.empty_state.go_home')}
+            </button>
+            </div>
           </motion.div>
         </div>
       )}
