@@ -2,8 +2,8 @@
   {
     "id": 2,
     "year": 2024,
-    "company": "PAOLO.DESIGN",
-    "companyLink": "https://paolo.design",
+    "company": "Go to full research (ITA only)",
+    "companyLink": "https://speakerdeck.com/baolo7/autoritratto-pf-ita",
     "imageUrls": [
       "/matchprojects/2teethportrait/bono-mockup.webp",
       "/matchprojects/2teethportrait/cheese1-mockup.webp",
@@ -16,7 +16,7 @@
   {
     "id": 3,
     "year": 2024,
-    "company": "NOBS TATTOO",
+    "company": "NOBS TATTOO KIOSK",
     "companyLink": "https://teal-english-661720.framer.app/",
     "imageUrls": [
       "/matchprojects/3nobstattookiosk/1vertical nobs.webp",
@@ -40,8 +40,8 @@
   {
     "id": 5,
     "year": 2020,
-    "company": "WUNDERKAMMER",
-    "companyLink": "",
+    "company": "Go to full research (ITA only)",
+    "companyLink": "https://speakerdeck.com/baolo7/wunderkammer-carnet-ita",
     "imageUrls": [
       "/matchprojects/5WUNDERKAMMER/image 11.webp",
       "/matchprojects/5WUNDERKAMMER/image 12.webp",
@@ -70,8 +70,8 @@
   {
     "id": 6,
     "year": 2024,
-    "company": "",
-    "companyLink": "",
+    "company": "Go to full research (ITA only)",
+    "companyLink": "https://speakerdeck.com/baolo7/esame-fotografia-il-vuoto-dietro-di-me-ita",
     "imageUrls": [
       "/matchprojects/6photographyexam/1_Valigia-min.webp",
       "/matchprojects/6photographyexam/2_scale-min.webp",
@@ -130,11 +130,13 @@
   {
     "id": 11,
     "year": 2024,
-    "company": "Innovation Hub",
-    "companyLink": "https://innovationhub.com",
+    "company": "Go to full research (ITA only)",
+    "companyLink": "https://speakerdeck.com/baolo7/nike-the-space-race-ita",
     "imageUrls": [
-      "https://picsum.photos/id/1043/800/1200",
-      "https://picsum.photos/id/1044/800/1200"
+      "/matchprojects/11nike/the space race 1.webp",
+      "/matchprojects/11nike/the space race 2.webp",
+      "/matchprojects/11nike/the space race 3.webp",
+      "/matchprojects/11nike/the space race 4.webp"
     ]
   },
   {
