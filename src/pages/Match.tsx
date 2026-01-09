@@ -10,6 +10,7 @@ import './Match.css'
 interface MatchItemData {
   id: number
   year: number
+  disabled?: boolean
   company: string
   companyLink: string
   imageUrls: string[]
@@ -72,7 +73,9 @@ const Match = memo(() => {
   }, [t])
 
   const items: SwipeItem[] = useMemo(() => {
-    return (matchItemsData as MatchItemData[]).map((itemData) => {
+    return (matchItemsData as MatchItemData[])
+      .filter((itemData) => !itemData.disabled)
+      .map((itemData) => {
       const itemId = itemData.id.toString()
       const technologies = getArrayFromTranslations(`match.items.${itemId}.projectDetails.technologies`)
       const achievements = getArrayFromTranslations(`match.items.${itemId}.projectDetails.achievements`)
