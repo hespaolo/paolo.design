@@ -216,6 +216,12 @@
   "match.badge.like": "SYNES GODT OM",
   "match.badge.nope": "NIKS",
   "match.open_project": "Åbn projekt",
+  "match.tutorial.open_project": "ÅBN PROJEKT",
+  "match.tutorial.last_photo": "FORRIGE BILLEDE",
+  "match.tutorial.next_photo": "NÆSTE BILLEDE",
+  "match.tutorial.previous_project": "FORRIGE PROJEKT",
+  "match.tutorial.like_project": "SYNES GODT OM",
+  "match.tutorial.tap_to_dismiss": "Tryk for at lukke",
   "world.reload_page": "Genindlæs Side",
   "world.go_back": "Gå Tilbage",
 

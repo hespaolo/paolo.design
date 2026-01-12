@@ -229,6 +229,12 @@
   "match.badge.like": "LIKE",
   "match.badge.nope": "NOPE",
   "match.open_project": "Open project",
+  "match.tutorial.open_project": "PROJECT DETAILS",
+  "match.tutorial.last_photo": "LAST PHOTO",
+  "match.tutorial.next_photo": "NEXT PHOTO",
+  "match.tutorial.previous_project": "PREVIOUS PROJECT",
+  "match.tutorial.like_project": "LIKE PROJECT",
+  "match.tutorial.tap_to_dismiss": "Tap anywhere to dismiss",
   "world.reload_page": "Reload Page",
   "world.go_back": "Go Back",
 

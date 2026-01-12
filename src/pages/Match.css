@@ -368,6 +368,7 @@
   #swipe-tinder-controls button {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+  background-color: rgba(252, 248, 247, 0.7);
   }
   
   /* Disable hover effects on touch devices */
@@ -387,3 +388,234 @@
   }
 }
 
+/* ========================================
+   MATCH TUTORIAL OVERLAY
+   ======================================== */
+
+.match-tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100003;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background-color: rgba(252, 248, 247, 0.7);
+}
+
+/* Card area - covers the swipe card region */
+.match-tutorial-card-area {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: calc(100dvh - 200px);
+  aspect-ratio: 3/4;
+  max-width: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Vertical dashed divider (separates left/right tap zones) */
+.match-tutorial-divider-vertical {
+  position: absolute;
+  left: 50%;
+  top: 107px;
+  bottom: 0;
+  width: 4px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    #121212 0,
+    #121212 12px,
+    transparent 12px,
+    transparent 20px
+  );
+  border-radius: 2px;
+}
+
+/* Horizontal dashed divider (separates top area) */
+.match-tutorial-divider-horizontal {
+  position: absolute;
+  top: 107px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    to right,
+    #121212 0,
+    #121212 12px,
+    transparent 12px,
+    transparent 20px
+  );
+  border-radius: 2px;
+}
+
+/* Tutorial indicator base styles */
+.match-tutorial-indicator {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #121212;
+}
+
+/* Tutorial labels */
+.match-tutorial-label {
+  font-family: 'FuturBol', 'SF Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #121212;
+}
+
+/* Hand gesture icons */
+.match-tutorial-hand {
+  width: 32px;
+  height: 32px;
+  color: #121212;
+}
+
+/* Open Project - positioned top center */
+.match-tutorial-open-project {
+  top: 43px;
+  right: 20px;
+  transform: translateX(-50%);
+  flex-direction: row;
+  gap: 12px;
+}
+
+/* Last Photo - positioned center left */
+.match-tutorial-last-photo {
+  left: 25%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+}
+
+/* Next Photo - positioned center right */
+.match-tutorial-next-photo {
+  right: 25%;
+  top: 50%;
+  transform: translate(50%, -50%);
+  flex-direction: column;
+}
+
+/* Controls area - bottom section */
+.match-tutorial-controls-area {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 404px;
+  width: 100%;
+  display: flex;
+  padding-left: 10px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+/* Previous Project - bottom left */
+.match-tutorial-previous-project {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Like Project - bottom right */
+.match-tutorial-like-project {
+  right: 32px;
+}
+
+/* Tap to dismiss hint */
+.match-tutorial-dismiss-hint {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'FuturBol', 'SF Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #121212;
+  opacity: 0.5;
+  white-space: nowrap;
+  animation: pulse-opacity 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-opacity {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ========================================
+   TUTORIAL RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+/* Small mobile */
+@media screen and (max-width: 374px) {
+  .match-tutorial-hand {
+    width: 24px;
+    height: 24px;
+  }
+  
+  
+  .match-tutorial-dismiss-hint {
+    font-size: 9px;
+    bottom: 80px;
+  }
+}
+
+/* Standard mobile */
+@media screen and (min-width: 375px) and (max-width: 479px) {
+  .match-tutorial-hand {
+    width: 28px;
+    height: 28px;
+  }
+  
+}
+
+/* Tablet */
+@media screen and (min-width: 640px) and (max-width: 899px) {
+  .match-tutorial-hand {
+    width: 36px;
+    height: 36px;
+  }
+  
+  
+  .match-tutorial-dismiss-hint {
+    font-size: 12px;
+  }
+}
+
+/* Desktop */
+@media screen and (min-width: 900px) {
+  .match-tutorial-card-area {
+    max-width: 600px;
+  }
+  
+  .match-tutorial-hand {
+    width: 40px;
+    height: 40px;
+  }
+  
+  
+  .match-tutorial-dismiss-hint {
+    font-size: 13px;
+    bottom: 120px;
+  }
+}
+
+/* Large desktop */
+@media screen and (min-width: 1440px) {
+  .match-tutorial-card-area {
+    max-width: 650px;
+  }
+}

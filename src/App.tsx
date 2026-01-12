@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import Navigation from './components/navigation/Navigation'
 import SecondaryNavbar from './components/navigation/SecondaryNavbar'
 import AnimatedTitle from './components/navigation/AnimatedTitle'
-import AlphaBanner from './components/common/AlphaBanner'
+// import AlphaBanner from './components/common/AlphaBanner'
 import ErrorBoundary from './components/common/ErrorBoundary'
 import { ExpansionProvider } from './contexts/ExpansionContext'
 import tokens from './utils/designTokens'
@@ -125,7 +125,7 @@ const App = memo(() => {
       <ExpansionProvider>
         <Router>
           <div className="app">
-            <AlphaBanner />
+            {/* <AlphaBanner /> */}
             <AnimatedTitle />
             <Navigation />
             <SecondaryNavbar />

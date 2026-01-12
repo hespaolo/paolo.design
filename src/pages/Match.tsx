@@ -1,6 +1,7 @@
 import { memo, useState, useMemo, useEffect, useCallback } from 'react'
 import SwipeTinder, { type SwipeItem } from '../components/match/SwipeTinder'
 import ExpandedProjectView from '../components/match/ExpandedProjectView'
+import MatchTutorial from '../components/match/MatchTutorial'
 import { useI18n } from '../i18n'
 import { useExpansion } from '../contexts/ExpansionContext'
 import matchItemsData from '../data/matchItems.json'
@@ -124,6 +125,7 @@ const Match = memo(() => {
         project={expandedProject} 
         onClose={() => setExpandedProject(null)} 
       />
+      <MatchTutorial />
     </div>
   )
 })

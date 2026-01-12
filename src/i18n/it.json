@@ -216,6 +216,12 @@
   "match.badge.like": "MI PIACE",
   "match.badge.nope": "NO",
   "match.open_project": "Apri progetto",
+  "match.tutorial.open_project": "DETTAGLI PROGETTO",
+  "match.tutorial.last_photo": "FOTO PRECEDENTE",
+  "match.tutorial.next_photo": "FOTO SUCCESSIVA",
+  "match.tutorial.previous_project": "PROGETTO PRECEDENTE",
+  "match.tutorial.like_project": "MI PIACE",
+  "match.tutorial.tap_to_dismiss": "Tocca per chiudere",
   "world.reload_page": "Ricarica Pagina",
   "world.go_back": "Indietro",
 
