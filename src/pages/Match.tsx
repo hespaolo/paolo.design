@@ -79,6 +79,7 @@ const Match = memo(() => {
       const itemId = itemData.id.toString()
       const technologies = getArrayFromTranslations(`match.items.${itemId}.projectDetails.technologies`)
       const achievements = getArrayFromTranslations(`match.items.${itemId}.projectDetails.achievements`)
+      const hobbies = getArrayFromTranslations(`match.items.${itemId}.projectDetails.hobbies`)
 
       return {
         id: itemData.id,
@@ -93,6 +94,7 @@ const Match = memo(() => {
           role: t(`match.items.${itemId}.projectDetails.role`),
           technologies: technologies.length > 0 ? technologies : undefined,
           achievements: achievements.length > 0 ? achievements : undefined,
+          hobbies: hobbies.length > 0 ? hobbies : undefined,
         }
       }
     })

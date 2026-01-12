@@ -176,6 +176,27 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                       </ul>
                     )}
 
+                    {/* Hobbies */}
+                    {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
+                      <div>
+                        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('match.expanded.section.hobbies')}</h3>
+                        <ul className="space-y-3">
+                          {project.projectDetails.hobbies.map((hobby, index) => (
+                            <li key={index} className="flex items-start gap-3">
+                              <svg 
+                                className="w-5 h-5 text-blue-500 mt-1 flex-shrink-0" 
+                                fill="currentColor" 
+                                viewBox="0 0 20 20"
+                              >
+                                <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                              </svg>
+                              <span className="text-gray-700 leading-relaxed">{hobby}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
                     {/* Additional images */}
                     {images.length > 1 && (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">

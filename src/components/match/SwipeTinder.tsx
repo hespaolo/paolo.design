@@ -35,6 +35,7 @@ export interface SwipeItem {
     description?: string
     technologies?: string[]
     achievements?: string[]
+    hobbies?: string[]
     role?: string
   }
 }

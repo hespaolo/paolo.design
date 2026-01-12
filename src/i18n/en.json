@@ -76,6 +76,9 @@
   "match.items.1.projectDetails.achievements.1": "Specialization in 3D design and integration in digital interfaces",
   "match.items.1.projectDetails.achievements.2": "Multidisciplinary approach: web development, UI/UX, visual design, and 3D",
   "match.items.1.projectDetails.achievements.3": "Ability to work on complex and scalable digital ecosystems",
+  "match.items.1.projectDetails.hobbies.0": "Professional aquarist",
+  "match.items.1.projectDetails.hobbies.1": "Rubik's cube solver (layer method for now)",
+  "match.items.1.projectDetails.hobbies.2": "Videogamer — mostly FPS, favorites are Overwatch 2 and The Finals",
   
   "match.items.2.title": "Teeth Portrait",
   "match.items.2.subtitle": "Andy Warhol meets Paolo, a journey on our insecurities.",
@@ -197,6 +200,7 @@
   "match.expanded.section.role": "My Role",
   "match.expanded.section.technologies": "Technologies",
   "match.expanded.section.achievements": "Key Achievements",
+  "match.expanded.section.hobbies": "Hobbies",
   "match.expanded.section.gallery": "Gallery",
   "notFound.title": "Page Not Found",
   "notFound.description": "The page you're looking for doesn't exist or has been moved.",
