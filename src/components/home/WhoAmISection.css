@@ -20,6 +20,9 @@
 .whoami-header {
   text-align: left;
   margin-bottom: var(--dt-spacing-18);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .whoami-title {
@@ -38,6 +41,7 @@
   font-weight: var(--dt-typography-fontWeight-normal);
   max-width: 600px;
   margin: 0;
+  white-space: pre-line;
 }
 
 .whoami-circles-container {
@@ -237,9 +241,7 @@
 }
 
 @media (max-width: 768px) {
-  .whoami-section {
-    padding: var(--dt-spacing-18) var(--dt-spacing-5);
-  }
+  
 
   .whoami-header {
     margin-bottom: var(--dt-spacing-15);
@@ -295,9 +297,7 @@
 }
 
 @media (max-width: 480px) {
-  .whoami-section {
-    padding: var(--dt-spacing-15) var(--dt-spacing-5);
-  }
+  
 
   .whoami-circles-container {
     height: 400px;

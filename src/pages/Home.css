@@ -46,6 +46,14 @@ body.home-page canvas {
   color: var(--dt-color-semantic-text-primary);
 }
 
+.home-byline {
+  letter-spacing: var(--dt-typography-letterSpacing-normal);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  margin: var(--dt-spacing-3) 0 0 0;
+  text-align: left;
+  color: var(--dt-color-semantic-text-primary);
+}
+
 .home-subtitle {
   font-size: var(--dt-typography-fontSize-3xl);
   padding-right: var(--dt-spacing-9);
