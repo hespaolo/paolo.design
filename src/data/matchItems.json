@@ -2,6 +2,7 @@
   {
     "id": 1,
     "year": 2001,
+    "disabled": true,
     "company": "PAOLO.DESIGN",
     "companyLink": "https://paolo.design",
     "imageUrls": [

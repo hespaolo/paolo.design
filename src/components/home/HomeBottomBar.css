@@ -13,6 +13,9 @@
   padding-left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
   padding-right: max(var(--dt-spacing-5), env(safe-area-inset-right, 0px));
   pointer-events: auto;
+  /* Center with max-width */
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .home-bottom-text {

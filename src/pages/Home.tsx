@@ -169,10 +169,10 @@ const Home = memo(() => {
             ? t('home.scroll_hint.bottom')
             : t('home.scroll_hint')
         }
-        buttonLabel={isAtBottom ? t('home.cta_match') : t('home.cta_world')}
-        buttonTo={isAtBottom ? '/match' : '/world'}
+        buttonLabel={isAtBottom ? t('home.cta_world') : t('home.cta_match')}
+        buttonTo={isAtBottom ? '/world' : '/match'}
         buttonHighlight
-        buttonVariant={isAtBottom ? 'match' : 'primary'}
+        buttonVariant={isAtBottom ? 'primary' : 'match'}
         showLeftText={true}
         isVisible={!isFooterVisible}
       />
