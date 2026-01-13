@@ -15,8 +15,8 @@ interface MatchItem {
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, b-wave, myContemporary)
-const WEBSITE_PROJECT_IDS = [3, 8, 4, 12]
+// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, b-wave, myContemporary, chess 3d)
+const WEBSITE_PROJECT_IDS = [3, 8, 4, 12, 13]
 // Design/video/other projects for bento grid (includes AquaNexus now)
 const OTHER_PROJECT_IDS = [2, 6, 7, 9, 10, 11]
 

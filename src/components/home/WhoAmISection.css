@@ -30,7 +30,7 @@
   font-weight: var(--dt-typography-fontWeight-extrabold);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
   color: var(--dt-color-semantic-text-primary);
-  margin-bottom: var(--dt-spacing-8);
+  margin-bottom: var(--dt-spacing-2);
   line-height: var(--dt-typography-lineHeight-snug);
 }
 

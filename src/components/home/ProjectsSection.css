@@ -33,17 +33,18 @@
   font-weight: var(--dt-typography-fontWeight-extrabold);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
   color: var(--dt-color-semantic-text-primary);
-  margin-bottom: var(--dt-spacing-4);
+  margin-bottom: var(--dt-spacing-2);
   line-height: var(--dt-typography-lineHeight-snug);
 }
 
 .projects-subtitle {
-  font-size: var(--dt-typography-fontSize-responsive-subtitle-clamp);
+  font-size: var(--dt-typography-fontSize-responsive-subtitleLarge-clamp);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-secondary);
   font-weight: var(--dt-typography-fontWeight-normal);
   max-width: 600px;
   margin: 0;
+  white-space: pre-line;
 }
 
 .projects-subtitle strong {

@@ -161,7 +161,17 @@
     "company": "My Contemporary",
     "companyLink": "https://mycontemporary.onrender.com/",
     "imageUrls": [
-      "/matchprojects/12mycontemporary/myContemporary.png"
+      "/matchprojects/12mycontemporary/myContemporary.webp"
+    ]
+  },
+  {
+    "id": 13,
+    "year": 2025,
+    "disabled": true,
+    "company": "Chess 3D",
+    "companyLink": "https://chess-3d-deploy.onrender.com/",
+    "imageUrls": [
+      "/matchprojects/13chess-3d/chess-3d.webp"
     ]
   }
 ]
