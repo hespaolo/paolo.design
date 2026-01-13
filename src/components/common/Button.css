@@ -14,6 +14,8 @@
   --btn-fg: var(--dt-color-base-white);
   --btn-bg-hover: var(--dt-color-semantic-background-button-primaryHover);
   --btn-border: var(--stroke);
+  --btn-height: var(--dt-spacing-16);
+  --btn-icon-gap: var(--dt-spacing-2);
 
   appearance: none;
   border: var(--btn-border);
@@ -27,7 +29,7 @@
   cursor: pointer;
   transition: background-color var(--dt-transition-duration-normal) var(--dt-transition-easing-default), transform var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
   line-height: 1;
-  height: var(--dt-spacing-16);
+  height: var(--btn-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -35,6 +37,7 @@
   overflow: visible;
   z-index: 1; /* above highlight layer */
   white-space: nowrap;
+  gap: var(--btn-icon-gap);
 }
 
 .btn:hover {
@@ -43,6 +46,28 @@
 
 .btn:active {
   transform: translateY(1px);
+}
+
+/* Size variants */
+.btn-size-sm {
+  --btn-height: var(--dt-spacing-14);
+  --btn-padding-x: var(--dt-spacing-7);
+  --btn-font-size: var(--dt-typography-fontSize-sm);
+  --btn-icon-gap: var(--dt-spacing-2);
+}
+
+.btn-size-md {
+  --btn-height: var(--dt-spacing-16);
+  --btn-padding-x: var(--dt-spacing-7);
+  --btn-font-size: var(--dt-typography-fontSize-base);
+  --btn-icon-gap: var(--dt-spacing-2);
+}
+
+.btn-size-lg {
+  --btn-height: var(--dt-spacing-18);
+  --btn-padding-x: var(--dt-spacing-9);
+  --btn-font-size: var(--dt-typography-fontSize-lg);
+  --btn-icon-gap: var(--dt-spacing-3);
 }
 
 .btn-secondary {
@@ -55,7 +80,6 @@
   --btn-fg: rgba(248, 247, 243, 1);
   --btn-bg-hover: var(--dt-color-semantic-background-button-outlineDarkHover);
   --btn-border: var(--dt-border-width-default) solid rgba(248, 247, 243, 1);
-  gap: var(--dt-spacing-2);
   white-space: nowrap;
 }
 
@@ -70,6 +94,71 @@
 .btn-match {
   /* Match variant uses same styles as primary, only the glow changes */
 }
+
+/* Circle button variant - icon only */
+.btn-circle {
+  --btn-radius: 50%;
+  --btn-bg: var(--dt-color-semantic-background-button-instagram);
+  --btn-fg: var(--dt-color-semantic-text-primary);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
+  --btn-border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-instagram);
+  width: var(--btn-height);
+  height: var(--btn-height);
+  min-width: var(--btn-height);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-circle:hover {
+  transform: scale(1.05);
+  border-color: var(--dt-color-semantic-border-instagramHover);
+}
+
+.btn-circle:active {
+  transform: scale(0.95);
+}
+
+.btn-circle .btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.btn-circle svg {
+  width: 50%;
+  height: 50%;
+  flex-shrink: 0;
+}
+
+/* Outline light button variant - white bg with border */
+.btn-outline-light {
+  --btn-bg: var(--dt-color-semantic-background-button-instagram);
+  --btn-fg: var(--dt-color-semantic-text-primary);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
+  --btn-border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-instagram);
+  --btn-icon-gap: var(--dt-spacing-3);
+  white-space: nowrap;
+}
+
+.btn-outline-light.btn-size-sm {
+  --btn-icon-gap: var(--dt-spacing-2);
+}
+
+.btn-outline-light.btn-size-lg {
+  --btn-icon-gap: var(--dt-spacing-4);
+}
+
+.btn-outline-light:hover {
+  transform: scale(1.02);
+  border-color: var(--dt-color-semantic-border-instagramHover);
+}
+
+.btn-outline-light:active {
+  transform: scale(0.98);
+}
+
 
 /* Highlight structure: two blurred layers behind the button */
 .btn-highlight-layer {
@@ -128,5 +217,6 @@
   position: relative;
   display: flex;
   align-items: center;
+  gap: inherit;
   z-index: 1;
 }

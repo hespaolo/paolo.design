@@ -28,24 +28,117 @@
   height: 100% !important;
 }
 
-.loading-overlay {
+/* World Loader */
+.world-loader {
+  position: fixed;
+  bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
+  left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.world-loader-text {
+  color: var(--dt-color-semantic-text-inverse);
+  font-size: var(--dt-typography-fontSize-base);
+  white-space: pre-line;
+  line-height: 90%;
+}
+
+.world-loader-bar {
+  width: 120px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.world-loader-bar-fill {
+  height: 100%;
+  background: var(--dt-color-semantic-text-inverse);
+  border-radius: 2px;
+  transition: width 0.3s ease-out;
+}
+
+/* Error Overlay */
+.world-error-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.9);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.5rem;
   z-index: 9999;
   color: white;
   font-family: 'SF Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.loading-overlay h2 {
-  font-size: 24px;
-  font-weight: 500;
+.world-error-content {
+  text-align: center;
+  color: white;
+  max-width: 400px;
+  padding: 2rem;
+}
+
+.world-error-icon {
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.world-error-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+.world-error-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.world-error-message {
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+.world-error-hint {
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+  font-size: 0.85rem;
+}
+
+.world-error-btn {
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.world-error-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.orb-action-bar .btn-text-nowrap {
+  white-space: nowrap;
+}
+
+.orb-action-bar .btn-icon {
+  margin-right: 8px;
 }
 
 .back-button {
@@ -169,10 +262,6 @@
     padding: 10px 28px;
     font-size: 14px;
   }
-  
-  .loading-overlay h2 {
-    font-size: 20px;
-  }
 
   .world-nav-buttons {
     bottom: 30px;
@@ -202,3 +291,27 @@
 .btn-primary{
     width: 100%;
   }
+
+/* Tutorial Text */
+.world-tutorial-text {
+  position: fixed;
+  bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
+  left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
+  color: var(--dt-color-semantic-text-inverse);
+  font-size: var(--dt-typography-fontSize-base);
+  white-space: pre-line;
+  line-height: 90%;
+  z-index: 50;
+  pointer-events: none;
+  animation: tutorialFadeIn 0.5s ease-out;
+  max-width: 210px;
+}
+
+@keyframes tutorialFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

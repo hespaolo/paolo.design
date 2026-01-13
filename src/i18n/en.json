@@ -257,6 +257,8 @@
   "match.tutorial.tap_to_dismiss": "Tap anywhere to dismiss",
   "world.reload_page": "Reload Page",
   "world.go_back": "Go Back",
+  "world.tutorial_hint": "Click on glowing orbs to interact, drag around to move the room",
+  "world.loading": "loading\nmy world",
 
   "footer.contacts.title": "Get in Touch",
   "footer.contacts.instagram": "Instagram",

@@ -1,12 +1,13 @@
 .contacts-section {
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
-  min-height: 140vh;
+  min-height: 100vh;
   padding: var(--dt-spacing-24) var(--dt-spacing-5);
-  background: linear-gradient(to bottom, transparent 0%, var(--dt-color-semantic-background-secondary) 10%, var(--dt-color-semantic-background-secondary) 90%, transparent 100%);
+  padding-top: calc(var(--dt-spacing-24) + 80px); /* Account for navbar offset */
+  background: transparent;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 
@@ -18,7 +19,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .contacts-header {
@@ -49,60 +50,35 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--dt-spacing-8);
+  gap: var(--dt-spacing-6);
   position: relative;
   width: 100%;
   max-width: 500px;
-  padding: 0 var(--dt-spacing-9);
 }
 
 .contacts-button-link {
   display: inline-block;
   position: relative;
+  text-decoration: none;
 }
 
-.contacts-button-link-dm {
-  align-self: flex-start;
-}
-
-.contacts-button-link-email {
-  align-self: flex-end;
-}
-
-/* Custom styling for Instagram DM button - white background with gray border */
-.contacts-btn-dm {
-  --btn-bg: var(--dt-color-semantic-background-button-instagram);
-  --btn-fg: var(--dt-color-semantic-text-secondary);
-  --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
-  --btn-border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-instagram);
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  border: var(--btn-border);
-}
-
-.contacts-btn-dm:hover {
-  background: var(--btn-bg-hover);
-  border-color: var(--dt-color-semantic-border-instagramHover);
-}
-
-/* Ensure icons are properly styled and aligned */
-.contacts-btn-dm .btn-content,
-.contacts-button-link-email .btn .btn-content {
+/* Secondary buttons row (Instagram + CV Download) */
+.contacts-secondary-buttons {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: var(--dt-spacing-2);
-}
-
-.contacts-btn-dm svg,
-.contacts-button-link-email .btn svg {
-  flex-shrink: 0;
-  display: block;
+  justify-content: flex-end;
+  gap: var(--dt-spacing-4);
+  margin-top: var(--dt-spacing-2);
+  width: 100%;
+  max-width: 450px;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .contacts-section {
     padding: var(--dt-spacing-18) var(--dt-spacing-5);
+    padding-top: calc(var(--dt-spacing-18) + 80px);
   }
 
   .contacts-header {
@@ -110,28 +86,31 @@
   }
 
   .contacts-buttons {
-    gap: var(--dt-spacing-7);
+    gap: var(--dt-spacing-5);
     max-width: 100%;
   }
 
-  .contacts-button-link-dm {
-    margin-left: 0;
-  }
-
-  .contacts-button-link-email {
-    margin-left: 0;
+  .contacts-secondary-buttons {
+    gap: var(--dt-spacing-3);
+    max-width: 100%;
+    justify-content: flex-end;
   }
 }
 
 @media (max-width: 480px) {
   .contacts-section {
     padding: var(--dt-spacing-15) var(--dt-spacing-5);
+    padding-top: calc(var(--dt-spacing-15) + 80px);
   }
 
   .contacts-header {
     margin-bottom: var(--dt-spacing-12);
   }
 
+  .contacts-secondary-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
 
 /* Reduced motion support */
@@ -140,4 +119,3 @@
     transition: none;
   }
 }
-

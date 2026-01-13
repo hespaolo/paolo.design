@@ -245,6 +245,8 @@
   "match.tutorial.tap_to_dismiss": "Tocca per chiudere",
   "world.reload_page": "Ricarica Pagina",
   "world.go_back": "Indietro",
+  "world.tutorial_hint": "Clicca sulle sfere luminose per interagire, trascina per muovere la stanza",
+  "world.loading": "caricamento\ndel mio mondo",
 
   "footer.contacts.title": "Contattami",
   "footer.contacts.instagram": "Instagram",

@@ -3,7 +3,7 @@ import { useI18n } from '../i18n'
 import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import ThreeScene from '../components/home/ThreeScene'
-import PortraitSphere from '../components/home/PortraitSphere'
+import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
@@ -121,7 +121,7 @@ const Home = memo(() => {
   return (
     <div className="home-page">
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PortraitSphere imageSrc="bono.webp" />
+        <PaoloSfera imageSrc="bono.webp" />
       </ThreeScene>
 
       <div className="home-overlay">

@@ -4,14 +4,16 @@ import './Button.css'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'outline-dark' | 'match'
+  variant?: 'primary' | 'secondary' | 'outline-dark' | 'outline-light' | 'circle' | 'match'
+  size?: 'sm' | 'md' | 'lg'
   showHighlight?: boolean
 }
 
-const Button = memo(({ children, variant = 'primary', showHighlight = false, className = '', ...props }: ButtonProps) => {
+const Button = memo(({ children, variant = 'primary', size = 'md', showHighlight = false, className = '', ...props }: ButtonProps) => {
   const classes = [
     'btn',
     `btn-${variant}`,
+    `btn-size-${size}`,
     className
   ].filter(Boolean).join(' ')
 
