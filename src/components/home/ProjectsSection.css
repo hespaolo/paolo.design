@@ -64,7 +64,7 @@
 .carousel-container {
   overflow: hidden;
   cursor: grab;
-  padding: var(--dt-spacing-4) 0;
+  padding: var(--dt-spacing-4) 0 var(--dt-spacing-4) var(--dt-spacing-8);
 }
 
 .carousel-container:active {
@@ -191,6 +191,62 @@
   transform: translate(0, 0);
 }
 
+/* Navigation Arrows Container - below carousel */
+.carousel-nav-container {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: var(--dt-spacing-4);
+  margin-top: var(--dt-spacing-6);
+  padding: 0 var(--dt-spacing-8);
+}
+
+/* Desktop Navigation Arrows */
+.carousel-nav-arrow {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-nav-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-nav-arrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.carousel-nav-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-nav-disabled:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Show arrows on desktop */
+@media (min-width: 1025px) {
+  .carousel-nav-container {
+    display: flex;
+  }
+}
+
 .carousel-scroll-hint {
   display: flex;
   align-items: center;
@@ -209,6 +265,13 @@
 @keyframes bounceRight {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(6px); }
+}
+
+/* Hide scroll hint on desktop */
+@media (min-width: 1025px) {
+  .carousel-scroll-hint {
+    display: none;
+  }
 }
 
 /* =====================================================
@@ -612,7 +675,8 @@
   .carousel-card-image,
   .bento-card-image,
   .carousel-card-link-indicator,
-  .bento-card-link-indicator {
+  .bento-card-link-indicator,
+  .carousel-nav-arrow {
     transition: none;
   }
   
@@ -623,5 +687,9 @@
   
   .carousel-scroll-hint svg {
     animation: none;
+  }
+  
+  .carousel-nav-arrow:hover:not(:disabled) {
+    transform: none;
   }
 }

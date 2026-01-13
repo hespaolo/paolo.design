@@ -193,6 +193,16 @@
   "match.items.11.projectDetails.achievements.0": "Stunning interactive presentation",
   "match.items.11.projectDetails.achievements.1": "Highly praised by professors",
 
+  "match.items.12.title": "My Contemporary",
+  "match.items.12.subtitle": "Personal portfolio & experiments",
+  "match.items.12.projectDetails.description": "MyContemporary is an experimental portfolio showcasing creative work and personal projects. A space for artistic expression and design exploration.",
+  "match.items.12.projectDetails.role": "",
+  "match.items.12.projectDetails.technologies.0": "React",
+  "match.items.12.projectDetails.technologies.1": "Three.js",
+  "match.items.12.projectDetails.technologies.2": "TypeScript",
+  "match.items.12.projectDetails.achievements.0": "Creative personal space",
+  "match.items.12.projectDetails.achievements.1": "Experimental design approach",
+
   "match.expanded.cta.title": "Interested in this project?",
   "match.expanded.cta.description": "Let's discuss how we can work together or if you'd like to know more about this project.",
   "match.expanded.cta.button": "Send me an email",

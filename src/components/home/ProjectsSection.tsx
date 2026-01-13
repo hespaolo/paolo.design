@@ -1,5 +1,5 @@
-import { memo, useRef, useState, useEffect } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { memo, useRef, useState, useEffect, useCallback } from 'react'
+import { motion, useScroll, useTransform, useAnimation } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import matchItemsData from '../../data/matchItems.json'
 import './ProjectsSection.css'
@@ -13,33 +13,12 @@ interface MatchItem {
   imageUrls: string[]
 }
 
-interface CustomProject {
-  id: string
-  title: string
-  subtitle: string
-  year: number
-  imageUrl: string
-  link: string
-  isCustom: true
-}
-
 const matchItems = matchItemsData as MatchItem[]
 
-// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, b-wave)
-const WEBSITE_PROJECT_IDS = [3, 8, 4]
+// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, b-wave, myContemporary)
+const WEBSITE_PROJECT_IDS = [3, 8, 4, 12]
 // Design/video/other projects for bento grid (includes AquaNexus now)
 const OTHER_PROJECT_IDS = [2, 6, 7, 9, 10, 11]
-
-// Custom project for myContemporary
-const myContemporaryProject: CustomProject = {
-  id: 'my-contemporary',
-  title: 'My Contemporary',
-  subtitle: 'Personal portfolio & experiments',
-  year: 2025,
-  imageUrl: '/matchprojects/12mycontemporary/myContemporary.png',
-  link: 'https://mycontemporary.onrender.com/',
-  isCustom: true
-}
 
 // Filter and sort to preserve the order specified in WEBSITE_PROJECT_IDS
 const websiteMatchProjects = WEBSITE_PROJECT_IDS
@@ -62,6 +41,8 @@ const ProjectsSection = memo(() => {
   const carouselRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const [carouselWidth, setCarouselWidth] = useState(0)
+  const [currentX, setCurrentX] = useState(0)
+  const controls = useAnimation()
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -102,6 +83,29 @@ const ProjectsSection = memo(() => {
     window.open(companyLink, '_blank', 'noopener,noreferrer')
   }
 
+  // Navigation arrow handlers
+  const scrollAmount = 360 // Roughly one card width + gap
+
+  const handlePrevClick = useCallback(() => {
+    const newX = Math.min(currentX + scrollAmount, 0)
+    setCurrentX(newX)
+    controls.start({ x: newX, transition: { type: 'spring', stiffness: 300, damping: 30 } })
+  }, [currentX, controls, scrollAmount])
+
+  const handleNextClick = useCallback(() => {
+    const newX = Math.max(currentX - scrollAmount, -carouselWidth)
+    setCurrentX(newX)
+    controls.start({ x: newX, transition: { type: 'spring', stiffness: 300, damping: 30 } })
+  }, [currentX, controls, scrollAmount, carouselWidth])
+
+  // Track drag position
+  const handleDragEnd = (_: unknown, info: { offset: { x: number } }) => {
+    setCurrentX(currentX + info.offset.x)
+  }
+
+  const canScrollLeft = currentX < 0
+  const canScrollRight = currentX > -carouselWidth
+
   return (
     <section 
       ref={sectionRef}
@@ -140,6 +144,8 @@ const ProjectsSection = memo(() => {
               dragConstraints={{ right: 0, left: -carouselWidth }}
               dragElastic={0.1}
               dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
+              animate={controls}
+              onDragEnd={handleDragEnd}
             >
               {/* Match projects */}
               {websiteMatchProjects.map((project, index) => (
@@ -180,48 +186,35 @@ const ProjectsSection = memo(() => {
                   </div>
                 </motion.article>
               ))}
-
-              {/* Custom My Contemporary card */}
-              <motion.article
-                key={myContemporaryProject.id}
-                className="carousel-card"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: 0.5, ease: 'easeOut' }}
-                whileHover={{ scale: 1.02, y: -8 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => handleProjectClick(myContemporaryProject.link)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(myContemporaryProject.link)}
-                aria-label={myContemporaryProject.title}
-              >
-                <div 
-                  className="carousel-card-image"
-                  style={{ backgroundImage: `url(${myContemporaryProject.imageUrl})` }}
-                >
-                  <div className="carousel-card-overlay" />
-                </div>
-                <div className="carousel-card-content">
-                  <span className="carousel-card-year">{myContemporaryProject.year}</span>
-                  <h3 className="carousel-card-title">
-                    {myContemporaryProject.title}
-                  </h3>
-                  <p className="carousel-card-subtitle">
-                    {myContemporaryProject.subtitle}
-                  </p>
-                </div>
-                <div className="carousel-card-link-indicator">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7 17L17 7"/>
-                    <path d="M7 7h10v10"/>
-                  </svg>
-                </div>
-              </motion.article>
             </motion.div>
               </motion.div>
           
-          {/* Scroll hint */}
+          {/* Navigation Arrows - below carousel */}
+          <div className="carousel-nav-container">
+            <button 
+              className={`carousel-nav-arrow carousel-nav-prev ${!canScrollLeft ? 'carousel-nav-disabled' : ''}`}
+              onClick={handlePrevClick}
+              disabled={!canScrollLeft}
+              aria-label="Previous projects"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            
+            <button 
+              className={`carousel-nav-arrow carousel-nav-next ${!canScrollRight ? 'carousel-nav-disabled' : ''}`}
+              onClick={handleNextClick}
+              disabled={!canScrollRight}
+              aria-label="Next projects"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+          
+          {/* Scroll hint - hidden on desktop */}
           <div className="carousel-scroll-hint">
             <span>Drag to explore</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

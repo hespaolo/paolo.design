@@ -180,6 +180,17 @@
   "match.items.11.projectDetails.technologies.4": "Adobe Audition",
   "match.items.11.projectDetails.achievements.0": "Fantastisk interaktiv præsentation",
   "match.items.11.projectDetails.achievements.1": "Højt roste af professorer",
+
+  "match.items.12.title": "My Contemporary",
+  "match.items.12.subtitle": "Personlig portefølje & eksperimenter",
+  "match.items.12.projectDetails.description": "MyContemporary er en eksperimentel portefølje, der viser kreativt arbejde og personlige projekter. Et rum for kunstnerisk udtryk og designudforskning.",
+  "match.items.12.projectDetails.role": "",
+  "match.items.12.projectDetails.technologies.0": "React",
+  "match.items.12.projectDetails.technologies.1": "Three.js",
+  "match.items.12.projectDetails.technologies.2": "TypeScript",
+  "match.items.12.projectDetails.achievements.0": "Kreativt personligt rum",
+  "match.items.12.projectDetails.achievements.1": "Eksperimentel designtilgang",
+
   "match.expanded.cta.title": "Interesseret i dette projekt?",
   "match.expanded.cta.description": "Lad os diskutere, hvordan vi kan arbejde sammen, eller hvis du vil vide mere om dette projekt.",
   "match.expanded.cta.button": "Send mig en email",

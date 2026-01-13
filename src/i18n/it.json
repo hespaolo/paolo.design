@@ -180,6 +180,17 @@
   "match.items.11.projectDetails.technologies.4": "Adobe Audition",
   "match.items.11.projectDetails.achievements.0": "Presentazione interattiva straordinaria",
   "match.items.11.projectDetails.achievements.1": "Molto apprezzata dai professori",
+
+  "match.items.12.title": "My Contemporary",
+  "match.items.12.subtitle": "Portfolio personale & esperimenti",
+  "match.items.12.projectDetails.description": "MyContemporary è un portfolio sperimentale che mostra lavori creativi e progetti personali. Uno spazio per l'espressione artistica e l'esplorazione del design.",
+  "match.items.12.projectDetails.role": "",
+  "match.items.12.projectDetails.technologies.0": "React",
+  "match.items.12.projectDetails.technologies.1": "Three.js",
+  "match.items.12.projectDetails.technologies.2": "TypeScript",
+  "match.items.12.projectDetails.achievements.0": "Spazio personale creativo",
+  "match.items.12.projectDetails.achievements.1": "Approccio sperimentale al design",
+
   "match.expanded.cta.title": "Interessato a questo progetto?",
   "match.expanded.cta.description": "Parliamo di come possiamo lavorare insieme o se vuoi saperne di più su questo progetto.",
   "match.expanded.cta.button": "Mandami un'email",
