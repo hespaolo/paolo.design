@@ -19,6 +19,12 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
   const { t } = useI18n()
   const [isVisible, setIsVisible] = useState(true)
 
+  const handleDismiss = useCallback(() => {
+    if (DEBUG_MODE) return // Don't dismiss in debug mode
+    setIsVisible(false)
+    onDismiss?.()
+  }, [onDismiss])
+
   // Auto-dismiss after delay (disabled in debug mode)
   useEffect(() => {
     if (!isVisible || DEBUG_MODE) return
@@ -28,13 +34,7 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
     }, AUTO_DISMISS_DELAY)
 
     return () => clearTimeout(timer)
-  }, [isVisible])
-
-  const handleDismiss = useCallback(() => {
-    if (DEBUG_MODE) return // Don't dismiss in debug mode
-    setIsVisible(false)
-    onDismiss?.()
-  }, [onDismiss])
+  }, [isVisible, handleDismiss])
 
   return (
     <AnimatePresence>

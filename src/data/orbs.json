@@ -28,8 +28,9 @@
       }
     },
     "button": {
-      "text": "PDF Portfolio",
-      "link": "/project/abstract-art"
+      "text": "Download CV",
+      "link": "/cv-download/CV-PaoloFrassato-ENG.pdf",
+      "download": true
     }
   },
   {
@@ -61,8 +62,9 @@
       }
     },
     "button": {
-      "text": "Discover CHESS-O",
-      "link": "https://chess-3d-deploy.onrender.com/"
+      "text": "Open Chess 3D",
+      "link": "https://chess-3d-deploy.onrender.com/",
+      "external": true
     }
   },
   {
@@ -95,7 +97,8 @@
     },
     "button": {
       "text": "My Videos",
-      "link": "/project/tv"
+      "link": "https://www.youtube.com/channel/UCdaMIU3lhiQ5SgxAC6U601g",
+      "external": true
     }
   },
   {
@@ -127,8 +130,9 @@
       }
     },
     "button": {
-      "text": "MyContemporary",
-      "link": "https://mycontemporary.onrender.com/"
+      "text": "Open MyContemporary",
+      "link": "https://mycontemporary.onrender.com/",
+      "external": true
     }
   }
 ]

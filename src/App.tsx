@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { memo, useEffect } from 'react'
+import { memo } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import Navigation from './components/navigation/Navigation'
@@ -116,10 +116,6 @@ const AnimatedRoutes = memo(() => {
 AnimatedRoutes.displayName = 'AnimatedRoutes'
 
 const App = memo(() => {
-  useEffect(() => {
-    // Removed global WebGL context listeners to avoid interfering with initial render
-  }, [])
-
   return (
     <ErrorBoundary>
       <ExpansionProvider>

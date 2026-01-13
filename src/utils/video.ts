@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-let video: HTMLVideoElement = document.createElement('video') as HTMLVideoElement;
+const video: HTMLVideoElement = document.createElement('video') as HTMLVideoElement;
 
 export const createVideoPlane = (videoSrc: string) => {
   video.setAttribute('playsinline', '');

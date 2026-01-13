@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://paolo.design/sitemap.xml
+
+# Disallow admin/private paths (none currently)
+# Disallow: /admin/

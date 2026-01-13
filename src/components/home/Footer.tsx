@@ -61,7 +61,7 @@ const Footer = memo(() => {
             </li>
             <li>
               <a 
-                href="/cv/paolo-frassato-cv.pdf" 
+                href="/cv-download/CV-PaoloFrassato-ENG.pdf" 
                 download
                 className="footer-link"
               >
