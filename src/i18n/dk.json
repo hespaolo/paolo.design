@@ -57,6 +57,9 @@
   "home.projects.other.subtitle.https": "HTTPS://",
   "home.contacts.title": "KONTAKTER",
   "home.contacts.tagline": "Ingen formularer. Ingen spam.\n Bare mig.",
+  "home.hobbies.title": "MINE HOBBYER",
+  "home.hobbies.subtitle": "Design stopper ikke ved skrivebordet. Udforsk de interaktive artefakter fra mine yndlingsdistraktioner—fra weekendbyggeri til personlige besættelser.",
+  "home.hobbies.disclaimer": "I øjeblikket er denne del af hjemmesiden under omarbejdning, tag alt med et gran salt",
   "common.cta.email": "Send mig en email",
   "common.cta.dm": "Send mig en DM",
   "match.items.1.title": "Paolo Frassato",
@@ -254,6 +257,6 @@
   "footer.contacts.linkedin": "LinkedIn",
   "footer.misc.title": "Udforsk Mere",
   "footer.misc.old_website": "Besøg paolo.design v1 (den gamle side)",
-  "footer.misc.download_cv": "Download mit CV",
+  "footer.misc.download_cv": "Download mit CV (ENG)",
   "footer.misc.hobbies": "Opdag mine hobbyer"
 }

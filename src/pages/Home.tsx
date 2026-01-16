@@ -8,6 +8,7 @@ import HomeBottomBar from '../components/home/HomeBottomBar'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
+import HobbiesSection from '../components/home/HobbiesSection'
 import Footer from '../components/home/Footer'
 import tokens from '../utils/designTokens'
 import './Home.css'
@@ -45,48 +46,34 @@ const Home = memo(() => {
     }
   }, [])
 
-  // Detect when ContactsSection is visible (scrolled to bottom)
+  // Detect when ContactsSection is passed (scrolled past)
+  // Switches between match state (before contacts) and world state (after contacts)
+  // Contacts section is the trigger point - once passed, stay in world state
   useEffect(() => {
-    let hasScrolled = false
-    
-    // Track if user has scrolled at all
-    const handleScroll = () => {
-      hasScrolled = true
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Only set to true if:
-        // 1. Section is significantly visible (more than 50% visible)
-        // 2. User has scrolled (not immediately on page load)
-        if (entry.isIntersecting && entry.intersectionRatio > 0.5 && hasScrolled) {
-          setIsAtBottom(true)
-        } else {
-          setIsAtBottom(false)
-        }
-      },
-      { 
-        threshold: [0, 0.5, 0.7, 1],
-        rootMargin: '-150px 0px 0px 0px' // Trigger only when section is well into viewport
-      }
-    )
-
-    // Wait a bit to ensure DOM is ready and page has rendered
-    const timeoutId = setTimeout(() => {
+    const checkScrollPosition = () => {
       const element = document.getElementById('contacts-section')
-      if (element) {
-        observer.observe(element)
-      }
+      if (!element) return
+
+      const rect = element.getBoundingClientRect()
+      const viewportTop = 0
+      
+      // If contacts section top has passed the viewport top, we're in world state
+      // Otherwise, we're still in match state
+      const hasPassedContacts = rect.top <= viewportTop
+      setIsAtBottom(hasPassedContacts)
+    }
+
+    // Initial check
+    const timeoutId = setTimeout(() => {
+      checkScrollPosition()
     }, 200)
+
+    // Check on scroll
+    window.addEventListener('scroll', checkScrollPosition, { passive: true })
 
     return () => {
       clearTimeout(timeoutId)
-      window.removeEventListener('scroll', handleScroll)
-      const element = document.getElementById('contacts-section')
-      if (element) {
-        observer.unobserve(element)
-      }
+      window.removeEventListener('scroll', checkScrollPosition)
     }
   }, [])
 
@@ -187,6 +174,7 @@ const Home = memo(() => {
       <WhoAmISection />
       <ProjectsSection />
       <ContactsSection />
+      <HobbiesSection />
       <Footer />
     </div>
   )

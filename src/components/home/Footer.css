@@ -76,7 +76,82 @@
   margin: 0;
 }
 
-/* Tablet and smaller */
+@media (min-width: 1440px) {
+  .footer {
+    padding: clamp(80px, 6vh, 120px) clamp(24px, 3vw, 48px) clamp(40px, 4vh, 60px);
+  }
+
+  .footer-container {
+    max-width: var(--dt-layout-container-maxWidth-4k);
+    gap: clamp(60px, 5vw, 100px);
+  }
+
+  .footer-column {
+    gap: clamp(24px, 2vw, 32px);
+  }
+
+  .footer-heading {
+    font-size: clamp(20px, 1.4vw, 28px);
+  }
+
+  .footer-link {
+    font-size: clamp(16px, 1.1vw, 20px);
+  }
+
+  .footer-link-label {
+    font-size: clamp(14px, 1vw, 16px);
+  }
+
+  .footer-bottom {
+    max-width: var(--dt-layout-container-maxWidth-4k);
+    margin-top: clamp(60px, 5vh, 100px);
+    padding-top: clamp(24px, 2vh, 32px);
+  }
+
+  .footer-copyright {
+    font-size: clamp(14px, 1vw, 18px);
+  }
+}
+
+@media (min-width: 2560px) {
+  .footer {
+    padding: clamp(120px, 8vh, 180px) clamp(48px, 4vw, 80px) clamp(60px, 6vh, 100px);
+  }
+
+  .footer-container {
+    gap: clamp(100px, 7vw, 140px);
+  }
+
+  .footer-column {
+    gap: clamp(32px, 2.5vw, 48px);
+  }
+
+  .footer-heading {
+    font-size: clamp(28px, 2vw, 36px);
+  }
+
+  .footer-links {
+    gap: clamp(16px, 1.5vw, 24px);
+  }
+
+  .footer-link {
+    font-size: clamp(20px, 1.5vw, 26px);
+  }
+
+  .footer-link-label {
+    font-size: clamp(16px, 1.2vw, 20px);
+  }
+
+  .footer-bottom {
+    margin-top: clamp(100px, 7vh, 140px);
+    padding-top: clamp(32px, 2.5vh, 48px);
+  }
+
+  .footer-copyright {
+    font-size: clamp(18px, 1.3vw, 22px);
+  }
+}
+
 @media (max-width: 768px) {
   .footer {
     padding: 60px 20px 32px;
@@ -96,7 +171,6 @@
   }
 }
 
-/* Mobile */
 @media (max-width: 480px) {
   .footer {
     padding: 48px 16px 24px;

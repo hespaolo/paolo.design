@@ -15,10 +15,10 @@ interface MatchItem {
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, b-wave, myContemporary, chess 3d)
-const WEBSITE_PROJECT_IDS = [3, 8, 4, 12, 13]
-// Design/video/other projects for bento grid (includes AquaNexus now)
-const OTHER_PROJECT_IDS = [2, 6, 7, 9, 10, 11]
+// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, myContemporary, chess 3d)
+const WEBSITE_PROJECT_IDS = [3, 8, 12, 13]
+// Design/video/other projects for bento grid (includes b-wave, AquaNexus now)
+const OTHER_PROJECT_IDS = [2, 4, 6, 7, 9, 10, 11]
 
 // Filter and sort to preserve the order specified in WEBSITE_PROJECT_IDS
 const websiteMatchProjects = WEBSITE_PROJECT_IDS
@@ -271,7 +271,8 @@ const ProjectsSection = memo(() => {
                     <span className="bento-card-type">
                       {project.id === 2 || project.id === 6 ? 'Photography' : 
                        project.id === 9 || project.id === 10 ? 'Video' : 
-                       project.id === 7 ? 'AR Concept' : 'Campaign'}
+                       project.id === 7 ? 'AR Concept' : 
+                       project.id === 4 ? 'App' : 'Campaign'}
                     </span>
                   </div>
                   <h3 className="bento-card-title">

@@ -70,6 +70,7 @@ const MyRoomScene = memo(() => {
   const [clickedOrbName, setClickedOrbName] = useState<string | null>(null);
   const [isContextLost, setIsContextLost] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   const orbObjectsRef = useRef<THREE.Object3D[]>([]);
   const nonOrbObjectsRef = useRef<THREE.Object3D[]>([]);
@@ -82,6 +83,7 @@ const MyRoomScene = memo(() => {
   // Cached raycaster and mouse vector for click handling (avoid GC pressure)
   const raycasterRef = useRef<THREE.Raycaster>(new THREE.Raycaster());
   const mouseRef = useRef<THREE.Vector2>(new THREE.Vector2());
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -180,6 +182,8 @@ const MyRoomScene = memo(() => {
       camera.fov = window.innerWidth < 1000 ? 49 : 75;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      // Update mobile state
+      setIsMobile(window.innerWidth <= 768);
     };
     window.addEventListener('resize', handleResize);
 
@@ -403,12 +407,12 @@ const MyRoomScene = memo(() => {
     }
   }, [isZoomedIn]);
 
-  const handleClick = (event: React.MouseEvent) => {
+  const handleInteraction = (clientX: number, clientY: number) => {
     if (!sceneClickable || !cameraRef.current || !controlsRef.current) return;
 
     // Reuse cached instances to avoid GC pressure
-    mouseRef.current.x = (event.clientX / window.innerWidth) * 2 - 1;
-    mouseRef.current.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    mouseRef.current.x = (clientX / window.innerWidth) * 2 - 1;
+    mouseRef.current.y = -(clientY / window.innerHeight) * 2 + 1;
 
     raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
     const intersects = raycasterRef.current.intersectObjects(clickableObjectsRef.current, true);
@@ -416,6 +420,68 @@ const MyRoomScene = memo(() => {
     if (intersects.length > 0) {
       const clickedObject = intersects[0].object;
       handleObjectClick(clickedObject);
+    }
+  };
+
+  const handleClick = (event: React.MouseEvent) => {
+    handleInteraction(event.clientX, event.clientY);
+  };
+
+  const handleTouchStart = (event: React.TouchEvent) => {
+    // Track touch start position and time to detect taps vs drags
+    if (event.touches.length === 1 && sceneClickable && cameraRef.current) {
+      const touch = event.touches[0];
+      
+      // Check if touch starts on an orb - if so, we want to prioritize tap detection
+      mouseRef.current.x = (touch.clientX / window.innerWidth) * 2 - 1;
+      mouseRef.current.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+      raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
+      const intersects = raycasterRef.current.intersectObjects(clickableObjectsRef.current, true);
+      const isOnOrb = intersects.length > 0 && orbsMap.has(intersects[0].object.name);
+      
+      touchStartRef.current = {
+        x: touch.clientX,
+        y: touch.clientY,
+        time: Date.now()
+      };
+      
+      // If touching an orb, temporarily disable OrbitControls rotation to allow tap
+      if (isOnOrb && controlsRef.current) {
+        controlsRef.current.enableRotate = false;
+        // Re-enable after a short delay if no tap occurs
+        setTimeout(() => {
+          if (controlsRef.current && !isZoomedIn) {
+            controlsRef.current.enableRotate = true;
+          }
+        }, 300);
+      }
+    }
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent) => {
+    // Only handle single touch to avoid conflicts with OrbitControls two-finger gestures
+    if (event.touches.length === 0 && event.changedTouches.length === 1 && touchStartRef.current) {
+      const touch = event.changedTouches[0];
+      const touchStart = touchStartRef.current;
+      
+      // Calculate movement distance
+      const deltaX = Math.abs(touch.clientX - touchStart.x);
+      const deltaY = Math.abs(touch.clientY - touchStart.y);
+      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+      const timeDelta = Date.now() - touchStart.time;
+      
+      // Consider it a tap if movement is less than 10px and time is less than 300ms
+      // This helps distinguish taps from drags (which OrbitControls uses for rotation)
+      if (distance < 10 && timeDelta < 300) {
+        handleInteraction(touch.clientX, touch.clientY);
+      }
+      
+      // Re-enable rotation if it was disabled
+      if (controlsRef.current && !isZoomedIn) {
+        controlsRef.current.enableRotate = true;
+      }
+      
+      touchStartRef.current = null;
     }
   };
 
@@ -578,7 +644,13 @@ const MyRoomScene = memo(() => {
 
   return (
     <div className="my-room-scene">
-      <div ref={containerRef} className="scene-container" onClick={handleClick} />
+      <div 
+        ref={containerRef} 
+        className="scene-container" 
+        onClick={handleClick}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      />
       
       {/* Gradient overlay */}
       <div className="gradient-overlay" />
@@ -667,6 +739,7 @@ const MyRoomScene = memo(() => {
           <div className="orb-action-bar">
             <Button 
               variant="outline-dark"
+              size={isMobile ? "sm" : "md"}
               onClick={returnToOriginalView}
               aria-label={t('aria.go_back')}
             >
@@ -677,6 +750,7 @@ const MyRoomScene = memo(() => {
             </Button>
             <Button 
               variant="primary"
+              size={isMobile ? "sm" : "md"}
               onClick={() => {
                 if (orbData.button.download) {
                   const link = document.createElement('a');

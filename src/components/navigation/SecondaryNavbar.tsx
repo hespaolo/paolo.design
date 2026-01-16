@@ -251,7 +251,27 @@ const SecondaryNavbar = memo(() => {
         <button
           className="center-home-btn"
           aria-label={t('aria.go_home')}
-          onClick={() => navigate('/home')}
+          onClick={() => {
+            // Clear any pending section scrolls
+            if (scrollTimeoutRef.current) {
+              clearTimeout(scrollTimeoutRef.current)
+              scrollTimeoutRef.current = null
+            }
+            pendingSectionRef.current = null
+            currentScrollTargetRef.current = null
+            
+            if (location.pathname === '/home') {
+              // If already on home page, scroll to top
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            } else {
+              // Navigate to home page and scroll to top after navigation
+              navigate('/home')
+              // Use setTimeout to ensure navigation completes before scrolling
+              setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }, 100)
+            }
+          }}
         />
 
         {/* Language Selector on the right */}

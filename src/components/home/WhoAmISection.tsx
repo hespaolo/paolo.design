@@ -1,75 +1,13 @@
-import { memo, useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { memo, useEffect, useRef, useState, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import './WhoAmISection.css'
+import './ProjectsSection.css'
 
-interface CircleItem {
-  label: string
-  icon?: string
-}
-
-interface WhoAmISectionProps {
-  designItems?: CircleItem[]
-  itItems?: CircleItem[]
-}
-
-const defaultDesignItems: CircleItem[] = [
-  { label: 'UI/UX Design' },
-  { label: '3D Design' },
-  { label: 'Brand Identity' },
-  { label: 'Visual Design' },
-  { label: 'Typography' },
-  { label: 'Color Theory' },
-  { label: 'Layout Design' },
-  { label: 'Prototyping' },
-]
-
-const defaultItItems: CircleItem[] = [
-  { label: 'Web Development' },
-  { label: 'React' },
-  { label: 'Three.js' },
-  { label: 'TypeScript' },
-  { label: 'Frontend Architecture' },
-  { label: 'Performance Optimization' },
-  { label: 'API Integration' },
-  { label: 'Code Quality' },
-]
-
-const WhoAmISection = memo(({ 
-  designItems: _designItems = defaultDesignItems,
-  itItems: _itItems = defaultItItems 
-}: WhoAmISectionProps) => {
+const WhoAmISection = memo(() => {
   const { t } = useI18n()
   const sectionRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
-  
-  // Get translated items from i18n
-  const translatedDesignItems = Array.from({ length: 8 }, (_, i) => ({
-    label: t(`home.about.items.design.${i}`)
-  }))
-  
-  const translatedItItems = Array.from({ length: 8 }, (_, i) => ({
-    label: t(`home.about.items.it.${i}`)
-  }))
-  
-  // Use Framer Motion's scroll tracking
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start']
-  })
-
-  // Transform scroll progress to horizontal movement (swipe left)
-  // As scroll increases, circles move left (negative translateX)
-  // Starting from a positive offset to position circles more to the right initially
-  // Circles stay in place until 20% scroll, then move left
-  const designCircleX = useTransform(scrollYProgress, [0, 0.2, 1], [400, 400, -400])
-  const itCircleX = useTransform(scrollYProgress, [0, 0.2, 1], [400, 400, -400])
-  
-  // Opacity based on scroll position - fade in and out smoothly
-  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0])
-  
-  // Scale effect for depth
-  const scale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.9, 1, 1, 0.95])
 
   // Intersection Observer for initial visibility
   useEffect(() => {
@@ -77,7 +15,7 @@ const WhoAmISection = memo(({
       ([entry]) => {
         setIsVisible(entry.isIntersecting)
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     )
 
     if (sectionRef.current) {
@@ -91,96 +29,104 @@ const WhoAmISection = memo(({
     }
   }, [])
 
+  // Generate random positions for text items within circles
+  const generateRandomPositions = (count: number, radius: number) => {
+    return Array.from({ length: count }, () => {
+      // Generate random angle and distance from center
+      const angle = Math.random() * Math.PI * 2
+      const distance = Math.random() * (radius * 0.4) // Keep within 40% of radius
+      const x = Math.cos(angle) * distance
+      const y = Math.sin(angle) * distance
+      return { x, y, angle: Math.random() * 360 }
+    })
+  }
+
+  // Get design and IT items
+  const designItems = useMemo(() => {
+    const items: string[] = []
+    for (let i = 0; i < 8; i++) {
+      const item = t(`home.about.items.design.${i}`)
+      if (item && !item.startsWith('home.about.items.design')) {
+        items.push(item)
+      }
+    }
+    return items
+  }, [t])
+
+  const itItems = useMemo(() => {
+    const items: string[] = []
+    for (let i = 0; i < 8; i++) {
+      const item = t(`home.about.items.it.${i}`)
+      if (item && !item.startsWith('home.about.items.it')) {
+        items.push(item)
+      }
+    }
+    return items
+  }, [t])
+
+  const firstCirclePositions = useMemo(() => generateRandomPositions(designItems.length, 150), [designItems.length])
+  const secondCirclePositions = useMemo(() => generateRandomPositions(itItems.length, 150), [itItems.length])
+
   return (
-    <section 
+    <section
       ref={sectionRef}
       id="about-section"
       className="whoami-section"
-      aria-labelledby="whoami-title"
+      aria-labelledby="about-title"
     >
-      <div className="whoami-container">
+      <div className="projects-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="whoami-header"
+          className="projects-header"
         >
-          <h2 id="whoami-title" className="whoami-title">
+          <h2 id="about-title" className="projects-title">
             {t('home.about.title')}
           </h2>
-          <p className="whoami-subtitle">
-            {t('home.about.subtitle')}
-          </p>
+          <p className="projects-subtitle">{t('home.about.subtitle')}</p>
         </motion.div>
-
-        <motion.div 
-          className="whoami-circles-container"
-          style={{ opacity, scale }}
-        >
-          {/* Design Circle */}
-          <motion.div
-            className="whoami-circle whoami-circle-design"
-            style={{ x: designCircleX }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
-          >
-            <div className="whoami-circle-label">{t('home.about.label.design')}</div>
-            <div className="whoami-circle-content">
-              <div className="whoami-circle-content-inner">
-                {translatedDesignItems.map((item, index) => (
-                  <div 
-                    key={`design-${index}`} 
-                    className="whoami-circle-item"
-                  >
-                    {item.label}
-                  </div>
-                ))}
-                {/* Duplicate for seamless loop */}
-                {translatedDesignItems.map((item, index) => (
-                  <div 
-                    key={`design-dup-${index}`} 
-                    className="whoami-circle-item"
-                  >
-                    {item.label}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* IT Circle */}
-          <motion.div
-            className="whoami-circle whoami-circle-it"
-            style={{ x: itCircleX }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
-          >
-            <div className="whoami-circle-label">{t('home.about.label.it')}</div>
-            <div className="whoami-circle-content">
-              <div className="whoami-circle-content-inner">
-                {translatedItItems.map((item, index) => (
-                  <div 
-                    key={`it-${index}`} 
-                    className="whoami-circle-item"
-                  >
-                    {item.label}
-                  </div>
-                ))}
-                {/* Duplicate for seamless loop */}
-                {translatedItItems.map((item, index) => (
-                  <div 
-                    key={`it-dup-${index}`} 
-                    className="whoami-circle-item"
-                  >
-                    {item.label}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+        <div className="whoami-intersecting-circles">
+          <div className="whoami-circle-first">
+            {designItems.map((item, index) => {
+              const pos = firstCirclePositions[index]
+              return (
+                <div
+                  key={index}
+                  className="whoami-circle-text"
+                  style={{
+                    left: `calc(50% + ${pos.x}px)`,
+                    top: `calc(50% + ${pos.y}px)`,
+                    transform: `translate(-50%, -50%) rotate(${pos.angle}deg)`,
+                    '--delay': index * 0.5,
+                  } as React.CSSProperties}
+                >
+                  <span className="whoami-circle-text-content">{item}</span>
+                </div>
+              )
+            })}
+          </div>
+          <div className="whoami-circle-second">
+            {itItems.map((item, index) => {
+              const pos = secondCirclePositions[index]
+              return (
+                <div
+                  key={index}
+                  className="whoami-circle-text"
+                  style={{
+                    left: `calc(50% + ${pos.x}px)`,
+                    top: `calc(50% + ${pos.y}px)`,
+                    transform: `translate(-50%, -50%) rotate(${pos.angle}deg)`,
+                    '--delay': index * 0.5,
+                  } as React.CSSProperties}
+                >
+                  <span className="whoami-circle-text-content">{item}</span>
+                </div>
+              )
+            })}
+          </div>
+          <h6 className="whoami-intersection-text">Paolo is here</h6>
+        </div>
       </div>
     </section>
   )
@@ -189,4 +135,3 @@ const WhoAmISection = memo(({
 WhoAmISection.displayName = 'WhoAmISection'
 
 export default WhoAmISection
-

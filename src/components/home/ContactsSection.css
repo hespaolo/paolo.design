@@ -2,8 +2,8 @@
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
   min-height: 100vh;
-  padding: var(--dt-spacing-24) var(--dt-spacing-5);
-  padding-top: calc(var(--dt-spacing-24) + 80px); /* Account for navbar offset */
+  margin-top: var(--dt-spacing-20);
+  padding: calc(var(--dt-spacing-24) + 80px) var(--dt-spacing-5) var(--dt-spacing-24);
   background: transparent;
   overflow: hidden;
   display: flex;
@@ -14,7 +14,6 @@
 .contacts-container {
   position: relative;
   max-width: var(--dt-layout-container-maxWidth);
-  width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -46,6 +45,79 @@
   text-align: center;
 }
 
+@media (min-width: 1024px) {
+  .contacts-title {
+    font-size: var(--dt-typography-fontSize-sectionTitle);
+  }
+
+  .contacts-tagline {
+    font-size: var(--dt-typography-fontSize-xl);
+  }
+}
+
+@media (min-width: 1440px) {
+  .contacts-container {
+    max-width: var(--dt-layout-container-maxWidth-4k);
+  }
+
+  .contacts-header {
+    margin-bottom: clamp(80px, 6vh, 120px);
+  }
+
+  .contacts-title {
+    font-size: clamp(64px, 5vw, 80px);
+    margin-bottom: var(--dt-spacing-10);
+  }
+
+  .contacts-tagline {
+    font-size: clamp(20px, 1.3vw, 26px);
+    max-width: 800px;
+  }
+
+  .contacts-buttons {
+    max-width: 600px;
+    gap: var(--dt-spacing-8);
+  }
+
+  .contacts-secondary-buttons {
+    max-width: 550px;
+    gap: var(--dt-spacing-5);
+  }
+}
+
+@media (min-width: 2560px) {
+  .contacts-section {
+    margin-top: var(--dt-spacing-24);
+    padding: calc(clamp(120px, 8vh, 180px) + 100px) var(--dt-spacing-10) clamp(120px, 8vh, 180px);
+  }
+
+  .contacts-header {
+    margin-bottom: clamp(120px, 8vh, 160px);
+  }
+
+  .contacts-title {
+    font-size: clamp(80px, 6vw, 120px);
+    margin-bottom: var(--dt-spacing-12);
+  }
+
+  .contacts-tagline {
+    font-size: clamp(26px, 1.8vw, 36px);
+    max-width: 1000px;
+    line-height: 1.7;
+  }
+
+  .contacts-buttons {
+    max-width: 700px;
+    gap: var(--dt-spacing-10);
+  }
+
+  .contacts-secondary-buttons {
+    max-width: 650px;
+    gap: var(--dt-spacing-6);
+    margin-top: var(--dt-spacing-4);
+  }
+}
+
 .contacts-buttons {
   display: flex;
   flex-direction: column;
@@ -62,7 +134,6 @@
   text-decoration: none;
 }
 
-/* Secondary buttons row (Instagram + CV Download) */
 .contacts-secondary-buttons {
   display: flex;
   flex-direction: row;
@@ -74,11 +145,10 @@
   max-width: 450px;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .contacts-section {
-    padding: var(--dt-spacing-18) var(--dt-spacing-5);
-    padding-top: calc(var(--dt-spacing-18) + 80px);
+    margin-top: var(--dt-spacing-16);
+    padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-5) var(--dt-spacing-18);
   }
 
   .contacts-header {
@@ -99,8 +169,8 @@
 
 @media (max-width: 480px) {
   .contacts-section {
-    padding: var(--dt-spacing-15) var(--dt-spacing-5);
-    padding-top: calc(var(--dt-spacing-15) + 80px);
+    margin-top: var(--dt-spacing-12);
+    padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-5) var(--dt-spacing-15);
   }
 
   .contacts-header {
@@ -113,7 +183,6 @@
   }
 }
 
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .contacts-button-link {
     transition: none;

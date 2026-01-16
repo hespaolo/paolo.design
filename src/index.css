@@ -92,14 +92,17 @@
   
   --dt-typography-fontSize-xs: 12px;
   --dt-typography-fontSize-sm: 14px;
+  --dt-typography-fontSize-smLarge: 15px;
   --dt-typography-fontSize-base: 16px;
   --dt-typography-fontSize-lg: 18px;
   --dt-typography-fontSize-xl: 20px;
+  --dt-typography-fontSize-subtitle: 22px;
   --dt-typography-fontSize-2xl: 24px;
   --dt-typography-fontSize-3xl: 29px;
   --dt-typography-fontSize-4xl: 32px;
   --dt-typography-fontSize-5xl: 40px;
   --dt-typography-fontSize-6xl: 48px;
+  --dt-typography-fontSize-sectionTitle: 64px;
   --dt-typography-fontSize-7xl: 50px;
   --dt-typography-fontSize-8xl: 70px;
   --dt-typography-fontSize-9xl: 85px;
@@ -127,6 +130,7 @@
   --dt-typography-letterSpacing-tight: 0.02em;
   --dt-typography-letterSpacing-normal: 0.03em;
   --dt-typography-letterSpacing-wide: 0.1em;
+  --dt-typography-letterSpacing-extraWide: 0.15em;
 
   /* Design Tokens - Spacing */
   --dt-spacing-0: 0;
@@ -164,9 +168,11 @@
   --dt-layout-breakpoint-tablet: 768px;
   --dt-layout-breakpoint-desktop: 1024px;
   --dt-layout-breakpoint-large: 1440px;
+  --dt-layout-breakpoint-4k: 2560px;
   
   --dt-layout-container-maxWidth: 1400px;
   --dt-layout-container-maxWidthMenu: 1440px;
+  --dt-layout-container-maxWidth-4k: 2000px;
 
   /* Design Tokens - Border */
   --dt-border-radius-none: 0;

@@ -130,7 +130,7 @@
       }
     },
     "button": {
-      "text": "Open MyContemporary",
+      "text": "MyContemporary",
       "link": "https://mycontemporary.onrender.com/",
       "external": true
     }

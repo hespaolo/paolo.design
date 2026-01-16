@@ -2,18 +2,16 @@
   position: fixed;
   left: 0;
   right: 0;
-  /* Account for iOS home indicator safe area */
   bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Account for iOS safe areas on sides (landscape) */
-  padding: 0 var(--dt-spacing-5);
+  padding-top: 0;
+  padding-bottom: 0;
   padding-left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
   padding-right: max(var(--dt-spacing-5), env(safe-area-inset-right, 0px));
   pointer-events: auto;
-  /* Center with max-width */
   max-width: 900px;
   margin: 0 auto;
 }
@@ -23,4 +21,27 @@
   font-size: var(--dt-typography-fontSize-base);
   white-space: pre-line;
   line-height: 90%;
+}
+
+@media (min-width: 1440px) {
+  .home-bottom-bar {
+    max-width: 1200px;
+    padding: 0 var(--dt-spacing-8);
+  }
+
+  .home-bottom-text {
+    font-size: clamp(16px, 1.1vw, 20px);
+  }
+}
+
+@media (min-width: 2560px) {
+  .home-bottom-bar {
+    max-width: 1600px;
+    padding: 0 var(--dt-spacing-10);
+    bottom: calc(var(--dt-spacing-8) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .home-bottom-text {
+    font-size: clamp(18px, 1.2vw, 24px);
+  }
 }

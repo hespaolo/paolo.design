@@ -19,6 +19,8 @@
   /* Removed static will-change - only promote layer during active transitions */
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  display: flex;
+    justify-content: center;
 }
 
 /* Hide on scroll: fade-out and slide up */
@@ -30,7 +32,7 @@
 
 /* Responsive max-width adjustments */
 @media (min-width: 1440px) {
-  .secondary-navbar {
+  .secondary-nav-container {
     max-width: 1440px; /* Stretch to 1440px on very large displays */
   }
 }
@@ -274,7 +276,7 @@
 /* ========================= */
 .menu-overlay {
   position: fixed;
-  top: -4dvh; /* iOS dynamic viewport */
+  top: -22px; /* iOS dynamic viewport */
   left: 0;
   right: 0;
   bottom: 0;
@@ -419,6 +421,13 @@
 .secondary-navbar.world-page .menu-overlay {
   background: #250e30;
   color: #ffffff;
+}
+
+/* 4K and ultra-wide displays (2560px+) */
+@media (min-width: 2560px) {
+  .menu-overlay {
+    top: -1dvh;
+  }
 }
 
 @media (max-width: 480px) {

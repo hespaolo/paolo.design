@@ -172,7 +172,7 @@
 .world-nav-buttons {
   position: fixed;
   bottom: 40px;
-  left: 50%;
+  left: 74%;
   transform: translateX(-50%);
   display: none; /* Hidden by default on desktop */
   gap: 16px;
@@ -264,7 +264,7 @@
   }
 
   .world-nav-buttons {
-    bottom: 30px;
+    bottom: 20px;
     gap: 12px;
   }
 
