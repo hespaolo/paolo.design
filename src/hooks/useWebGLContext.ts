@@ -7,11 +7,9 @@ export const useWebGLContext = (canvasRef: React.RefObject<HTMLCanvasElement | n
   const handleContextLost = useCallback((event: Event) => {
     event.preventDefault()
     setIsContextLost(true)
-    console.warn('WebGL context lost, attempting to restore...')
   }, [])
 
   const handleContextRestored = useCallback(() => {
-    console.log('WebGL context restored, reinitializing scene...')
     setIsContextLost(false)
     if (restoreCallbackRef.current) {
       restoreCallbackRef.current()

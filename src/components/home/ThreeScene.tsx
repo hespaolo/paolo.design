@@ -51,7 +51,6 @@ const ThreeScene = memo(({
   // Set up restore callback to force re-render when context is restored
   useEffect(() => {
     setRestoreCallback(() => {
-      console.log('Forcing Three.js scene reinitialization...')
       setKey(prev => prev + 1) // Force Canvas to remount
     })
   }, [setRestoreCallback])
@@ -134,11 +133,9 @@ const ThreeScene = memo(({
           // Handle context loss more gracefully
           gl.domElement.addEventListener('webglcontextlost', (event) => {
             event.preventDefault()
-            console.warn('WebGL context lost in Three.js Canvas, attempting to restore...')
           }, { passive: false })
           
           gl.domElement.addEventListener('webglcontextrestored', () => {
-            console.log('WebGL context restored in Three.js Canvas, resetting state...')
             // Reset WebGL state when context is restored
             if (gl.resetState) {
               gl.resetState()

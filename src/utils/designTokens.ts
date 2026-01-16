@@ -46,7 +46,6 @@ export function getToken(path: string): any {
   for (const key of keys) {
     value = value?.[key]
     if (value === undefined) {
-      console.warn(`Design token not found: ${path}`)
       return undefined
     }
   }

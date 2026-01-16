@@ -43,6 +43,12 @@ const SecondaryNavbar = memo(() => {
   }, [isMenuOpen])
 
   useEffect(() => {
+    // Disable scroll-based hiding on match page
+    if (pageType === 'match-page') {
+      setHidden(false)
+      return
+    }
+
     const onScroll = () => {
       if (isMenuOpen) return
       
@@ -63,7 +69,7 @@ const SecondaryNavbar = memo(() => {
     
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [isMenuOpen])
+  }, [isMenuOpen, pageType])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

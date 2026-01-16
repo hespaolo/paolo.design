@@ -37,11 +37,6 @@ function formatSize(bytes) {
 }
 
 async function main() {
-  console.log('🗑️  Cleanup Old Image Files');
-  console.log('============================');
-  console.log('Removing original .jpg/.jpeg/.png files (WebP versions created)');
-  console.log('');
-  
   // Find all original images in matchprojects folder
   const matchProjectsDir = join(publicDir, 'matchprojects');
   const images = await getFilesRecursively(matchProjectsDir);
@@ -55,9 +50,6 @@ async function main() {
     // File doesn't exist
   }
   
-  console.log(`Found ${images.length} original images to remove`);
-  console.log('');
-  
   let totalFreed = 0;
   
   for (const imagePath of images) {
@@ -65,16 +57,11 @@ async function main() {
       const size = await getFileSize(imagePath);
       await unlink(imagePath);
       totalFreed += size;
-      console.log(`✓ Deleted: ${basename(imagePath)} (${formatSize(size)})`);
     } catch (error) {
       console.error(`✗ Failed to delete: ${imagePath}`);
       console.error(`  Error: ${error.message}`);
     }
   }
-  
-  console.log('');
-  console.log('============================');
-  console.log(`📊 Total space freed: ${formatSize(totalFreed)}`);
 }
 
 main().catch(console.error);

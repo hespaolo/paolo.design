@@ -23,6 +23,12 @@ const Navigation = memo(() => {
   const pageType = getPageType()
 
   useEffect(() => {
+    // Disable scroll-based hiding on match page
+    if (pageType === 'match-page') {
+      setHidden(false)
+      return
+    }
+
     const onScroll = () => {
       const y = window.scrollY || document.documentElement.scrollTop
       const lastY = lastYRef.current
@@ -41,7 +47,7 @@ const Navigation = memo(() => {
     
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pageType])
 
   
 

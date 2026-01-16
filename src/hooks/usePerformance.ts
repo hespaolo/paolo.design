@@ -19,9 +19,7 @@ export const usePerformance = (enabled: boolean = import.meta.env.DEV) => {
         lastTime.current = now
         
         // Check for performance issues
-        if (fps.current < 30) {
-          console.warn('Low FPS detected:', fps.current)
-        }
+        // FPS monitoring (silent)
       }
 
       requestAnimationFrame(measurePerformance)
@@ -38,10 +36,8 @@ export const usePerformance = (enabled: boolean = import.meta.env.DEV) => {
 
   const endRender = () => {
     if (enabled && renderStart.current > 0) {
-      const renderTime = performance.now() - renderStart.current
-      if (renderTime > 16) { // More than one frame at 60fps
-        console.warn('Slow render detected:', renderTime.toFixed(2), 'ms')
-      }
+      // Render time monitoring (silent)
+      renderStart.current = 0
     }
   }
 

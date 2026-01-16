@@ -66,29 +66,16 @@ async function optimizeImage(inputPath) {
       .toFile(outputPath);
     
     const newSize = await getFileSize(outputPath);
-    const savings = ((originalSize - newSize) / originalSize * 100).toFixed(1);
-    
-    console.log(`✓ ${basename(inputPath)}`);
-    console.log(`  ${formatSize(originalSize)} → ${formatSize(newSize)} (${savings}% smaller)`);
-    console.log(`  Output: ${basename(outputPath)}`);
-    console.log('');
     
     return { original: originalSize, optimized: newSize };
   } catch (error) {
     console.error(`✗ Failed: ${inputPath}`);
     console.error(`  Error: ${error.message}`);
-    console.log('');
     return { original: originalSize, optimized: originalSize };
   }
 }
 
 async function main() {
-  console.log('🖼️  Image Optimization Script');
-  console.log('============================');
-  console.log(`Max width: ${MAX_WIDTH}px`);
-  console.log(`WebP quality: ${WEBP_QUALITY}%`);
-  console.log('');
-  
   // Find all images in matchprojects folder
   const matchProjectsDir = join(publicDir, 'matchprojects');
   const images = await getFilesRecursively(matchProjectsDir);
@@ -102,9 +89,6 @@ async function main() {
     // File doesn't exist
   }
   
-  console.log(`Found ${images.length} images to optimize`);
-  console.log('');
-  
   let totalOriginal = 0;
   let totalOptimized = 0;
   
@@ -113,12 +97,6 @@ async function main() {
     totalOriginal += result.original;
     totalOptimized += result.optimized;
   }
-  
-  console.log('============================');
-  console.log('📊 Summary');
-  console.log(`Total original: ${formatSize(totalOriginal)}`);
-  console.log(`Total optimized: ${formatSize(totalOptimized)}`);
-  console.log(`Total savings: ${formatSize(totalOriginal - totalOptimized)} (${((totalOriginal - totalOptimized) / totalOriginal * 100).toFixed(1)}%)`);
 }
 
 main().catch(console.error);

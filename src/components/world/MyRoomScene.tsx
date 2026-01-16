@@ -114,7 +114,6 @@ const MyRoomScene = memo(() => {
     const handleContextLost = (event: Event) => {
       event.preventDefault();
       setIsContextLost(true);
-      console.warn('WebGL context lost in MyRoomScene, attempting to restore...');
       
       // Stop animation loop
       if (animationFrameRef.current) {
@@ -124,7 +123,6 @@ const MyRoomScene = memo(() => {
     };
 
     const handleContextRestored = () => {
-      console.log('WebGL context restored in MyRoomScene, reinitializing scene...');
       setIsContextLost(false);
       
       // Reinitialize the scene
@@ -278,7 +276,6 @@ const MyRoomScene = memo(() => {
           containerRef.current.removeChild(renderer.domElement);
         } catch (e) {
           // Element may have already been removed
-          console.warn('Renderer DOM element already removed:', e);
         }
       }
       
@@ -389,7 +386,6 @@ const MyRoomScene = memo(() => {
       // Show tutorial text
       setShowTutorial(true);
     } catch (error) {
-      console.error('Error loading model:', error);
       const errorMessage = error instanceof Error 
         ? `Failed to load 3D model: ${error.message}` 
         : 'Failed to load 3D model. Please refresh the page.';

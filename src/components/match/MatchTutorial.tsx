@@ -1,4 +1,4 @@
-import { memo, useEffect, useState, useCallback } from 'react'
+import { memo, useEffect, useState, useCallback, Fragment } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useI18n } from '../../i18n'
 
@@ -87,7 +87,14 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
             {/* Like Project indicator - bottom right */}
             <div className="match-tutorial-indicator match-tutorial-like-project">
               <img src={RIGHT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
-              <span className="match-tutorial-label">{t('match.tutorial.like_project')}</span>
+              <span className="match-tutorial-label">
+                {t('match.tutorial.like_project').split(' ').map((word, index, array) => (
+                  <Fragment key={index}>
+                    {word}
+                    {index < array.length - 1 && <br />}
+                  </Fragment>
+                ))}
+              </span>
   
             </div>
           </div>

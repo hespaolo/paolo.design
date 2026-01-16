@@ -23,11 +23,6 @@
   --darkreader-inline-stroke: unset !important;
 }
 
-/* Explicit color overrides to prevent dark mode inversions */
-#match-page-container {
-  background-color: hsl(8 40% 98% / 1) !important;
-}
-
 /* Base controls styling */
 #swipe-tinder-controls {
   padding-bottom: 10px;
@@ -241,7 +236,7 @@
   }
   
   #swipe-tinder-stack-container {
-    max-width: 650px !important;
+    max-width: 1000px !important;
   }
   
   #swipe-tinder-controls {
@@ -530,7 +525,7 @@
 
 /* Like Project - bottom right */
 .match-tutorial-like-project {
-  right: 32px;
+  right: 30px;
 }
 
 /* Tap to dismiss hint */

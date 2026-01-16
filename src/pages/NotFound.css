@@ -42,7 +42,8 @@
 
 .not-found-actions {
   display: flex;
-
+  justify-content: center;
+  gap: 10px;
 }
 
 .not-found-actions .btn-secondary {

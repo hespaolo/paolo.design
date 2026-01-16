@@ -47,8 +47,7 @@ export default function PaoloSfera({
       imageSrc,
       () => setTextureOk(true),
       undefined,
-      (err) => {
-        console.error('[PaoloSfera] texture load failed:', imageSrc, err)
+      (_err) => {
         setTextureOk(false)
       }
     )

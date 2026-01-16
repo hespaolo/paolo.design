@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { memo } from 'react'
+import { memo, useEffect, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import Navigation from './components/navigation/Navigation'
@@ -11,6 +11,17 @@ import { ExpansionProvider } from './contexts/ExpansionContext'
 import tokens from './utils/designTokens'
 import './App.css'
 import { useI18n } from './i18n'
+
+// Styled console log for PAOLO.DESIGN
+/*
+Source - https://stackoverflow.com/a
+Posted by Jesus Africano
+Retrieved 2026-01-16, License - CC BY-SA 4.0
+*/
+console.log(
+  "%cPAOLO.DESIGN",
+  "font-family: 'Futura', 'Futura-Bold', sans-serif; font-weight: bold; font-size: 72px; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+)
 
 // Eager imports to avoid Suspense hanging during initial load
 import Home from './pages/Home'
@@ -55,6 +66,37 @@ LoadingFallback.displayName = 'LoadingFallback'
 
 // Animated wrapper component for routes
 const AnimatedRouteWrapper = memo(({ children, routeKey }: { children: ReactNode; routeKey: string }) => {
+  const location = useLocation()
+  
+  // Reset scroll position when navigating to match page
+  // This runs before paint to prevent scroll position from being preserved
+  useLayoutEffect(() => {
+    if (routeKey === 'match' && location.pathname === '/match') {
+      // Reset all scroll positions immediately and synchronously
+      window.scrollTo(0, 0)
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+    }
+  }, [routeKey, location.pathname])
+  
+  // Additional scroll reset after mount using requestAnimationFrame
+  useEffect(() => {
+    if (routeKey === 'match' && location.pathname === '/match') {
+      const resetScroll = () => {
+        window.scrollTo(0, 0)
+        document.documentElement.scrollTop = 0
+        document.body.scrollTop = 0
+      }
+      
+      // Reset on next frame to catch late browser scroll restoration
+      requestAnimationFrame(() => {
+        resetScroll()
+        // Also reset after a short delay as fallback
+        setTimeout(() => resetScroll(), 0)
+      })
+    }
+  }, [routeKey, location.pathname])
+  
   return (
     <motion.div
       key={routeKey}
@@ -73,6 +115,7 @@ AnimatedRouteWrapper.displayName = 'AnimatedRouteWrapper'
 
 const AnimatedRoutes = memo(() => {
   const location = useLocation()
+
 
   return (
     <Routes location={location}>
@@ -116,6 +159,14 @@ const AnimatedRoutes = memo(() => {
 AnimatedRoutes.displayName = 'AnimatedRoutes'
 
 const App = memo(() => {
+  // Disable browser's automatic scroll restoration globally
+  // This prevents the browser from restoring scroll position on navigation
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+  
   return (
     <ErrorBoundary>
       <ExpansionProvider>
