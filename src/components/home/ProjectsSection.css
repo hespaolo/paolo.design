@@ -94,11 +94,7 @@
     max-width: 700px;
   }
 
-  .carousel-container {
-    padding-left: 0;
-    display: flex;
-    justify-content: center;
-  }
+ 
 
   .carousel-track {
     margin: 0 auto;

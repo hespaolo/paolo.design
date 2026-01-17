@@ -15,8 +15,8 @@ interface MatchItem {
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, myContemporary, chess 3d)
-const WEBSITE_PROJECT_IDS = [3, 8, 12, 13]
+// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, myContemporary, chess 3d, orologiaioeorafa)
+const WEBSITE_PROJECT_IDS = [3, 8, 12, 13, 14]
 // Design/video/other projects for bento grid (includes b-wave, AquaNexus now)
 const OTHER_PROJECT_IDS = [2, 4, 6, 7, 9, 10, 11]
 
@@ -39,8 +39,10 @@ const ProjectsSection = memo(() => {
   const { t } = useI18n()
   const sectionRef = useRef<HTMLDivElement>(null)
   const carouselRef = useRef<HTMLDivElement>(null)
+  const carouselTrackRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const [carouselWidth, setCarouselWidth] = useState(0)
+  const [cardScrollAmount, setCardScrollAmount] = useState(360)
   const [currentX, setCurrentX] = useState(0)
   const controls = useAnimation()
   
@@ -70,33 +72,58 @@ const ProjectsSection = memo(() => {
     }
   }, [])
 
-  // Calculate carousel scroll width
-  useEffect(() => {
-    if (carouselRef.current) {
+  // Calculate carousel scroll width and card scroll amount
+  const calculateScrollAmount = useCallback(() => {
+    if (carouselRef.current && carouselTrackRef.current) {
       const scrollWidth = carouselRef.current.scrollWidth
       const clientWidth = carouselRef.current.clientWidth
       setCarouselWidth(scrollWidth - clientWidth)
+      
+      // Calculate exact scroll amount for one card
+      const firstCard = carouselTrackRef.current.querySelector('.carousel-card') as HTMLElement
+      if (firstCard) {
+        const cardRect = firstCard.getBoundingClientRect()
+        const cardWidth = cardRect.width
+        
+        // Get computed gap from CSS
+        const trackStyles = window.getComputedStyle(carouselTrackRef.current)
+        const gap = parseFloat(trackStyles.gap) || 0
+        
+        setCardScrollAmount(cardWidth + gap)
+      }
     }
-  }, [isVisible])
+  }, [])
+
+  useEffect(() => {
+    if (isVisible) {
+      calculateScrollAmount()
+      
+      // Recalculate on window resize to handle responsive breakpoints
+      const handleResize = () => {
+        calculateScrollAmount()
+      }
+      
+      window.addEventListener('resize', handleResize)
+      return () => window.removeEventListener('resize', handleResize)
+    }
+  }, [isVisible, calculateScrollAmount])
 
   const handleProjectClick = (companyLink: string) => {
     window.open(companyLink, '_blank', 'noopener,noreferrer')
   }
 
-  // Navigation arrow handlers
-  const scrollAmount = 360 // Roughly one card width + gap
-
+  // Navigation arrow handlers - move exactly one card
   const handlePrevClick = useCallback(() => {
-    const newX = Math.min(currentX + scrollAmount, 0)
+    const newX = Math.min(currentX + cardScrollAmount, 0)
     setCurrentX(newX)
     controls.start({ x: newX, transition: { type: 'spring', stiffness: 300, damping: 30 } })
-  }, [currentX, controls, scrollAmount])
+  }, [currentX, controls, cardScrollAmount])
 
   const handleNextClick = useCallback(() => {
-    const newX = Math.max(currentX - scrollAmount, -carouselWidth)
+    const newX = Math.max(currentX - cardScrollAmount, -carouselWidth)
     setCurrentX(newX)
     controls.start({ x: newX, transition: { type: 'spring', stiffness: 300, damping: 30 } })
-  }, [currentX, controls, scrollAmount, carouselWidth])
+  }, [currentX, controls, cardScrollAmount, carouselWidth])
 
   // Track drag position
   const handleDragEnd = (_: unknown, info: { offset: { x: number } }) => {
@@ -139,6 +166,7 @@ const ProjectsSection = memo(() => {
             whileTap={{ cursor: 'grabbing' }}
           >
               <motion.div
+              ref={carouselTrackRef}
               className="carousel-track"
               drag="x"
               dragConstraints={{ right: 0, left: -carouselWidth }}

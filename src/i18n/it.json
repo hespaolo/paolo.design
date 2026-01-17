@@ -204,6 +204,14 @@
   "match.items.13.projectDetails.achievements.0": "Esperienza 3D immersiva",
   "match.items.13.projectDetails.achievements.1": "Gameplay interattivo",
 
+  "match.items.14.title": "Orologiaio e Orafa",
+  "match.items.14.subtitle": "Sito web per un negozio di orologiaio e orafa",
+  "match.items.14.projectDetails.description": "Un sito web progettato per un negozio tradizionale di orologiaio e orafa, unendo la tradizione artigianale con il design web moderno.",
+  "match.items.14.projectDetails.role": "",
+  "match.items.14.projectDetails.technologies.0": "Web Design",
+  "match.items.14.projectDetails.technologies.1": "UI/UX",
+  "match.items.14.projectDetails.achievements.0": "Tradizione artigianale incontra il design moderno",
+
   "match.expanded.cta.title": "Interessato a questo progetto?",
   "match.expanded.cta.description": "Parliamo di come possiamo lavorare insieme o se vuoi saperne di più su questo progetto.",
   "match.expanded.cta.button": "Mandami un'email",

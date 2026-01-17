@@ -29,7 +29,7 @@
   },
   {
     "id": 3,
-    "year": 2024,
+    "year": 2025,
     "company": "NOBS TATTOO KIOSK",
     "companyLink": "https://teal-english-661720.framer.app/",
     "imageUrls": [
@@ -166,12 +166,21 @@
   },
   {
     "id": 13,
-    "year": 2025,
+    "year": 2024,
     "disabled": true,
     "company": "Chess 3D",
     "companyLink": "https://chess-3d-deploy.onrender.com/",
     "imageUrls": [
       "/matchprojects/13chess-3d/chess-3d.webp"
+    ]
+  },
+  {
+    "id": 14,
+    "year": 2024,
+    "company": "Orologiaio e Orafa",
+    "companyLink": "https://www.orologiaioeorafa.com/",
+    "imageUrls": [
+      "/matchprojects/14-orologiaioeorafa/oeo-hero.png"
     ]
   }
 ]
