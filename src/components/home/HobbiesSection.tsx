@@ -1,6 +1,8 @@
 import { memo, useRef, useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useI18n } from '../../i18n'
+import Button from '../common/Button'
 import './HobbiesSection.css'
 
 const HobbiesSection = memo(() => {
@@ -54,6 +56,11 @@ const HobbiesSection = memo(() => {
           <p className="hobbies-subtitle">
             {t('home.hobbies.subtitle')}
           </p>
+          <Link to="/world" className="hobbies-cta-link" aria-label={t('home.hobbies.cta')}>
+            <Button variant="primary" size="md" showHighlight>
+              {t('home.hobbies.cta')}
+            </Button>
+          </Link>
           <p className="hobbies-disclaimer">
             {t('home.hobbies.disclaimer')}
           </p>

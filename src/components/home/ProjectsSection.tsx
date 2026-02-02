@@ -1,7 +1,11 @@
 import { memo, useRef, useState, useEffect, useCallback } from 'react'
 import { motion, useScroll, useTransform, useAnimation } from 'framer-motion'
 import { useI18n } from '../../i18n'
+import { useExpansion } from '../../contexts/ExpansionContext'
 import matchItemsData from '../../data/matchItems.json'
+import ExpandedProjectView from '../match/ExpandedProjectView'
+import type { SwipeItem } from '../match/SwipeTinder'
+import { buildSwipeItem } from '../../utils/buildSwipeItem'
 import './ProjectsSection.css'
 
 interface MatchItem {
@@ -37,6 +41,7 @@ const encodeImageUrl = (url: string) => {
 
 const ProjectsSection = memo(() => {
   const { t } = useI18n()
+  const { setIsExpanded } = useExpansion()
   const sectionRef = useRef<HTMLDivElement>(null)
   const carouselRef = useRef<HTMLDivElement>(null)
   const carouselTrackRef = useRef<HTMLDivElement>(null)
@@ -44,7 +49,12 @@ const ProjectsSection = memo(() => {
   const [carouselWidth, setCarouselWidth] = useState(0)
   const [cardScrollAmount, setCardScrollAmount] = useState(360)
   const [currentX, setCurrentX] = useState(0)
+  const [selectedProject, setSelectedProject] = useState<SwipeItem | null>(null)
   const controls = useAnimation()
+
+  useEffect(() => {
+    setIsExpanded(selectedProject !== null)
+  }, [selectedProject, setIsExpanded])
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -108,9 +118,10 @@ const ProjectsSection = memo(() => {
     }
   }, [isVisible, calculateScrollAmount])
 
-  const handleProjectClick = (companyLink: string) => {
-    window.open(companyLink, '_blank', 'noopener,noreferrer')
-  }
+  const handleProjectClick = useCallback((project: MatchItem) => {
+    const swipeItem = buildSwipeItem(project, t)
+    setSelectedProject(swipeItem)
+  }, [t])
 
   // Navigation arrow handlers - move exactly one card
   const handlePrevClick = useCallback(() => {
@@ -185,10 +196,10 @@ const ProjectsSection = memo(() => {
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1, ease: 'easeOut' }}
                   whileHover={{ scale: 1.02, y: -8 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => handleProjectClick(project.companyLink)}
+                  onClick={() => handleProjectClick(project)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project.companyLink)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project)}
                   aria-label={t(`match.items.${project.id}.title`)}
                 >
                   <div 
@@ -281,10 +292,10 @@ const ProjectsSection = memo(() => {
                 transition={{ duration: 0.6, delay: 0.4 + index * 0.1, ease: 'easeOut' }}
                 whileHover={{ scale: 1.02, y: -4 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => handleProjectClick(project.companyLink)}
+                onClick={() => handleProjectClick(project)}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project.companyLink)}
+                onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project)}
                 aria-label={t(`match.items.${project.id}.title`)}
               >
                 <div 
@@ -321,6 +332,11 @@ const ProjectsSection = memo(() => {
           })}
         </motion.div>
       </div>
+
+      <ExpandedProjectView
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   )
 })

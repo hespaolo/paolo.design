@@ -2,11 +2,13 @@ import { memo, useEffect, useState, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import LogoButton from './LogoButton'
 import { useI18n } from '../../i18n'
+import { useExpansion } from '../../contexts/ExpansionContext'
 import './Navigation.css'
 
 const Navigation = memo(() => {
   const location = useLocation()
   const { t } = useI18n()
+  const { isExpanded } = useExpansion()
   const [hidden, setHidden] = useState(false)
   const lastYRef = useRef(0)
   
@@ -52,7 +54,7 @@ const Navigation = memo(() => {
   
 
   return (
-    <nav className={`navigation ${hidden ? 'hide-nav' : ''}`} aria-label={t('aria.primary_nav')}>
+    <nav className={`navigation ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.primary_nav')}>
       <div className={`nav-container ${pageType}`}>
         <LogoButton 
           

@@ -36,44 +36,12 @@ Scene.displayName = 'Scene'
 
 const Home = memo(() => {
   const { t } = useI18n()
-  const [isAtBottom, setIsAtBottom] = useState(false)
   const [isFooterVisible, setIsFooterVisible] = useState(false)
   
   useEffect(() => {
     document.body.classList.add('home-page')
     return () => {
       document.body.classList.remove('home-page')
-    }
-  }, [])
-
-  // Detect when ContactsSection is passed (scrolled past)
-  // Switches between match state (before contacts) and world state (after contacts)
-  // Contacts section is the trigger point - once passed, stay in world state
-  useEffect(() => {
-    const checkScrollPosition = () => {
-      const element = document.getElementById('contacts-section')
-      if (!element) return
-
-      const rect = element.getBoundingClientRect()
-      const viewportTop = 0
-      
-      // If contacts section top has passed the viewport top, we're in world state
-      // Otherwise, we're still in match state
-      const hasPassedContacts = rect.top <= viewportTop
-      setIsAtBottom(hasPassedContacts)
-    }
-
-    // Initial check
-    const timeoutId = setTimeout(() => {
-      checkScrollPosition()
-    }, 200)
-
-    // Check on scroll
-    window.addEventListener('scroll', checkScrollPosition, { passive: true })
-
-    return () => {
-      clearTimeout(timeoutId)
-      window.removeEventListener('scroll', checkScrollPosition)
     }
   }, [])
 
@@ -159,15 +127,11 @@ const Home = memo(() => {
         </motion.div>
       </div>
       <HomeBottomBar 
-        leftText={
-          isAtBottom 
-            ? t('home.scroll_hint.bottom')
-            : t('home.scroll_hint')
-        }
-        buttonLabel={isAtBottom ? t('home.cta_world') : t('home.cta_match')}
-        buttonTo={isAtBottom ? '/world' : '/match'}
+        leftText={t('home.scroll_hint')}
+        buttonLabel={t('home.cta_match')}
+        buttonTo="/match"
         buttonHighlight
-        buttonVariant={isAtBottom ? 'primary' : 'match'}
+        buttonVariant="match"
         showLeftText={true}
         isVisible={!isFooterVisible}
       />

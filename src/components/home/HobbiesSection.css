@@ -87,13 +87,19 @@
 }
 
 .hobbies-disclaimer {
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: 10px;
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-secondary);
   opacity: 0.7;
   font-style: italic;
   margin: var(--dt-spacing-4) 0 0 0;
   text-align: center;
+}
+
+.hobbies-cta-link {
+  display: inline-block;
+  margin-top: var(--dt-spacing-10);
+  text-decoration: none;
 }
 
 @media (min-width: 1024px) {
