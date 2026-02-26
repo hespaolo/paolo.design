@@ -83,13 +83,14 @@ app.post('/api/trigger-alarm', async (req, res) => {
       text,
     }),
   })
-  await response.text()
+  const telegramBody = await response.text()
 
   if (!response.ok) {
-    console.error('[trigger-alarm] Telegram API error:', chatId, response.status)
+    console.error('[trigger-alarm] Telegram API error:', response.status, chatId, telegramBody)
     return res.status(502).json({ error: 'Telegram API error' })
   }
 
+  console.log('[trigger-alarm] Message sent to Telegram channel', chatId)
   setCorsIfAllowed(req, res)
   res.status(200).end()
 })
