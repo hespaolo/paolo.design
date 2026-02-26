@@ -27,12 +27,18 @@ function getSentences() {
 
 app.use(express.json())
 
+const ALLOWED_ORIGINS = [
+  'http://localhost:5173',
+  'https://paolo.design',
+  'https://www.paolo.design',
+]
+
 function setCorsIfAllowed(req, res) {
   const origin = req.headers.origin
-  const allowedOrigin = process.env.ALLOWED_ORIGIN
+  const envOrigin = process.env.ALLOWED_ORIGIN
   const allowOrigin =
-    (allowedOrigin && origin === allowedOrigin) ||
-    origin === 'http://localhost:5173'
+    (envOrigin && origin === envOrigin) ||
+    (origin && ALLOWED_ORIGINS.includes(origin))
   if (allowOrigin && origin) {
     res.setHeader('Access-Control-Allow-Origin', origin)
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
