@@ -11,7 +11,10 @@ import './Match.css'
 interface MatchItemData {
   id: number
   year: number
-  disabled?: boolean
+  showInMatch: boolean
+  showInHome: boolean
+  homeSection: 'websites' | 'other' | null
+  category: string | null
   company: string
   companyLink: string
   imageUrls: string[]
@@ -22,6 +25,7 @@ const Match = memo(() => {
   const { setIsExpanded } = useExpansion()
   const { t } = useI18n()
   const location = useLocation()
+  const standalone = new URLSearchParams(location.search).get('standalone') === 'true'
 
   // Scroll reset function - resets all scroll positions
   const resetScroll = useCallback(() => {
@@ -280,7 +284,7 @@ const Match = memo(() => {
 
   const items: SwipeItem[] = useMemo(() => {
     return (matchItemsData as MatchItemData[])
-      .filter((itemData) => !itemData.disabled)
+      .filter((itemData) => itemData.showInMatch || (standalone && itemData.id === 1))
       .map((itemData) => {
       const itemId = itemData.id.toString()
       const technologies = getArrayFromTranslations(`match.items.${itemId}.projectDetails.technologies`)
@@ -304,7 +308,7 @@ const Match = memo(() => {
         }
       }
     })
-  }, [t, getArrayFromTranslations])
+  }, [t, getArrayFromTranslations, standalone])
 
   return (
     <div 

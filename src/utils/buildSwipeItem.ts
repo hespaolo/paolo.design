@@ -3,7 +3,10 @@ import type { SwipeItem } from '../components/match/SwipeTinder'
 export interface MatchItemData {
   id: number
   year: number
-  disabled?: boolean
+  showInMatch: boolean
+  showInHome: boolean
+  homeSection: 'websites' | 'other' | null
+  category: string | null
   company: string
   companyLink: string
   imageUrls: string[]

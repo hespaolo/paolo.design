@@ -1,13 +1,37 @@
-import { memo, useEffect, useRef, useState, useMemo } from 'react'
+import { memo, useEffect, useRef, useState, useMemo, useCallback } from 'react'
 import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 import './WhoAmISection.css'
 import './ProjectsSection.css'
 
 const WhoAmISection = memo(() => {
   const { t } = useI18n()
+  const navigate = useNavigate()
   const sectionRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
+  const clickCountRef = useRef(0)
+  const clickTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+
+  const handleIntersectionClick = useCallback(
+    (e: React.MouseEvent | React.PointerEvent) => {
+      e.preventDefault()
+      e.stopPropagation()
+      clickCountRef.current += 1
+      clearTimeout(clickTimerRef.current)
+
+      if (clickCountRef.current >= 3) {
+        clickCountRef.current = 0
+        navigate('/allarme-regio')
+        return
+      }
+
+      clickTimerRef.current = setTimeout(() => {
+        clickCountRef.current = 0
+      }, 600)
+    },
+    [navigate]
+  )
 
   // Intersection Observer for initial visibility
   useEffect(() => {
@@ -125,7 +149,12 @@ const WhoAmISection = memo(() => {
               )
             })}
           </div>
-          <h6 className="whoami-intersection-text">Paolo is here</h6>
+          <h6
+            className="whoami-intersection-text"
+            onPointerDown={handleIntersectionClick}
+          >
+            Paolo is here
+          </h6>
         </div>
       </div>
     </section>

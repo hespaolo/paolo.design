@@ -11,7 +11,10 @@ import './ProjectsSection.css'
 interface MatchItem {
   id: number
   year: number
-  disabled?: boolean
+  showInMatch: boolean
+  showInHome: boolean
+  homeSection: 'websites' | 'other' | null
+  category: string | null
   company: string
   companyLink: string
   imageUrls: string[]
@@ -19,16 +22,8 @@ interface MatchItem {
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Web/app projects for carousel (ordered: nobs kiosk, nobs 3d, myContemporary, chess 3d, orologiaioeorafa)
-const WEBSITE_PROJECT_IDS = [3, 8, 12, 13, 14]
-// Design/video/other projects for bento grid (includes b-wave, AquaNexus now)
-const OTHER_PROJECT_IDS = [2, 4, 6, 7, 9, 10, 11]
-
-// Filter and sort to preserve the order specified in WEBSITE_PROJECT_IDS
-const websiteMatchProjects = WEBSITE_PROJECT_IDS
-  .map(id => matchItems.find(item => item.id === id))
-  .filter((item): item is MatchItem => item !== undefined)
-const otherProjects = matchItems.filter(item => OTHER_PROJECT_IDS.includes(item.id))
+const websiteMatchProjects = matchItems.filter(item => item.showInHome && item.homeSection === 'websites')
+const otherProjects = matchItems.filter(item => item.showInHome && item.homeSection === 'other')
 
 // Helper to encode image URLs with spaces
 const encodeImageUrl = (url: string) => {
@@ -308,10 +303,7 @@ const ProjectsSection = memo(() => {
                   <div className="bento-card-meta">
                     <span className="bento-card-year">{project.year}</span>
                     <span className="bento-card-type">
-                      {project.id === 2 || project.id === 6 ? 'Photography' : 
-                       project.id === 9 || project.id === 10 ? 'Video' : 
-                       project.id === 7 ? 'AR Concept' : 
-                       project.id === 4 ? 'App' : 'Campaign'}
+                      {project.category || 'Project'}
                     </span>
                   </div>
                   <h3 className="bento-card-title">

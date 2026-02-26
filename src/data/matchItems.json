@@ -2,7 +2,10 @@
   {
     "id": 1,
     "year": 2001,
-    "disabled": true,
+    "showInMatch": false,
+    "showInHome": false,
+    "homeSection": null,
+    "category": null,
     "company": "PAOLO.DESIGN",
     "companyLink": "https://paolo.design",
     "imageUrls": [
@@ -16,6 +19,10 @@
   {
     "id": 2,
     "year": 2024,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "Photography",
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/autoritratto-pf-ita",
     "imageUrls": [
@@ -30,6 +37,10 @@
   {
     "id": 3,
     "year": 2025,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
     "company": "NOBS TATTOO KIOSK",
     "companyLink": "https://teal-english-661720.framer.app/",
     "imageUrls": [
@@ -43,6 +54,10 @@
   {
     "id": 4,
     "year": 2025,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "App",
     "company": "OPEN WORKING PROTOTYPE",
     "companyLink": "https://www.figma.com/proto/hOQzKvbpfCj6VPO7wS7N8N/B-wave-GLOBO-DIG2.2-App-donazione-Sangue-Mila?node-id=18-12&p=f&viewport=8152%2C-9571%2C0.61&t=rF1sBXkIasZTcQJG-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=599%3A6108&show-proto-sidebar=1",
     "imageUrls": [
@@ -54,7 +69,10 @@
   {
     "id": 5,
     "year": 2020,
-    "disabled": true,
+    "showInMatch": false,
+    "showInHome": false,
+    "homeSection": null,
+    "category": null,
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/wunderkammer-carnet-ita",
     "imageUrls": [
@@ -85,6 +103,10 @@
   {
     "id": 6,
     "year": 2024,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "Photography",
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/esame-fotografia-il-vuoto-dietro-di-me-ita",
     "imageUrls": [
@@ -98,6 +120,10 @@
   {
     "id": 7,
     "year": 2024,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "AR Concept",
     "company": "Open Full Research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/aquanexus-ita",
     "imageUrls": [
@@ -109,6 +135,10 @@
   {
     "id": 8,
     "year": 2025,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
     "company": "NOBS TATTOO 3D",
     "companyLink": "https://thankyou-5jcj.onrender.com",
     "imageUrls": [
@@ -122,6 +152,10 @@
   {
     "id": 9,
     "year": 2025,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "Video",
     "company": "Go to Video (YT)",
     "companyLink": "https://youtu.be/6d_tfjXAKLg",
     "imageUrls": [
@@ -134,6 +168,10 @@
   {
     "id": 10,
     "year": 2024,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "Video",
     "company": "Go to Video (YT)",
     "companyLink": "https://youtu.be/DlpegI2CmoA",
     "imageUrls": [
@@ -145,6 +183,10 @@
   {
     "id": 11,
     "year": 2024,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "Campaign",
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/nike-the-space-race-ita",
     "imageUrls": [
@@ -157,7 +199,10 @@
   {
     "id": 12,
     "year": 2025,
-    "disabled": true,
+    "showInMatch": false,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
     "company": "My Contemporary",
     "companyLink": "https://mycontemporary.onrender.com/",
     "imageUrls": [
@@ -167,7 +212,10 @@
   {
     "id": 13,
     "year": 2024,
-    "disabled": true,
+    "showInMatch": false,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
     "company": "Chess 3D",
     "companyLink": "https://chess-3d-deploy.onrender.com/",
     "imageUrls": [
@@ -177,6 +225,10 @@
   {
     "id": 14,
     "year": 2024,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
     "company": "Orologiaio e Orafa",
     "companyLink": "https://www.orologiaioeorafa.com/",
     "imageUrls": [

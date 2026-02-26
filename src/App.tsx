@@ -28,6 +28,8 @@ import Home from './pages/Home'
 import Match from './pages/Match'
 import World from './pages/World'
 import NotFound from './pages/NotFound'
+import DesignSystem from './pages/DesignSystem'
+import AllarmeRegio from './pages/AllarmeRegio'
 
 // Optimized loading component
 const LoadingFallback = memo(() => {
@@ -145,6 +147,22 @@ const AnimatedRoutes = memo(() => {
         } 
       />
       <Route 
+        path="/design-system" 
+        element={
+          <AnimatedRouteWrapper routeKey="design-system">
+            <DesignSystem />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
+        path="/allarme-regio" 
+        element={
+          <AnimatedRouteWrapper routeKey="allarme-regio">
+            <AllarmeRegio />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
         path="*" 
         element={
           <AnimatedRouteWrapper routeKey="not-found">
@@ -158,9 +176,24 @@ const AnimatedRoutes = memo(() => {
 
 AnimatedRoutes.displayName = 'AnimatedRoutes'
 
+const AppShell = memo(() => {
+  const location = useLocation()
+  const hideChrome = location.pathname === '/design-system' || location.pathname === '/allarme-regio'
+
+  return (
+    <div className="app">
+      {/* <AlphaBanner /> */}
+      <AnimatedTitle />
+      {!hideChrome && <Navigation />}
+      {!hideChrome && <SecondaryNavbar />}
+      <AnimatedRoutes />
+    </div>
+  )
+})
+
+AppShell.displayName = 'AppShell'
+
 const App = memo(() => {
-  // Disable browser's automatic scroll restoration globally
-  // This prevents the browser from restoring scroll position on navigation
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
@@ -171,13 +204,7 @@ const App = memo(() => {
     <ErrorBoundary>
       <ExpansionProvider>
         <Router>
-          <div className="app">
-            {/* <AlphaBanner /> */}
-            <AnimatedTitle />
-            <Navigation />
-            <SecondaryNavbar />
-            <AnimatedRoutes />
-          </div>
+          <AppShell />
         </Router>
       </ExpansionProvider>
     </ErrorBoundary>

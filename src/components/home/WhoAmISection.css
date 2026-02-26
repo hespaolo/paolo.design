@@ -60,7 +60,12 @@
   text-align: center;
   white-space: nowrap;
   z-index: 10;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
   margin: 0;
   padding: 0;
 }

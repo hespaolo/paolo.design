@@ -1,0 +1,10 @@
+# Render Web Service: builds the Vite app and runs the Node server (API + static).
+# Set env vars in Render dashboard: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (channel), VITE_ALARM_API_URL
+services:
+  - type: web
+    name: paolo-design-v2-react
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20

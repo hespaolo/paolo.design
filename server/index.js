@@ -1,0 +1,99 @@
+import 'dotenv/config'
+import express from 'express'
+import path from 'path'
+import { readFileSync } from 'fs'
+import { fileURLToPath } from 'url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const app = express()
+const PORT = process.env.PORT ?? 3000
+
+const FALLBACK_SENTENCE =
+  'Allarme regio è stato suonato oggi alle {time}, presto corri!'
+
+function getSentences() {
+  try {
+    const p = path.join(__dirname, 'sentences.json')
+    const raw = readFileSync(p, 'utf-8')
+    const arr = JSON.parse(raw)
+    if (Array.isArray(arr) && arr.every((x) => typeof x === 'string')) {
+      return arr
+    }
+  } catch {
+    // ignore
+  }
+  return [FALLBACK_SENTENCE]
+}
+
+app.use(express.json())
+
+function setCorsIfAllowed(req, res) {
+  const origin = req.headers.origin
+  const allowedOrigin = process.env.ALLOWED_ORIGIN
+  const allowOrigin =
+    (allowedOrigin && origin === allowedOrigin) ||
+    origin === 'http://localhost:5173'
+  if (allowOrigin && origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  }
+}
+
+app.options('/api/trigger-alarm', (req, res) => {
+  setCorsIfAllowed(req, res)
+  res.status(204).end()
+})
+
+// Telegram webhook: acknowledge /start (alarms are sent only to the channel)
+app.post('/api/telegram-webhook', (req, res) => {
+  res.status(200).end()
+})
+
+app.post('/api/trigger-alarm', async (req, res) => {
+  const token = process.env.TELEGRAM_BOT_TOKEN
+  const chatId = (process.env.TELEGRAM_CHAT_ID ?? '').trim()
+
+  if (!token || !chatId) {
+    return res.status(500).json({ error: 'Server configuration missing' })
+  }
+
+  const time = new Date().toLocaleTimeString('it-IT', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  const sentences = getSentences()
+  const template =
+    sentences[Math.floor(Math.random() * sentences.length)] ?? FALLBACK_SENTENCE
+  const text = template.replace('{time}', time)
+
+  const telegramUrl = `https://api.telegram.org/bot${token}/sendMessage`
+  const chatIdNum = Number(chatId)
+  const response = await fetch(telegramUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: Number.isFinite(chatIdNum) ? chatIdNum : chatId,
+      text,
+    }),
+  })
+  await response.text()
+
+  if (!response.ok) {
+    console.error('[trigger-alarm] Telegram API error:', chatId, response.status)
+    return res.status(502).json({ error: 'Telegram API error' })
+  }
+
+  setCorsIfAllowed(req, res)
+  res.status(200).end()
+})
+
+// Serve static frontend (Vite build output)
+app.use(express.static(path.join(__dirname, '../dist')))
+app.get('/*splat', (_, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'))
+})
+
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`)
+})
