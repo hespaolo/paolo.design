@@ -12,8 +12,11 @@ const Navigation = memo(() => {
   const [hidden, setHidden] = useState(false)
   const lastYRef = useRef(0)
   
+  const standalone = new URLSearchParams(location.search).get('standalone') === 'true'
+
   // Determine page type
   const getPageType = () => {
+    if (standalone) return 'match-page'
     switch (location.pathname) {
       case '/home': return 'home-page'
       case '/match': return 'match-page'

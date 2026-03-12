@@ -178,7 +178,8 @@ AnimatedRoutes.displayName = 'AnimatedRoutes'
 
 const AppShell = memo(() => {
   const location = useLocation()
-  const hideChrome = location.pathname === '/design-system' || location.pathname === '/allarme-regio'
+  const standalone = new URLSearchParams(location.search).get('standalone') === 'true'
+  const hideChrome = !standalone && (location.pathname === '/design-system' || location.pathname === '/allarme-regio')
 
   return (
     <div className="app">

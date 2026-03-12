@@ -17,8 +17,11 @@ const SecondaryNavbar = memo(() => {
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const currentScrollTargetRef = useRef<string | null>(null)
   
+  const standalone = new URLSearchParams(location.search).get('standalone') === 'true'
+
   // Determine page type for styling
   const getPageType = () => {
+    if (standalone) return 'match-page'
     switch (location.pathname) {
       case '/home': return 'home-page'
       case '/match': return 'match-page'
