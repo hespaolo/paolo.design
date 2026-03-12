@@ -22,7 +22,12 @@ interface MatchItem {
 
 const matchItems = matchItemsData as MatchItem[]
 
-const websiteMatchProjects = matchItems.filter(item => item.showInHome && item.homeSection === 'websites')
+// Carousel order: 1 nobs tattoo kiosk, 2 nobs 3d thanks, 3 aurora, 4 chess-3d, 5 my contemporary, 6 orologiaio e orafa
+const CAROUSEL_ORDER_IDS = [3, 8, 15, 13, 12, 14]
+
+const websiteMatchProjects = matchItems
+  .filter(item => item.showInHome && item.homeSection === 'websites')
+  .sort((a, b) => CAROUSEL_ORDER_IDS.indexOf(a.id) - CAROUSEL_ORDER_IDS.indexOf(b.id))
 const otherProjects = matchItems.filter(item => item.showInHome && item.homeSection === 'other')
 
 // Helper to encode image URLs with spaces

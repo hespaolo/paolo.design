@@ -235,5 +235,18 @@
     "imageUrls": [
       "/matchprojects/14-orologiaioeorafa/oeo-hero.webp"
     ]
+  },
+  {
+    "id": 15,
+    "year": 2025,
+    "showInMatch": false,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "Aurora by Muv",
+    "companyLink": "https://aurora-0uer.onrender.com",
+    "imageUrls": [
+      "/matchprojects/15aurora/aurora_thumbnail.png"
+    ]
   }
 ]

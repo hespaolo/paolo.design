@@ -213,6 +213,14 @@
   "match.items.14.projectDetails.technologies.1": "UI/UX",
   "match.items.14.projectDetails.achievements.0": "Traditionelt håndværk møder moderne design",
 
+  "match.items.15.title": "Aurora",
+  "match.items.15.subtitle": "Rør ved musikken, rør ved din sjæl.",
+  "match.items.15.projectDetails.description": "Aurora er en revolutionerende enhed, der forvandler dine følelser til lyd. Rør ved musikken, rør ved din sjæl.",
+  "match.items.15.projectDetails.role": "",
+  "match.items.15.projectDetails.technologies.0": "Interaktiv oplevelse",
+  "match.items.15.projectDetails.technologies.1": "Lyddesign",
+  "match.items.15.projectDetails.achievements.0": "Følelse-til-lyd oplevelse",
+
   "match.expanded.cta.title": "Interesseret i dette projekt?",
   "match.expanded.cta.description": "Lad os diskutere, hvordan vi kan arbejde sammen, eller hvis du vil vide mere om dette projekt.",
   "match.expanded.cta.button": "Send mig en email",

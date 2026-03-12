@@ -213,6 +213,14 @@
   "match.items.14.projectDetails.technologies.1": "UI/UX",
   "match.items.14.projectDetails.achievements.0": "Tradizione artigianale incontra il design moderno",
 
+  "match.items.15.title": "Aurora",
+  "match.items.15.subtitle": "Tocca la musica, tocca la tua anima.",
+  "match.items.15.projectDetails.description": "Aurora è un dispositivo rivoluzionario che trasforma le tue emozioni in suono. Tocca la musica, tocca la tua anima.",
+  "match.items.15.projectDetails.role": "",
+  "match.items.15.projectDetails.technologies.0": "Esperienza interattiva",
+  "match.items.15.projectDetails.technologies.1": "Sound design",
+  "match.items.15.projectDetails.achievements.0": "Esperienza emozioni-suono",
+
   "match.expanded.cta.title": "Interessato a questo progetto?",
   "match.expanded.cta.description": "Parliamo di come possiamo lavorare insieme o se vuoi saperne di più su questo progetto.",
   "match.expanded.cta.button": "Mandami un'email",
