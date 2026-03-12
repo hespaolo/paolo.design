@@ -15,9 +15,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(248, 247, 243, 0.85); /* F8F7F3 with subtle transparency */
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background-color: var(--dt-color-semantic-background-button-logo);
+  backdrop-filter: blur(var(--dt-effect-blur-sm));
+  -webkit-backdrop-filter: blur(var(--dt-effect-blur-sm));
 }
 
 
@@ -107,8 +107,8 @@
 
 /* World page - revert to original dark ghost style */
 .nav-container.world-page .logo-button {
-  background-color: rgba(42, 42, 42, 0.8); /* #2A2A2A at 80% */
-  border: 1px solid #F8F7F3; /* light border */
+  background-color: var(--dt-color-semantic-background-button-outlineDark);
+  border: 1px solid var(--dt-color-semantic-border-world);
 }
 
 .nav-container.world-page .paolo-design-logo {

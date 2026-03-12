@@ -1,6 +1,6 @@
 import { memo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { type SwipeItem } from './SwipeTinder'
+import type { SwipeItem } from './types'
 import { useI18n } from '../../i18n'
 import Button from '../common/Button'
 import { getMailtoUrl } from '../../config/contact'

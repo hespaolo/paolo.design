@@ -1,0 +1,273 @@
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { preloadImage } from '../../utils/preload'
+import { useI18n } from '../../i18n'
+import type { SwipeItem } from './types'
+
+interface SwipeCardProps {
+  item: SwipeItem
+  onImageChange?: (index: number) => void
+  onExpand?: () => void
+}
+
+const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
+  const { t } = useI18n()
+  const images = useMemo(
+    () => item.imageUrls || (item.imageUrl ? [item.imageUrl] : []),
+    [item.imageUrl, item.imageUrls]
+  )
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set())
+  const imageContainerRef = useRef<HTMLDivElement>(null)
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
+
+  useEffect(() => {
+    let isMounted = true
+
+    const loadImages = async () => {
+      const indicesToPreload = new Set<number>([currentImageIndex])
+      if (currentImageIndex < images.length - 1) {
+        indicesToPreload.add(currentImageIndex + 1)
+      }
+      if (currentImageIndex > 0) {
+        indicesToPreload.add(currentImageIndex - 1)
+      }
+
+      const preloadTargets = Array.from(indicesToPreload)
+      await Promise.all(preloadTargets.map((index) => preloadImage(images[index])))
+
+      if (!isMounted) {
+        return
+      }
+
+      setLoadedImages((previous) => new Set([...previous, ...preloadTargets]))
+    }
+
+    if (images.length > 0) {
+      loadImages()
+    }
+
+    return () => {
+      isMounted = false
+    }
+  }, [currentImageIndex, images])
+
+  const goToNextImage = useCallback(() => {
+    if (currentImageIndex < images.length - 1) {
+      const newIndex = currentImageIndex + 1
+      setCurrentImageIndex(newIndex)
+      onImageChange?.(newIndex)
+    }
+  }, [currentImageIndex, images.length, onImageChange])
+
+  const goToPreviousImage = useCallback(() => {
+    if (currentImageIndex > 0) {
+      const newIndex = currentImageIndex - 1
+      setCurrentImageIndex(newIndex)
+      onImageChange?.(newIndex)
+    }
+  }, [currentImageIndex, onImageChange])
+
+  const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return
+
+    const touch = event.touches[0]
+    if (touch) {
+      touchStartRef.current = {
+        x: touch.clientX,
+        y: touch.clientY,
+        time: Date.now(),
+      }
+    }
+  }, [images.length])
+
+  const handleTouchMove = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current) return
+
+    const touch = event.touches[0]
+    if (!touch) return
+
+    const deltaX = Math.abs(touch.clientX - touchStartRef.current.x)
+    const deltaY = Math.abs(touch.clientY - touchStartRef.current.y)
+    if (deltaX > 15 || deltaY > 15) {
+      touchStartRef.current = null
+    }
+  }, [])
+
+  const handleTouchEnd = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    if (images.length <= 1 || !touchStartRef.current) return
+
+    const touch = event.changedTouches[0]
+    if (!touch) return
+
+    const rect = imageContainerRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const deltaX = Math.abs(touch.clientX - touchStartRef.current.x)
+    const deltaY = Math.abs(touch.clientY - touchStartRef.current.y)
+    const deltaTime = Date.now() - touchStartRef.current.time
+
+    if (deltaX < 15 && deltaY < 15 && deltaTime < 300) {
+      event.stopPropagation()
+      event.preventDefault()
+
+      const clickX = touch.clientX - rect.left
+      if (clickX > rect.width / 2) {
+        goToNextImage()
+      } else {
+        goToPreviousImage()
+      }
+    }
+
+    touchStartRef.current = null
+  }, [goToNextImage, goToPreviousImage, images.length])
+
+  const handleClick = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return
+
+    event.stopPropagation()
+
+    const rect = imageContainerRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const clickX = event.clientX - rect.left
+    if (clickX > rect.width / 2) {
+      goToNextImage()
+    } else {
+      goToPreviousImage()
+    }
+  }, [goToNextImage, goToPreviousImage, images.length])
+
+  useEffect(() => {
+    setCurrentImageIndex(0)
+    setLoadedImages(new Set())
+  }, [item.id])
+
+  return (
+    <div
+      id={`swipe-card-${item.id}`}
+      ref={imageContainerRef}
+      className="swipe-card relative w-full h-full rounded-xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)] bg-white"
+    >
+      {images.length > 1 && (
+        <div id={`swipe-card-${item.id}-progress-pills`} className="absolute top-3 left-3 right-3 z-20 flex gap-2 pointer-events-none">
+          {images.map((_, index) => (
+            <div
+              key={index}
+              className="flex-1 h-1 rounded-full overflow-hidden bg-white/30"
+            >
+              <motion.div
+                className="h-full bg-white rounded-full"
+                initial={{ width: index === 0 ? '100%' : '0%' }}
+                animate={{ width: index === currentImageIndex ? '100%' : index < currentImageIndex ? '100%' : '0%' }}
+                transition={{ duration: 0.2 }}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div id={`swipe-card-${item.id}-image-container`} className="relative w-full h-full overflow-hidden pointer-events-none">
+        {(() => {
+          const indicesToRender = new Set<number>([currentImageIndex])
+          if (currentImageIndex > 0) indicesToRender.add(currentImageIndex - 1)
+          if (currentImageIndex < images.length - 1) indicesToRender.add(currentImageIndex + 1)
+
+          return Array.from(indicesToRender).map((index) => {
+            const imageUrl = images[index]
+            const isCurrent = index === currentImageIndex
+
+            return (
+              <div key={`${item.id}-${index}`} className="absolute inset-0">
+                {loadedImages.has(index) ? (
+                  <motion.img
+                    src={imageUrl}
+                    alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
+                    className="w-full h-full object-cover pointer-events-none"
+                    draggable={false}
+                    initial={{ opacity: isCurrent ? 1 : 0 }}
+                    animate={{
+                      opacity: isCurrent ? 1 : 0,
+                      scale: isCurrent ? 1 : 1.05,
+                    }}
+                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  />
+                ) : (
+                  isCurrent && (
+                    <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse" />
+                  )
+                )}
+              </div>
+            )
+          })
+        })()}
+      </div>
+
+      <div id={`swipe-card-${item.id}-gradient-overlay`} className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 pointer-events-none" />
+
+      {images.length > 1 && (
+        <>
+          <div
+            className="absolute left-0 top-0 bottom-0 w-1/2 z-10 cursor-pointer"
+            onClick={handleClick}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          />
+          <div
+            className="absolute right-0 top-0 bottom-0 w-1/2 z-10 cursor-pointer"
+            onClick={handleClick}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          />
+        </>
+      )}
+
+      <div id={`swipe-card-${item.id}-content-overlay`} className="swipe-card-content absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10">
+        <div className="swipe-card-title-row text-2xl font-semibold drop-shadow-sm flex items-center gap-2">
+          <span>{item.title}</span>
+          {item.year && (
+            <>
+              <span className="opacity-90 font-light">{item.year}</span>
+              <img
+                src="/icons-match/verified-icon.svg"
+                alt={t('aria.verified')}
+                className="w-5 h-5"
+              />
+            </>
+          )}
+        </div>
+        {item.subtitle && <div className="swipe-card-subtitle text-sm opacity-90 mt-1">{item.subtitle}</div>}
+        {item.description && <div className="swipe-card-description text-xs opacity-80 mt-1">{item.description}</div>}
+      </div>
+
+      {onExpand && (
+        <button
+          onClick={(event) => {
+            event.stopPropagation()
+            onExpand()
+          }}
+          className="swipe-card-expand-button absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full px-3 py-2 shadow-lg border border-gray-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+          aria-label={t('aria.expand_project')}
+        >
+          <span className="text-sm font-medium">{t('match.open_project')}</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2}
+            stroke="currentColor"
+            className="w-4 h-4"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+          </svg>
+        </button>
+      )}
+    </div>
+  )
+})
+
+SwipeCard.displayName = 'SwipeCard'
+
+export default SwipeCard

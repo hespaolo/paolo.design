@@ -25,7 +25,22 @@
 
 /* Base controls styling */
 #swipe-tinder-controls {
-  padding-bottom: 10px;
+  padding-bottom: var(--dt-spacing-3);
+}
+
+.swipe-control-button {
+  background-color: var(--dt-color-semantic-background-error);
+  box-shadow: var(--dt-shadow-button);
+}
+
+.swipe-control-button--compact {
+  width: 44px;
+  height: 44px;
+}
+
+.swipe-control-button--primary {
+  width: 56px;
+  height: 56px;
 }
 
 /* Smartphone container padding */
@@ -53,28 +68,28 @@
   
   
   
-  #swipe-tinder-controls button[aria-label*="email"] {
+  .swipe-control-button--compact {
     width: 42px !important;
     height: 42px !important;
   }
   
   
   
-  #swipe-tinder-controls button[aria-label*="email"] img {
+  .swipe-control-icon {
     width: 20px !important;
     height: 20px !important;
   }
   
   /* Card content adjustments */
-  [id^="swipe-card-"][id$="-content-overlay"] {
+  .swipe-card-content {
     padding: 12px !important;
   }
   
-  [id^="swipe-card-"][id$="-content-overlay"] .text-2xl {
+  .swipe-card-title-row {
     font-size: 1.125rem !important;
   }
   
-  [id^="swipe-card-"][id$="-content-overlay"] .text-sm {
+  .swipe-card-subtitle {
     font-size: 0.75rem !important;
   }
 }
@@ -90,18 +105,18 @@
     gap: 10px !important;
   }
   
-  #swipe-tinder-controls button {
+  .swipe-control-button {
     width: 52px ;
     height: 52px   ;
   }
-  #swipe-tinder-controls button[aria-label*="email"] {
+  .swipe-control-button--compact {
     width: 44px !important;
     height: 44px !important;
   }
   
   
   
-  #swipe-tinder-controls button[aria-label*="email"] img {
+  .swipe-control-icon {
     width: 22px !important;
     height: 22px !important;
   }
@@ -140,7 +155,7 @@
   
  
   
-  #swipe-tinder-controls button[aria-label*="email"] {
+  .swipe-control-button--compact {
     width: 52px !important;
     height: 52px !important;
   }
@@ -167,14 +182,14 @@
   
  
   
-  #swipe-tinder-controls button[aria-label*="email"] {
+  .swipe-control-button--compact {
     width: 54px !important;
     height: 54px !important;
   }
   
   
   
-  #swipe-tinder-controls button[aria-label*="email"] img {
+  .swipe-control-icon {
     width: 28px !important;
     height: 28px !important;
   }
@@ -199,24 +214,23 @@
     gap: 16px !important;
   }
   
-  #swipe-tinder-controls button {
+  .swipe-control-button {
     width: 64px;
     height: 64px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   
-  #swipe-tinder-controls button:hover {
+  .swipe-control-button:hover {
     transform: scale(1.08);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--dt-shadow-buttonHover);
   }
   
-  #swipe-tinder-controls button[aria-label*="email"] {
+  .swipe-control-button--compact {
     width: 56px !important;
     height: 56px !important;
   }
   
-  #swipe-like-button img,
-  #swipe-dislike-button img {
+  .swipe-control-icon--large {
     width: 45px !important;
     height: 45px !important;
   }
@@ -243,14 +257,14 @@
     gap: 18px !important;
   }
   
-  #swipe-tinder-controls button {
+  .swipe-control-button {
     
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   
-  #swipe-tinder-controls button:hover {
+  .swipe-control-button:hover {
     transform: scale(1.1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--dt-shadow-lg);
   }
   
   
@@ -347,7 +361,7 @@
    ======================================== */
 
 @media screen and (max-width: 479px) {
-  [id^="swipe-card-"][id$="-badges"] > div {
+  .swipe-card-badge {
     font-size: 0.875rem !important;
     padding: 4px 10px !important;
     letter-spacing: 0.1em !important;
@@ -360,25 +374,25 @@
 
 @media screen and (max-width: 899px) {
   /* Larger touch targets for mobile */
-  #swipe-tinder-controls button {
+  .swipe-control-button {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-  background-color: rgba(252, 248, 247, 0.7);
+    background-color: var(--dt-color-semantic-background-cardHover);
   }
   
   /* Disable hover effects on touch devices */
-  #swipe-tinder-controls button:hover {
+  .swipe-control-button:hover {
     transform: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--dt-shadow-button);
   }
   
-  #swipe-tinder-controls button:active {
+  .swipe-control-button:active {
     transform: scale(0.95);
   }
 }
 
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  #swipe-tinder-controls button {
+  .swipe-control-button {
     border-width: 0.5px;
   }
 }

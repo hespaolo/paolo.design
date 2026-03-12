@@ -12,6 +12,8 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "images:webp": "node scripts/convert-images-to-webp.mjs",
+    "images:cleanup": "node scripts/remove-original-images-after-webp.mjs",
     "prepare": "husky"
   },
   "dependencies": {

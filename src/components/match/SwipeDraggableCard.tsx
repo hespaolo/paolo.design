@@ -1,0 +1,192 @@
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
+import { animate, motion, useMotionValue, useSpring, useTransform, type PanInfo } from 'framer-motion'
+import { useI18n } from '../../i18n'
+import SwipeCard from './SwipeCard'
+import type { SwipeItem } from './types'
+
+interface SwipeDraggableCardProps {
+  item: SwipeItem
+  onSwipeLeft: () => void
+  onSwipeRight: () => void
+  onExpand: () => void
+  effectiveThreshold: number
+}
+
+const springConfig = {
+  stiffness: 300,
+  damping: 28,
+  mass: 0.6,
+}
+
+const SwipeDraggableCard = memo(({
+  item,
+  onSwipeLeft,
+  onSwipeRight,
+  onExpand,
+  effectiveThreshold,
+}: SwipeDraggableCardProps) => {
+  const { t } = useI18n()
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const rotate = useMotionValue(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const inFlight = useRef(false)
+
+  const xSpring = useSpring(x, springConfig)
+  const ySpring = useSpring(y, springConfig)
+  const rotateSpring = useSpring(rotate, springConfig)
+  const opacityLike = useTransform(x, [0, 100], [0, 1])
+  const opacityNope = useTransform(x, [-100, 0], [1, 0])
+
+  const onDragStart = useCallback(() => {
+    setIsDragging(true)
+  }, [])
+
+  const onDrag = useCallback((_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const offsetX = info.offset.x
+    const offsetY = info.offset.y
+
+    x.set(offsetX)
+    y.set(offsetY)
+
+    const maxRotation = 20
+    const rotationValue = Math.max(-maxRotation, Math.min(maxRotation, offsetX * 0.15))
+    rotate.set(rotationValue)
+  }, [rotate, x, y])
+
+  const handleSwipe = useCallback((direction: 'left' | 'right') => {
+    if (inFlight.current) return
+    inFlight.current = true
+
+    animate(x, direction === 'right' ? 1000 : -1000, {
+      type: 'spring',
+      stiffness: 200,
+      damping: 25,
+      restDelta: 1,
+      restSpeed: 1,
+    })
+
+    animate(y, y.get(), {
+      type: 'spring',
+      stiffness: 200,
+      damping: 25,
+      restDelta: 1,
+      restSpeed: 1,
+    })
+
+    window.setTimeout(() => {
+      if (direction === 'right') {
+        onSwipeRight()
+      } else {
+        onSwipeLeft()
+      }
+      inFlight.current = false
+    }, 400)
+  }, [onSwipeLeft, onSwipeRight, x, y])
+
+  const onDragEnd = useCallback((_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (inFlight.current) return
+
+    setIsDragging(false)
+
+    const isDecisiveRight =
+      info.offset.x > effectiveThreshold || (info.velocity.x > 500 && info.offset.x > 50)
+    const isDecisiveLeft =
+      info.offset.x < -effectiveThreshold || (info.velocity.x < -500 && info.offset.x < -50)
+
+    if (isDecisiveRight) {
+      handleSwipe('right')
+      return
+    }
+
+    if (isDecisiveLeft) {
+      handleSwipe('left')
+      return
+    }
+
+    const snapBackConfig = {
+      type: 'spring' as const,
+      stiffness: 350,
+      damping: 28,
+      mass: 0.6,
+      restDelta: 0.5,
+      restSpeed: 0.5,
+    }
+
+    animate(rotate, 0, snapBackConfig)
+    animate(x, 0, snapBackConfig)
+    animate(y, 0, snapBackConfig)
+  }, [effectiveThreshold, handleSwipe, rotate, x, y])
+
+  useEffect(() => {
+    x.set(0)
+    y.set(0)
+    rotate.set(0)
+  }, [item.id, rotate, x, y])
+
+  return (
+    <motion.div
+      className="absolute inset-0 cursor-grab active:cursor-grabbing"
+      style={{
+        x: isDragging ? x : xSpring,
+        y: isDragging ? y : ySpring,
+        rotate: isDragging ? rotate : rotateSpring,
+        zIndex: 10,
+        touchAction: 'none',
+      }}
+      drag
+      dragConstraints={{ left: -600, right: 600, top: -600, bottom: 600 }}
+      dragElastic={0.9}
+      dragMomentum={false}
+      dragTransition={{
+        bounceStiffness: 300,
+        bounceDamping: 25,
+        power: 0.2,
+        timeConstant: 150,
+      }}
+      onDragStart={onDragStart}
+      onDrag={onDrag}
+      onDragEnd={onDragEnd}
+      whileDrag={{
+        scale: 1.02,
+        cursor: 'grabbing',
+        transition: { type: 'spring', stiffness: 400, damping: 30 },
+      }}
+      whileTap={{ scale: 0.98 }}
+      initial={{ scale: 0.98, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={{
+        opacity: 0,
+        scale: 0.8,
+        transition: { duration: 0.2, ease: 'easeInOut' },
+      }}
+      transition={{
+        type: 'spring',
+        damping: 28,
+        stiffness: 350,
+        mass: 0.6,
+      }}
+    >
+      <SwipeCard item={item} onExpand={onExpand} />
+
+      <div id={`swipe-card-${item.id}-badges`} className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
+        <motion.div
+          className="swipe-card-badge text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
+          style={{ opacity: opacityLike }}
+        >
+          {t('match.badge.like')}
+        </motion.div>
+        <motion.div
+          className="swipe-card-badge text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
+          style={{ opacity: opacityNope }}
+        >
+          {t('match.badge.nope')}
+        </motion.div>
+      </div>
+    </motion.div>
+  )
+})
+
+SwipeDraggableCard.displayName = 'SwipeDraggableCard'
+
+export default SwipeDraggableCard

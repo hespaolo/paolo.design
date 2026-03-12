@@ -1,36 +1,25 @@
 import { useState, useCallback, memo, useEffect, useRef } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import './SecondaryNavbar.css'
 import { useI18n } from '../../i18n'
 import { useExpansion } from '../../contexts/ExpansionContext'
+import { useHideOnScroll } from '../../hooks/useHideOnScroll'
+import { useRoutePageState } from '../../hooks/useRoutePageState'
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
-  const lastYRef = useRef(0)
   const [selectedLanguage, setSelectedLanguage] = useState('en')
-  const location = useLocation()
   const navigate = useNavigate()
   const { t, lang, setLang, available } = useI18n()
   const { isExpanded } = useExpansion()
+  const { location, pageType } = useRoutePageState()
   const pendingSectionRef = useRef<string | null>(null)
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const currentScrollTargetRef = useRef<string | null>(null)
-  
-  const standalone = new URLSearchParams(location.search).get('standalone') === 'true'
-
-  // Determine page type for styling
-  const getPageType = () => {
-    if (standalone) return 'match-page'
-    switch (location.pathname) {
-      case '/home': return 'home-page'
-      case '/match': return 'match-page'
-      case '/world': return 'world-page'
-      default: return 'world-page' // 404 pages use world-page styling
-    }
-  }
-  
-  const pageType = getPageType()
+  const hidden = useHideOnScroll({
+    disabled: pageType === 'match-page',
+    paused: isMenuOpen,
+  })
 
   const handleMenuToggle = useCallback(() => {
     setIsMenuOpen(prev => !prev)
@@ -44,35 +33,6 @@ const SecondaryNavbar = memo(() => {
     }
     return () => { document.body.style.overflow = '' }
   }, [isMenuOpen])
-
-  useEffect(() => {
-    // Disable scroll-based hiding on match page
-    if (pageType === 'match-page') {
-      setHidden(false)
-      return
-    }
-
-    const onScroll = () => {
-      if (isMenuOpen) return
-      
-      const y = window.scrollY || document.documentElement.scrollTop
-      const lastY = lastYRef.current
-      
-      // Use requestAnimationFrame to ensure smooth transitions
-      requestAnimationFrame(() => {
-        if (y > lastY + 4) {
-          setHidden(true)
-        } else if (y < lastY - 4) {
-          setHidden(false)
-        }
-      })
-      
-      lastYRef.current = y
-    }
-    
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [isMenuOpen, pageType])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

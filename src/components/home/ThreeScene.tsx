@@ -1,9 +1,11 @@
-import { memo, useRef, useEffect, useState } from 'react'
+import React, { memo, useRef, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import * as THREE from 'three'
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
 import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
 import { useWebGLContext } from '../../hooks/useWebGLContext'
 import { ScrollContext, useScroll } from '../../contexts/ScrollContext'
+import { probeWebGL, getRendererOptions } from '../../utils/webgl'
 import type { ReactNode } from 'react'
 
 interface ThreeSceneProps {
@@ -28,6 +30,7 @@ const ThreeScene = memo(({
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [key, setKey] = useState(0) // Force re-render key for context restoration
+  const [webglAvailable] = useState(probeWebGL)
   const { isContextLost, restoreContext, setRestoreCallback } = useWebGLContext(canvasRef)
 
   // Track scroll position for animations
@@ -54,6 +57,22 @@ const ThreeScene = memo(({
       setKey(prev => prev + 1) // Force Canvas to remount
     })
   }, [setRestoreCallback])
+
+  // WebGL unavailable on this device/browser — render a plain background so the
+  // page still looks intentional instead of crashing with repeated retries.
+  if (!webglAvailable) {
+    const fallbackStyle: React.CSSProperties = {
+      width: '100vw',
+      height: '100dvh',
+      background: backgroundColor,
+      position: asBackground ? 'fixed' : 'absolute',
+      top: 0,
+      left: 0,
+      zIndex: asBackground ? 0 : 1,
+    }
+    const el = <div style={fallbackStyle} aria-hidden />
+    return asBackground ? createPortal(el, document.body) : el
+  }
 
   // Show fallback when context is lost
   if (isContextLost) {
@@ -102,44 +121,34 @@ const ThreeScene = memo(({
     )
   }
 
-  // Detect mobile for DPR optimization
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
 
   const content = (
-      <Canvas 
-        key={key} // Force remount on context restore
+      <Canvas
+        key={key}
         ref={canvasRef}
         camera={{ position: cameraPosition, fov }}
-        dpr={isMobile ? [1, 1.5] : [1, 2]} // Lower DPR cap on mobile for smoother 60fps
-        performance={{ min: 0.5 }} // Enable performance monitoring
-        gl={{ 
-          antialias: !isMobile, // Disable antialiasing on mobile for performance
-          alpha: false,
-          powerPreference: "high-performance",
-          // Removed preserveDrawingBuffer for better performance
-          failIfMajorPerformanceCaveat: false // Don't fail if performance is poor
-        }}
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
+        performance={{ min: 0.5 }}
+        gl={getRendererOptions(isMobile)}
         style={{
           position: asBackground ? 'fixed' : 'absolute',
           top: 0,
           left: 0,
           width: '100vw',
-          height: '100dvh', // iOS dynamic viewport height
+          height: '100dvh',
           zIndex: asBackground ? 0 : 1,
           pointerEvents: asBackground ? 'none' : 'auto',
         }}
-        onPointerMissed={() => {}} // Prevent event bubbling issues
+        onPointerMissed={() => {}}
         onCreated={({ gl }) => {
-          // Handle context loss more gracefully
+          // Consistent colour space across Chromium and Safari
+          gl.outputColorSpace = THREE.SRGBColorSpace
           gl.domElement.addEventListener('webglcontextlost', (event) => {
             event.preventDefault()
           }, { passive: false })
-          
           gl.domElement.addEventListener('webglcontextrestored', () => {
-            // Reset WebGL state when context is restored
-            if (gl.resetState) {
-              gl.resetState()
-            }
+            if (gl.resetState) gl.resetState()
           }, { passive: true })
         }}
       >

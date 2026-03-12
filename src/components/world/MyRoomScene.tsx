@@ -8,6 +8,17 @@ import Button from '../common/Button';
 import { createVideoPlane, disposeVideo, playVideo, pauseVideo } from '../../utils/video';
 import orbsData from '../../data/orbs.json';
 import { useI18n } from '../../i18n';
+import { getRendererOptions } from '../../utils/webgl';
+import {
+  applyDefaultControlLimits,
+  createOrbObjects,
+  DEFAULT_CAMERA_POSITION,
+  disposeSceneResources,
+  getWebGLUnavailableMessage,
+  isTapGesture,
+  type OrbData,
+  updateRendererViewport,
+} from './myRoomSceneUtils';
 import './MyRoomScene.css';
 
 // Cached loaders (created once, reused across component remounts)
@@ -27,24 +38,6 @@ const getLoaders = () => {
   return cachedGLTFLoader;
 };
 
-interface OrbData {
-  id: string;
-  name: string;
-  position: { x: number; y: number; z: number };
-  camera: {
-    origin: { x: number; y: number; z: number };
-    target: { x: number; y: number; z: number };
-    polar: { min: number; max: number };
-    azimuth: { min: number; max: number };
-  };
-  button: {
-    text: string;
-    link: string;
-    download?: boolean;
-    external?: boolean;
-  };
-}
-
 // Create a lookup map for quick access by orb name
 const orbsMap = new Map<string, OrbData>();
 (orbsData as OrbData[]).forEach(orb => {
@@ -56,6 +49,14 @@ const orbsMap = new Map<string, OrbData>();
 
 const MyRoomScene = memo(() => {
   const { t } = useI18n()
+  const worldDebugEnabled =
+    import.meta.env.DEV &&
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const queryEnabled = ['1', 'true', 'yes', 'on'].includes((params.get('worldDebug') ?? '').toLowerCase());
+      const storageEnabled = ['1', 'true', 'yes', 'on'].includes((localStorage.getItem('worldDebugOrbs') ?? '').toLowerCase());
+      return queryEnabled || storageEnabled;
+    })();
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -77,6 +78,7 @@ const MyRoomScene = memo(() => {
   const clickableObjectsRef = useRef<THREE.Object3D[]>([]);
   const animationFrameRef = useRef<number | undefined>(undefined);
   const gsapAnimationsRef = useRef<gsap.core.Tween[]>([]);
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null);
   const modelRef = useRef<THREE.Group | null>(null);
   const videoPlaneRef = useRef<THREE.Mesh | null>(null);
   
@@ -84,9 +86,74 @@ const MyRoomScene = memo(() => {
   const raycasterRef = useRef<THREE.Raycaster>(new THREE.Raycaster());
   const mouseRef = useRef<THREE.Vector2>(new THREE.Vector2());
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
+  const touchStartedOnOrbRef = useRef(false);
+  const lastTouchInteractionAtRef = useRef(0);
+  const isTransitioningRef = useRef(false);
+
+  const getOrbNameFromObject = (object: THREE.Object3D | null): string | null => {
+    let current: THREE.Object3D | null = object;
+    while (current) {
+      if (current.name && orbsMap.has(current.name)) {
+        return current.name;
+      }
+      current = current.parent;
+    }
+    return null;
+  };
+
+  const setRayFromClientPosition = (clientX: number, clientY: number) => {
+    if (!cameraRef.current || !rendererRef.current) return false;
+
+    const rect = rendererRef.current.domElement.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+
+    const x = (clientX - rect.left) / rect.width;
+    const y = (clientY - rect.top) / rect.height;
+
+    mouseRef.current.x = x * 2 - 1;
+    mouseRef.current.y = -(y * 2 - 1);
+    raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
+    return true;
+  };
+
+  const getIntersectionsAtClientPosition = (clientX: number, clientY: number) => {
+    const canRaycast = setRayFromClientPosition(clientX, clientY);
+    if (!canRaycast) return [];
+    return raycasterRef.current.intersectObjects(clickableObjectsRef.current, true);
+  };
+
+  const debugWorld = (
+    event: string,
+    payload: Record<string, unknown> = {}
+  ) => {
+    if (!worldDebugEnabled) return;
+    console.info('[WorldDebug]', event, {
+      ts: new Date().toISOString(),
+      route: window.location.pathname + window.location.search,
+      ...payload,
+    });
+  };
+
+  const clearActiveTimeline = () => {
+    if (!activeTimelineRef.current) return;
+    activeTimelineRef.current.kill();
+    activeTimelineRef.current = null;
+    isTransitioningRef.current = false;
+  };
+
+  useEffect(() => {
+    if (worldDebugEnabled) {
+      console.info('[WorldDebug]', 'debug_enabled', {
+        ts: new Date().toISOString(),
+        route: window.location.pathname + window.location.search,
+        hint: "Disable with localStorage.removeItem('worldDebugOrbs') and remove ?worldDebug=1",
+      });
+    }
+  }, [worldDebugEnabled]);
 
   useEffect(() => {
     if (!containerRef.current) return;
+    const containerElement = containerRef.current
 
     // Scene setup
     const scene = new THREE.Scene();
@@ -100,15 +167,33 @@ const MyRoomScene = memo(() => {
       0.1,
       1000
     );
-    camera.position.set(0, 0, 6.5);
+    camera.position.set(
+      DEFAULT_CAMERA_POSITION.x,
+      DEFAULT_CAMERA_POSITION.y,
+      DEFAULT_CAMERA_POSITION.z
+    );
     cameraRef.current = camera;
 
-    // Renderer setup
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    containerRef.current.appendChild(renderer.domElement);
-    rendererRef.current = renderer;
+    let renderer: THREE.WebGLRenderer
+
+    try {
+      const isMobileNow = window.innerWidth <= 768
+      renderer = new THREE.WebGLRenderer(getRendererOptions(isMobileNow) as ConstructorParameters<typeof THREE.WebGLRenderer>[0]);
+      // Consistent colour space across Chromium and Safari (same as ThreeScene onCreated)
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      updateRendererViewport(renderer, camera, window.innerWidth, window.innerHeight);
+      containerElement.appendChild(renderer.domElement);
+      rendererRef.current = renderer;
+      setError(null);
+    } catch (error) {
+      setLoading(false);
+      setSceneClickable(false);
+      setError(getWebGLUnavailableMessage(error));
+      sceneRef.current = null;
+      cameraRef.current = null;
+      rendererRef.current = null;
+      return
+    }
 
     // Handle WebGL context loss
     const handleContextLost = (event: Event) => {
@@ -145,17 +230,7 @@ const MyRoomScene = memo(() => {
 
     // Controls setup
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.enableZoom = false;
-    controls.enablePan = false;
-    controls.touches = {
-      ONE: THREE.TOUCH.ROTATE,
-      TWO: THREE.TOUCH.DOLLY_PAN
-    };
-    controls.minPolarAngle = Math.PI / 2.2;
-    controls.maxPolarAngle = Math.PI / 1.99;
-    controls.minAzimuthAngle = -Math.PI / 12.5;
-    controls.maxAzimuthAngle = Math.PI / 12.5;
+    applyDefaultControlLimits(controls);
     controlsRef.current = controls;
 
     // Create orbs
@@ -175,11 +250,7 @@ const MyRoomScene = memo(() => {
     // Handle resize
     const handleResize = () => {
       if (!camera || !renderer) return;
-      camera.aspect = window.innerWidth / window.innerHeight;
-      // Adjust FOV for mobile
-      camera.fov = window.innerWidth < 1000 ? 49 : 75;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      updateRendererViewport(renderer, camera, window.innerWidth, window.innerHeight);
       // Update mobile state
       setIsMobile(window.innerWidth <= 768);
     };
@@ -205,61 +276,10 @@ const MyRoomScene = memo(() => {
         animation.kill();
       });
       gsapAnimationsRef.current = [];
+      clearActiveTimeline();
       
-      // Dispose all scene resources in a single traversal
       if (sceneRef.current) {
-        sceneRef.current.traverse((object) => {
-          // Dispose lights
-          if (object instanceof THREE.Light) {
-            object.dispose();
-            return;
-          }
-          
-          // Dispose meshes
-          if (object instanceof THREE.Mesh) {
-            // Dispose geometry
-            object.geometry?.dispose();
-            
-            // Helper to dispose material textures
-            const disposeMaterialTextures = (material: THREE.Material) => {
-              if (material instanceof THREE.MeshBasicMaterial) {
-                if (material.map instanceof THREE.VideoTexture) {
-                  material.map.image.pause?.();
-                  material.map.image.src = '';
-                }
-                material.map?.dispose();
-                material.envMap?.dispose();
-              } else if (material instanceof THREE.MeshStandardMaterial) {
-                if (material.map instanceof THREE.VideoTexture) {
-                  material.map.image.pause?.();
-                  material.map.image.src = '';
-                }
-                material.map?.dispose();
-                material.normalMap?.dispose();
-                material.roughnessMap?.dispose();
-                material.metalnessMap?.dispose();
-                material.aoMap?.dispose();
-                material.emissiveMap?.dispose();
-                material.bumpMap?.dispose();
-                material.displacementMap?.dispose();
-                material.envMap?.dispose();
-              }
-              material.dispose();
-            };
-            
-            // Dispose materials (handle both array and single material)
-            if (Array.isArray(object.material)) {
-              object.material.forEach(disposeMaterialTextures);
-            } else if (object.material) {
-              disposeMaterialTextures(object.material);
-            }
-          }
-        });
-        
-        // Clear scene
-        while (sceneRef.current.children.length > 0) {
-          sceneRef.current.remove(sceneRef.current.children[0]);
-        }
+        disposeSceneResources(sceneRef.current);
       }
       
       // Dispose video element
@@ -271,10 +291,10 @@ const MyRoomScene = memo(() => {
       }
       
       // Remove renderer DOM element
-      if (containerRef.current && renderer.domElement) {
+      if (containerElement && renderer.domElement) {
         try {
-          containerRef.current.removeChild(renderer.domElement);
-        } catch (e) {
+          containerElement.removeChild(renderer.domElement);
+        } catch {
           // Element may have already been removed
         }
       }
@@ -296,46 +316,12 @@ const MyRoomScene = memo(() => {
   }, []);
 
   const createOrbs = (scene: THREE.Scene) => {
-    const orbGeometry = new THREE.SphereGeometry(0.1, 32, 32);
-    const orbMaterial = new THREE.MeshStandardMaterial({
-      color: 0xFFD700,
-      emissive: 0x4d00b9,
-      roughness: 0.5,
-      metalness: 0.1,
-      transparent: true,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending
-    });
-    const orbLight = new THREE.PointLight(0x4d00b9, 1, 1);
-
-    (orbsData as OrbData[]).forEach((orbData) => {
-      const { name, position } = orbData;
-      const orb = new THREE.Mesh(orbGeometry, orbMaterial);
-      orb.name = name;
-      orb.position.set(position.x, position.y, position.z);
-      orb.visible = false; // Hide until model loads
-      scene.add(orb);
-      orbObjectsRef.current.push(orb);
-
-      // Pulsing animation
-      const animation = gsap.to(orb.scale, {
-        duration: 2,
-        x: 1.2,
-        y: 1.2,
-        z: 1.2,
-        yoyo: true,
-        repeat: -1,
-        ease: "power1.inOut"
-      });
-      gsapAnimationsRef.current.push(animation);
-
-      // Add light
-      const light = orbLight.clone();
-      light.name = name;
-      light.position.set(position.x, position.y, position.z);
-      light.visible = false; // Hide until model loads
-      scene.add(light);
-    });
+    createOrbObjects(
+      scene,
+      orbsData as OrbData[],
+      orbObjectsRef.current,
+      gsapAnimationsRef.current
+    );
   };
 
   const loadModel = async (scene: THREE.Scene) => {
@@ -404,22 +390,50 @@ const MyRoomScene = memo(() => {
   }, [isZoomedIn]);
 
   const handleInteraction = (clientX: number, clientY: number) => {
-    if (!sceneClickable || !cameraRef.current || !controlsRef.current) return;
+    if (!sceneClickable || !cameraRef.current || !controlsRef.current) {
+      debugWorld('interaction_skipped', {
+        clientX,
+        clientY,
+        sceneClickable,
+        hasCamera: Boolean(cameraRef.current),
+        hasControls: Boolean(controlsRef.current),
+      });
+      return;
+    }
+    if (isTransitioningRef.current) {
+      debugWorld('interaction_skipped_transitioning', { clientX, clientY });
+      return;
+    }
 
-    // Reuse cached instances to avoid GC pressure
-    mouseRef.current.x = (clientX / window.innerWidth) * 2 - 1;
-    mouseRef.current.y = -(clientY / window.innerHeight) * 2 + 1;
-
-    raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
-    const intersects = raycasterRef.current.intersectObjects(clickableObjectsRef.current, true);
+    const intersects = getIntersectionsAtClientPosition(clientX, clientY);
+    debugWorld('interaction_raycast', {
+      clientX,
+      clientY,
+      intersectsCount: intersects.length,
+      firstHitName: intersects[0]?.object?.name ?? null,
+      hitNames: intersects.slice(0, 8).map((i) => i.object.name || '(unnamed)'),
+    });
 
     if (intersects.length > 0) {
-      const clickedObject = intersects[0].object;
-      handleObjectClick(clickedObject);
+      // Prioritize orb-like hits (including child mesh hits resolved through parent chain)
+      const orbHit = intersects.find((intersection) => getOrbNameFromObject(intersection.object));
+      const targetObject = orbHit?.object ?? intersects[0].object;
+      debugWorld('interaction_target_resolved', {
+        targetObjectName: targetObject.name || '(unnamed)',
+        resolvedOrbName: getOrbNameFromObject(targetObject),
+      });
+      handleObjectClick(targetObject);
+    } else {
+      debugWorld('interaction_no_hit', { clientX, clientY });
     }
   };
 
   const handleClick = (event: React.MouseEvent) => {
+    const sinceTouchMs = Date.now() - lastTouchInteractionAtRef.current;
+    if (sinceTouchMs >= 0 && sinceTouchMs < 650) {
+      debugWorld('click_suppressed_after_touch', { sinceTouchMs });
+      return;
+    }
     handleInteraction(event.clientX, event.clientY);
   };
 
@@ -429,27 +443,25 @@ const MyRoomScene = memo(() => {
       const touch = event.touches[0];
       
       // Check if touch starts on an orb - if so, we want to prioritize tap detection
-      mouseRef.current.x = (touch.clientX / window.innerWidth) * 2 - 1;
-      mouseRef.current.y = -(touch.clientY / window.innerHeight) * 2 + 1;
-      raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
-      const intersects = raycasterRef.current.intersectObjects(clickableObjectsRef.current, true);
-      const isOnOrb = intersects.length > 0 && orbsMap.has(intersects[0].object.name);
+      const intersects = getIntersectionsAtClientPosition(touch.clientX, touch.clientY);
+      const isOnOrb = intersects.some((intersection) => getOrbNameFromObject(intersection.object));
+      debugWorld('touch_start', {
+        clientX: touch.clientX,
+        clientY: touch.clientY,
+        intersectsCount: intersects.length,
+        startedOnOrb: isOnOrb,
+      });
       
       touchStartRef.current = {
         x: touch.clientX,
         y: touch.clientY,
         time: Date.now()
       };
+      touchStartedOnOrbRef.current = isOnOrb;
       
-      // If touching an orb, temporarily disable OrbitControls rotation to allow tap
+      // Disable rotate only while the touch is active on an orb.
       if (isOnOrb && controlsRef.current) {
         controlsRef.current.enableRotate = false;
-        // Re-enable after a short delay if no tap occurs
-        setTimeout(() => {
-          if (controlsRef.current && !isZoomedIn) {
-            controlsRef.current.enableRotate = true;
-          }
-        }, 300);
       }
     }
   };
@@ -459,38 +471,67 @@ const MyRoomScene = memo(() => {
     if (event.touches.length === 0 && event.changedTouches.length === 1 && touchStartRef.current) {
       const touch = event.changedTouches[0];
       const touchStart = touchStartRef.current;
-      
-      // Calculate movement distance
-      const deltaX = Math.abs(touch.clientX - touchStart.x);
-      const deltaY = Math.abs(touch.clientY - touchStart.y);
-      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-      const timeDelta = Date.now() - touchStart.time;
-      
-      // Consider it a tap if movement is less than 10px and time is less than 300ms
-      // This helps distinguish taps from drags (which OrbitControls uses for rotation)
-      if (distance < 10 && timeDelta < 300) {
+      const maxTapDistance = isMobile ? 24 : 12;
+      const maxTapDuration = isMobile ? 500 : 350;
+
+      const tapDetected = isTapGesture(touchStart, { x: touch.clientX, y: touch.clientY }, maxTapDistance, maxTapDuration);
+      debugWorld('touch_end', {
+        clientX: touch.clientX,
+        clientY: touch.clientY,
+        startX: touchStart.x,
+        startY: touchStart.y,
+        elapsedMs: Date.now() - touchStart.time,
+        tapDetected,
+        maxTapDistance,
+        maxTapDuration,
+      });
+
+      if (tapDetected) {
+        lastTouchInteractionAtRef.current = Date.now();
         handleInteraction(touch.clientX, touch.clientY);
       }
       
       // Re-enable rotation if it was disabled
-      if (controlsRef.current && !isZoomedIn) {
+      if (touchStartedOnOrbRef.current && controlsRef.current && !isZoomedIn) {
         controlsRef.current.enableRotate = true;
       }
       
       touchStartRef.current = null;
+      touchStartedOnOrbRef.current = false;
     }
   };
 
+  const handleTouchCancel = () => {
+    debugWorld('touch_cancel', {});
+    if (touchStartedOnOrbRef.current && controlsRef.current && !isZoomedIn) {
+      controlsRef.current.enableRotate = true;
+    }
+    touchStartRef.current = null;
+    touchStartedOnOrbRef.current = false;
+  };
+
   const handleObjectClick = (clickedObject: THREE.Object3D) => {
-    const orbData = orbsMap.get(clickedObject.name);
+    const orbName = getOrbNameFromObject(clickedObject);
+    const orbData = orbName ? orbsMap.get(orbName) : undefined;
+    debugWorld('object_click_attempt', {
+      clickedObjectName: clickedObject.name || '(unnamed)',
+      resolvedOrbName: orbName,
+      hasOrbData: Boolean(orbData),
+      hasControls: Boolean(controlsRef.current),
+      hasCamera: Boolean(cameraRef.current),
+    });
     if (!orbData || !controlsRef.current || !cameraRef.current) return;
+    if (isTransitioningRef.current) {
+      debugWorld('object_click_ignored_transitioning', { orbName });
+      return;
+    }
 
     const controls = controlsRef.current;
     const camera = cameraRef.current;
     const coords = orbData.camera;
 
     // Restore previous orb if switching between orbs while zoomed in
-    if (clickedOrbName && clickedOrbName !== clickedObject.name) {
+    if (clickedOrbName && clickedOrbName !== orbName) {
       const previousOrb = orbObjectsRef.current.find(o => o.name === clickedOrbName);
       if (previousOrb) previousOrb.visible = true;
       
@@ -507,14 +548,18 @@ const MyRoomScene = memo(() => {
     controls.minAzimuthAngle = -Infinity;
     controls.maxAzimuthAngle = Infinity;
 
+    clearActiveTimeline();
     const timeline = gsap.timeline({
       onStart: () => {
+        isTransitioningRef.current = true;
         controls.enableRotate = false;
         controls.enablePan = false;
         setIsZoomedIn(true);
-        setClickedOrbName(clickedObject.name);
+        setClickedOrbName(orbName);
       },
       onComplete: () => {
+        isTransitioningRef.current = false;
+        activeTimelineRef.current = null;
         controls.enableRotate = true;
         controls.enablePan = true;
         if (coords.polar) {
@@ -526,15 +571,20 @@ const MyRoomScene = memo(() => {
           controls.maxAzimuthAngle = coords.azimuth.max;
         }
         // Hide orb after zoom-in completes
-        const orb = orbObjectsRef.current.find(o => o.name === clickedObject.name);
+        const orb = orbObjectsRef.current.find(o => o.name === orbName);
         if (orb) orb.visible = false;
         
         // Play video when TV orb is clicked
         if (orbData.id === 'tv') {
           playVideo();
         }
+      },
+      onInterrupt: () => {
+        isTransitioningRef.current = false;
+        activeTimelineRef.current = null;
       }
     });
+    activeTimelineRef.current = timeline;
 
     timeline.to(controls.target, {
       duration: 3,
@@ -557,6 +607,10 @@ const MyRoomScene = memo(() => {
 
   const returnToOriginalView = () => {
     if (!controlsRef.current || !cameraRef.current) return;
+    if (isTransitioningRef.current) {
+      debugWorld('go_back_ignored_transitioning', {});
+      return;
+    }
 
     const controls = controlsRef.current;
     const camera = cameraRef.current;
@@ -568,22 +622,31 @@ const MyRoomScene = memo(() => {
       pauseVideo();
     }
 
+    clearActiveTimeline();
     const timeline = gsap.timeline({
       onStart: () => {
+        isTransitioningRef.current = true;
         setIsZoomedIn(false);
         setCameraTilt(0); // Reset tilt to center
         controls.minAzimuthAngle = -Math.PI / 12.5;
         controls.maxAzimuthAngle = Math.PI / 12.5;
       },
       onComplete: () => {
+        isTransitioningRef.current = false;
+        activeTimelineRef.current = null;
         // Show orb again after zoom-out completes
         if (clickedOrb) {
           const orb = orbObjectsRef.current.find(o => o.name === clickedOrb);
           if (orb) orb.visible = true;
         }
         setClickedOrbName(null);
+      },
+      onInterrupt: () => {
+        isTransitioningRef.current = false;
+        activeTimelineRef.current = null;
       }
     });
+    activeTimelineRef.current = timeline;
 
     timeline.to(controls.target, {
       duration: 2,
@@ -596,9 +659,9 @@ const MyRoomScene = memo(() => {
 
     timeline.to(camera.position, {
       duration: 2,
-      x: 0,
-      y: 0,
-      z: 6.5,
+      x: DEFAULT_CAMERA_POSITION.x,
+      y: DEFAULT_CAMERA_POSITION.y,
+      z: DEFAULT_CAMERA_POSITION.z,
       ease: "power2.inOut",
       onUpdate: () => { controls.update(); }
     }, "-=2");
@@ -646,6 +709,7 @@ const MyRoomScene = memo(() => {
         onClick={handleClick}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
       />
       
       {/* Gradient overlay */}
@@ -673,20 +737,9 @@ const MyRoomScene = memo(() => {
       {error && (
         <div className="world-error-overlay">
           <div className="world-error-content">
-            <svg 
-              className="world-error-icon"
-              width="48" 
-              height="48" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
-            </svg>
-            <h2 className="world-error-title">Loading Error</h2>
+            <h2 className="world-error-title">
+              {error.includes('3D graphics are not available') ? 'WebGL Unavailable' : 'Loading Error'}
+            </h2>
             <p className="world-error-message">{error}</p>
             <button
               className="world-error-btn"
@@ -696,10 +749,12 @@ const MyRoomScene = memo(() => {
                 setLoadingProgress(0);
                 if (sceneRef.current) {
                   loadModel(sceneRef.current);
+                } else {
+                  window.location.reload();
                 }
               }}
             >
-              Retry
+              {sceneRef.current ? 'Retry' : t('world.reload_page')}
             </button>
           </div>
         </div>

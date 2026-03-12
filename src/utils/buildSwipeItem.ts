@@ -1,4 +1,4 @@
-import type { SwipeItem } from '../components/match/SwipeTinder'
+import type { SwipeItem } from '../components/match/types'
 
 export interface MatchItemData {
   id: number
@@ -12,12 +12,14 @@ export interface MatchItemData {
   imageUrls: string[]
 }
 
+type Translate = (key: string) => string
+
 /**
  * Helper to collect array items from translations (technologies, achievements, hobbies).
  */
 function getArrayFromTranslations(
   baseKey: string,
-  t: (key: string) => string,
+  t: Translate,
   maxItems: number = 10
 ): string[] {
   const items: string[] = []
@@ -35,7 +37,7 @@ function getArrayFromTranslations(
  */
 export function buildSwipeItem(
   itemData: MatchItemData,
-  t: (key: string) => string
+  t: Translate
 ): SwipeItem {
   const itemId = itemData.id.toString()
   const technologies = getArrayFromTranslations(
@@ -67,4 +69,14 @@ export function buildSwipeItem(
       hobbies: hobbies.length > 0 ? hobbies : undefined,
     },
   }
+}
+
+export function buildMatchItems(
+  itemDataList: MatchItemData[],
+  t: Translate,
+  standalone = false
+): SwipeItem[] {
+  return itemDataList
+    .filter((itemData) => itemData.showInMatch || (standalone && itemData.id === 1))
+    .map((itemData) => buildSwipeItem(itemData, t))
 }

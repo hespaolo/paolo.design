@@ -1,7 +1,9 @@
 .my-room-scene {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -86,10 +88,6 @@
   padding: 2rem;
 }
 
-.world-error-icon {
-  margin-bottom: 1rem;
-  opacity: 0.8;
-}
 
 .world-error-spinner {
   width: 48px;
@@ -218,12 +216,12 @@
 .orb-action-bar {
   position: fixed;
   justify-content: center;
-  bottom: 40px;
+  bottom: calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   gap: 16px;
-  z-index: 100;
+  z-index: calc(var(--dt-layout-zIndex-secondaryNavigation) + 1);
   animation: slideUp 0.4s ease-out;
   width: 100%;
   padding: 0 16px;
@@ -278,7 +276,7 @@
   }
 
   .orb-action-bar {
-    bottom: 30px;
+    bottom: calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
     gap: 12px;
   }
 
