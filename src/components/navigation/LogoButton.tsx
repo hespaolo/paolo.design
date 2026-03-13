@@ -1,13 +1,11 @@
 import { memo } from 'react'
 import './LogoButton.css'
 import paoloLogo from '../../assets/paolodotdesign.svg'
-import { useNavigate } from 'react-router-dom'
 import { useI18n } from '../../i18n'
-
-
+import { useLangNavigate } from '../../hooks/useLangNavigate'
 
 const LogoButton = memo(() => {
-  const navigate = useNavigate()
+  const navigate = useLangNavigate()
   const { t } = useI18n()
   const handleClick = () => {
     navigate('/home')

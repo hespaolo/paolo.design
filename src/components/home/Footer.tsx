@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { useI18n } from '../../i18n'
 import { CONTACT } from '../../config/contact'
+import LangLink from '../common/LangLink'
 import './Footer.css'
 
 const Footer = memo(() => {
@@ -69,12 +70,12 @@ const Footer = memo(() => {
               </a>
             </li>
             <li>
-              <a 
-                href="/world" 
+              <LangLink 
+                to="/world" 
                 className="footer-link"
               >
                 {t('footer.misc.hobbies')}
-              </a>
+              </LangLink>
             </li>
           </ul>
         </div>

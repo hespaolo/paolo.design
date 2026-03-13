@@ -2,12 +2,14 @@ import { memo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useI18n } from '../i18n'
+import { useLangNavigate } from '../hooks/useLangNavigate'
 import Button from '../components/common/Button'
 import './NotFound.css'
 
 const NotFound = memo(() => {
   const { t } = useI18n()
-  const navigate = useNavigate()
+  const navigateRaw = useNavigate()
+  const navigate = useLangNavigate()
 
   return (
     <div className="not-found-page">
@@ -51,7 +53,7 @@ const NotFound = memo(() => {
             
             <Button
               variant="secondary"
-              onClick={() => navigate(-1)}
+              onClick={() => navigateRaw(-1)}
             >
               ← {t('notFound.goBack')}
             </Button>

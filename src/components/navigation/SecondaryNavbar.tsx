@@ -5,6 +5,7 @@ import { useI18n } from '../../i18n'
 import { useExpansion } from '../../contexts/ExpansionContext'
 import { useHideOnScroll } from '../../hooks/useHideOnScroll'
 import { useRoutePageState } from '../../hooks/useRoutePageState'
+import { stripLangPrefix, isValidLang } from '../../utils/routeState'
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -44,11 +45,12 @@ const SecondaryNavbar = memo(() => {
 
   const handleLanguageChange = useCallback((languageCode: string) => {
     const code = languageCode.toLowerCase()
+    if (!isValidLang(code)) return
     setSelectedLanguage(code)
-    if (code === 'en' || code === 'dk' || code === 'it') {
-      setLang(code as 'en' | 'dk' | 'it')
-    }
-  }, [setLang])
+    setLang(code)
+    const rest = stripLangPrefix(location.pathname)
+    navigate(`/${code}${rest}${location.search}`, { replace: true })
+  }, [setLang, navigate, location.pathname, location.search])
 
   const languages = available.map((l) => ({ code: l, name: t(`lang.${l}`) }))
 
@@ -112,9 +114,10 @@ const SecondaryNavbar = memo(() => {
     attemptScroll(3, sectionId)
   }, [])
 
-  // Handle scrolling to section after navigation to home page
+  const strippedPath = stripLangPrefix(location.pathname)
+
   useEffect(() => {
-    if (location.pathname === '/home' && pendingSectionRef.current) {
+    if (strippedPath === '/home' && pendingSectionRef.current) {
       // Clear any existing timeout before setting a new one
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current)
@@ -153,7 +156,7 @@ const SecondaryNavbar = memo(() => {
       // Clear scroll target when not on home page
       currentScrollTargetRef.current = null
     }
-  }, [location.pathname, scrollToSection])
+  }, [strippedPath, scrollToSection])
 
   const menuItems: { key: string; path: string | null; sectionId?: string; gradient?: 'world' | 'match' }[] = [
     { key: 'nav.home', path: '/home' },
@@ -166,38 +169,33 @@ const SecondaryNavbar = memo(() => {
 
   const handleMenuItemClick = useCallback((item: { key: string; path: string | null; sectionId?: string }) => {
     if (item.sectionId) {
-      // Clear any pending timeout when a new section is clicked
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current)
         scrollTimeoutRef.current = null
       }
       
-      // If we're on the home page, scroll to section immediately
-      if (location.pathname === '/home') {
-        // Clear pending section ref to prevent stale timeouts
+      if (strippedPath === '/home') {
         pendingSectionRef.current = null
         scrollToSection(item.sectionId)
         setIsMenuOpen(false)
       } else {
-        // Navigate to home first, store section ID for scrolling after navigation
         pendingSectionRef.current = item.sectionId
-        navigate('/home')
+        navigate(`/${lang}/home`)
         setIsMenuOpen(false)
       }
     } else if (item.path) {
-      // Clear any pending scroll when navigating to a different page
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current)
         scrollTimeoutRef.current = null
       }
       pendingSectionRef.current = null
-      currentScrollTargetRef.current = null // Cancel any pending scroll operations
-      navigate(item.path)
+      currentScrollTargetRef.current = null
+      navigate(`/${lang}${item.path}`)
       setIsMenuOpen(false)
     } else {
       setIsMenuOpen(false)
     }
-  }, [location.pathname, navigate, scrollToSection])
+  }, [strippedPath, navigate, scrollToSection, lang])
 
   return (
     <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.secondary_nav')}>
@@ -221,7 +219,6 @@ const SecondaryNavbar = memo(() => {
           className="center-home-btn"
           aria-label={t('aria.go_home')}
           onClick={() => {
-            // Clear any pending section scrolls
             if (scrollTimeoutRef.current) {
               clearTimeout(scrollTimeoutRef.current)
               scrollTimeoutRef.current = null
@@ -229,13 +226,10 @@ const SecondaryNavbar = memo(() => {
             pendingSectionRef.current = null
             currentScrollTargetRef.current = null
             
-            if (location.pathname === '/home') {
-              // If already on home page, scroll to top
+            if (strippedPath === '/home') {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             } else {
-              // Navigate to home page and scroll to top after navigation
-              navigate('/home')
-              // Use setTimeout to ensure navigation completes before scrolling
+              navigate(`/${lang}/home`)
               setTimeout(() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }, 100)
@@ -265,7 +259,7 @@ const SecondaryNavbar = memo(() => {
         <div className="menu-overlay-inner">
           <ul className="menu-overlay-list">
             {menuItems.map((item) => {
-              const isActive = item.path ? location.pathname === item.path : false
+              const isActive = item.path ? strippedPath === item.path : false
               const gradientClass = item.gradient === 'world' ? 'gradient-text' : item.gradient === 'match' ? 'gradient-text-match' : ''
               return (
                 <li key={item.key} className="menu-overlay-item">

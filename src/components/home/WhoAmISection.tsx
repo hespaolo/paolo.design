@@ -1,13 +1,13 @@
 import { memo, useEffect, useRef, useState, useMemo, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
 import { useI18n } from '../../i18n'
+import { useLangNavigate } from '../../hooks/useLangNavigate'
 import './WhoAmISection.css'
 import './ProjectsSection.css'
 
 const WhoAmISection = memo(() => {
   const { t } = useI18n()
-  const navigate = useNavigate()
+  const navigate = useLangNavigate()
   const sectionRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const clickCountRef = useRef(0)

@@ -1,7 +1,7 @@
 import { memo } from 'react'
-import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Button from '../common/Button'
+import LangLink from '../common/LangLink'
 import './HomeBottomBar.css'
 
 interface HomeBottomBarProps {
@@ -54,9 +54,9 @@ const HomeBottomBar = memo(({ leftText, buttonLabel, buttonTo = '/world', onButt
             {onButtonClick ? (
               <Button onClick={onButtonClick} showHighlight={buttonHighlight} variant={buttonVariant}>{buttonLabel}</Button>
             ) : (
-              <Link to={buttonTo} aria-label={buttonLabel} style={{ textDecoration: 'none', display: 'inline-block' }}>
+              <LangLink to={buttonTo} aria-label={buttonLabel} style={{ textDecoration: 'none', display: 'inline-block' }}>
                 <Button showHighlight={buttonHighlight} variant={buttonVariant}>{buttonLabel}</Button>
-              </Link>
+              </LangLink>
             )}
           </motion.div>
         </motion.div>

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
 import { memo, useEffect, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
@@ -11,6 +11,7 @@ import tokens from './utils/designTokens'
 import './App.css'
 import { useI18n } from './i18n'
 import { useRoutePageState } from './hooks/useRoutePageState'
+import { isValidLang, stripLangPrefix } from './utils/routeState'
 
 // Eager imports to avoid Suspense hanging during initial load
 import Home from './pages/Home'
@@ -61,20 +62,18 @@ LoadingFallback.displayName = 'LoadingFallback'
 const AnimatedRouteWrapper = memo(({ children, routeKey }: { children: ReactNode; routeKey: string }) => {
   const { location } = useRoutePageState()
   
-  // Reset scroll position when navigating to match page
-  // This runs before paint to prevent scroll position from being preserved
+  const strippedPath = stripLangPrefix(location.pathname)
+
   useLayoutEffect(() => {
-    if (routeKey === 'match' && location.pathname === '/match') {
-      // Reset all scroll positions immediately and synchronously
+    if (routeKey === 'match' && strippedPath === '/match') {
       window.scrollTo(0, 0)
       document.documentElement.scrollTop = 0
       document.body.scrollTop = 0
     }
-  }, [routeKey, location.pathname])
+  }, [routeKey, strippedPath])
   
-  // Additional scroll reset after mount using requestAnimationFrame
   useEffect(() => {
-    if (routeKey === 'match' && location.pathname === '/match') {
+    if (routeKey === 'match' && strippedPath === '/match') {
       const resetScroll = () => {
         window.scrollTo(0, 0)
         document.documentElement.scrollTop = 0
@@ -88,7 +87,7 @@ const AnimatedRouteWrapper = memo(({ children, routeKey }: { children: ReactNode
         setTimeout(() => resetScroll(), 0)
       })
     }
-  }, [routeKey, location.pathname])
+  }, [routeKey, strippedPath])
   
   return (
     <motion.div
@@ -106,77 +105,84 @@ const AnimatedRouteWrapper = memo(({ children, routeKey }: { children: ReactNode
 
 AnimatedRouteWrapper.displayName = 'AnimatedRouteWrapper'
 
+/** Syncs the /:lang URL param with the i18n context */
+const LangLayout = memo(() => {
+  const { lang: urlLang } = useParams<{ lang: string }>()
+  const { setLang, lang } = useI18n()
+
+  useEffect(() => {
+    if (urlLang && isValidLang(urlLang) && urlLang !== lang) {
+      setLang(urlLang)
+    }
+  }, [urlLang, lang, setLang])
+
+  if (!urlLang || !isValidLang(urlLang)) {
+    return <InvalidLangRedirect />
+  }
+
+  return <Outlet />
+})
+
+LangLayout.displayName = 'LangLayout'
+
+/** Redirects invalid lang codes to the stored/default lang, preserving the rest of the path */
+const InvalidLangRedirect = memo(() => {
+  const { lang } = useI18n()
+  const location = useLocation()
+  const segments = location.pathname.split('/').filter(Boolean)
+  const rest = segments.length > 1 ? '/' + segments.slice(1).join('/') : '/home'
+  return <Navigate to={`/${lang}${rest}${location.search}`} replace />
+})
+
+InvalidLangRedirect.displayName = 'InvalidLangRedirect'
+
+/** Redirects old paths without a lang prefix (e.g. /home -> /en/home) */
+const LangRedirect = memo(() => {
+  const { lang } = useI18n()
+  const location = useLocation()
+  return <Navigate to={`/${lang}${location.pathname}${location.search}`} replace />
+})
+
+LangRedirect.displayName = 'LangRedirect'
+
+/** Redirects root / to /{lang}/home */
+const RootRedirect = memo(() => {
+  const { lang } = useI18n()
+  return <Navigate to={`/${lang}/home`} replace />
+})
+
+RootRedirect.displayName = 'RootRedirect'
+
 const AnimatedRoutes = memo(() => {
   const { location } = useRoutePageState()
 
-
   return (
     <Routes location={location}>
-      <Route path="/" element={<Navigate to="/home" replace />} />
-      <Route 
-        path="/home" 
-        element={
-          <AnimatedRouteWrapper routeKey="home">
-            <Home />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="/match" 
-        element={
-          <AnimatedRouteWrapper routeKey="match">
-            <Match />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="/world" 
-        element={
-          <AnimatedRouteWrapper routeKey="world">
-            <World />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="/design-system" 
-        element={
-          <AnimatedRouteWrapper routeKey="design-system">
-            <DesignSystem />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="/allarme-regio" 
-        element={
-          <AnimatedRouteWrapper routeKey="allarme-regio">
-            <AllarmeRegio />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="/contemporary" 
-        element={
-          <AnimatedRouteWrapper routeKey="contemporary">
-            <Contemporary />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="/queer" 
-        element={
-          <AnimatedRouteWrapper routeKey="queer">
-            <Queer />
-          </AnimatedRouteWrapper>
-        } 
-      />
-      <Route 
-        path="*" 
-        element={
-          <AnimatedRouteWrapper routeKey="not-found">
-            <NotFound />
-          </AnimatedRouteWrapper>
-        } 
-      />
+      {/* Lang-prefixed routes */}
+      <Route path="/:lang" element={<LangLayout />}>
+        <Route index element={<Navigate to="home" replace />} />
+        <Route path="home" element={<AnimatedRouteWrapper routeKey="home"><Home /></AnimatedRouteWrapper>} />
+        <Route path="match" element={<AnimatedRouteWrapper routeKey="match"><Match /></AnimatedRouteWrapper>} />
+        <Route path="world" element={<AnimatedRouteWrapper routeKey="world"><World /></AnimatedRouteWrapper>} />
+        <Route path="design-system" element={<AnimatedRouteWrapper routeKey="design-system"><DesignSystem /></AnimatedRouteWrapper>} />
+        <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
+        <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
+        <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
+        <Route path="*" element={<AnimatedRouteWrapper routeKey="not-found"><NotFound /></AnimatedRouteWrapper>} />
+      </Route>
+
+      {/* Root redirect */}
+      <Route path="/" element={<RootRedirect />} />
+
+      {/* Backward-compat: old paths without lang prefix redirect to /{lang}/path */}
+      <Route path="/home" element={<LangRedirect />} />
+      <Route path="/match" element={<LangRedirect />} />
+      <Route path="/world" element={<LangRedirect />} />
+      <Route path="/design-system" element={<LangRedirect />} />
+      <Route path="/allarme-regio" element={<LangRedirect />} />
+      <Route path="/contemporary" element={<LangRedirect />} />
+      <Route path="/queer" element={<LangRedirect />} />
+      <Route path="*" element={<RootRedirect />} />
     </Routes>
   )
 })

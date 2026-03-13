@@ -1,12 +1,12 @@
 import { memo } from 'react'
 import { motion } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
 import { getMailtoUrl } from '../../config/contact'
 import { useI18n } from '../../i18n'
+import { useLangNavigate } from '../../hooks/useLangNavigate'
 
 const SwipeEmptyState = memo(() => {
   const { t } = useI18n()
-  const navigate = useNavigate()
+  const navigate = useLangNavigate()
 
   return (
     <div id="swipe-tinder-empty-state" className="absolute inset-0 flex items-center justify-center px-6">

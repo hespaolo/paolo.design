@@ -1,11 +1,11 @@
 import { memo, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import { motion } from 'framer-motion'
 import ThreeScene from '../components/home/ThreeScene'
 import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import Button from '../components/common/Button'
+import LangLink from '../components/common/LangLink'
 import './Home.css'
 
 const Contemporary = memo(() => {
@@ -90,9 +90,9 @@ const Contemporary = memo(() => {
         isVisible={true}
       />
       <div className="contemporary-queer-btn">
-        <Link to="/queer" style={{ textDecoration: 'none', display: 'inline-block' }}>
+        <LangLink to="/queer" style={{ textDecoration: 'none', display: 'inline-block' }}>
           <Button variant="outline-dark">Queer?</Button>
-        </Link>
+        </LangLink>
       </div>
     </div>
   )
