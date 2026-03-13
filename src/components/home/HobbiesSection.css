@@ -92,7 +92,8 @@
   color: var(--dt-color-semantic-text-secondary);
   opacity: 0.7;
   font-style: italic;
-  margin: var(--dt-spacing-4) 0 0 0;
+  max-width: 230px;
+  margin: var(--dt-spacing-4) auto 0;
   text-align: center;
 }
 

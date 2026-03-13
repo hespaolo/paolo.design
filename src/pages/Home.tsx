@@ -76,7 +76,7 @@ const Home = memo(() => {
   return (
     <div className="home-page">
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PaoloSfera imageSrc="bono.webp" />
+        <PaoloSfera imageSrc="/bono.webp" />
       </ThreeScene>
 
       <div className="home-overlay">
@@ -109,7 +109,7 @@ const Home = memo(() => {
             transition={{ delay: 0.35, duration: 0.7, ease: 'easeOut' }}
             className="home-subtitle"
           >
-            {t('home.tagline.prefix')}{' '}
+            {t('home.tagline.prefix')}
             <motion.strong
               style={{ fontWeight: tokens.typography.fontWeight.extrabold }}
               initial={{ scale: 0.96 }}

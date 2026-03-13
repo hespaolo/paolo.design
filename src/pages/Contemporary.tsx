@@ -21,7 +21,7 @@ const Contemporary = memo(() => {
   return (
     <div className="home-page contemporary-page">
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PaoloSfera imageSrc="bono.webp" />
+        <PaoloSfera imageSrc="/bono.webp" />
       </ThreeScene>
 
       <div className="home-overlay">
