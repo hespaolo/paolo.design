@@ -390,15 +390,18 @@ html {
   -webkit-text-size-adjust: 100%;
   /* Background color shows through iOS liquid glass */
   background-color: #000;
-  /* Prevent horizontal overflow visible as white line on Safari */
-  overflow-x: hidden;
+  
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  display: none;
 }
 
 html, body {
-  min-height: 100%; /* Allow page to grow beyond viewport */
-  min-height: 100dvh; /* Use dynamic viewport height on iOS */
-  overflow-x: hidden;
-  overflow-y: auto;
   /* Smooth touch interactions */
   touch-action: manipulation;
 }

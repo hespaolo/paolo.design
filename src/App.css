@@ -1,6 +1,7 @@
 #root {
   min-height: 100vh;
   width: 100%;
+  overflow-x: clip;
 }
 
 .app {
@@ -9,6 +10,7 @@
   width: 100%;
   background: transparent;
   color: #fff;
+  overflow-x: clip;
 }
 
 /* Three.js canvas styling - optimized for performance */
@@ -21,6 +23,11 @@ canvas {
 
 /* Loading spinner animation */
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
