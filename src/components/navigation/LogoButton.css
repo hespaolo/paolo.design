@@ -86,13 +86,13 @@
 
 /* Match page logo button gradient background (scope to nav container) */
 .nav-container.match-page .logo-button {
-  background-image: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
-  border: none; /* no border/stroke on match page */
+  background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  border: none;
 }
 
 .nav-container.match-page .logo-button:hover {
-  background-image: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
-  opacity: 0.8;
+  background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  opacity: var(--dt-effect-opacity-veryHigh);
 }
 
 /* Match page - make logo pure white */
@@ -108,7 +108,7 @@
 /* World page - revert to original dark ghost style */
 .nav-container.world-page .logo-button {
   background-color: var(--dt-color-semantic-background-button-outlineDark);
-  border: 1px solid var(--dt-color-semantic-border-world);
+  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-world);
 }
 
 .nav-container.world-page .paolo-design-logo {

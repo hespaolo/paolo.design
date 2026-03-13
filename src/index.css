@@ -2,6 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================
+   Atomic Design - Shared Layout Patterns
+   ======================================== */
+
+@layer components {
+  .section-base {
+    position: relative;
+    z-index: var(--dt-layout-zIndex-base);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--dt-spacing-18);
+  }
+
+  .section-title {
+    font-size: var(--dt-typography-fontSize-responsive-title-clamp);
+    font-weight: var(--dt-typography-fontWeight-extrabold);
+    letter-spacing: var(--dt-typography-letterSpacing-tight);
+    color: var(--dt-color-semantic-text-primary);
+    margin-bottom: var(--dt-spacing-8);
+    line-height: var(--dt-typography-lineHeight-snug);
+  }
+
+  .section-subtitle {
+    font-size: var(--dt-typography-fontSize-responsive-tagline-clamp);
+    line-height: var(--dt-typography-lineHeight-relaxed);
+    color: var(--dt-color-semantic-text-secondary);
+    font-weight: var(--dt-typography-fontWeight-normal);
+    white-space: pre-line;
+    margin: 0;
+  }
+
+  .card-glass {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--dt-color-semantic-background-glass);
+    border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
+    backdrop-filter: blur(var(--dt-effect-blur-md));
+  }
+
+  .card-glass-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform var(--dt-transition-duration-slower) var(--dt-transition-easing-default);
+  }
+
+  .card-glass:hover .card-glass-image {
+    transform: scale(1.05);
+  }
+
+  .card-glass-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+  }
+
+  .card-glass-link-indicator {
+    position: absolute;
+    top: var(--dt-spacing-4);
+    right: var(--dt-spacing-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dt-color-semantic-background-glassPillStrong);
+    border-radius: var(--dt-border-radius-circle);
+    color: var(--dt-color-base-white);
+    opacity: 0;
+    transition: all var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+    backdrop-filter: blur(var(--dt-effect-blur-sm));
+  }
+
+  .card-glass:hover .card-glass-link-indicator {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  @media (min-width: 1024px) {
+    .section-title {
+      font-size: var(--dt-typography-fontSize-sectionTitle);
+    }
+
+    .section-subtitle {
+      font-size: var(--dt-typography-fontSize-xl);
+    }
+  }
+}
+
 :root, :host {
   --font-sf-pro: "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-futurbol: "FuturBol", var(--font-sf-pro);
@@ -62,6 +160,20 @@
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
   --dt-color-semantic-background-error: rgba(36, 36, 36, 0.9);
   
+  --dt-color-semantic-background-glass: rgba(255, 255, 255, 0.08);
+  --dt-color-semantic-background-glassSubtle: rgba(255, 255, 255, 0.06);
+  --dt-color-semantic-background-glassStrong: rgba(255, 255, 255, 0.12);
+  --dt-color-semantic-background-glassHover: rgba(255, 255, 255, 0.22);
+  --dt-color-semantic-background-glassPill: rgba(255, 255, 255, 0.1);
+  --dt-color-semantic-background-glassPillStrong: rgba(255, 255, 255, 0.15);
+  
+  --dt-color-semantic-background-whoami-design: rgba(109, 45, 142, 0.2);
+  --dt-color-semantic-background-whoami-it: rgba(45, 68, 142, 0.2);
+  
+  --dt-color-semantic-background-queer-page: #121212;
+  --dt-color-semantic-background-queer-seekBar: #535353;
+  --dt-color-semantic-background-queer-explicitBadge: hsla(0, 0%, 100%, 0.6);
+  
   --dt-color-semantic-text-primary: #121212;
   --dt-color-semantic-text-secondary: #4A4A4A;
   --dt-color-semantic-text-tertiary: #2c2c2c;
@@ -69,6 +181,11 @@
   --dt-color-semantic-text-white: #FFFFFF;
   --dt-color-semantic-text-match: #FC456D;
   --dt-color-semantic-text-world: #ffffff;
+  --dt-color-semantic-text-onDark: rgba(255, 255, 255, 0.7);
+  --dt-color-semantic-text-onDarkSubtle: rgba(255, 255, 255, 0.65);
+  --dt-color-semantic-text-onDarkMuted: rgba(255, 255, 255, 0.5);
+  --dt-color-semantic-text-muted: #b3b3b3;
+  --dt-color-semantic-text-accentGreen: #1db954;
   
   --dt-color-semantic-border-default: #5B5A54;
   --dt-color-semantic-border-opacity: 0.8;
@@ -77,6 +194,9 @@
   --dt-color-semantic-border-instagramHover: rgba(91, 90, 84, 0.5);
   --dt-color-semantic-border-world: #F8F7F3;
   --dt-color-semantic-border-stroke: rgba(91, 90, 84, 0.8);
+  --dt-color-semantic-border-glass: rgba(255, 255, 255, 0.15);
+  --dt-color-semantic-border-glassSubtle: rgba(255, 255, 255, 0.12);
+  --dt-color-semantic-border-divider: rgba(255, 255, 255, 0.1);
 
   /* Legacy variables for backward compatibility */
   --stroke-color: var(--dt-color-semantic-border-default);
@@ -187,6 +307,16 @@
   --dt-border-width-thin: 1px;
   --dt-border-width-default: 2px;
   --dt-border-width-thick: 3px;
+
+  /* Design Tokens - Gradients */
+  --dt-gradient-highlight-primary: #847bd5;
+  --dt-gradient-highlight-secondary: #6d2d8e;
+  --dt-gradient-menu-start: rgba(109, 45, 142, 1);
+  --dt-gradient-menu-end: rgba(170, 100, 206, 1);
+  --dt-gradient-match-start: rgba(251, 43, 122, 1);
+  --dt-gradient-match-end: rgba(254, 114, 86, 1);
+  --dt-gradient-overlay-top: rgba(0, 0, 0, 0.85);
+  --dt-gradient-overlay-mid: rgba(0, 0, 0, 0.4);
 
   /* Design Tokens - Shadow */
   --dt-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08);

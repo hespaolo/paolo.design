@@ -1,12 +1,11 @@
 .queer-page {
-  background: #121212;
+  background: var(--dt-color-semantic-background-queer-page);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc(80px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box;
+  padding: calc(80px + env(safe-area-inset-top, 0px)) var(--dt-spacing-8) calc(var(--dt-spacing-8) + env(safe-area-inset-bottom, 0px));
   -webkit-user-select: none;
   user-select: none;
 }
@@ -17,13 +16,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: var(--dt-spacing-8);
 }
 
 .queer-cover {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 8px;
+  border-radius: var(--dt-border-radius-sm);
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
@@ -40,20 +39,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--dt-spacing-4);
 }
 
 .queer-track-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--dt-spacing-1);
   min-width: 0;
 }
 
 .queer-track-title {
-  color: #fff;
+  color: var(--dt-color-base-white);
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: 0.01em;
   margin: 0;
   white-space: nowrap;
@@ -68,12 +67,12 @@
 }
 
 .queer-explicit-badge {
-  background: hsla(0, 0%, 100%, 0.6);
-  color: #121212;
+  background: var(--dt-color-semantic-background-queer-explicitBadge);
+  color: var(--dt-color-semantic-text-primary);
   font-size: 0.6rem;
-  font-weight: 700;
-  width: 16px;
-  height: 16px;
+  font-weight: var(--dt-typography-fontWeight-bold);
+  width: var(--dt-spacing-5);
+  height: var(--dt-spacing-5);
   border-radius: 2px;
   display: inline-flex;
   align-items: center;
@@ -83,9 +82,9 @@
 }
 
 .queer-track-artist {
-  color: #b3b3b3;
+  color: var(--dt-color-semantic-text-muted);
   font-size: 0.85rem;
-  font-weight: 400;
+  font-weight: var(--dt-typography-fontWeight-normal);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -94,7 +93,7 @@
 
 .queer-liked-icon {
   flex-shrink: 0;
-  color: #1db954;
+  color: var(--dt-color-semantic-text-accentGreen);
 }
 
 .queer-progress {
@@ -110,7 +109,7 @@
   width: 100%;
   height: 4px;
   border-radius: 2px;
-  background: #535353;
+  background: var(--dt-color-semantic-background-queer-seekBar);
   outline: none;
   cursor: pointer;
 }
@@ -118,19 +117,19 @@
 .queer-seek-bar::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #fff;
+  width: var(--dt-spacing-4);
+  height: var(--dt-spacing-4);
+  border-radius: var(--dt-border-radius-circle);
+  background: var(--dt-color-base-white);
   cursor: pointer;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
 }
 
 .queer-seek-bar::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #fff;
+  width: var(--dt-spacing-4);
+  height: var(--dt-spacing-4);
+  border-radius: var(--dt-border-radius-circle);
+  background: var(--dt-color-base-white);
   cursor: pointer;
   border: none;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
@@ -139,7 +138,7 @@
 .queer-time-row {
   display: flex;
   justify-content: space-between;
-  color: #b3b3b3;
+  color: var(--dt-color-semantic-text-muted);
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
@@ -155,18 +154,18 @@
 .queer-ctrl-btn {
   background: none;
   border: none;
-  color: #b3b3b3;
+  color: var(--dt-color-semantic-text-muted);
   cursor: pointer;
-  padding: 8px;
+  padding: var(--dt-spacing-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s, transform 0.1s;
+  transition: color var(--dt-transition-duration-fast), transform var(--dt-transition-duration-fast);
   -webkit-tap-highlight-color: transparent;
 }
 
 .queer-ctrl-btn:hover {
-  color: #fff;
+  color: var(--dt-color-base-white);
 }
 
 .queer-ctrl-btn:active {
@@ -174,22 +173,22 @@
 }
 
 .queer-ctrl-btn--play {
-  background: #fff;
-  color: #121212;
+  background: var(--dt-color-base-white);
+  color: var(--dt-color-semantic-text-primary);
   width: 56px;
   height: 56px;
-  border-radius: 50%;
+  border-radius: var(--dt-border-radius-circle);
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.1s, background 0.15s;
+  transition: transform var(--dt-transition-duration-fast), background var(--dt-transition-duration-fast);
 }
 
 .queer-ctrl-btn--play:hover {
   transform: scale(1.06);
-  background: #fff;
-  color: #121212;
+  background: var(--dt-color-base-white);
+  color: var(--dt-color-semantic-text-primary);
 }
 
 .queer-ctrl-btn--play:active {

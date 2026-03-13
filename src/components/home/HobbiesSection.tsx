@@ -37,7 +37,7 @@ const HobbiesSection = memo(() => {
   return (
     <section
       ref={sectionRef}
-      className="hobbies-section"
+      className="hobbies-section section-base"
       id="hobbies-section"
       aria-labelledby="hobbies-title"
     >
@@ -46,14 +46,14 @@ const HobbiesSection = memo(() => {
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="hobbies-header"
+          className="hobbies-header section-header"
         >
           
 
-          <h2 id="hobbies-title" className="hobbies-title">
+          <h2 id="hobbies-title" className="section-title">
             {t('home.hobbies.title')}
           </h2>
-          <p className="hobbies-subtitle">
+          <p className="hobbies-subtitle section-subtitle">
             {t('home.hobbies.subtitle')}
           </p>
           <LangLink to="/world" className="hobbies-cta-link" aria-label={t('home.hobbies.cta')}>

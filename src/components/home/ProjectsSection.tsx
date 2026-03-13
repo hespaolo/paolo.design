@@ -1,5 +1,5 @@
 import { memo, useRef, useState, useEffect, useCallback } from 'react'
-import { motion, useScroll, useTransform, useAnimation } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import { useExpansion } from '../../contexts/ExpansionContext'
 import matchItemsData from '../../data/matchItems.json'
@@ -44,13 +44,10 @@ const ProjectsSection = memo(() => {
   const { setIsExpanded } = useExpansion()
   const sectionRef = useRef<HTMLDivElement>(null)
   const carouselRef = useRef<HTMLDivElement>(null)
-  const carouselTrackRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
-  const [carouselWidth, setCarouselWidth] = useState(0)
-  const [cardScrollAmount, setCardScrollAmount] = useState(360)
-  const [currentX, setCurrentX] = useState(0)
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(true)
   const [selectedProject, setSelectedProject] = useState<SwipeItem | null>(null)
-  const controls = useAnimation()
 
   useEffect(() => {
     setIsExpanded(selectedProject !== null)
@@ -82,73 +79,52 @@ const ProjectsSection = memo(() => {
     }
   }, [])
 
-  // Calculate carousel scroll width and card scroll amount
-  const calculateScrollAmount = useCallback(() => {
-    if (carouselRef.current && carouselTrackRef.current) {
-      const scrollWidth = carouselRef.current.scrollWidth
-      const clientWidth = carouselRef.current.clientWidth
-      setCarouselWidth(scrollWidth - clientWidth)
-      
-      // Calculate exact scroll amount for one card
-      const firstCard = carouselTrackRef.current.querySelector('.carousel-card') as HTMLElement
-      if (firstCard) {
-        const cardRect = firstCard.getBoundingClientRect()
-        const cardWidth = cardRect.width
-        
-        // Get computed gap from CSS
-        const trackStyles = window.getComputedStyle(carouselTrackRef.current)
-        const gap = parseFloat(trackStyles.gap) || 0
-        
-        setCardScrollAmount(cardWidth + gap)
-      }
-    }
-  }, [])
-
   useEffect(() => {
-    if (isVisible) {
-      calculateScrollAmount()
-      
-      // Recalculate on window resize to handle responsive breakpoints
-      const handleResize = () => {
-        calculateScrollAmount()
-      }
-      
-      window.addEventListener('resize', handleResize)
-      return () => window.removeEventListener('resize', handleResize)
+    const el = carouselRef.current
+    if (!el) return
+
+    const updateScrollState = () => {
+      setCanScrollLeft(el.scrollLeft > 0)
+      setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1)
     }
-  }, [isVisible, calculateScrollAmount])
+
+    updateScrollState()
+    el.addEventListener('scroll', updateScrollState, { passive: true })
+    window.addEventListener('resize', updateScrollState)
+    return () => {
+      el.removeEventListener('scroll', updateScrollState)
+      window.removeEventListener('resize', updateScrollState)
+    }
+  }, [isVisible])
 
   const handleProjectClick = useCallback((project: MatchItem) => {
     const swipeItem = buildSwipeItem(project, t)
     setSelectedProject(swipeItem)
   }, [t])
 
-  // Navigation arrow handlers - move exactly one card
+  const getCardScrollAmount = useCallback(() => {
+    const el = carouselRef.current
+    if (!el) return 360
+    const firstCard = el.querySelector('.carousel-card') as HTMLElement
+    if (!firstCard) return 360
+    const track = el.querySelector('.carousel-track') as HTMLElement
+    const gap = track ? parseFloat(window.getComputedStyle(track).gap) || 0 : 0
+    return firstCard.getBoundingClientRect().width + gap
+  }, [])
+
   const handlePrevClick = useCallback(() => {
-    const newX = Math.min(currentX + cardScrollAmount, 0)
-    setCurrentX(newX)
-    controls.start({ x: newX, transition: { type: 'spring', stiffness: 300, damping: 30 } })
-  }, [currentX, controls, cardScrollAmount])
+    carouselRef.current?.scrollBy({ left: -getCardScrollAmount(), behavior: 'smooth' })
+  }, [getCardScrollAmount])
 
   const handleNextClick = useCallback(() => {
-    const newX = Math.max(currentX - cardScrollAmount, -carouselWidth)
-    setCurrentX(newX)
-    controls.start({ x: newX, transition: { type: 'spring', stiffness: 300, damping: 30 } })
-  }, [currentX, controls, cardScrollAmount, carouselWidth])
-
-  // Track drag position
-  const handleDragEnd = (_: unknown, info: { offset: { x: number } }) => {
-    setCurrentX(currentX + info.offset.x)
-  }
-
-  const canScrollLeft = currentX < 0
-  const canScrollRight = currentX > -carouselWidth
+    carouselRef.current?.scrollBy({ left: getCardScrollAmount(), behavior: 'smooth' })
+  }, [getCardScrollAmount])
 
   return (
     <section 
       ref={sectionRef}
       id="websites-section"
-      className="projects-section"
+      className="projects-section section-base"
       aria-labelledby="projects-title"
     >
       <div className="projects-container">
@@ -159,10 +135,10 @@ const ProjectsSection = memo(() => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="projects-header"
         >
-          <h2 id="projects-title" className="projects-title">
+          <h2 id="projects-title" className="projects-title section-title">
             {t('home.projects.websites.title')}
           </h2>
-          <p className="projects-subtitle">
+          <p className="projects-subtitle section-subtitle">
             {t('home.projects.websites.subtitle')}
           </p>
         </motion.div>
@@ -171,22 +147,11 @@ const ProjectsSection = memo(() => {
           className="carousel-wrapper"
           style={{ opacity }}
         >
-          <motion.div
+          <div
             ref={carouselRef}
             className="carousel-container"
-            whileTap={{ cursor: 'grabbing' }}
           >
-              <motion.div
-              ref={carouselTrackRef}
-              className="carousel-track"
-              drag="x"
-              dragConstraints={{ right: 0, left: -carouselWidth }}
-              dragElastic={0.1}
-              dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-              animate={controls}
-              onDragEnd={handleDragEnd}
-            >
-              {/* Match projects */}
+            <div className="carousel-track">
               {websiteMatchProjects.map((project, index) => (
                 <motion.article
                   key={project.id}
@@ -194,8 +159,6 @@ const ProjectsSection = memo(() => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1, ease: 'easeOut' }}
-                  whileHover={{ scale: 1.02, y: -8 }}
-                  whileTap={{ scale: 0.98 }}
                   onClick={() => handleProjectClick(project)}
                   role="button"
                   tabIndex={0}
@@ -225,8 +188,8 @@ const ProjectsSection = memo(() => {
                   </div>
                 </motion.article>
               ))}
-            </motion.div>
-              </motion.div>
+            </div>
+          </div>
           
           {/* Navigation Arrows - below carousel */}
           <div className="carousel-nav-container">
@@ -255,7 +218,7 @@ const ProjectsSection = memo(() => {
           
           {/* Scroll hint - hidden on desktop */}
           <div className="carousel-scroll-hint">
-            <span>Drag to explore</span>
+            <span>Scroll to explore</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14"/>
               <path d="M12 5l7 7-7 7"/>
@@ -270,10 +233,10 @@ const ProjectsSection = memo(() => {
           transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
           className="projects-header projects-header-other"
         >
-          <h2 className="projects-title">
+          <h2 className="projects-title section-title">
             {t('home.projects.other.title')}
           </h2>
-          <p className="projects-subtitle">
+          <p className="projects-subtitle section-subtitle">
             {t('home.projects.other.subtitle')} <strong>{t('home.projects.other.subtitle.https')}</strong>
           </p>
         </motion.div>
@@ -290,8 +253,6 @@ const ProjectsSection = memo(() => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.6, delay: 0.4 + index * 0.1, ease: 'easeOut' }}
-                whileHover={{ scale: 1.02, y: -4 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => handleProjectClick(project)}
                 role="button"
                 tabIndex={0}

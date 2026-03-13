@@ -410,7 +410,7 @@
   pointer-events: auto;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  background-color: rgba(252, 248, 247, 0.7);
+  background-color: hsl(8 40% 98% / 0.7);
 }
 
 /* Card area - covers the swipe card region */
@@ -438,8 +438,8 @@
   transform: translateX(-50%);
   background: repeating-linear-gradient(
     to bottom,
-    #121212 0,
-    #121212 12px,
+    var(--dt-color-semantic-text-primary) 0,
+    var(--dt-color-semantic-text-primary) 12px,
     transparent 12px,
     transparent 20px
   );
@@ -455,8 +455,8 @@
   height: 4px;
   background: repeating-linear-gradient(
     to right,
-    #121212 0,
-    #121212 12px,
+    var(--dt-color-semantic-text-primary) 0,
+    var(--dt-color-semantic-text-primary) 12px,
     transparent 12px,
     transparent 20px
   );
@@ -469,26 +469,26 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
-  color: #121212;
+  gap: var(--dt-spacing-2);
+  color: var(--dt-color-semantic-text-primary);
 }
 
 /* Tutorial labels */
 .match-tutorial-label {
-  font-family: 'FuturBol', 'SF Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: var(--dt-typography-letterSpacing-extraWide);
   text-transform: uppercase;
   white-space: nowrap;
-  color: #121212;
+  color: var(--dt-color-semantic-text-primary);
 }
 
 /* Hand gesture icons */
 .match-tutorial-hand {
   width: 32px;
   height: 32px;
-  color: #121212;
+  color: var(--dt-color-semantic-text-primary);
 }
 
 /* Open Project - positioned top center */
@@ -548,13 +548,13 @@
   bottom: 100px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'FuturBol', 'SF Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--dt-typography-fontFamily-heading);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
   text-transform: uppercase;
-  color: #121212;
-  opacity: 0.5;
+  color: var(--dt-color-semantic-text-primary);
+  opacity: var(--dt-effect-opacity-medium);
   white-space: nowrap;
   animation: pulse-opacity 1.5s ease-in-out infinite;
 }

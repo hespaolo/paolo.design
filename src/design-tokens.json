@@ -33,7 +33,22 @@
           "overlay": "#250e30"
         },
         "loading": "rgba(0, 0, 0, 0.8)",
-        "error": "rgba(36, 36, 36, 0.9)"
+        "error": "rgba(36, 36, 36, 0.9)",
+        "glass": "rgba(255, 255, 255, 0.08)",
+        "glassSubtle": "rgba(255, 255, 255, 0.06)",
+        "glassStrong": "rgba(255, 255, 255, 0.12)",
+        "glassHover": "rgba(255, 255, 255, 0.22)",
+        "glassPill": "rgba(255, 255, 255, 0.1)",
+        "glassPillStrong": "rgba(255, 255, 255, 0.15)",
+        "whoami": {
+          "design": "rgba(109, 45, 142, 0.2)",
+          "it": "rgba(45, 68, 142, 0.2)"
+        },
+        "queer": {
+          "page": "#121212",
+          "seekBar": "#535353",
+          "explicitBadge": "hsla(0, 0%, 100%, 0.6)"
+        }
       },
       "text": {
         "primary": "#121212",
@@ -42,7 +57,12 @@
         "inverse": "rgba(255, 255, 255, 0.87)",
         "white": "#FFFFFF",
         "match": "#FC456D",
-        "world": "#ffffff"
+        "world": "#ffffff",
+        "onDark": "rgba(255, 255, 255, 0.7)",
+        "onDarkSubtle": "rgba(255, 255, 255, 0.65)",
+        "onDarkMuted": "rgba(255, 255, 255, 0.5)",
+        "muted": "#b3b3b3",
+        "accentGreen": "#1db954"
       },
       "border": {
         "default": "#5B5A54",
@@ -51,7 +71,10 @@
         "instagram": "rgba(91, 90, 84, 0.3)",
         "instagramHover": "rgba(91, 90, 84, 0.5)",
         "world": "#F8F7F3",
-        "stroke": "rgba(91, 90, 84, 0.8)"
+        "stroke": "rgba(91, 90, 84, 0.8)",
+        "glass": "rgba(255, 255, 255, 0.15)",
+        "glassSubtle": "rgba(255, 255, 255, 0.12)",
+        "divider": "rgba(255, 255, 255, 0.1)"
       },
       "gradient": {
         "buttonHighlight": {

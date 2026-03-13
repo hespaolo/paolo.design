@@ -1,7 +1,7 @@
 import { memo, useState } from 'react'
 import Button from '../components/common/Button'
 import BuzzerButton from '../components/common/BuzzerButton'
-import AlphaBanner from '../components/common/AlphaBanner'
+
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import LogoButton from '../components/navigation/LogoButton'
 import Footer from '../components/home/Footer'
@@ -476,17 +476,6 @@ const DesignSystem = memo(() => {
             </Button>
             <span style={label}>circle sm</span>
           </div>
-        </div>
-      </section>
-
-      {/* ============================================ */}
-      {/* ALPHA BANNER */}
-      {/* ============================================ */}
-      <section style={section}>
-        <h2 style={sectionTitle}>AlphaBanner</h2>
-        <p style={sectionPath}>src/components/common/AlphaBanner.tsx</p>
-        <div style={previewBox}>
-          <AlphaBanner />
         </div>
       </section>
 

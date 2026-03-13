@@ -42,7 +42,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
   return (
     <section 
       ref={sectionRef as React.RefObject<HTMLElement>}
-      className="contacts-section"
+      className="contacts-section section-base"
       id="contacts-section"
       aria-labelledby="contacts-title"
     >
@@ -51,12 +51,12 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="contacts-header"
+          className="contacts-header section-header"
         >
-          <h2 id="contacts-title" className="contacts-title">
+          <h2 id="contacts-title" className="section-title">
             {t('home.contacts.title')}
           </h2>
-          <p className="contacts-tagline">
+          <p className="contacts-tagline section-subtitle">
             {t('home.contacts.tagline')}
           </p>
         </motion.div>

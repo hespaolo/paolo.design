@@ -13,7 +13,7 @@
   left: 0;
   width: 100%;
   height: 200px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  background: linear-gradient(to bottom, var(--dt-color-semantic-background-overlay) 0%, var(--dt-color-semantic-background-overlayLight) 50%, transparent 100%);
   pointer-events: none;
   z-index: 2;
 }
@@ -50,8 +50,8 @@
 
 .world-loader-bar {
   width: 120px;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.2);
+  height: var(--dt-border-width-thick);
+  background: var(--dt-color-semantic-background-glassHover);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -76,25 +76,24 @@
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  z-index: 9999;
-  color: white;
-  font-family: 'SF Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  z-index: var(--dt-layout-zIndex-loading);
+  color: var(--dt-color-base-white);
+  font-family: var(--dt-typography-fontFamily-primary);
 }
 
 .world-error-content {
   text-align: center;
-  color: white;
+  color: var(--dt-color-base-white);
   max-width: 400px;
   padding: 2rem;
 }
 
-
 .world-error-spinner {
   width: 48px;
   height: 48px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top: 3px solid white;
-  border-radius: 50%;
+  border: var(--dt-border-width-thick) solid rgba(255, 255, 255, 0.3);
+  border-top: var(--dt-border-width-thick) solid var(--dt-color-base-white);
+  border-radius: var(--dt-border-radius-circle);
   animation: spin 1s linear infinite;
   margin: 0 auto 1rem;
 }
@@ -118,17 +117,17 @@
 
 .world-error-btn {
   padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--dt-color-semantic-background-glassPill);
+  border: var(--dt-border-width-thin) solid rgba(255, 255, 255, 0.3);
   border-radius: 4px;
-  color: white;
+  color: var(--dt-color-base-white);
   cursor: pointer;
   font-size: 0.9rem;
-  transition: all 0.2s;
+  transition: all var(--dt-transition-duration-normal);
 }
 
 .world-error-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--dt-color-semantic-background-glassHover);
 }
 
 .orb-action-bar .btn-text-nowrap {
@@ -137,33 +136,6 @@
 
 .orb-action-bar .btn-icon {
   margin-right: 8px;
-}
-
-.back-button {
-  position: fixed;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 12px 32px;
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  border-radius: 50px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  z-index: 100;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.back-button:hover {
-  background: rgba(255, 255, 255, 1);
-  transform: translateX(-50%) scale(1.05);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-}
-
-.back-button:active {
-  transform: translateX(-50%) scale(0.98);
 }
 
 /* Navigation arrow buttons - Mobile only */
@@ -180,19 +152,19 @@
 .world-nav-btn {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: rgba(42, 42, 42, 0.8);
-  border: 2px solid rgba(248, 247, 243, 1);
+  border-radius: var(--dt-border-radius-circle);
+  background: var(--dt-color-semantic-background-button-world);
+  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-world);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
   padding: 0;
 }
 
 .world-nav-btn:hover {
-  background: rgba(42, 42, 42, 1);
+  background: var(--dt-color-semantic-background-button-outlineDarkHover);
   transform: scale(1.05);
 }
 
@@ -201,7 +173,7 @@
 }
 
 .world-nav-btn:disabled {
-  opacity: 0.3;
+  opacity: var(--dt-effect-opacity-disabled);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -242,15 +214,6 @@
   }
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (max-width: 768px) {
   .world-nav-buttons {
     display: flex; /* Show on mobile */
@@ -285,10 +248,6 @@
   }
   
 }
-
-.btn-primary{
-    width: 100%;
-  }
 
 /* Tutorial Text */
 .world-tutorial-text {

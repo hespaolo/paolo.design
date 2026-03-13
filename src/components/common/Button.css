@@ -93,10 +93,6 @@
   transform: scale(0.95);
 }
 
-.btn-match {
-  /* Match variant uses same styles as primary, only the glow changes */
-}
-
 /* Circle button variant - icon only */
 .btn-circle {
   --btn-radius: 50%;
@@ -194,11 +190,11 @@
 }
 
 .btn-highlight-blur1 {
-  background: #847bd5;
+  background: var(--dt-gradient-highlight-primary);
 }
 
 .btn-highlight-blur2 {
-  background: #6d2d8e;
+  background: var(--dt-gradient-highlight-secondary);
   mix-blend-mode: screen;
 }
 
@@ -212,7 +208,7 @@
   position: absolute;
   inset: 0;
   /* Use gradient directly instead of two separate layers with blend mode for better Safari support */
-  background: linear-gradient(90deg, #6d2d8e, #847bd5);
+  background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
   filter: blur(var(--dt-effect-blur-buttonHighlight));
   opacity: var(--dt-effect-opacity-high);
   -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
@@ -233,7 +229,7 @@
 
 /* Match variant highlight (red gradient) - overrides default purple */
 .btn-wrap-match.has-highlight .btn-highlight-layer {
-  background: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
+  background: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
 }
 
 .btn .btn-content {

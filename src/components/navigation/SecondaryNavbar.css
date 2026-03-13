@@ -345,19 +345,19 @@
 }
 
 .menu-overlay-link.gradient-text {
-  background-image: linear-gradient(90deg, rgba(109, 45, 142, 1), rgba(170, 100, 206, 1));
+  background-image: linear-gradient(90deg, var(--dt-gradient-menu-start), var(--dt-gradient-menu-end));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-fill-color: transparent; /* Safari */
+  -webkit-text-fill-color: transparent;
 }
 
 .menu-overlay-link.gradient-text-match {
-  background-image: linear-gradient(90deg, rgba(251, 43, 122, 1), rgba(254, 114, 86, 1));
+  background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-fill-color: transparent; /* Safari */
+  -webkit-text-fill-color: transparent;
 }
 
 .menu-overlay-link.active {
@@ -366,11 +366,11 @@
 }
 
 .menu-overlay-link.gradient-text.active {
-  text-decoration-color: rgba(170, 100, 206, 1);
+  text-decoration-color: var(--dt-gradient-menu-end);
 }
 
 .menu-overlay-link.gradient-text-match.active {
-  text-decoration-color: rgba(254, 114, 86, 1);
+  text-decoration-color: var(--dt-gradient-match-end);
 }
 
 .menu-overlay-link:hover,

@@ -1,11 +1,7 @@
 .hobbies-section {
-  position: relative;
-  z-index: var(--dt-layout-zIndex-base);
-  min-height: 100vh;
   margin-top: var(--dt-spacing-20);
   padding: calc(var(--dt-spacing-24) + 80px) var(--dt-spacing-5) var(--dt-spacing-24);
   background: transparent;
-  overflow: hidden;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -22,8 +18,6 @@
 }
 
 .hobbies-header {
-  text-align: center;
-  margin-bottom: var(--dt-spacing-18);
   position: relative;
 }
 
@@ -64,21 +58,7 @@
   transform: rotate(-25deg);
 }
 
-.hobbies-title {
-  font-size: var(--dt-typography-fontSize-responsive-title-clamp);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  letter-spacing: var(--dt-typography-letterSpacing-tight);
-  color: var(--dt-color-semantic-text-primary);
-  margin-bottom: var(--dt-spacing-8);
-  line-height: var(--dt-typography-lineHeight-snug);
-}
-
 .hobbies-subtitle {
-  font-size: var(--dt-typography-fontSize-responsive-tagline-clamp);
-  line-height: var(--dt-typography-lineHeight-relaxed);
-  color: var(--dt-color-semantic-text-secondary);
-  white-space: pre-line;
-  font-weight: var(--dt-typography-fontWeight-normal);
   margin: 0 0 var(--dt-spacing-6) 0;
   text-align: center;
   max-width: 800px;
@@ -104,14 +84,6 @@
 }
 
 @media (min-width: 1024px) {
-  .hobbies-title {
-    font-size: var(--dt-typography-fontSize-sectionTitle);
-  }
-
-  .hobbies-subtitle {
-    font-size: var(--dt-typography-fontSize-xl);
-  }
-
   .pointing-line {
     bottom: -80px;
     right: -180px;

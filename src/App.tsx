@@ -13,6 +13,13 @@ import { useI18n } from './i18n'
 import { useRoutePageState } from './hooks/useRoutePageState'
 import { isValidLang, stripLangPrefix } from './utils/routeState'
 
+// Styled console log for PAOLO.DESIGN — DO NOT REMOVE
+// Source: https://stackoverflow.com/a — Posted by Jesus Africano — Retrieved 2026-01-16, License CC BY-SA 4.0
+console.log(
+  "%cPAOLO.DESIGN",
+  "font-family: 'Futura', 'Futura-Bold', sans-serif; font-weight: bold; font-size: 72px; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+)
+
 // Eager imports to avoid Suspense hanging during initial load
 import Home from './pages/Home'
 import Match from './pages/Match'
@@ -194,7 +201,6 @@ const AppShell = memo(() => {
 
   return (
     <div className="app">
-      {/* <AlphaBanner /> */}
       <AnimatedTitle />
       {!hideChrome && <Navigation />}
       {!hideChrome && <SecondaryNavbar />}
