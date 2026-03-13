@@ -1,0 +1,214 @@
+.queer-page {
+  background: #121212;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(80px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.queer-player {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.queer-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.queer-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.queer-track-info {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.queer-track-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.queer-track-title {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queer-track-artist-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.queer-explicit-badge {
+  background: hsla(0, 0%, 100%, 0.6);
+  color: #121212;
+  font-size: 0.6rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.queer-track-artist {
+  color: #b3b3b3;
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queer-liked-icon {
+  flex-shrink: 0;
+  color: #1db954;
+}
+
+.queer-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.queer-seek-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #535353;
+  outline: none;
+  cursor: pointer;
+}
+
+.queer-seek-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.queer-seek-bar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.queer-time-row {
+  display: flex;
+  justify-content: space-between;
+  color: #b3b3b3;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.queer-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.queer-ctrl-btn {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.queer-ctrl-btn:hover {
+  color: #fff;
+}
+
+.queer-ctrl-btn:active {
+  transform: scale(0.9);
+}
+
+.queer-ctrl-btn--play {
+  background: #fff;
+  color: #121212;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.queer-ctrl-btn--play:hover {
+  transform: scale(1.06);
+  background: #fff;
+  color: #121212;
+}
+
+.queer-ctrl-btn--play:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 768px) {
+  .queer-player {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .queer-player {
+    max-width: 480px;
+    gap: 28px;
+  }
+
+  .queer-track-title {
+    font-size: 1.4rem;
+  }
+}

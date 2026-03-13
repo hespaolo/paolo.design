@@ -11,7 +11,7 @@ export function getPageType(pathname: string, search: string): PageType {
     return 'match-page'
   }
 
-  if (pathname === '/home') {
+  if (pathname === '/home' || pathname === '/contemporary') {
     return 'home-page'
   }
 

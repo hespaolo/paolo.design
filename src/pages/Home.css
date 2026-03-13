@@ -113,6 +113,36 @@ body.home-page canvas {
   }
 }
 
+.contemporary-page .home-overlay-inner {
+  padding-bottom: 100px;
+}
+
+.contemporary-page .home-subtitle {
+  margin-top: var(--dt-spacing-5);
+}
+
+.contemporary-text-svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  text-align: left;
+  margin-left: -8px;
+}
+
+.contemporary-page .home-bottom-bar {
+  left: auto;
+  justify-content: flex-end;
+}
+
+.contemporary-queer-btn {
+  position: fixed;
+  left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
+  bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
+  z-index: 2;
+  pointer-events: auto;
+}
+
 @media (orientation: landscape) {
   .home-overlay {
     padding-top: calc(clamp(73px, 12dvh, 160px) + env(safe-area-inset-top, 0px));

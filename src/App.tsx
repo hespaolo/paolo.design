@@ -19,6 +19,8 @@ import World from './pages/World'
 import NotFound from './pages/NotFound'
 import DesignSystem from './pages/DesignSystem'
 import AllarmeRegio from './pages/AllarmeRegio'
+import Contemporary from './pages/Contemporary'
+import Queer from './pages/Queer'
 
 // Optimized loading component
 const LoadingFallback = memo(() => {
@@ -148,6 +150,22 @@ const AnimatedRoutes = memo(() => {
         element={
           <AnimatedRouteWrapper routeKey="allarme-regio">
             <AllarmeRegio />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
+        path="/contemporary" 
+        element={
+          <AnimatedRouteWrapper routeKey="contemporary">
+            <Contemporary />
+          </AnimatedRouteWrapper>
+        } 
+      />
+      <Route 
+        path="/queer" 
+        element={
+          <AnimatedRouteWrapper routeKey="queer">
+            <Queer />
           </AnimatedRouteWrapper>
         } 
       />
