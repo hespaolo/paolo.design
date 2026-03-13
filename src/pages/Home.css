@@ -9,7 +9,7 @@ body.match-page {
 .home-overlay {
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   display: flex;
   align-items: flex-start;

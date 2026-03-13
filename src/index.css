@@ -260,12 +260,15 @@ html {
   -webkit-text-size-adjust: 100%;
   /* Background color shows through iOS liquid glass */
   background-color: #000;
+  /* Prevent horizontal overflow visible as white line on Safari */
+  overflow-x: hidden;
 }
 
 html, body {
   min-height: 100%; /* Allow page to grow beyond viewport */
   min-height: 100dvh; /* Use dynamic viewport height on iOS */
-  overflow: auto; /* Changed from hidden to allow page scrolling */
+  overflow-x: hidden;
+  overflow-y: auto;
   /* Smooth touch interactions */
   touch-action: manipulation;
 }

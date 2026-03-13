@@ -34,7 +34,7 @@ const Match = memo(() => {
       data-darkreader-mode="disabled"
       data-theme="light"
       style={{
-        width: '100vw',
+        width: '100%',
         height: '100dvh',
         overflow: 'hidden',
         colorScheme: 'light only',

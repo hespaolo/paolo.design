@@ -12,7 +12,6 @@
   /* Consolidated unified transition for all states */
   transition: opacity 0.6s ease-out,
               transform 0.6s ease-out;
-  width: 100vw;
   padding: 0 var(--dt-spacing-8);
   padding-left: max(var(--dt-spacing-8), env(safe-area-inset-left, 0px));
   padding-right: max(var(--dt-spacing-8), env(safe-area-inset-right, 0px));
@@ -294,7 +293,6 @@
   left: 0;
   right: 0;
   bottom: 0;
-  width: 100vw;
   height: 100dvh; /* iOS dynamic viewport */
   background: var(--dt-color-semantic-background-tertiary);
   color: var(--dt-color-semantic-text-tertiary);

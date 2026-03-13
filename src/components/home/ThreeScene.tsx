@@ -62,7 +62,7 @@ const ThreeScene = memo(({
   // page still looks intentional instead of crashing with repeated retries.
   if (!webglAvailable) {
     const fallbackStyle: React.CSSProperties = {
-      width: '100vw',
+      width: '100%',
       height: '100dvh',
       background: backgroundColor,
       position: asBackground ? 'fixed' : 'absolute',
@@ -78,7 +78,7 @@ const ThreeScene = memo(({
   if (isContextLost) {
     return (
       <div style={{ 
-        width: '100vw', 
+        width: '100%', 
         height: '100vh', 
         background: backgroundColor,
         position: asBackground ? 'fixed' : 'absolute',
@@ -135,7 +135,7 @@ const ThreeScene = memo(({
           position: asBackground ? 'fixed' : 'absolute',
           top: 0,
           left: 0,
-          width: '100vw',
+          width: '100%',
           height: '100dvh',
           zIndex: asBackground ? 0 : 1,
           pointerEvents: asBackground ? 'none' : 'auto',
