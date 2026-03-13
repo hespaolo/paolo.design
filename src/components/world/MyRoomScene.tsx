@@ -717,8 +717,10 @@ const MyRoomScene = memo(() => {
       
       {/* Tutorial text */}
       {showTutorial && !isZoomedIn && (
-        <div className="world-tutorial-text">
-          {t('world.tutorial_hint')}
+        <div className="world-tutorial-wrapper">
+          <div className="world-tutorial-text">
+            {t('world.tutorial_hint')}
+          </div>
         </div>
       )}
       

@@ -65,52 +65,110 @@ body.home-page canvas {
   white-space: pre-line;
 }
 
+/* Hero CTA buttons — desktop only */
+.hero-cta-group {
+  display: none;
+}
+
 @media (min-width: 1024px) {
+  .home-overlay {
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .home-overlay-inner {
+    text-align: center;
+    max-width: 1200px;
+  }
+
   .home-title {
-    font-size: var(--dt-typography-fontSize-10xl);
+    font-size: clamp(96px, 8vw, 140px);
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+
+  .home-title-br {
+    display: none;
+  }
+
+  .home-byline {
+    text-align: center;
+    padding-left: 0;
+    font-size: var(--dt-typography-fontSize-base);
+    letter-spacing: var(--dt-typography-letterSpacing-extraWide);
+    margin-top: var(--dt-spacing-4);
+  }
+
+  .home-subtitle {
+    text-align: center;
+    padding-right: 0;
+    padding-left: 0;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(18px, 1.4vw, 24px);
+    margin-top: var(--dt-spacing-10);
+    white-space: normal;
+  }
+
+  .home-subtitle strong {
+    display: block;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dt-spacing-4);
+    margin-top: var(--dt-spacing-10);
+    pointer-events: auto;
+  }
+
+  .home-page .home-bottom-bar {
+    display: none;
   }
 }
 
 @media (min-width: 1440px) {
   .home-overlay-inner {
-    max-width: 1100px;
+    max-width: 1380px;
   }
 
   .home-title {
-    font-size: clamp(96px, 6vw, 120px);
+    font-size: clamp(110px, 7vw, 160px);
   }
 
   .home-subtitle {
-    font-size: clamp(22px, 1.5vw, 28px);
-    padding-right: var(--dt-spacing-20);
+    font-size: clamp(20px, 1.5vw, 28px);
+    max-width: 780px;
+  }
+
+  .hero-cta-group {
+    gap: var(--dt-spacing-5);
+    margin-top: var(--dt-spacing-12);
   }
 }
 
 @media (min-width: 2560px) {
-  .home-overlay {
-    padding-top: clamp(160px, 15vh, 240px);
-  }
-
-  .home-overlay-inner {
-    max-width: 1600px;
-    padding: 0 var(--dt-spacing-10);
-  }
-
   .home-title {
-    font-size: clamp(120px, 8vw, 180px);
+    font-size: clamp(140px, 8vw, 180px);
     line-height: 0.9;
   }
 
   .home-byline {
-    font-size: clamp(14px, 1vw, 18px);
-    margin-top: var(--dt-spacing-5);
+    font-size: clamp(16px, 1vw, 20px);
+    margin-top: var(--dt-spacing-6);
   }
 
   .home-subtitle {
-    font-size: clamp(28px, 2vw, 36px);
-    margin-top: var(--dt-spacing-20);
-    padding-right: var(--dt-spacing-24);
+    font-size: clamp(24px, 1.5vw, 32px);
+    margin-top: var(--dt-spacing-16);
     line-height: 1.7;
+  }
+
+  .hero-cta-group {
+    gap: var(--dt-spacing-6);
+    margin-top: var(--dt-spacing-16);
   }
 }
 
@@ -136,15 +194,22 @@ body.home-page canvas {
   justify-content: flex-end;
 }
 
-.contemporary-queer-btn {
-  position: fixed;
-  left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
-  bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
-  z-index: 2;
-  pointer-events: auto;
+/* Contemporary desktop overrides */
+@media (min-width: 1024px) {
+  .contemporary-text-svg {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1200px;
+  }
+
+  .contemporary-page .tagline-br {
+    display: none;
+  }
 }
 
-@media (orientation: landscape) {
+/* Landscape only applies on mobile (below desktop breakpoint) */
+@media (orientation: landscape) and (max-width: 1023px) {
   .home-overlay {
     padding-top: calc(clamp(73px, 12dvh, 160px) + env(safe-area-inset-top, 0px));
   }

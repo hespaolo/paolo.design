@@ -250,6 +250,10 @@
 }
 
 /* Tutorial Text */
+.world-tutorial-wrapper {
+  display: contents;
+}
+
 .world-tutorial-text {
   position: fixed;
   bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
@@ -262,6 +266,26 @@
   pointer-events: none;
   animation: tutorialFadeIn 0.5s ease-out;
   max-width: 210px;
+}
+
+@media (min-width: 1024px) {
+  .world-tutorial-wrapper {
+    display: block;
+    position: fixed;
+    bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--dt-spacing-8);
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .world-tutorial-text {
+    position: static;
+    text-align: start;
+  }
 }
 
 @keyframes tutorialFadeIn {

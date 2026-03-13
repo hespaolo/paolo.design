@@ -214,7 +214,25 @@ const SecondaryNavbar = memo(() => {
           </div>
         </button>
 
-        {/* Center Home Ghost Button */}
+        {/* Desktop inline nav links (visible >= 1024px, hidden on mobile via CSS) */}
+        <div className="desktop-nav-links">
+          {menuItems.map((item) => {
+            const isActive = item.path ? strippedPath === item.path : false
+            const gradientClass = item.gradient === 'world' ? 'desktop-link-gradient-world' : item.gradient === 'match' ? 'desktop-link-gradient-match' : ''
+            return (
+              <button
+                key={item.key}
+                className={`desktop-nav-link ${gradientClass} ${isActive ? 'active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => handleMenuItemClick(item)}
+              >
+                {t(item.key)}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Center Home Ghost Button (mobile only, hidden on desktop via CSS) */}
         <button
           className="center-home-btn"
           aria-label={t('aria.go_home')}

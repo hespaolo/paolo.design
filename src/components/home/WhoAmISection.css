@@ -102,10 +102,78 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .whoami-circle-first,
+  .whoami-circle-second {
+    width: clamp(320px, 22vw, 420px);
+    height: clamp(320px, 22vw, 420px);
+  }
+
+  .whoami-circle-second {
+    margin-left: clamp(-100px, -6vw, -70px);
+  }
+
+  .whoami-intersecting-circles {
+    gap: var(--dt-spacing-16);
+  }
+
+  @keyframes scroll-horizontal {
+    0% { transform: translateX(-280px); }
+    100% { transform: translateX(280px); }
+  }
+}
+
+@media (min-width: 1440px) {
+  .whoami-circle-first,
+  .whoami-circle-second {
+    width: clamp(380px, 20vw, 480px);
+    height: clamp(380px, 20vw, 480px);
+  }
+
+  .whoami-section {
+    padding: var(--dt-spacing-24) var(--dt-spacing-10);
+  }
+
+  .whoami-circle-second {
+    margin-left: clamp(-120px, -7vw, -80px);
+  }
+
+  .whoami-circle-text-content {
+    font-size: var(--dt-typography-fontSize-base);
+  }
+
+  .whoami-intersection-text {
+    font-size: var(--dt-typography-fontSize-base);
+  }
+}
+
 @media (min-width: 2560px) {
   .whoami-section {
     margin-top: var(--dt-spacing-24);
     padding: clamp(120px, 8vh, 180px) var(--dt-spacing-10);
+  }
+
+  .whoami-circle-first,
+  .whoami-circle-second {
+    width: clamp(450px, 18vw, 560px);
+    height: clamp(450px, 18vw, 560px);
+  }
+
+  .whoami-circle-second {
+    margin-left: clamp(-140px, -8vw, -100px);
+  }
+
+  .whoami-circle-text-content {
+    font-size: clamp(16px, 1vw, 20px);
+  }
+
+  .whoami-intersection-text {
+    font-size: clamp(16px, 1vw, 20px);
+  }
+
+  @keyframes scroll-horizontal {
+    0% { transform: translateX(-360px); }
+    100% { transform: translateX(360px); }
   }
 }
 

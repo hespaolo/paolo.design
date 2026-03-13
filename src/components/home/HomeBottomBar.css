@@ -36,7 +36,7 @@
 
 @media (min-width: 2560px) {
   .home-bottom-bar {
-    max-width: 1600px;
+    max-width: 1200px;
     padding: 0 var(--dt-spacing-10);
     bottom: calc(var(--dt-spacing-8) + env(safe-area-inset-bottom, 0px));
   }

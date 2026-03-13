@@ -2,6 +2,8 @@ import { memo, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
+import Button from '../components/common/Button'
+import LangLink from '../components/common/LangLink'
 import ThreeScene from '../components/home/ThreeScene'
 import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
@@ -92,7 +94,7 @@ const Home = memo(() => {
             transition={{ delay: 0.1, duration: 0.7, ease: 'easeOut' }}
             className="home-title"
           >
-            PAOLO.<br />
+            PAOLO.<br className="home-title-br" />
             DESIGN
           </motion.h1>
           <motion.h6
@@ -120,10 +122,22 @@ const Home = memo(() => {
                 ease: 'easeOut',
               }}
             >
-              {t('home.tagline.bold')}
+              {t('home.tagline.bold')}.
             </motion.strong>
-            .
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.7, ease: 'easeOut' }}
+            className="hero-cta-group"
+          >
+            <LangLink to="/match" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
+              <Button showHighlight variant="match">{t('home.cta_match')}</Button>
+            </LangLink>
+            <LangLink to="/world" aria-label={t('home.cta_explore_world')} style={{ textDecoration: 'none', display: 'inline-block' }}>
+              <Button variant="outline-light">{t('home.cta_explore_world')}</Button>
+            </LangLink>
+          </motion.div>
         </motion.div>
       </div>
       <HomeBottomBar 

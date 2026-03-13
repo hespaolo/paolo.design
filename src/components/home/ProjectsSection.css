@@ -32,9 +32,26 @@
   font-size: var(--dt-typography-fontSize-responsive-subtitleLarge-clamp);
   max-width: 600px;
   color: var(--dt-color-semantic-text-secondary);
+  white-space: pre-line;
 }
 
 @media (min-width: 1024px) {
+  .projects-header {
+    text-align: center;
+    max-width: 1200px;
+  }
+
+  .projects-subtitle {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .carousel-card {
+    width: 340px;
+    height: 430px;
+  }
+
   .carousel-card-title {
     font-size: var(--dt-typography-fontSize-subtitle);
   }
@@ -55,13 +72,18 @@
   .bento-card-subtitle {
     font-size: var(--dt-typography-fontSize-smLarge);
   }
+
+  .carousel-wrapper {
+    padding-left: 0;
+  }
+
+  .carousel-track {
+    padding-left: max(var(--dt-spacing-8), calc(50vw - 600px));
+    padding-right: var(--dt-spacing-8);
+  }
 }
 
 @media (min-width: 1440px) {
-  .projects-container {
-    max-width: var(--dt-layout-container-maxWidth-4k);
-  }
-
   .projects-header {
     max-width: 1200px;
   }
@@ -72,13 +94,7 @@
 
   .projects-subtitle {
     font-size: clamp(20px, 1.3vw, 26px);
-    max-width: 700px;
-  }
-
- 
-
-  .carousel-track {
-    margin: 0 auto;
+    max-width: 800px;
   }
 
   .carousel-card {
@@ -87,7 +103,7 @@
   }
 
   .bento-grid {
-    max-width: var(--dt-layout-container-maxWidth-4k);
+    
     grid-auto-rows: minmax(220px, auto);
     gap: var(--dt-spacing-6);
   }
@@ -110,38 +126,17 @@
   }
 
   .projects-header {
-    max-width: 1600px;
     margin-bottom: clamp(40px, 4vh, 80px);
   }
 
   .projects-title {
-    font-size: clamp(80px, 6vw, 120px);
+    font-size: clamp(80px, 6vw, 100px);
     margin-bottom: var(--dt-spacing-5);
   }
 
   .projects-subtitle {
-    font-size: clamp(26px, 1.8vw, 36px);
-    max-width: 900px;
-    line-height: 1.7;
-  }
-
-  .carousel-card {
-    width: 450px;
-    height: 560px;
-    border-radius: 24px;
-  }
-
-  .carousel-card-content {
-    padding: var(--dt-spacing-8);
-  }
-
-  .carousel-card-title {
     font-size: clamp(22px, 1.5vw, 28px);
-    margin-bottom: var(--dt-spacing-3);
-  }
-
-  .carousel-card-subtitle {
-    font-size: clamp(15px, 1vw, 18px);
+    line-height: 1.7;
   }
 
   .carousel-nav-arrow {
@@ -152,7 +147,7 @@
   .bento-grid {
     grid-auto-rows: minmax(280px, auto);
     gap: var(--dt-spacing-8);
-    padding: 0 var(--dt-spacing-12);
+    padding: 0 var(--dt-spacing-8);
   }
 
   .bento-card {
@@ -194,6 +189,7 @@
   position: relative;
   width: 100%;
   padding: var(--dt-spacing-4) 0;
+  padding-left: var(--dt-spacing-7);
 }
 
 .carousel-container {
@@ -383,7 +379,7 @@
   grid-auto-rows: minmax(180px, auto);
   gap: var(--dt-spacing-5);
   padding: 0 var(--dt-spacing-8);
-  max-width: var(--dt-layout-container-maxWidth);
+  max-width: 1200px;
   margin: 0 auto;
 }
 

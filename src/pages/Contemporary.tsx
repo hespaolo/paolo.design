@@ -55,8 +55,8 @@ const Contemporary = memo(() => {
             className="home-subtitle"
             style={{ paddingRight: 0 }}
           >
-            {t('contemporary.tagline.line1')}<br />
-            {t('contemporary.tagline.line2')}<br />
+            {t('contemporary.tagline.line1')}<br className="tagline-br" />
+            {t('contemporary.tagline.line2')}<br className="tagline-br" />
             {t('contemporary.tagline.line3')}
           </motion.p>
           <motion.h5
@@ -78,6 +78,19 @@ const Contemporary = memo(() => {
           {t('contemporary.facet_explainer')}<br /><br />
           {t('contemporary.facet_below')}
         </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.65, duration: 0.7, ease: 'easeOut' }}
+            className="hero-cta-group"
+          >
+            <LangLink to="/match?standalone=true" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
+              <Button showHighlight variant="match">{t('home.cta_match')}</Button>
+            </LangLink>
+            <LangLink to="/queer" aria-label="Queer?" style={{ textDecoration: 'none', display: 'inline-block' }}>
+              <Button variant="outline-light">Queer?</Button>
+            </LangLink>
+          </motion.div>
         </motion.div>
       </div>
       <HomeBottomBar
@@ -89,11 +102,6 @@ const Contemporary = memo(() => {
         showLeftText={false}
         isVisible={true}
       />
-      <div className="contemporary-queer-btn">
-        <LangLink to="/queer" style={{ textDecoration: 'none', display: 'inline-block' }}>
-          <Button variant="outline-dark">Queer?</Button>
-        </LangLink>
-      </div>
     </div>
   )
 })
