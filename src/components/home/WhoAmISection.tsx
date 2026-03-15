@@ -95,7 +95,7 @@ const WhoAmISection = memo(() => {
     <section
       ref={sectionRef}
       id="about-section"
-      className="whoami-section"
+      className="whoami-section section-base"
       aria-labelledby="about-title"
     >
       <div className="projects-container">
@@ -103,12 +103,12 @@ const WhoAmISection = memo(() => {
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="projects-header"
+          className="projects-header section-header"
         >
-          <h2 id="about-title" className="projects-title">
+          <h2 id="about-title" className="projects-title section-title">
             {t('home.about.title')}
           </h2>
-          <p className="projects-subtitle">{t('home.about.subtitle')}</p>
+          <p className="projects-subtitle section-subtitle">{t('home.about.subtitle')}</p>
         </motion.div>
         <div className="whoami-intersecting-circles">
           <div className="whoami-circle-first">

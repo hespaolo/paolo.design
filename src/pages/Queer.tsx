@@ -106,7 +106,7 @@ const Queer = memo(() => {
 
       <div className="queer-player">
         <div className="queer-cover">
-          <img src="/contemporary/teeth2.png" alt="MI PIACE cover art" />
+          <img src="/contemporary/teeth2.webp" alt="MI PIACE cover art" loading="lazy" />
         </div>
 
         <div className="queer-track-info">

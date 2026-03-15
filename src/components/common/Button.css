@@ -79,9 +79,9 @@
 
 .btn-outline-dark {
   --btn-bg: var(--dt-color-semantic-background-button-outlineDark);
-  --btn-fg: rgba(248, 247, 243, 1);
+  --btn-fg: var(--dt-color-semantic-background-button-logo);
   --btn-bg-hover: var(--dt-color-semantic-background-button-outlineDarkHover);
-  --btn-border: var(--dt-border-width-default) solid rgba(248, 247, 243, 1);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-background-button-logo);
   white-space: nowrap;
 }
 

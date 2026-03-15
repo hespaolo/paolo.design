@@ -21,43 +21,6 @@
   position: relative;
 }
 
-.hobbies-icon-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--dt-spacing-12);
-  min-height: 200px;
-}
-
-.gift-icon-container {
-  position: relative;
-  color: var(--dt-color-semantic-text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-}
-
-.gift-icon {
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-}
-
-.pointing-line {
-  position: absolute;
-  bottom: -60px;
-  right: -120px;
-  color: var(--dt-color-semantic-text-secondary);
-  opacity: 0.7;
-  pointer-events: none;
-  z-index: 0;
-  transform-origin: top left;
-}
-
-.pointing-arrow {
-  transform: rotate(-25deg);
-}
-
 .hobbies-subtitle {
   margin: 0 0 var(--dt-spacing-6) 0;
   text-align: center;
@@ -89,21 +52,6 @@
     padding: 0 var(--dt-spacing-8);
   }
 
-  .hobbies-icon-wrapper {
-    min-height: 220px;
-    margin-bottom: var(--dt-spacing-14);
-  }
-
-  .gift-icon {
-    width: 80px;
-    height: 80px;
-  }
-
-  .pointing-line {
-    bottom: -80px;
-    right: -180px;
-  }
-
   .hobbies-subtitle {
     max-width: 700px;
   }
@@ -118,29 +66,9 @@
     margin-bottom: clamp(80px, 6vh, 120px);
   }
 
-  .hobbies-title {
-    font-size: clamp(64px, 5vw, 80px);
-    margin-bottom: var(--dt-spacing-10);
-  }
-
   .hobbies-subtitle {
     font-size: clamp(20px, 1.3vw, 26px);
     max-width: 800px;
-  }
-
-  .hobbies-icon-wrapper {
-    min-height: 250px;
-    margin-bottom: var(--dt-spacing-16);
-  }
-
-  .gift-icon {
-    width: 100px;
-    height: 100px;
-  }
-
-  .pointing-line {
-    bottom: -100px;
-    right: -240px;
   }
 }
 
@@ -153,21 +81,6 @@
   .hobbies-container {
     max-width: 1200px;
   }
-
-  .hobbies-icon-wrapper {
-    min-height: 300px;
-    margin-bottom: var(--dt-spacing-20);
-  }
-
-  .gift-icon {
-    width: 120px;
-    height: 120px;
-  }
-
-  .pointing-line {
-    bottom: -120px;
-    right: -300px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -178,22 +91,6 @@
 
   .hobbies-header {
     margin-bottom: var(--dt-spacing-15);
-  }
-
-  .hobbies-icon-wrapper {
-    min-height: 150px;
-    margin-bottom: var(--dt-spacing-10);
-  }
-
-  .gift-icon {
-    width: 60px;
-    height: 60px;
-  }
-
-  .pointing-line {
-    bottom: -50px;
-    right: -100px;
-    transform: scale(0.7);
   }
 }
 
@@ -206,28 +103,5 @@
   .hobbies-header {
     margin-bottom: var(--dt-spacing-12);
   }
-
-  .hobbies-icon-wrapper {
-    min-height: 120px;
-    margin-bottom: var(--dt-spacing-8);
-  }
-
-  .gift-icon {
-    width: 50px;
-    height: 50px;
-  }
-
-  .pointing-line {
-    bottom: -40px;
-    right: -80px;
-    transform: scale(0.6);
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gift-icon-container,
-  .pointing-line {
-    animation: none;
-    transition: none;
-  }
-}

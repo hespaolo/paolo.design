@@ -24,7 +24,7 @@
   aspect-ratio: 1;
   border-radius: var(--dt-border-radius-sm);
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--dt-shadow-lg);
 }
 
 .queer-cover img {

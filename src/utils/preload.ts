@@ -15,11 +15,8 @@ export const preloadModule = (importFn: () => Promise<any>): Promise<any> => {
 // Preload critical assets (non-blocking)
 export const preloadCriticalAssets = async () => {
   try {
-    // Preload the logo (non-blocking)
-    preloadImage('/src/assets/paolodotdesign.svg')
-    
-    // Note: Pages (Home, Match, World) are statically imported in App.tsx
-    // so they don't need to be dynamically preloaded here
+    // Logo is loaded with the navbar chunk; no separate preload needed
+    // Pages (Home, Match, World) are statically imported in App.tsx
   } catch (error) {
     // Silently handle errors to not block the app
   }

@@ -56,17 +56,17 @@ const LETTER_SPACINGS = [
 const DesignSystem = memo(() => {
   const [isDark, setIsDark] = useState(true)
 
-  const bg = isDark ? '#0a0a0a' : '#f5f5f0'
-  const fg = isDark ? '#fff' : '#121212'
-  const muted = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)'
-  const mutedStrong = isDark ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.55)'
-  const mutedWeak = isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'
-  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
-  const borderStrong = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.12)'
-  const divider = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
-  const surfaceBg = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)'
-  const tagBg = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'
-  const tagFg = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'
+  const bg = isDark ? tokens.color.semantic.background.primary : tokens.color.semantic.background.secondary
+  const fg = isDark ? tokens.color.semantic.text.white : tokens.color.semantic.text.primary
+  const muted = isDark ? tokens.color.semantic.text.onDarkMuted : tokens.color.semantic.text.secondary
+  const mutedStrong = isDark ? tokens.color.semantic.text.onDarkSubtle : tokens.color.semantic.text.primary
+  const mutedWeak = isDark ? tokens.color.semantic.text.onDarkMuted : tokens.color.semantic.text.muted
+  const border = isDark ? tokens.color.semantic.background.glass : tokens.color.semantic.border.instagram
+  const borderStrong = isDark ? tokens.color.semantic.border.glass : tokens.color.semantic.border.instagramHover
+  const divider = isDark ? tokens.color.semantic.border.divider : tokens.color.semantic.background.glassSubtle
+  const surfaceBg = isDark ? tokens.color.semantic.background.glassSubtle : tokens.color.semantic.background.card
+  const tagBg = isDark ? tokens.color.semantic.background.glassPill : tokens.color.semantic.background.glassSubtle
+  const tagFg = isDark ? tokens.color.semantic.text.onDarkMuted : tokens.color.semantic.text.secondary
 
   // Shared styles
   const section: React.CSSProperties = { marginBottom: '96px' }

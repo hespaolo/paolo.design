@@ -184,6 +184,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
                     src={imageUrl}
                     alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
                     className="w-full h-full object-cover pointer-events-none"
+                    loading="lazy"
                     draggable={false}
                     initial={{ opacity: isCurrent ? 1 : 0 }}
                     animate={{

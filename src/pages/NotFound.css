@@ -47,14 +47,14 @@
 }
 
 .not-found-actions .btn-secondary {
-  --btn-fg: rgba(248, 247, 243, 1);
+  --btn-fg: var(--dt-color-semantic-background-button-logo);
   --btn-bg: transparent;
-  --btn-bg-hover: rgba(248, 247, 243, 0.1);
+  --btn-bg-hover: var(--dt-color-semantic-background-glass);
 }
 
 .not-found-actions .btn-secondary:hover {
   --btn-fg: var(--dt-color-base-white);
-  --btn-bg-hover: rgba(248, 247, 243, 0.2);
+  --btn-bg-hover: var(--dt-color-semantic-background-glassHover);
 }
 
 
