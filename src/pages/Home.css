@@ -191,6 +191,7 @@ body.home-page canvas {
 
 .contemporary-page .home-bottom-bar {
   left: auto;
+  width: 100%;
   justify-content: flex-end;
 }
 

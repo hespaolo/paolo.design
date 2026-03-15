@@ -101,6 +101,9 @@ const Contemporary = memo(() => {
         buttonVariant="match"
         showLeftText={false}
         isVisible={true}
+        secondaryButtonLabel="Queer?"
+        secondaryButtonTo="/queer"
+        secondaryButtonVariant="outline-light"
       />
     </div>
   )

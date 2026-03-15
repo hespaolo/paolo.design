@@ -23,6 +23,17 @@
   line-height: 90%;
 }
 
+.home-bottom-bar-buttons {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.home-bottom-bar-buttons.two-buttons {
+  flex: 1;
+  justify-content: space-between;
+}
+
 @media (min-width: 1440px) {
   .home-bottom-bar {
     max-width: 1200px;
