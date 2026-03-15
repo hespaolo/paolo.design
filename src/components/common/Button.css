@@ -99,7 +99,7 @@
   --btn-bg: var(--dt-color-semantic-background-button-instagram);
   --btn-fg: var(--dt-color-semantic-text-primary);
   --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
-  --btn-border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-instagram);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
   width: var(--btn-height);
   height: var(--btn-height);
   min-width: var(--btn-height);
@@ -135,7 +135,7 @@
   --btn-bg: var(--dt-color-semantic-background-button-instagram);
   --btn-fg: var(--dt-color-semantic-text-primary);
   --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
-  --btn-border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-instagram);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
   --btn-icon-gap: var(--dt-spacing-3);
   white-space: nowrap;
 }

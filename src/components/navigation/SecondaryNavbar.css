@@ -50,6 +50,122 @@
   position: relative; /* anchor for center button */
 }
 
+/* Logo / primary nav block (merged from Navigation.css) */
+.navigation {
+  position: fixed;
+  /* Account for iOS safe area (notch/dynamic island) */
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  z-index: var(--dt-layout-zIndex-navigation);
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.6s ease-out,
+              transform 0.6s ease-out;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* When hamburger menu is open: send logo behind overlay */
+body.navbar-menu-open .navigation {
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hide on scroll: fade-out and slide up */
+.navigation.hide-nav {
+  transform: translate(-50%, -120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--dt-border-radius-pill);
+  padding: 0;
+  overflow: visible;
+  height: 56px;
+  width: 56px;
+  transition: all var(--dt-transition-duration-slower) var(--dt-transition-easing-cubicSmooth);
+  flex-wrap: nowrap;
+  pointer-events: auto;
+  z-index: var(--dt-layout-zIndex-overlay);
+  justify-content: flex-start;
+}
+
+.nav-container {
+  background: var(--dt-color-semantic-background-overlay);
+  border: none;
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .nav-container {
+    background: var(--dt-color-semantic-background-overlay);
+    -webkit-backdrop-filter: blur(var(--dt-effect-blur-xl));
+    backdrop-filter: blur(var(--dt-effect-blur-xl));
+  }
+}
+
+.nav-container.home-page {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+}
+
+.nav-container.match-page {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+}
+
+.nav-container.world-page {
+  background: var(--dt-color-semantic-background-overlay);
+}
+
+@supports (backdrop-filter: blur(15px)) or (-webkit-backdrop-filter: blur(15px)) {
+  .nav-container.world-page {
+    background: var(--dt-color-semantic-background-overlayLight);
+    -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
+    backdrop-filter: blur(var(--dt-effect-blur-lg));
+  }
+}
+
+@media (min-width: 1024px) {
+  .navigation {
+    left: max(var(--dt-spacing-8), calc(50% - 600px));
+    top: calc(22px + env(safe-area-inset-top, 0px));
+    transform: translateY(0);
+    padding-left: var(--dt-spacing-8);
+    padding-right: var(--dt-spacing-8);
+    z-index: calc(var(--dt-layout-zIndex-secondaryNavigation) + 1);
+  }
+
+  .navigation.hide-nav {
+    transform: translateY(-120%);
+  }
+
+  .nav-container {
+    height: 44px;
+    width: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .nav-container {
+    max-width: calc(100vw - 2rem);
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+}
+
 /* Menu Toggle Styles */
 .menu-toggle {
   background: none;
@@ -266,6 +382,10 @@
 
 /* Desktop: inline nav links replace hamburger */
 @media (min-width: 1024px) {
+  .secondary-navbar {
+    top: 7px;
+  }
+
   .menu-toggle {
     display: none;
   }
@@ -275,8 +395,21 @@
   }
 
   .secondary-nav-container {
-    padding-left: 84px;
+    padding-left: 24px;
     padding-right: 24px;
+  }
+
+  /* Navigation (logo) inside bar: in-flow for all page types */
+  .secondary-navbar .navigation {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    padding: 0;
+  }
+
+  .secondary-navbar .navigation.hide-nav {
+    transform: translateY(-120%);
   }
 
   .desktop-nav-links {

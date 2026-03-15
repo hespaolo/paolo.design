@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import SecondaryNavbar from '../SecondaryNavbar'
-import Navigation from '../Navigation'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import { I18nProvider } from '../../../i18n'
 import { ExpansionProvider } from '../../../contexts/ExpansionContext'
@@ -21,7 +20,6 @@ function renderNavbarWithLocation(
     <I18nProvider defaultLang={lang}>
       <ExpansionProvider>
         <MemoryRouter initialEntries={[initialPath]}>
-          <Navigation />
           <SecondaryNavbar />
           <LocationDisplay />
         </MemoryRouter>
@@ -110,11 +108,11 @@ describe('SecondaryNavbar', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('renders the center home button', () => {
+  it('renders the center home button (mobile)', () => {
     renderWithProviders(<SecondaryNavbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
-    expect(screen.getByLabelText(/go to home/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Go to home' })).toBeInTheDocument()
   })
 
   it('marks the active language button', () => {
@@ -170,6 +168,20 @@ describe('Desktop navbar – nav link clicks', () => {
     renderNavbarWithLocation('/en/match')
     const matchBtn = getDesktopLinks().getByText('Do we Match?')
     expect(matchBtn).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('has at most one desktop nav link active at a time', () => {
+    renderNavbarWithLocation('/en/home')
+    let container = document.querySelector('.desktop-nav-links') as HTMLElement
+    expect(container.querySelectorAll('.desktop-nav-link.active').length).toBe(1)
+
+    renderNavbarWithLocation('/en/world')
+    container = document.querySelector('.desktop-nav-links') as HTMLElement
+    expect(container.querySelectorAll('.desktop-nav-link.active').length).toBe(1)
+
+    renderNavbarWithLocation('/en/match')
+    container = document.querySelector('.desktop-nav-links') as HTMLElement
+    expect(container.querySelectorAll('.desktop-nav-link.active').length).toBe(1)
   })
 
   it('clicking Home navigates to /en/home', async () => {

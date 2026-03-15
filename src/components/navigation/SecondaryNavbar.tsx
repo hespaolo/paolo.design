@@ -6,10 +6,21 @@ import { useExpansion } from '../../contexts/ExpansionContext'
 import { useHideOnScroll } from '../../hooks/useHideOnScroll'
 import { useRoutePageState } from '../../hooks/useRoutePageState'
 import { stripLangPrefix, isValidLang } from '../../utils/routeState'
+import LogoButton from './LogoButton'
+
+const DESKTOP_BREAKPOINT = 1024
+
+/** Section IDs observed for scroll-based active state on home (document order). */
+const HOME_SECTION_IDS = ['about-section', 'websites-section', 'contacts-section'] as const
+
+/** Vertical offset (px) from top of viewport: section containing this line is considered active. */
+const ACTIVE_SECTION_THRESHOLD = 120
 
 const SecondaryNavbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [selectedLanguage, setSelectedLanguage] = useState('en')
+  const [isDesktop, setIsDesktop] = useState(false)
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
   const navigate = useNavigate()
   const { t, lang, setLang, available } = useI18n()
   const { isExpanded } = useExpansion()
@@ -17,8 +28,10 @@ const SecondaryNavbar = memo(() => {
   const pendingSectionRef = useRef<string | null>(null)
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const currentScrollTargetRef = useRef<string | null>(null)
+  const rafRef = useRef<number | null>(null)
+  const alwaysShowNavbar = isDesktop
   const hidden = useHideOnScroll({
-    disabled: pageType === 'match-page',
+    disabled: pageType === 'match-page' || alwaysShowNavbar,
     paused: isMenuOpen,
   })
 
@@ -29,10 +42,15 @@ const SecondaryNavbar = memo(() => {
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden'
+      document.body.classList.add('navbar-menu-open')
     } else {
       document.body.style.overflow = ''
+      document.body.classList.remove('navbar-menu-open')
     }
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+      document.body.classList.remove('navbar-menu-open')
+    }
   }, [isMenuOpen])
 
   useEffect(() => {
@@ -57,6 +75,14 @@ const SecondaryNavbar = memo(() => {
   useEffect(() => {
     setSelectedLanguage(lang)
   }, [lang])
+
+  useEffect(() => {
+    const mql = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`)
+    const update = () => setIsDesktop(mql.matches)
+    update()
+    mql.addEventListener('change', update)
+    return () => mql.removeEventListener('change', update)
+  }, [])
 
   const scrollToSection = useCallback((sectionId: string) => {
     // Clear any pending timeout to prevent race conditions
@@ -158,6 +184,47 @@ const SecondaryNavbar = memo(() => {
     }
   }, [strippedPath, scrollToSection])
 
+  // Scroll-based active section on home: at most one of Home / About / Websites / Contacts is active
+  useEffect(() => {
+    if (strippedPath !== '/home') {
+      setActiveSectionId(null)
+      return
+    }
+
+    const updateActiveSection = () => {
+      for (const id of HOME_SECTION_IDS) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const rect = el.getBoundingClientRect()
+        // Section that contains the threshold line (just below navbar) is active
+        if (rect.top <= ACTIVE_SECTION_THRESHOLD && rect.bottom > ACTIVE_SECTION_THRESHOLD) {
+          setActiveSectionId(id)
+          return
+        }
+      }
+      setActiveSectionId(null)
+    }
+
+    const onScroll = () => {
+      if (rafRef.current != null) return
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null
+        updateActiveSection()
+      })
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafRef.current != null) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = null
+      }
+      setActiveSectionId(null)
+    }
+  }, [strippedPath])
+
   const menuItems: { key: string; path: string | null; sectionId?: string; gradient?: 'world' | 'match' }[] = [
     { key: 'nav.home', path: '/home' },
     { key: 'nav.about', path: null, sectionId: 'about-section' },
@@ -190,16 +257,44 @@ const SecondaryNavbar = memo(() => {
       }
       pendingSectionRef.current = null
       currentScrollTargetRef.current = null
-      navigate(`/${lang}${item.path}`)
+      if (item.path === '/home' && strippedPath === '/home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        navigate(`/${lang}${item.path}`)
+        if (item.path === '/home') {
+          setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100)
+        }
+      }
       setIsMenuOpen(false)
     } else {
       setIsMenuOpen(false)
     }
   }, [strippedPath, navigate, scrollToSection, lang])
 
+  // Single source of truth for active desktop nav link: at most one underlined at a time
+  const getIsActive = useCallback(
+    (item: (typeof menuItems)[number]) => {
+      if (strippedPath === '/home') {
+        if (item.path === '/home') return activeSectionId === null
+        if (item.sectionId) return activeSectionId === item.sectionId
+        return false
+      }
+      return item.path != null && strippedPath === item.path
+    },
+    [strippedPath, activeSectionId]
+  )
+
   return (
     <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.secondary_nav')}>
       <div className="secondary-nav-container">
+        <nav
+          className={`navigation ${hidden || isExpanded ? 'hide-nav' : ''}`}
+          aria-label={t('aria.primary_nav')}
+        >
+          <div className={`nav-container ${pageType}`}>
+            <LogoButton />
+          </div>
+        </nav>
         {/* Menu Toggle on the left */}
         <button 
           className="menu-toggle"
@@ -217,7 +312,7 @@ const SecondaryNavbar = memo(() => {
         {/* Desktop inline nav links (visible >= 1024px, hidden on mobile via CSS) */}
         <div className="desktop-nav-links">
           {menuItems.map((item) => {
-            const isActive = item.path ? strippedPath === item.path : false
+            const isActive = getIsActive(item)
             const gradientClass = item.gradient === 'world' ? 'desktop-link-gradient-world' : item.gradient === 'match' ? 'desktop-link-gradient-match' : ''
             return (
               <button
@@ -232,28 +327,30 @@ const SecondaryNavbar = memo(() => {
           })}
         </div>
 
-        {/* Center Home Ghost Button (mobile only, hidden on desktop via CSS) */}
-        <button
-          className="center-home-btn"
-          aria-label={t('aria.go_home')}
-          onClick={() => {
-            if (scrollTimeoutRef.current) {
-              clearTimeout(scrollTimeoutRef.current)
-              scrollTimeoutRef.current = null
-            }
-            pendingSectionRef.current = null
-            currentScrollTargetRef.current = null
-            
-            if (strippedPath === '/home') {
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            } else {
-              navigate(`/${lang}/home`)
-              setTimeout(() => {
+        {/* Center Home Ghost Button (mobile only; not rendered from 1024px upwards) */}
+        {!isDesktop && (
+          <button
+            className="center-home-btn"
+            aria-label={t('aria.go_home')}
+            onClick={() => {
+              if (scrollTimeoutRef.current) {
+                clearTimeout(scrollTimeoutRef.current)
+                scrollTimeoutRef.current = null
+              }
+              pendingSectionRef.current = null
+              currentScrollTargetRef.current = null
+
+              if (strippedPath === '/home') {
                 window.scrollTo({ top: 0, behavior: 'smooth' })
-              }, 100)
-            }
-          }}
-        />
+              } else {
+                navigate(`/${lang}/home`)
+                setTimeout(() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }, 100)
+              }
+            }}
+          />
+        )}
 
         {/* Language Selector on the right */}
         <div className="language-selector">
@@ -277,7 +374,7 @@ const SecondaryNavbar = memo(() => {
         <div className="menu-overlay-inner">
           <ul className="menu-overlay-list">
             {menuItems.map((item) => {
-              const isActive = item.path ? strippedPath === item.path : false
+              const isActive = getIsActive(item)
               const gradientClass = item.gradient === 'world' ? 'gradient-text' : item.gradient === 'match' ? 'gradient-text-match' : ''
               return (
                 <li key={item.key} className="menu-overlay-item">

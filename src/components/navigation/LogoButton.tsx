@@ -3,12 +3,21 @@ import './LogoButton.css'
 import paoloLogo from '../../assets/paolodotdesign.svg'
 import { useI18n } from '../../i18n'
 import { useLangNavigate } from '../../hooks/useLangNavigate'
+import { useRoutePageState } from '../../hooks/useRoutePageState'
+import { stripLangPrefix } from '../../utils/routeState'
 
 const LogoButton = memo(() => {
   const navigate = useLangNavigate()
   const { t } = useI18n()
+  const { location } = useRoutePageState()
+  const strippedPath = stripLangPrefix(location.pathname)
+
   const handleClick = () => {
-    navigate('/home')
+    if (strippedPath === '/home' || strippedPath === '/contemporary') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      navigate('/home')
+    }
   }
 
   return (

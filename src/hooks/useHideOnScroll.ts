@@ -28,16 +28,19 @@ export function useHideOnScroll({
       }
 
       tickingRef.current = true
-      const currentY = window.scrollY || document.documentElement.scrollTop
       const previousY = lastYRef.current
 
       requestAnimationFrame(() => {
-        if (currentY > previousY + threshold) {
+        // Re-read scroll position when the frame runs so we use the actual position,
+        // not the closure value from the first event in the batch (fixes fast scroll-to-top).
+        const currentY = window.scrollY || document.documentElement.scrollTop
+        if (currentY <= threshold) {
+          setHidden(false)
+        } else if (currentY > previousY + threshold) {
           setHidden(true)
         } else if (currentY < previousY - threshold) {
           setHidden(false)
         }
-
         lastYRef.current = currentY
         tickingRef.current = false
       })
