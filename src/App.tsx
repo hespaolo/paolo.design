@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, us
 import { memo, useEffect, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import SecondaryNavbar from './components/navigation/SecondaryNavbar'
+import Navbar from './components/navigation/Navbar'
 import AnimatedTitle from './components/navigation/AnimatedTitle'
 import ErrorBoundary from './components/common/ErrorBoundary'
 import { ExpansionProvider } from './contexts/ExpansionContext'
@@ -201,7 +201,7 @@ const AppShell = memo(() => {
   return (
     <div className="app">
       <AnimatedTitle />
-      {!hideChrome && <SecondaryNavbar />}
+      {!hideChrome && <Navbar />}
       <AnimatedRoutes />
     </div>
   )

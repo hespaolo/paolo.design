@@ -209,6 +209,13 @@ body.home-page canvas {
   }
 }
 
+/* Hide home bottom bar on mobile when expanded project view is open */
+@media (max-width: 1023px) {
+  body.expanded-project-open .home-bottom-bar {
+    display: none;
+  }
+}
+
 /* Landscape only applies on mobile (below desktop breakpoint) */
 @media (orientation: landscape) and (max-width: 1023px) {
   .home-overlay {

@@ -1,5 +1,5 @@
-/* Secondary Navbar Base Styles */
-.secondary-navbar {
+/* Navbar Base Styles */
+.navbar {
   position: fixed;
   /* Account for iOS safe area (notch/dynamic island) + base offset */
   top: calc(22px + env(safe-area-inset-top, 0px));
@@ -23,7 +23,7 @@
 }
 
 /* Hide on scroll: fade-out and slide up */
-.secondary-navbar.hide-nav {
+.navbar.hide-nav {
   transform: translateY(-120%);
   opacity: 0;
   pointer-events: none;
@@ -31,17 +31,17 @@
 
 /* Responsive max-width adjustments */
 @media (min-width: 1024px) {
-  .secondary-navbar {
+  .navbar {
     padding-left: 0;
     padding-right: 0;
   }
 
-  .secondary-nav-container {
+  .navbar-container {
     max-width: 1200px;
   }
 }
 
-.secondary-nav-container {
+.navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -321,55 +321,55 @@ body.navbar-menu-open .navigation {
 
 /* Page-specific color variations only */
 /* Home Page Style */
-.secondary-navbar.home-page .menu-toggle {
+.navbar.home-page .menu-toggle {
   color: var(--dt-color-semantic-text-tertiary);
 }
 
-.secondary-navbar.home-page .language-option {
+.navbar.home-page .language-option {
   color: var(--dt-color-semantic-text-tertiary);
 }
 
 /* Match Page Style */
-.secondary-navbar.match-page .menu-toggle {
+.navbar.match-page .menu-toggle {
   color: var(--dt-color-semantic-text-match);
 }
 
-.secondary-navbar.match-page .language-option {
+.navbar.match-page .language-option {
   color: var(--dt-color-semantic-text-match);
 }
 
 /* Match Page: Selected language full opacity, non-selected desaturated */
-.secondary-navbar.match-page .language-option.active .lang-text {
+.navbar.match-page .language-option.active .lang-text {
   opacity: 1;
   color: var(--dt-color-semantic-text-match);
 }
 
-.secondary-navbar.match-page .language-option:not(.active) .lang-text {
+.navbar.match-page .language-option:not(.active) .lang-text {
   opacity: 0.4;
   color: var(--dt-color-semantic-text-match);
 }
 
-.secondary-navbar.match-page .language-option:hover:not(.active) .lang-text {
+.navbar.match-page .language-option:hover:not(.active) .lang-text {
   opacity: 0.7;
 }
 
 
 
-.secondary-navbar.world-page .language-option {
+.navbar.world-page .language-option {
   color: var(--dt-color-semantic-text-world);
 }
 
 /* World scene taps should pass through except actual nav controls */
-.secondary-navbar.world-page {
+.navbar.world-page {
   pointer-events: none;
 }
 
-.secondary-navbar.world-page .menu-toggle,
-.secondary-navbar.world-page .center-home-btn,
-.secondary-navbar.world-page .language-selector,
-.secondary-navbar.world-page .language-option,
-.secondary-navbar.world-page .menu-overlay,
-.secondary-navbar.world-page .menu-overlay * {
+.navbar.world-page .menu-toggle,
+.navbar.world-page .center-home-btn,
+.navbar.world-page .language-selector,
+.navbar.world-page .language-option,
+.navbar.world-page .menu-overlay,
+.navbar.world-page .menu-overlay * {
   pointer-events: auto;
 }
 
@@ -382,7 +382,7 @@ body.navbar-menu-open .navigation {
 
 /* Desktop: inline nav links replace hamburger */
 @media (min-width: 1024px) {
-  .secondary-navbar {
+  .navbar {
     top: 0px;
     padding-top: 7px;
     
@@ -396,13 +396,13 @@ body.navbar-menu-open .navigation {
     display: none;
   }
 
-  .secondary-nav-container {
+  .navbar-container {
     padding-left: 24px;
     padding-right: 24px;
   }
 
   /* Navigation (logo) inside bar: in-flow for all page types */
-  .secondary-navbar .navigation {
+  .navbar .navigation {
     position: relative;
     left: auto;
     top: auto;
@@ -410,7 +410,7 @@ body.navbar-menu-open .navigation {
     padding: 0;
   }
 
-  .secondary-navbar .navigation.hide-nav {
+  .navbar .navigation.hide-nav {
     transform: translateY(-120%);
   }
 
@@ -492,19 +492,19 @@ body.navbar-menu-open .navigation {
   }
 
   /* Page-specific desktop link colors */
-  .secondary-navbar.home-page .desktop-nav-link {
+  .navbar.home-page .desktop-nav-link {
     color: var(--dt-color-semantic-text-tertiary);
   }
 
-  .secondary-navbar.match-page .desktop-nav-link {
+  .navbar.match-page .desktop-nav-link {
     color: var(--dt-color-semantic-text-match);
   }
 
-  .secondary-navbar.world-page .desktop-nav-link {
+  .navbar.world-page .desktop-nav-link {
     color: var(--dt-color-semantic-text-world);
   }
 
-  .secondary-navbar.world-page .desktop-nav-links {
+  .navbar.world-page .desktop-nav-links {
     pointer-events: auto;
   }
 }
@@ -531,13 +531,13 @@ body.navbar-menu-open .navigation {
 
 /* Mobile responsiveness */
 @media (max-width: 768px) {
-  .secondary-nav-container {
+  .navbar-container {
     height: 44px;
   }
 }
 
 @media (max-width: 480px) {
-  .secondary-navbar {
+  .navbar {
     /* Full width on mobile only */
     left: 0;
     right: 0;
@@ -546,7 +546,7 @@ body.navbar-menu-open .navigation {
     padding: 0 16px; /* Keep 16px padding on mobile */
   }
   
-  .secondary-nav-container {
+  .navbar-container {
     height: 40px;
   }
   
@@ -690,22 +690,22 @@ body.navbar-menu-open .navigation {
 
 
 /* Page-specific variants (colors mirror navbar items) */
-.secondary-navbar.home-page .menu-overlay {
+.navbar.home-page .menu-overlay {
   background: var(--dt-color-semantic-background-tertiary);
   color: var(--dt-color-semantic-text-tertiary);
 }
 
-.secondary-navbar.match-page .menu-overlay {
+.navbar.match-page .menu-overlay {
   background: var(--dt-color-semantic-background-match-overlay);
   color: var(--dt-color-base-black);
 }
 
 /* Center button page-specific color (uses currentColor for border) */
-.secondary-navbar.home-page .center-home-btn { color: var(--dt-color-semantic-text-tertiary); }
-.secondary-navbar.match-page .center-home-btn { color: var(--dt-color-semantic-text-match); }
-.secondary-navbar.world-page .center-home-btn { color: var(--dt-color-semantic-text-world); }
+.navbar.home-page .center-home-btn { color: var(--dt-color-semantic-text-tertiary); }
+.navbar.match-page .center-home-btn { color: var(--dt-color-semantic-text-match); }
+.navbar.world-page .center-home-btn { color: var(--dt-color-semantic-text-world); }
 
-.secondary-navbar.world-page .menu-overlay {
+.navbar.world-page .menu-overlay {
   background: var(--dt-color-semantic-background-world-overlay);
   color: var(--dt-color-semantic-text-world);
 }

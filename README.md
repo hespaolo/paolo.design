@@ -67,7 +67,7 @@ src/
 │   ├── common/          # Button, BuzzerButton, ErrorBoundary, AlphaBanner
 │   ├── home/            # ProjectsSection, WhoAmISection, Footer, etc.
 │   ├── match/           # SwipeTinder, ExpandedProjectView, MatchTutorial
-│   ├── navigation/     # Navigation, SecondaryNavbar, AnimatedTitle, LogoButton
+│   ├── navigation/     # Navbar, AnimatedTitle, LogoButton
 │   └── world/           # MyRoomScene
 ├── contexts/            # ExpansionContext, ScrollContext
 ├── hooks/               # useTitleAnimation, useWebGLContext, usePerformance

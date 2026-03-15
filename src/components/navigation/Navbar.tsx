@@ -1,6 +1,6 @@
 import { useState, useCallback, memo, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import './SecondaryNavbar.css'
+import './Navbar.css'
 import { useI18n } from '../../i18n'
 import { useExpansion } from '../../contexts/ExpansionContext'
 import { useHideOnScroll } from '../../hooks/useHideOnScroll'
@@ -16,7 +16,7 @@ const HOME_SECTION_IDS = ['about-section', 'websites-section', 'contacts-section
 /** Vertical offset (px) from top of viewport: section containing this line is considered active. */
 const ACTIVE_SECTION_THRESHOLD = 120
 
-const SecondaryNavbar = memo(() => {
+const Navbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [selectedLanguage, setSelectedLanguage] = useState('en')
   const [isDesktop, setIsDesktop] = useState(false)
@@ -285,8 +285,8 @@ const SecondaryNavbar = memo(() => {
   )
 
   return (
-    <nav className={`secondary-navbar ${pageType} ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.secondary_nav')}>
-      <div className="secondary-nav-container">
+    <nav className={`navbar ${pageType} ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.secondary_nav')}>
+      <div className="navbar-container">
         <nav
           className={`navigation ${hidden || isExpanded ? 'hide-nav' : ''}`}
           aria-label={t('aria.primary_nav')}
@@ -398,6 +398,6 @@ const SecondaryNavbar = memo(() => {
   )
 })
 
-SecondaryNavbar.displayName = 'SecondaryNavbar'
+Navbar.displayName = 'Navbar'
 
-export default SecondaryNavbar
+export default Navbar

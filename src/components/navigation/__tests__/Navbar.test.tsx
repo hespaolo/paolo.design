@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation } from 'react-router-dom'
-import SecondaryNavbar from '../SecondaryNavbar'
+import Navbar from '../Navbar'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import { I18nProvider } from '../../../i18n'
 import { ExpansionProvider } from '../../../contexts/ExpansionContext'
@@ -20,7 +20,7 @@ function renderNavbarWithLocation(
     <I18nProvider defaultLang={lang}>
       <ExpansionProvider>
         <MemoryRouter initialEntries={[initialPath]}>
-          <SecondaryNavbar />
+          <Navbar />
           <LocationDisplay />
         </MemoryRouter>
       </ExpansionProvider>
@@ -28,20 +28,20 @@ function renderNavbarWithLocation(
   )
 }
 
-describe('SecondaryNavbar', () => {
+describe('Navbar', () => {
   beforeEach(() => {
     localStorage.clear()
   })
 
   it('renders the menu toggle button', () => {
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
     expect(screen.getByLabelText(/toggle menu/i)).toBeInTheDocument()
   })
 
   it('renders language selector buttons for all three languages', () => {
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
     expect(screen.getByText('en')).toBeInTheDocument()
@@ -51,7 +51,7 @@ describe('SecondaryNavbar', () => {
 
   it('toggles menu open on hamburger click', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
 
@@ -64,7 +64,7 @@ describe('SecondaryNavbar', () => {
 
   it('closes menu on second hamburger click', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
 
@@ -78,7 +78,7 @@ describe('SecondaryNavbar', () => {
 
   it('renders menu items when overlay is open', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
 
@@ -95,7 +95,7 @@ describe('SecondaryNavbar', () => {
 
   it('closes menu when a menu item is clicked', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
 
@@ -109,14 +109,14 @@ describe('SecondaryNavbar', () => {
   })
 
   it('renders the center home button (mobile)', () => {
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
     expect(screen.getByRole('button', { name: 'Go to home' })).toBeInTheDocument()
   })
 
   it('marks the active language button', () => {
-    renderWithProviders(<SecondaryNavbar />, {
+    renderWithProviders(<Navbar />, {
       lang: 'en',
       routerProps: { initialEntries: ['/en/home'] },
     })
