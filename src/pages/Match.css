@@ -120,6 +120,10 @@
     width: 22px !important;
     height: 22px !important;
   }
+  .swipe-control-icon--large {
+    width: 30px !important;
+    height: 30px !important;
+  }
 }
 
 /* Mobile - Standard (480px - 639px) */
@@ -135,6 +139,15 @@
   
   #swipe-tinder-controls {
     gap: 12px !important;
+  }
+  
+  .swipe-control-icon {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .swipe-control-icon--large {
+    width: 30px !important;
+    height: 30px !important;
   }
 }
 
@@ -365,6 +378,86 @@
     font-size: 0.875rem !important;
     padding: 4px 10px !important;
     letter-spacing: 0.1em !important;
+  }
+}
+
+/* ========================================
+   SWIPE CARD LABELS (ON CARD – LIKE / NOPE, GRADIENT + ANIMATION)
+   ======================================== */
+
+.swipe-card-label {
+  position: absolute;
+  top: 2.25rem;
+  z-index: 20;
+  pointer-events: none;
+  font-size: clamp(2.25rem, 10vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow:
+    1px 1px 0 rgba(255, 255, 255, 0.9),
+    -1px -1px 0 rgba(255, 255, 255, 0.9),
+    1px -1px 0 rgba(255, 255, 255, 0.9),
+    -1px 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.12);
+  transform-origin: center center;
+  transition: filter 0.15s ease;
+  will-change: transform;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.swipe-card-label--like {
+  left: 1rem;
+  right: auto;
+  background: linear-gradient(135deg, #c4f040 0%, #6ed63e 100%);
+}
+
+.swipe-card-label--nope {
+  right: 1rem;
+  left: auto;
+  background: linear-gradient(135deg, #ff2d7a 0%, #ff6b4a 100%);
+}
+
+/* Mobile: larger readable size + solid-color fallback when gradient text doesn't paint */
+@media screen and (max-width: 479px) {
+  .swipe-card-label {
+    font-size: clamp(2.25rem, 12vw, 3.5rem);
+    top: 1.75rem;
+  }
+
+  .swipe-card-label--like {
+    color: #6ed63e;
+    -webkit-text-fill-color: #6ed63e;
+    background: none;
+  }
+
+  .swipe-card-label--nope {
+    color: #ff6b4a;
+    -webkit-text-fill-color: #ff6b4a;
+    background: none;
+  }
+}
+
+/* Desktop: smaller LIKE/NOPE text + solid color (gradient clip often fails with transforms) */
+@media screen and (min-width: 1024px) {
+  .swipe-card-label {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    top: 1.5rem;
+  }
+
+  .swipe-card-label--like {
+    color: #6ed63e;
+    -webkit-text-fill-color: #6ed63e;
+    background: none;
+  }
+
+  .swipe-card-label--nope {
+    color: #ff6b4a;
+    -webkit-text-fill-color: #ff6b4a;
+    background: none;
   }
 }
 

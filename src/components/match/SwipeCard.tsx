@@ -209,6 +209,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
         <>
           <div
             className="absolute left-0 top-0 bottom-0 w-1/2 z-10 cursor-pointer"
+            style={{ touchAction: 'none' }}
             onClick={handleClick}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -216,6 +217,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
           />
           <div
             className="absolute right-0 top-0 bottom-0 w-1/2 z-10 cursor-pointer"
+            style={{ touchAction: 'none' }}
             onClick={handleClick}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -248,7 +250,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
             event.stopPropagation()
             onExpand()
           }}
-          className="swipe-card-expand-button absolute top-8 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full px-3 py-2 shadow-lg border border-gray-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+          className="swipe-card-expand-button absolute bottom-24 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full px-3 py-2 shadow-lg border border-gray-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
           aria-label={t('aria.expand_project')}
         >
           <span className="text-sm font-medium">{t('match.open_project')}</span>

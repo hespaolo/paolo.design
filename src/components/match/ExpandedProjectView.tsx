@@ -1,18 +1,37 @@
-import { memo, useEffect } from 'react'
+import { memo, useEffect, useState, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { SwipeItem } from './types'
 import { useI18n } from '../../i18n'
 import Button from '../common/Button'
 import { getMailtoUrl } from '../../config/contact'
+import './ExpandedProjectView.css'
+
+const DESKTOP_BREAKPOINT = 1024
 
 interface ExpandedProjectViewProps {
   project: SwipeItem | null
   onClose: () => void
 }
 
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  const selector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+  return Array.from(container.querySelectorAll<HTMLElement>(selector))
+}
+
 const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps) => {
   const { t } = useI18n()
-  
+  const [isDesktop, setIsDesktop] = useState(false)
+  const modalRef = useRef<HTMLDivElement>(null)
+  const previousActiveElement = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const mql = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`)
+    const handler = () => setIsDesktop(mql.matches)
+    handler()
+    mql.addEventListener('change', handler)
+    return () => mql.removeEventListener('change', handler)
+  }, [])
+
   useEffect(() => {
     if (project) {
       document.body.style.overflow = 'hidden'
@@ -24,231 +43,398 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
     }
   }, [project])
 
+  const handleEscape = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && project) onClose()
+    },
+    [project, onClose]
+  )
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  }, [handleEscape])
+
+  useEffect(() => {
+    if (!project || !isDesktop) return
+    previousActiveElement.current = document.activeElement as HTMLElement | null
+    const el = modalRef.current
+    if (!el) return
+    const focusable = getFocusableElements(el)
+    const first = focusable[0]
+    if (first) {
+      requestAnimationFrame(() => first.focus())
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !el.contains(document.activeElement)) return
+      const focusable = getFocusableElements(el)
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      if (previousActiveElement.current?.focus) {
+        previousActiveElement.current.focus()
+      }
+    }
+  }, [project, isDesktop])
+
   if (!project) return null
 
   const images = project.imageUrls || (project.imageUrl ? [project.imageUrl] : [])
 
-  return (
-    <AnimatePresence>
-      {project && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/80 z-50 backdrop-blur-sm"
-          />
+  const heroSection = (
+    <>
+      {images.length > 0 && (
+        <div className="expanded-modal-panel__hero">
+          <img src={images[0]} alt={project.title} decoding="async" />
+          <div className="expanded-hero-gradient" aria-hidden />
+          <div className="expanded-hero-title-overlay">
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--dt-spacing-4)', marginBottom: 'var(--dt-spacing-2)' }}>
+              <h1 id="expanded-project-title">{project.title}</h1>
+              {project.year && <span className="expanded-hero-year">{project.year}</span>}
+            </div>
+            {project.company && !project.companyLink && <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>{project.company}</div>}
+            {project.companyLink && (
+              <a
+                href={project.companyLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="expanded-hero-visit-link"
+              >
+                <span>{project.company || 'Visit Project'}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  )
 
-          {/* Expanded content */}
+  const contentSection = (
+    <div className="expanded-modal-panel__content" id="expanded-project-content-section">
+      {project.projectDetails && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
+          {project.projectDetails.description && (
+            <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, fontSize: 'var(--dt-typography-fontSize-lg)', whiteSpace: 'pre-line', margin: 0 }}>
+              {project.projectDetails.description}
+            </p>
+          )}
+          {project.projectDetails.role && (
+            <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
+              {project.projectDetails.role}
+            </p>
+          )}
+          {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
+              {project.projectDetails.technologies.map((tech, index) => (
+                <span
+                  key={index}
+                  style={{
+                    padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
+                    background: 'var(--dt-color-semantic-background-secondary)',
+                    borderRadius: 'var(--dt-border-radius-button)',
+                    fontSize: 'var(--dt-typography-fontSize-sm)',
+                    fontWeight: 500,
+                    color: 'var(--dt-color-semantic-text-secondary)',
+                  }}
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+          {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
+              {project.projectDetails.achievements.map((achievement, index) => (
+                <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
+                  <svg style={{ width: 20, height: 20, color: 'var(--dt-color-semantic-text-accentGreen)', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{achievement}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
+            <div>
+              <h3 style={{ fontSize: 'var(--dt-typography-fontSize-lg)', fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)', marginBottom: 'var(--dt-spacing-4)' }}>
+                {t('match.expanded.section.hobbies')}
+              </h3>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
+                {project.projectDetails.hobbies.map((hobby, index) => (
+                  <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
+                    <svg style={{ width: 20, height: 20, color: '#3b82f6', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                    </svg>
+                    <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{hobby}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {images.length > 1 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--dt-spacing-4)', paddingTop: 'var(--dt-spacing-4)' }}>
+              {images.slice(1).map((imageUrl, index) => (
+                <img
+                  key={index}
+                  src={imageUrl}
+                  alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
+                  style={{ width: '100%', height: 'auto', borderRadius: 'var(--dt-border-radius-sm)', boxShadow: 'var(--dt-shadow-md)', objectFit: 'cover' }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      <div id="expanded-project-cta-section" style={{ marginTop: 'var(--dt-spacing-16)', marginBottom: 'var(--dt-spacing-12)', paddingTop: 'var(--dt-spacing-12)', borderTop: '1px solid var(--dt-color-semantic-border-instagram)', textAlign: 'center' }}>
+        <h2 style={{ fontSize: 'var(--dt-typography-fontSize-3xl)', fontWeight: 600, marginBottom: 'var(--dt-spacing-4)', color: 'var(--dt-color-semantic-text-primary)' }}>
+          {t('match.expanded.cta.title')}
+        </h2>
+        <p style={{ color: 'var(--dt-color-semantic-text-secondary)', marginBottom: 'var(--dt-spacing-8)', maxWidth: '42rem', marginLeft: 'auto', marginRight: 'auto' }}>
+          {t('match.expanded.cta.description')}
+        </p>
+        <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
+          <Button variant="primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
+              <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{t('common.cta.email')}</span>
+          </Button>
+        </a>
+      </div>
+    </div>
+  )
+
+  if (isDesktop) {
+    return (
+      <AnimatePresence>
+        <motion.div
+          className="expanded-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          aria-hidden
+        />
+        <div className="expanded-modal-wrap" aria-hidden>
           <motion.div
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="expanded-project-title"
             id="expanded-project-view-container"
-            data-scrollable="true"
-            initial={{ scale: 0.9, opacity: 0, y: 50 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 50 }}
+            className="expanded-modal-panel"
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed inset-0 z-50 overflow-y-auto"
-            style={{ 
-              WebkitOverflowScrolling: 'touch',
-              touchAction: 'pan-y',
-              overscrollBehavior: 'contain'
-            }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div id="expanded-project-view-content" className="min-h-full bg-white">
-              {/* Close button */}
-              <button
-                onClick={onClose}
-                className="fixed right-6 z-[60] bg-white/90 hover:bg-white text-gray-900 rounded-full p-3 shadow-lg border border-gray-200 transition-all hover:scale-110 active:scale-95"
-                style={{ top: 'calc(1.5rem + var(--alpha-banner-height, 0px))' }}
-                aria-label={t('aria.close')}
-              >
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  strokeWidth={2} 
-                  stroke="currentColor" 
-                  className="w-6 h-6"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="expanded-modal-close"
+              aria-label={t('aria.close')}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            {heroSection}
+            {contentSection}
+          </motion.div>
+        </div>
+      </AnimatePresence>
+    )
+  }
 
-              {/* Hero image section */}
-              {images.length > 0 && (
-                <div id="expanded-project-hero-section" className="relative w-full h-[60vh] min-h-[500px] overflow-hidden">
-                  <img
-                    src={images[0]}
-                    alt={project.title}
-                    className="w-full h-full object-cover"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                  
-                  {/* Project title overlay */}
-                  <div id="expanded-project-title-overlay" className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                    <div className="flex items-baseline justify-between gap-4 mb-2">
-                      <h1 className="text-4xl md:text-5xl font-bold drop-shadow-lg">{project.title}</h1>
-                      {project.year && (
-                        <span className="text-xl md:text-2xl font-medium opacity-90 drop-shadow-lg shrink-0">{project.year}</span>
-                      )}
-                    </div>
-                    {project.company && !project.companyLink && (
-                      <div className="text-lg opacity-90">
-                        <span>{project.company}</span>
-                      </div>
-                    )}
-                    {project.companyLink && (
-                      <a 
-                        href={project.companyLink} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full text-sm font-medium text-white transition-all hover:scale-105 active:scale-95 border border-white/30"
-                      >
-                        <span>{project.company || 'Visit Project'}</span>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          fill="none" 
-                          viewBox="0 0 24 24" 
-                          strokeWidth={2} 
-                          stroke="currentColor" 
-                          className="w-4 h-4"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                        </svg>
-                      </a>
-                    )}
-                  </div>
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="expanded-backdrop"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+      />
+      <motion.div
+        id="expanded-project-view-container"
+        data-scrollable="true"
+        className="expanded-sheet"
+        initial={{ scale: 0.9, opacity: 0, y: 50 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.9, opacity: 0, y: 50 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div id="expanded-project-view-content" className="expanded-sheet-inner">
+          <button
+            type="button"
+            onClick={onClose}
+            className="expanded-sheet-close"
+            aria-label={t('aria.close')}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          {images.length > 0 && (
+            <div id="expanded-project-hero-section" style={{ position: 'relative', width: '100%', height: '60vh', minHeight: 500, overflow: 'hidden' }}>
+              <img src={images[0]} alt={project.title} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%)' }} />
+              <div id="expanded-project-title-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: 'var(--dt-spacing-8)', color: 'white' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--dt-spacing-4)', marginBottom: 'var(--dt-spacing-2)' }}>
+                  <h1 style={{ fontSize: 'var(--dt-typography-fontSize-4xl)', fontWeight: 700, margin: 0, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>{project.title}</h1>
+                  {project.year && <span style={{ fontSize: 'var(--dt-typography-fontSize-2xl)', fontWeight: 500, opacity: 0.9 }}>{project.year}</span>}
                 </div>
-              )}
-
-              {/* Content section */}
-              <div id="expanded-project-content-section" className="max-w-4xl mx-auto px-6 pt-8 pb-12">
-                {/* Project details */}
-                {project.projectDetails && (
-                  <div className="space-y-10">
-                    {/* Description */}
-                    {project.projectDetails.description && (
-                      <p className="text-gray-700 leading-relaxed text-lg whitespace-pre-line">
-                        {project.projectDetails.description}
-                      </p>
-                    )}
-
-                    {/* Role */}
-                    {project.projectDetails.role && (
-                      <p className="text-gray-700 leading-relaxed whitespace-pre-line">
-                        {project.projectDetails.role}
-                      </p>
-                    )}
-
-                    {/* Technologies */}
-                    {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {project.projectDetails.technologies.map((tech, index) => (
-                          <span
-                            key={index}
-                            className="px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-700"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Achievements */}
-                    {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
-                      <ul className="space-y-3">
-                        {project.projectDetails.achievements.map((achievement, index) => (
-                          <li key={index} className="flex items-start gap-3">
-                            <svg 
-                              className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" 
-                              fill="currentColor" 
-                              viewBox="0 0 20 20"
-                            >
-                              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                            </svg>
-                            <span className="text-gray-700 leading-relaxed">{achievement}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {/* Hobbies */}
-                    {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('match.expanded.section.hobbies')}</h3>
-                        <ul className="space-y-3">
-                          {project.projectDetails.hobbies.map((hobby, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                              <svg 
-                                className="w-5 h-5 text-blue-500 mt-1 flex-shrink-0" 
-                                fill="currentColor" 
-                                viewBox="0 0 20 20"
-                              >
-                                <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
-                              </svg>
-                              <span className="text-gray-700 leading-relaxed">{hobby}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {/* Additional images */}
-                    {images.length > 1 && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-                        {images.slice(1).map((imageUrl, index) => (
-                          <motion.img
-                            key={index}
-                            src={imageUrl}
-                            alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
-                            className="w-full h-auto rounded-lg shadow-md object-cover"
-                            loading="lazy"
-                            decoding="async"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* CTA Section */}
-                <div id="expanded-project-cta-section" className="mt-16 mb-12 text-center border-t border-gray-200 pt-12">
-                  <h2 className="text-3xl font-semibold mb-4">{t('match.expanded.cta.title')}</h2>
-                  <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                    {t('match.expanded.cta.description')}
-                  </p>
+                {project.company && !project.companyLink && <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>{project.company}</div>}
+                {project.companyLink && (
                   <a
-                    href={getMailtoUrl()}
-                    style={{ textDecoration: 'none' }}
+                    href={project.companyLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 'var(--dt-spacing-2)',
+                      marginTop: 'var(--dt-spacing-4)',
+                      padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
+                      background: 'rgba(255,255,255,0.2)',
+                      backdropFilter: 'blur(var(--dt-effect-blur-sm))',
+                      borderRadius: 'var(--dt-border-radius-button)',
+                      border: '1px solid rgba(255,255,255,0.3)',
+                      color: 'white',
+                      fontSize: 'var(--dt-typography-fontSize-sm)',
+                      fontWeight: 500,
+                      textDecoration: 'none',
+                    }}
                   >
-                    <Button variant="primary">
-                      <svg 
-                        width="20" 
-                        height="20" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        xmlns="http://www.w3.org/2000/svg"
-                        style={{ marginRight: '8px' }}
-                      >
-                        <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                      <span>{t('common.cta.email')}</span>
-                    </Button>
+                    {project.company || 'Visit Project'}
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
                   </a>
-                </div>
+                )}
               </div>
             </div>
-          </motion.div>
-        </>
-      )}
+          )}
+          <div style={{ maxWidth: '56rem', margin: '0 auto', padding: 'var(--dt-spacing-6) var(--dt-spacing-6) var(--dt-spacing-12)' }}>
+            {project.projectDetails && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
+                {project.projectDetails.description && (
+                  <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, fontSize: 'var(--dt-typography-fontSize-lg)', whiteSpace: 'pre-line', margin: 0 }}>
+                    {project.projectDetails.description}
+                  </p>
+                )}
+                {project.projectDetails.role && (
+                  <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
+                    {project.projectDetails.role}
+                  </p>
+                )}
+                {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
+                    {project.projectDetails.technologies.map((tech, index) => (
+                      <span
+                        key={index}
+                        style={{
+                          padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
+                          background: 'var(--dt-color-semantic-background-secondary)',
+                          borderRadius: 'var(--dt-border-radius-button)',
+                          fontSize: 'var(--dt-typography-fontSize-sm)',
+                          fontWeight: 500,
+                          color: 'var(--dt-color-semantic-text-secondary)',
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
+                    {project.projectDetails.achievements.map((achievement, index) => (
+                      <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
+                        <svg style={{ width: 20, height: 20, color: 'var(--dt-color-semantic-text-accentGreen)', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{achievement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
+                  <div>
+                    <h3 style={{ fontSize: 'var(--dt-typography-fontSize-lg)', fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)', marginBottom: 'var(--dt-spacing-4)' }}>
+                      {t('match.expanded.section.hobbies')}
+                    </h3>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
+                      {project.projectDetails.hobbies.map((hobby, index) => (
+                        <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
+                          <svg style={{ width: 20, height: 20, color: '#3b82f6', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                          </svg>
+                          <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{hobby}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {images.length > 1 && (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--dt-spacing-4)', paddingTop: 'var(--dt-spacing-4)' }}>
+                    {images.slice(1).map((imageUrl, index) => (
+                      <img
+                        key={index}
+                        src={imageUrl}
+                        alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
+                        style={{ width: '100%', height: 'auto', borderRadius: 'var(--dt-border-radius-sm)', boxShadow: 'var(--dt-shadow-md)', objectFit: 'cover' }}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            <div style={{ marginTop: 'var(--dt-spacing-16)', marginBottom: 'var(--dt-spacing-12)', paddingTop: 'var(--dt-spacing-12)', borderTop: '1px solid var(--dt-color-semantic-border-instagram)', textAlign: 'center' }}>
+              <h2 style={{ fontSize: 'var(--dt-typography-fontSize-3xl)', fontWeight: 600, marginBottom: 'var(--dt-spacing-4)', color: 'var(--dt-color-semantic-text-primary)' }}>
+                {t('match.expanded.cta.title')}
+              </h2>
+              <p style={{ color: 'var(--dt-color-semantic-text-secondary)', marginBottom: 'var(--dt-spacing-8)', maxWidth: '42rem', marginLeft: 'auto', marginRight: 'auto' }}>
+                {t('match.expanded.cta.description')}
+              </p>
+              <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
+                <Button variant="primary">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
+                    <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>{t('common.cta.email')}</span>
+                </Button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </AnimatePresence>
   )
 })
@@ -256,4 +442,3 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 ExpandedProjectView.displayName = 'ExpandedProjectView'
 
 export default ExpandedProjectView
-

@@ -383,7 +383,9 @@ body.navbar-menu-open .navigation {
 /* Desktop: inline nav links replace hamburger */
 @media (min-width: 1024px) {
   .secondary-navbar {
-    top: 7px;
+    top: 0px;
+    padding-top: 7px;
+    
   }
 
   .menu-toggle {

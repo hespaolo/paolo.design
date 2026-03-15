@@ -1,6 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useSpring, useTransform, type PanInfo } from 'framer-motion'
-import { useI18n } from '../../i18n'
 import SwipeCard from './SwipeCard'
 import type { SwipeItem } from './types'
 
@@ -25,7 +24,6 @@ const SwipeDraggableCard = memo(({
   onExpand,
   effectiveThreshold,
 }: SwipeDraggableCardProps) => {
-  const { t } = useI18n()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const rotate = useMotionValue(0)
@@ -35,8 +33,12 @@ const SwipeDraggableCard = memo(({
   const xSpring = useSpring(x, springConfig)
   const ySpring = useSpring(y, springConfig)
   const rotateSpring = useSpring(rotate, springConfig)
-  const opacityLike = useTransform(x, [0, 100], [0, 1])
-  const opacityNope = useTransform(x, [-100, 0], [1, 0])
+  const opacityLike = useTransform(x, [0, 80, 140], [0, 0.6, 1])
+  const opacityNope = useTransform(x, [-140, -80, 0], [1, 0.6, 0])
+  const scaleLike = useTransform(x, [0, 60, 120], [0.3, 0.7, 1.15])
+  const scaleNope = useTransform(x, [-120, -60, 0], [1.15, 0.7, 0.3])
+  const rotateLabelLike = useTransform(x, [0, 100], [0, -10])
+  const rotateLabelNope = useTransform(x, [-100, 0], [10, 0])
 
   const onDragStart = useCallback(() => {
     setIsDragging(true)
@@ -169,20 +171,28 @@ const SwipeDraggableCard = memo(({
     >
       <SwipeCard item={item} onExpand={onExpand} />
 
-      <div id={`swipe-card-${item.id}-badges`} className="pointer-events-none absolute top-4 left-4 right-4 flex justify-between z-10">
-        <motion.div
-          className="swipe-card-badge text-emerald-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
-          style={{ opacity: opacityLike }}
-        >
-          {t('match.badge.like')}
-        </motion.div>
-        <motion.div
-          className="swipe-card-badge text-rose-500 font-bold text-xl tracking-widest bg-white/80 rounded px-3 py-1 border border-gray-200"
-          style={{ opacity: opacityNope }}
-        >
-          {t('match.badge.nope')}
-        </motion.div>
-      </div>
+      <motion.div
+        className="swipe-card-label swipe-card-label--like"
+        style={{
+          opacity: opacityLike,
+          scale: scaleLike,
+          rotate: rotateLabelLike,
+        }}
+        aria-hidden
+      >
+        LIKE
+      </motion.div>
+      <motion.div
+        className="swipe-card-label swipe-card-label--nope"
+        style={{
+          opacity: opacityNope,
+          scale: scaleNope,
+          rotate: rotateLabelNope,
+        }}
+        aria-hidden
+      >
+        NOPE
+      </motion.div>
     </motion.div>
   )
 })
