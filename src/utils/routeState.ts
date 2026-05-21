@@ -29,7 +29,7 @@ export function getPageType(pathname: string, search: string): PageType {
     return 'match-page'
   }
 
-  if (path === '/home' || path === '/contemporary') {
+  if (path === '/home' || path === '/contemporary' || path === '/privacy' || path === '/cookie-policy') {
     return 'home-page'
   }
 

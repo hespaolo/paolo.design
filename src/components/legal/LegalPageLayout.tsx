@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import LangLink from '../common/LangLink'
 import Footer from '../home/Footer'
@@ -13,6 +13,11 @@ interface LegalPageLayoutProps {
 
 const LegalPageLayout = memo(({ title, lastUpdated, children }: LegalPageLayoutProps) => {
   const { t } = useI18n()
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <div className="legal-page" data-darkreader-mode="disabled">
       <div className="legal-page__container">
