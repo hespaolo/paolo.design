@@ -73,7 +73,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
             animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
           >
-            <Button variant="primary" size="sm" showHighlight>
+            <Button variant="primary" size="sm" showHighlight trackingLabel="contacts-email">
               <svg 
                 width="22" 
                 height="22" 
@@ -103,7 +103,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
               className="contacts-button-link"
               aria-label="Instagram"
             >
-              <Button variant="circle" size="sm">
+              <Button variant="circle" size="sm" trackingLabel="contacts-instagram">
                 <svg 
                   viewBox="0 0 24 24" 
                   fill="none" 
@@ -122,7 +122,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
               download
               className="contacts-button-link"
             >
-              <Button variant="outline-light" size="sm">
+              <Button variant="outline-light" size="sm" trackingLabel="contacts-download-cv">
                 <svg 
                   width="20"
                   height="20"

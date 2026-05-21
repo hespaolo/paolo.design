@@ -6,6 +6,7 @@ import matchItemsData from '../../data/matchItems.json'
 import ExpandedProjectView from '../match/ExpandedProjectView'
 import type { SwipeItem } from '../match/SwipeTinder'
 import { buildSwipeItem } from '../../utils/buildSwipeItem'
+import { trackClick } from '../../utils/analytics'
 import './ProjectsSection.css'
 
 interface MatchItem {
@@ -99,6 +100,11 @@ const ProjectsSection = memo(() => {
 
   const handleProjectClick = useCallback((project: MatchItem) => {
     const swipeItem = buildSwipeItem(project, t)
+    trackClick('project-card', {
+      source: 'projects-carousel',
+      project_id: project.id,
+      project_name: swipeItem.title,
+    })
     setSelectedProject(swipeItem)
   }, [t])
 
@@ -113,10 +119,12 @@ const ProjectsSection = memo(() => {
   }, [])
 
   const handlePrevClick = useCallback(() => {
+    trackClick('carousel-prev', { source: 'projects-carousel' })
     carouselRef.current?.scrollBy({ left: -getCardScrollAmount(), behavior: 'smooth' })
   }, [getCardScrollAmount])
 
   const handleNextClick = useCallback(() => {
+    trackClick('carousel-next', { source: 'projects-carousel' })
     carouselRef.current?.scrollBy({ left: getCardScrollAmount(), behavior: 'smooth' })
   }, [getCardScrollAmount])
 

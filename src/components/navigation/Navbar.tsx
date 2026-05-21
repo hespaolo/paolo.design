@@ -6,6 +6,7 @@ import { useExpansion } from '../../contexts/ExpansionContext'
 import { useHideOnScroll } from '../../hooks/useHideOnScroll'
 import { useRoutePageState } from '../../hooks/useRoutePageState'
 import { stripLangPrefix, isValidLang } from '../../utils/routeState'
+import { trackClick } from '../../utils/analytics'
 import LogoButton from './LogoButton'
 
 const DESKTOP_BREAKPOINT = 1024
@@ -36,7 +37,10 @@ const Navbar = memo(() => {
   })
 
   const handleMenuToggle = useCallback(() => {
-    setIsMenuOpen(prev => !prev)
+    setIsMenuOpen(prev => {
+      trackClick(prev ? 'menu-close' : 'menu-open', { source: 'navbar' })
+      return !prev
+    })
   }, [])
 
   useEffect(() => {
@@ -64,6 +68,7 @@ const Navbar = memo(() => {
   const handleLanguageChange = useCallback((languageCode: string) => {
     const code = languageCode.toLowerCase()
     if (!isValidLang(code)) return
+    trackClick(`lang-${code}`, { source: 'navbar', language: code })
     setSelectedLanguage(code)
     setLang(code)
     const rest = stripLangPrefix(location.pathname)
@@ -235,6 +240,10 @@ const Navbar = memo(() => {
   ]
 
   const handleMenuItemClick = useCallback((item: { key: string; path: string | null; sectionId?: string }) => {
+    trackClick(`nav-${item.key}`, {
+      source: 'navbar',
+      destination: item.path ?? item.sectionId ?? '',
+    })
     if (item.sectionId) {
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current)

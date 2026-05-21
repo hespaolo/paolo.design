@@ -8,6 +8,7 @@ import { useExpansion } from '../contexts/ExpansionContext'
 import { useMatchPageEffects } from '../hooks/useMatchPageEffects'
 import { useRoutePageState } from '../hooks/useRoutePageState'
 import { buildMatchItems, type MatchItemData } from '../utils/buildSwipeItem'
+import { trackSwipe } from '../utils/analytics'
 import matchItemsData from '../data/matchItems.json'
 import './Match.css'
 
@@ -42,8 +43,8 @@ const Match = memo(() => {
     >
       <SwipeTinder
         items={items}
-        onSwipeLeft={() => {}}
-        onSwipeRight={() => {}}
+        onSwipeLeft={(item) => trackSwipe('left', item)}
+        onSwipeRight={(item) => trackSwipe('right', item)}
         onExpand={(item) => setExpandedProject(item)}
       />
       <ExpandedProjectView

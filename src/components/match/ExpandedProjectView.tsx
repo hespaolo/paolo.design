@@ -4,6 +4,7 @@ import type { SwipeItem } from './types'
 import { useI18n } from '../../i18n'
 import Button from '../common/Button'
 import { getMailtoUrl } from '../../config/contact'
+import { trackClick } from '../../utils/analytics'
 import './ExpandedProjectView.css'
 
 const DESKTOP_BREAKPOINT = 1024
@@ -23,6 +24,24 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
   const [isDesktop, setIsDesktop] = useState(false)
   const modalRef = useRef<HTMLDivElement>(null)
   const previousActiveElement = useRef<HTMLElement | null>(null)
+
+  const handleClose = useCallback(() => {
+    trackClick('expanded-project-close', {
+      source: 'expanded-project',
+      project_id: project?.id ?? '',
+      project_name: project?.title ?? '',
+    })
+    onClose()
+  }, [onClose, project])
+
+  const handleCompanyLinkClick = useCallback(() => {
+    trackClick('expanded-project-company-link', {
+      source: 'expanded-project',
+      project_id: project?.id ?? '',
+      project_name: project?.title ?? '',
+      destination: project?.companyLink ?? '',
+    })
+  }, [project])
 
   useEffect(() => {
     const mql = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`)
@@ -113,6 +132,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 href={project.companyLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleCompanyLinkClick}
                 className="expanded-hero-visit-link"
               >
                 <span>{project.company || 'Visit Project'}</span>
@@ -213,7 +233,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
           {t('match.expanded.cta.description')}
         </p>
         <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
-          <Button variant="primary">
+          <Button variant="primary" trackingLabel="expanded-project-email">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
               <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -252,7 +272,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
           >
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="expanded-modal-close"
               aria-label={t('aria.close')}
             >
@@ -290,7 +310,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
         <div id="expanded-project-view-content" className="expanded-sheet-inner">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="expanded-sheet-close"
             aria-label={t('aria.close')}
           >
@@ -423,7 +443,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 {t('match.expanded.cta.description')}
               </p>
               <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
-                <Button variant="primary">
+                <Button variant="primary" trackingLabel="expanded-project-email">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
                     <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

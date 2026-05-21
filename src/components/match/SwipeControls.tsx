@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { getMailtoUrl } from '../../config/contact'
 import { useI18n } from '../../i18n'
+import { trackClick } from '../../utils/analytics'
 
 interface SwipeControlsProps {
   canGoBack: boolean
@@ -33,7 +34,10 @@ const SwipeControls = memo(({
         <button
           id="back-button"
           type="button"
-          onClick={onGoBack}
+          onClick={() => {
+            trackClick('swipe-back', { source: 'swipe-controls' })
+            onGoBack()
+          }}
           disabled={!canGoBack}
           className="swipe-control-button swipe-control-button--compact rounded-full border border-gray-200 shadow-lg active:scale-95 transition-all flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
           aria-label={t('aria.back')}
@@ -64,6 +68,7 @@ const SwipeControls = memo(({
           id="swipe-email-button"
           type="button"
           onClick={() => {
+            trackClick('swipe-email', { source: 'swipe-controls' })
             window.location.href = getMailtoUrl()
           }}
           className="swipe-control-button swipe-control-button--compact rounded-full border border-gray-200 shadow-lg active:scale-95 transition-all flex items-center justify-center"

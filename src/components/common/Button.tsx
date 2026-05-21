@@ -1,5 +1,6 @@
-import { memo } from 'react'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { memo, useCallback } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
+import { trackClick } from '../../utils/analytics'
 import './Button.css'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -7,9 +8,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline-dark' | 'outline-light' | 'circle' | 'match'
   size?: 'sm' | 'md' | 'lg'
   showHighlight?: boolean
+  trackingLabel?: string
 }
 
-const Button = memo(({ children, variant = 'primary', size = 'md', showHighlight = false, className = '', ...props }: ButtonProps) => {
+const Button = memo(({ children, variant = 'primary', size = 'md', showHighlight = false, className = '', trackingLabel, onClick, ...props }: ButtonProps) => {
   const classes = [
     'btn',
     `btn-${variant}`,
@@ -23,6 +25,17 @@ const Button = memo(({ children, variant = 'primary', size = 'md', showHighlight
     variant === 'match' ? 'btn-wrap-match' : ''
   ].filter(Boolean).join(' ')
 
+  const handleClick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
+    const label =
+      trackingLabel ??
+      (typeof children === 'string' ? children : undefined) ??
+      props['aria-label'] ??
+      props.title ??
+      '(unlabeled)'
+    trackClick(label, { source: 'button', variant, size })
+    onClick?.(event)
+  }, [trackingLabel, children, props, variant, size, onClick])
+
   return (
     <span className={wrapClasses}>
       {showHighlight && (
@@ -31,7 +44,7 @@ const Button = memo(({ children, variant = 'primary', size = 'md', showHighlight
           <div className="btn-highlight-blur2" />
         </div>
       )}
-      <button className={classes} {...props}>
+      <button className={classes} onClick={handleClick} {...props}>
         <span className="btn-content">{children}</span>
       </button>
     </span>
