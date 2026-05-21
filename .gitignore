@@ -21,6 +21,9 @@ test-results/
 playwright-report/
 blob-report/
 
+# graphify knowledge graph (rebuild locally with `graphify update .`)
+graphify-out/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

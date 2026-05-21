@@ -28,6 +28,9 @@ import DesignSystem from './pages/DesignSystem'
 import AllarmeRegio from './pages/AllarmeRegio'
 import Contemporary from './pages/Contemporary'
 import Queer from './pages/Queer'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import CookiePolicy from './pages/CookiePolicy'
+import CookieBanner from './components/legal/CookieBanner'
 
 // Optimized loading component
 const LoadingFallback = memo(() => {
@@ -174,6 +177,8 @@ const AnimatedRoutes = memo(() => {
         <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
         <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
         <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
+        <Route path="privacy" element={<AnimatedRouteWrapper routeKey="privacy"><PrivacyPolicy /></AnimatedRouteWrapper>} />
+        <Route path="cookie-policy" element={<AnimatedRouteWrapper routeKey="cookie-policy"><CookiePolicy /></AnimatedRouteWrapper>} />
         <Route path="*" element={<AnimatedRouteWrapper routeKey="not-found"><NotFound /></AnimatedRouteWrapper>} />
       </Route>
 
@@ -188,6 +193,8 @@ const AnimatedRoutes = memo(() => {
       <Route path="/allarme-regio" element={<LangRedirect />} />
       <Route path="/contemporary" element={<LangRedirect />} />
       <Route path="/queer" element={<LangRedirect />} />
+      <Route path="/privacy" element={<LangRedirect />} />
+      <Route path="/cookie-policy" element={<LangRedirect />} />
       <Route path="*" element={<RootRedirect />} />
     </Routes>
   )
@@ -203,6 +210,7 @@ const AppShell = memo(() => {
       <AnimatedTitle />
       {!hideChrome && <Navbar />}
       <AnimatedRoutes />
+      <CookieBanner />
     </div>
   )
 })

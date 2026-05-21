@@ -8,8 +8,18 @@
   max-width: var(--dt-layout-container-maxWidth);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--dt-spacing-15);
+}
+
+.footer-link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
 }
 
 .footer-column {

@@ -2,11 +2,13 @@ import { memo } from 'react'
 import { useI18n } from '../../i18n'
 import { CONTACT } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
+import { useCookieConsent } from '../../hooks/useCookieConsent'
 import LangLink from '../common/LangLink'
 import './Footer.css'
 
 const Footer = memo(() => {
   const { t } = useI18n()
+  const { openBanner } = useCookieConsent()
   
   return (
     <footer className="footer">
@@ -76,8 +78,8 @@ const Footer = memo(() => {
               </a>
             </li>
             <li>
-              <LangLink 
-                to="/world" 
+              <LangLink
+                to="/world"
                 className="footer-link"
               >
                 {t('footer.misc.hobbies')}
@@ -85,8 +87,36 @@ const Footer = memo(() => {
             </li>
           </ul>
         </div>
+
+        <div className="footer-column">
+          <h3 className="footer-heading">{t('footer.legal.title')}</h3>
+          <ul className="footer-links">
+            <li>
+              <LangLink to="/privacy" className="footer-link">
+                {t('footer.legal.privacy')}
+              </LangLink>
+            </li>
+            <li>
+              <LangLink to="/cookie-policy" className="footer-link">
+                {t('footer.legal.cookie')}
+              </LangLink>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  trackClick('manage-cookies', { source: 'footer' })
+                  openBanner()
+                }}
+                className="footer-link footer-link-button"
+              >
+                {t('footer.legal.manage_cookies')}
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
-      
+
       <div className="footer-bottom">
         <p className="footer-copyright">
           © {new Date().getFullYear()} Paolo Frassato
