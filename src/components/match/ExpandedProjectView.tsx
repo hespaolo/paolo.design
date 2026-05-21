@@ -5,6 +5,7 @@ import { useI18n } from '../../i18n'
 import Button from '../common/Button'
 import { getMailtoUrl } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
+import { getResponsiveImageProps } from '../../utils/imageVariants'
 import './ExpandedProjectView.css'
 
 const DESKTOP_BREAKPOINT = 1024
@@ -209,39 +210,42 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               </ul>
             </div>
           )}
-          {images.length > 1 && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--dt-spacing-4)', paddingTop: 'var(--dt-spacing-4)' }}>
-              {images.slice(1).map((imageUrl, index) => (
-                <img
-                  key={index}
-                  src={imageUrl}
-                  alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
-                  style={{ width: '100%', height: 'auto', borderRadius: 'var(--dt-border-radius-sm)', boxShadow: 'var(--dt-shadow-md)', objectFit: 'cover' }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
-          )}
         </div>
       )}
-      <div id="expanded-project-cta-section" style={{ marginTop: 'var(--dt-spacing-16)', marginBottom: 'var(--dt-spacing-12)', paddingTop: 'var(--dt-spacing-12)', borderTop: '1px solid var(--dt-color-semantic-border-instagram)', textAlign: 'center' }}>
-        <h2 style={{ fontSize: 'var(--dt-typography-fontSize-3xl)', fontWeight: 600, marginBottom: 'var(--dt-spacing-4)', color: 'var(--dt-color-semantic-text-primary)' }}>
-          {t('match.expanded.cta.title')}
-        </h2>
-        <p style={{ color: 'var(--dt-color-semantic-text-secondary)', marginBottom: 'var(--dt-spacing-8)', maxWidth: '42rem', marginLeft: 'auto', marginRight: 'auto' }}>
-          {t('match.expanded.cta.description')}
-        </p>
-        <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
-          <Button variant="primary" trackingLabel="expanded-project-email">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
-              <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>{t('common.cta.email')}</span>
-          </Button>
-        </a>
+    </div>
+  )
+
+  const gallerySection = images.length > 1 && (
+    <section className="expanded-modal-gallery" aria-label={t('match.expanded.section.gallery')}>
+      <h2 className="expanded-modal-gallery-title">{t('match.expanded.section.gallery')}</h2>
+      <div className="expanded-modal-gallery-grid">
+        {images.slice(1).map((imageUrl, index) => (
+          <img
+            key={index}
+            {...getResponsiveImageProps(imageUrl)}
+            alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
+            className="expanded-modal-gallery-img"
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
       </div>
+    </section>
+  )
+
+  const ctaSection = (
+    <div id="expanded-project-cta-section" className="expanded-modal-cta">
+      <h2 className="expanded-modal-cta-title">{t('match.expanded.cta.title')}</h2>
+      <p className="expanded-modal-cta-description">{t('match.expanded.cta.description')}</p>
+      <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
+        <Button variant="primary" trackingLabel="expanded-project-email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
+            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>{t('common.cta.email')}</span>
+        </Button>
+      </a>
     </div>
   )
 
@@ -280,8 +284,14 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            {heroSection}
-            {contentSection}
+            <div className="expanded-modal-scroller">
+              <div className="expanded-modal-top-row">
+                {heroSection}
+                {contentSection}
+              </div>
+              {gallerySection}
+              {ctaSection}
+            </div>
           </motion.div>
         </div>
       </AnimatePresence>
@@ -419,39 +429,10 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     </ul>
                   </div>
                 )}
-                {images.length > 1 && (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--dt-spacing-4)', paddingTop: 'var(--dt-spacing-4)' }}>
-                    {images.slice(1).map((imageUrl, index) => (
-                      <img
-                        key={index}
-                        src={imageUrl}
-                        alt={`${project.title} - ${t('aria.image_number').replace('{number}', (index + 2).toString())}`}
-                        style={{ width: '100%', height: 'auto', borderRadius: 'var(--dt-border-radius-sm)', boxShadow: 'var(--dt-shadow-md)', objectFit: 'cover' }}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ))}
-                  </div>
-                )}
               </div>
             )}
-            <div style={{ marginTop: 'var(--dt-spacing-16)', marginBottom: 'var(--dt-spacing-12)', paddingTop: 'var(--dt-spacing-12)', borderTop: '1px solid var(--dt-color-semantic-border-instagram)', textAlign: 'center' }}>
-              <h2 style={{ fontSize: 'var(--dt-typography-fontSize-3xl)', fontWeight: 600, marginBottom: 'var(--dt-spacing-4)', color: 'var(--dt-color-semantic-text-primary)' }}>
-                {t('match.expanded.cta.title')}
-              </h2>
-              <p style={{ color: 'var(--dt-color-semantic-text-secondary)', marginBottom: 'var(--dt-spacing-8)', maxWidth: '42rem', marginLeft: 'auto', marginRight: 'auto' }}>
-                {t('match.expanded.cta.description')}
-              </p>
-              <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
-                <Button variant="primary" trackingLabel="expanded-project-email">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
-                    <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span>{t('common.cta.email')}</span>
-                </Button>
-              </a>
-            </div>
+            {gallerySection}
+            {ctaSection}
           </div>
         </div>
       </motion.div>

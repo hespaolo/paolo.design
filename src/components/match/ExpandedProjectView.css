@@ -25,10 +25,10 @@
 
 .expanded-modal-panel {
   width: 100%;
-  max-width: 1024px; /* spacing.component.expanded.contentMaxWidth */
+  max-width: 1400px;
   max-height: 90vh;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   background: var(--dt-color-base-white);
   border-radius: var(--dt-border-radius-lg);
   box-shadow: var(--dt-shadow-xl);
@@ -36,11 +36,29 @@
   position: relative;
 }
 
+/* Inner scroller — the whole modal scrolls (hero + content + gallery + CTA).
+   The close button stays pinned because it lives outside this scroller. */
+.expanded-modal-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Top row: hero (left, 55%) + content (right, 45%) — only the layout container,
+   no internal scroll now that .expanded-modal-scroller is the single scroller. */
+.expanded-modal-top-row {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
 .expanded-modal-panel__hero {
-  flex: 0 0 48%;
+  flex: 0 0 55%;
   min-width: 0;
   position: relative;
-  min-height: 360px;
+  min-height: 480px;
 }
 
 .expanded-modal-panel__hero img {
@@ -65,10 +83,7 @@
 .expanded-modal-panel__content {
   flex: 1;
   min-width: 0;
-  overflow-y: auto;
   padding: var(--dt-spacing-8);
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
 }
 
 .expanded-modal-close {
@@ -146,6 +161,81 @@
   transform: scale(1.05);
 }
 
+/* ========================================
+   Full-width gallery section — shown below the hero+content row on desktop,
+   inline within the mobile sheet's content column.
+   auto-fit grid: 3 cols @ 1400px modal · 2 cols @ 1200px modal · 1 col on phones.
+   ======================================== */
+.expanded-modal-gallery {
+  padding: var(--dt-spacing-12) var(--dt-spacing-10) var(--dt-spacing-8);
+  background: var(--dt-color-base-white);
+}
+
+.expanded-modal-gallery-title {
+  font-size: var(--dt-typography-fontSize-2xl);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-primary);
+  margin: 0 0 var(--dt-spacing-8) 0;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+}
+
+.expanded-modal-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: var(--dt-spacing-5);
+}
+
+.expanded-modal-gallery-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--dt-border-radius-sm);
+  box-shadow: var(--dt-shadow-md);
+  display: block;
+}
+
+/* Mobile sheet: gallery uses the same markup but with the smaller minmax fits
+   1 column on phones and 2 columns on small tablets. */
+@media (max-width: 1023px) {
+  .expanded-modal-gallery {
+    padding: var(--dt-spacing-8) 0 var(--dt-spacing-4);
+  }
+
+  .expanded-modal-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--dt-spacing-4);
+  }
+}
+
+/* ========================================
+   CTA section at the bottom of the modal/sheet
+   ======================================== */
+.expanded-modal-cta {
+  padding: var(--dt-spacing-12) var(--dt-spacing-10) var(--dt-spacing-12);
+  border-top: 1px solid var(--dt-color-semantic-border-instagram);
+  text-align: center;
+}
+
+.expanded-modal-cta-title {
+  font-size: var(--dt-typography-fontSize-3xl);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-primary);
+  margin: 0 0 var(--dt-spacing-4) 0;
+}
+
+.expanded-modal-cta-description {
+  color: var(--dt-color-semantic-text-secondary);
+  max-width: 42rem;
+  margin: 0 auto var(--dt-spacing-8);
+}
+
+@media (max-width: 1023px) {
+  .expanded-modal-cta {
+    padding: var(--dt-spacing-12) 0 var(--dt-spacing-12);
+  }
+}
+
 /* Mobile full-screen sheet (unchanged structure, token-based backdrop only) */
 .expanded-sheet {
   position: fixed;
@@ -190,11 +280,12 @@
   transform: scale(0.95);
 }
 
-/* Narrow desktop: stack to single column so two-column doesn’t feel cramped */
-@media (min-width: 1024px) and (max-width: 1100px) {
-  .expanded-modal-panel {
+/* Narrow desktop: stack to single column so two-column doesn't feel cramped.
+   Now the new modal is 1400px so we need a wider fallback band — anything
+   between desktop breakpoint (1024) and ~1199px collapses to single column. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .expanded-modal-top-row {
     flex-direction: column;
-    max-height: 90vh;
   }
 
   .expanded-modal-panel__hero {
