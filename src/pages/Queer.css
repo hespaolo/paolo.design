@@ -51,7 +51,7 @@
 
 .queer-track-title {
   color: var(--dt-color-base-white);
-  font-size: 1.2rem;
+  font-size: var(--dt-typography-fontSize-lg);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: 0.01em;
   margin: 0;
@@ -69,7 +69,7 @@
 .queer-explicit-badge {
   background: var(--dt-color-semantic-background-queer-explicitBadge);
   color: var(--dt-color-semantic-text-primary);
-  font-size: 0.6rem;
+  font-size: 0.625rem;
   font-weight: var(--dt-typography-fontWeight-bold);
   width: var(--dt-spacing-5);
   height: var(--dt-spacing-5);
@@ -83,7 +83,7 @@
 
 .queer-track-artist {
   color: var(--dt-color-semantic-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--dt-typography-fontSize-sm);
   font-weight: var(--dt-typography-fontWeight-normal);
   margin: 0;
   white-space: nowrap;
@@ -139,7 +139,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--dt-color-semantic-text-muted);
-  font-size: 0.7rem;
+  font-size: var(--dt-typography-fontSize-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -208,6 +208,6 @@
   }
 
   .queer-track-title {
-    font-size: 1.4rem;
+    font-size: var(--dt-typography-fontSize-subtitle);
   }
 }

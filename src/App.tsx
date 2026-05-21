@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
-import { memo, useEffect, useLayoutEffect } from 'react'
+import { memo, Suspense, lazy, useEffect, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from './components/navigation/Navbar'
@@ -19,18 +19,20 @@ console.log(
   "font-family: 'Futura', 'Futura-Bold', sans-serif; font-weight: bold; font-size: 72px; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
 )
 
-// Eager imports to avoid Suspense hanging during initial load
+// Primary flows: eager-loaded so first-paint never waits on a chunk.
 import Home from './pages/Home'
 import Match from './pages/Match'
 import World from './pages/World'
-import NotFound from './pages/NotFound'
-import DesignSystem from './pages/DesignSystem'
 import AllarmeRegio from './pages/AllarmeRegio'
 import Contemporary from './pages/Contemporary'
 import Queer from './pages/Queer'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import CookiePolicy from './pages/CookiePolicy'
 import CookieBanner from './components/legal/CookieBanner'
+
+// Secondary routes: lazy-loaded via Suspense (see <Suspense> wrapper around <Routes>).
+const NotFound = lazy(() => import('./pages/NotFound'))
+const DesignSystem = lazy(() => import('./pages/DesignSystem'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const CookiePolicy = lazy(() => import('./pages/CookiePolicy'))
 
 // Optimized loading component
 const LoadingFallback = memo(() => {
@@ -166,37 +168,39 @@ const AnimatedRoutes = memo(() => {
   const { location } = useRoutePageState()
 
   return (
-    <Routes location={location}>
-      {/* Lang-prefixed routes */}
-      <Route path="/:lang" element={<LangLayout />}>
-        <Route index element={<Navigate to="home" replace />} />
-        <Route path="home" element={<AnimatedRouteWrapper routeKey="home"><Home /></AnimatedRouteWrapper>} />
-        <Route path="match" element={<AnimatedRouteWrapper routeKey="match"><Match /></AnimatedRouteWrapper>} />
-        <Route path="world" element={<AnimatedRouteWrapper routeKey="world"><World /></AnimatedRouteWrapper>} />
-        <Route path="design-system" element={<AnimatedRouteWrapper routeKey="design-system"><DesignSystem /></AnimatedRouteWrapper>} />
-        <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
-        <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
-        <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
-        <Route path="privacy" element={<AnimatedRouteWrapper routeKey="privacy"><PrivacyPolicy /></AnimatedRouteWrapper>} />
-        <Route path="cookie-policy" element={<AnimatedRouteWrapper routeKey="cookie-policy"><CookiePolicy /></AnimatedRouteWrapper>} />
-        <Route path="*" element={<AnimatedRouteWrapper routeKey="not-found"><NotFound /></AnimatedRouteWrapper>} />
-      </Route>
+    <Suspense fallback={<LoadingFallback />}>
+      <Routes location={location}>
+        {/* Lang-prefixed routes */}
+        <Route path="/:lang" element={<LangLayout />}>
+          <Route index element={<Navigate to="home" replace />} />
+          <Route path="home" element={<AnimatedRouteWrapper routeKey="home"><Home /></AnimatedRouteWrapper>} />
+          <Route path="match" element={<AnimatedRouteWrapper routeKey="match"><Match /></AnimatedRouteWrapper>} />
+          <Route path="world" element={<AnimatedRouteWrapper routeKey="world"><World /></AnimatedRouteWrapper>} />
+          <Route path="design-system" element={<AnimatedRouteWrapper routeKey="design-system"><DesignSystem /></AnimatedRouteWrapper>} />
+          <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
+          <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
+          <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
+          <Route path="privacy" element={<AnimatedRouteWrapper routeKey="privacy"><PrivacyPolicy /></AnimatedRouteWrapper>} />
+          <Route path="cookie-policy" element={<AnimatedRouteWrapper routeKey="cookie-policy"><CookiePolicy /></AnimatedRouteWrapper>} />
+          <Route path="*" element={<AnimatedRouteWrapper routeKey="not-found"><NotFound /></AnimatedRouteWrapper>} />
+        </Route>
 
-      {/* Root redirect */}
-      <Route path="/" element={<RootRedirect />} />
+        {/* Root redirect */}
+        <Route path="/" element={<RootRedirect />} />
 
-      {/* Backward-compat: old paths without lang prefix redirect to /{lang}/path */}
-      <Route path="/home" element={<LangRedirect />} />
-      <Route path="/match" element={<LangRedirect />} />
-      <Route path="/world" element={<LangRedirect />} />
-      <Route path="/design-system" element={<LangRedirect />} />
-      <Route path="/allarme-regio" element={<LangRedirect />} />
-      <Route path="/contemporary" element={<LangRedirect />} />
-      <Route path="/queer" element={<LangRedirect />} />
-      <Route path="/privacy" element={<LangRedirect />} />
-      <Route path="/cookie-policy" element={<LangRedirect />} />
-      <Route path="*" element={<RootRedirect />} />
-    </Routes>
+        {/* Backward-compat: old paths without lang prefix redirect to /{lang}/path */}
+        <Route path="/home" element={<LangRedirect />} />
+        <Route path="/match" element={<LangRedirect />} />
+        <Route path="/world" element={<LangRedirect />} />
+        <Route path="/design-system" element={<LangRedirect />} />
+        <Route path="/allarme-regio" element={<LangRedirect />} />
+        <Route path="/contemporary" element={<LangRedirect />} />
+        <Route path="/queer" element={<LangRedirect />} />
+        <Route path="/privacy" element={<LangRedirect />} />
+        <Route path="/cookie-policy" element={<LangRedirect />} />
+        <Route path="*" element={<RootRedirect />} />
+      </Routes>
+    </Suspense>
   )
 })
 

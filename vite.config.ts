@@ -44,8 +44,8 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     },
-    // Increase chunk size warning limit to 1000kb for Three.js chunks
-    chunkSizeWarningLimit: 1000,
+    // 750kb covers the Three.js chunk (~688kb) without silencing future bloat in the main bundle.
+    chunkSizeWarningLimit: 750,
     // Enable source maps for debugging
     sourcemap: false,
     // Optimize CSS

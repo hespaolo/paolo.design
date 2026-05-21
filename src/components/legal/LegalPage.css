@@ -1,7 +1,7 @@
 .legal-page {
   min-height: 100vh;
-  background: #fff;
-  color: #111;
+  background: var(--dt-color-legal-page-bg);
+  color: var(--dt-color-legal-text-strong);
   display: flex;
   flex-direction: column;
   color-scheme: light only;
@@ -12,53 +12,53 @@
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 96px 24px 64px;
-  font-size: 16px;
-  line-height: 1.65;
+  padding: var(--dt-spacing-20) var(--dt-spacing-8) var(--dt-spacing-16);
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
 }
 
 .legal-page__back {
   display: inline-block;
-  margin-bottom: 32px;
-  color: #555;
+  margin-bottom: var(--dt-spacing-10);
+  color: var(--dt-color-legal-text-meta);
   text-decoration: none;
-  font-size: 14px;
-  transition: color 150ms ease;
+  font-size: var(--dt-typography-fontSize-sm);
+  transition: color var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
 }
 
 .legal-page__back:hover {
-  color: #111;
+  color: var(--dt-color-legal-text-strong);
 }
 
 .legal-page__title {
   font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
-  margin: 0 0 8px;
+  font-weight: var(--dt-typography-fontWeight-bold);
+  margin: 0 0 var(--dt-spacing-2);
   letter-spacing: -0.02em;
 }
 
 .legal-page__updated {
-  margin: 0 0 48px;
-  color: #777;
-  font-size: 14px;
+  margin: 0 0 var(--dt-spacing-12);
+  color: var(--dt-color-legal-text-faded);
+  font-size: var(--dt-typography-fontSize-sm);
 }
 
 .legal-page__content {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--dt-spacing-12);
 }
 
 .legal-section__title {
   font-size: 1.375rem;
-  font-weight: 600;
-  margin: 0 0 12px;
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  margin: 0 0 var(--dt-spacing-4);
   letter-spacing: -0.01em;
 }
 
 .legal-section__paragraph {
-  margin: 0 0 12px;
-  color: #2a2a2a;
+  margin: 0 0 var(--dt-spacing-4);
+  color: var(--dt-color-legal-text-body);
 }
 
 .legal-section__paragraph:last-child {
@@ -66,9 +66,9 @@
 }
 
 .legal-section__list {
-  margin: 0 0 12px;
-  padding-left: 20px;
-  color: #2a2a2a;
+  margin: 0 0 var(--dt-spacing-4);
+  padding-left: var(--dt-spacing-7);
+  color: var(--dt-color-legal-text-body);
 }
 
 .legal-section__list li {
@@ -76,13 +76,13 @@
 }
 
 .legal-section a {
-  color: #111;
+  color: var(--dt-color-legal-text-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 @media (min-width: 768px) {
   .legal-page__container {
-    padding: 128px 24px 96px;
+    padding: 128px var(--dt-spacing-8) var(--dt-spacing-20);
   }
 }

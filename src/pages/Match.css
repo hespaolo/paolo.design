@@ -412,13 +412,13 @@
 .swipe-card-label--like {
   left: 1rem;
   right: auto;
-  background: linear-gradient(135deg, #c4f040 0%, #6ed63e 100%);
+  background: linear-gradient(135deg, var(--dt-color-match-like-from) 0%, var(--dt-color-match-like-to) 100%);
 }
 
 .swipe-card-label--nope {
   right: 1rem;
   left: auto;
-  background: linear-gradient(135deg, #ff2d7a 0%, #ff6b4a 100%);
+  background: linear-gradient(135deg, var(--dt-color-match-nope-from) 0%, var(--dt-color-match-nope-to) 100%);
 }
 
 /* Mobile: larger readable size + solid-color fallback when gradient text doesn't paint */
@@ -429,14 +429,14 @@
   }
 
   .swipe-card-label--like {
-    color: #6ed63e;
-    -webkit-text-fill-color: #6ed63e;
+    color: var(--dt-color-match-like-to);
+    -webkit-text-fill-color: var(--dt-color-match-like-to);
     background: none;
   }
 
   .swipe-card-label--nope {
-    color: #ff6b4a;
-    -webkit-text-fill-color: #ff6b4a;
+    color: var(--dt-color-match-nope-to);
+    -webkit-text-fill-color: var(--dt-color-match-nope-to);
     background: none;
   }
 }
@@ -449,14 +449,14 @@
   }
 
   .swipe-card-label--like {
-    color: #6ed63e;
-    -webkit-text-fill-color: #6ed63e;
+    color: var(--dt-color-match-like-to);
+    -webkit-text-fill-color: var(--dt-color-match-like-to);
     background: none;
   }
 
   .swipe-card-label--nope {
-    color: #ff6b4a;
-    -webkit-text-fill-color: #ff6b4a;
+    color: var(--dt-color-match-nope-to);
+    -webkit-text-fill-color: var(--dt-color-match-nope-to);
     background: none;
   }
 }
@@ -642,7 +642,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: 11px;
+  font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: var(--dt-typography-letterSpacing-wide);
   text-transform: uppercase;
@@ -670,7 +670,7 @@
   
   
   .match-tutorial-dismiss-hint {
-    font-size: 9px;
+    font-size: 0.625rem;
     bottom: 80px;
   }
 }
@@ -693,7 +693,7 @@
   
   
   .match-tutorial-dismiss-hint {
-    font-size: 12px;
+    font-size: var(--dt-typography-fontSize-xs);
   }
 }
 
@@ -710,7 +710,7 @@
   
   
   .match-tutorial-dismiss-hint {
-    font-size: 13px;
+    font-size: var(--dt-typography-fontSize-sm);
     bottom: 120px;
   }
 }

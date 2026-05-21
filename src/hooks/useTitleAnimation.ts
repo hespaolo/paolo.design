@@ -48,11 +48,41 @@ export const useTitleAnimation = (interval: number = 1000) => {
   }, [memoizedFrames])
 
   useEffect(() => {
-    // Set initial title
     setCurrentTitle(memoizedFrames[0])
-    
-    const timer = setInterval(updateTitle, interval)
-    return () => clearInterval(timer)
+
+    let timer: ReturnType<typeof setInterval> | null = null
+
+    const start = () => {
+      if (timer === null) {
+        timer = setInterval(updateTitle, interval)
+      }
+    }
+
+    const stop = () => {
+      if (timer !== null) {
+        clearInterval(timer)
+        timer = null
+      }
+    }
+
+    // Skip wakeups while the tab is hidden — saves CPU/battery on background tabs.
+    const onVisibility = () => {
+      if (document.hidden) {
+        stop()
+      } else {
+        start()
+      }
+    }
+
+    if (!document.hidden) {
+      start()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      stop()
+    }
   }, [interval, updateTitle, memoizedFrames])
 
   return { currentTitle }

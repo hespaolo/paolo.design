@@ -187,6 +187,33 @@
   --dt-color-semantic-text-muted: #b3b3b3;
   --dt-color-semantic-text-accentGreen: #1db954;
   
+  /* Legal pages (forced light scheme) */
+  --dt-color-legal-page-bg: #FFFFFF;
+  --dt-color-legal-text-strong: #111111;
+  --dt-color-legal-text-body: #2A2A2A;
+  --dt-color-legal-text-meta: #555555;
+  --dt-color-legal-text-faded: #777777;
+
+  /* Cookie banner (dark glass) */
+  --dt-color-cookie-banner-bg: rgba(20, 20, 20, 0.96);
+  --dt-color-cookie-banner-button-border: rgba(255, 255, 255, 0.3);
+  --dt-color-cookie-banner-button-accept-hover: #E8E8E8;
+
+  /* Match page accents (LIKE / NOPE gradients & swipe label colors) */
+  --dt-color-match-like-from: #C4F040;
+  --dt-color-match-like-to: #6ED63E;
+  --dt-color-match-nope-from: #FF2D7A;
+  --dt-color-match-nope-to: #FF6B4A;
+
+  /* BuzzerButton (deep red 3D button) */
+  --dt-color-buzzer-shadow-deep: rgba(60, 0, 0, 0.75);
+  --dt-color-buzzer-face-bright: rgba(230, 70, 70, 1);
+  --dt-color-buzzer-face-dark: rgba(180, 35, 35, 1);
+
+  /* Home page cream backgrounds */
+  --dt-color-home-cream-light: #FCF9F8;
+  --dt-color-home-cream-warm: #F8F7F2;
+
   --dt-color-semantic-border-default: #5B5A54;
   --dt-color-semantic-border-opacity: 0.7;
   --dt-color-semantic-border-width: 2px;
@@ -327,6 +354,7 @@
   --dt-shadow-buttonHover: 0 6px 16px rgba(0, 0, 0, 0.2);
   --dt-shadow-projectNode: 0 4px 16px rgba(0, 0, 0, 0.1);
   --dt-shadow-projectNodeHover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --dt-shadow-cookieBanner: 0 8px 32px rgba(0, 0, 0, 0.4);
 
   /* Design Tokens - Effect */
   --dt-effect-blur-sm: 6px;

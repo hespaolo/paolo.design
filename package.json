@@ -14,6 +14,7 @@
     "format:check": "prettier --check .",
     "images:webp": "node scripts/convert-images-to-webp.mjs",
     "images:cleanup": "node scripts/remove-original-images-after-webp.mjs",
+    "images:mobile": "node scripts/generate-mobile-variants.mjs",
     "prepare": "husky",
     "test": "vitest",
     "test:run": "vitest run",

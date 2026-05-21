@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { preloadImage } from '../../utils/preload'
+import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { useI18n } from '../../i18n'
 import type { SwipeItem } from './types'
 
@@ -181,7 +182,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
               <div key={`${item.id}-${index}`} className="absolute inset-0">
                 {loadedImages.has(index) ? (
                   <motion.img
-                    src={imageUrl}
+                    {...getResponsiveImageProps(imageUrl)}
                     alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
                     className="w-full h-full object-cover pointer-events-none"
                     loading="lazy"

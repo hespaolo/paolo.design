@@ -30,7 +30,7 @@
 }
 
 .hobbies-disclaimer {
-  font-size: 10px;
+  font-size: 0.625rem;
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-secondary);
   opacity: 0.7;
