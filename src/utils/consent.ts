@@ -1,5 +1,4 @@
 const STORAGE_KEY = 'cookie-consent'
-const GA_MEASUREMENT_ID = 'G-KJEN5W4CN8'
 const CONSENT_EVENT = 'consent-change'
 const OPEN_BANNER_EVENT = 'cookie-banner-open'
 
@@ -22,7 +21,7 @@ export function setConsent(value: Exclude<ConsentValue, null>): void {
   if (typeof window === 'undefined') return
   window.localStorage.setItem(STORAGE_KEY, value)
   window.dispatchEvent(new CustomEvent<ConsentValue>(CONSENT_EVENT, { detail: value }))
-  if (value === 'granted') loadGtag()
+  updateGtagConsent(value)
 }
 
 export function clearConsent(): void {
@@ -31,27 +30,20 @@ export function clearConsent(): void {
   window.dispatchEvent(new CustomEvent<ConsentValue>(CONSENT_EVENT, { detail: null }))
 }
 
-let gtagLoaded = false
+export function isGAReady(): boolean {
+  return getConsent() === 'granted'
+}
 
-export function loadGtag(): void {
-  if (typeof window === 'undefined' || gtagLoaded) return
-  gtagLoaded = true
-
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer!.push(args)
-  }
-  window.gtag('js', new Date())
-  window.gtag('config', GA_MEASUREMENT_ID)
-
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
-  document.head.appendChild(script)
+function updateGtagConsent(value: Exclude<ConsentValue, null>): void {
+  if (typeof window === 'undefined') return
+  window.gtag?.('consent', 'update', {
+    analytics_storage: value === 'granted' ? 'granted' : 'denied',
+  })
 }
 
 export function initConsent(): void {
-  if (getConsent() === 'granted') loadGtag()
+  // gtag.js is bootstrapped in index.html with Consent Mode v2 defaults
+  // hydrated from localStorage, so no runtime init is needed here.
 }
 
 export function onConsentChange(handler: (value: ConsentValue) => void): () => void {

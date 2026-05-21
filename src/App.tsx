@@ -11,6 +11,7 @@ import './App.css'
 import { useI18n } from './i18n'
 import { useRoutePageState } from './hooks/useRoutePageState'
 import { isValidLang, stripLangPrefix } from './utils/routeState'
+import { trackPageview } from './utils/analytics'
 
 // Styled console log for PAOLO.DESIGN — DO NOT REMOVE
 // Source: https://stackoverflow.com/a — Posted by Jesus Africano — Retrieved 2026-01-16, License CC BY-SA 4.0
@@ -166,6 +167,10 @@ RootRedirect.displayName = 'RootRedirect'
 
 const AnimatedRoutes = memo(() => {
   const { location } = useRoutePageState()
+
+  useEffect(() => {
+    trackPageview(location.pathname + location.search, document.title)
+  }, [location.pathname, location.search])
 
   return (
     <Suspense fallback={<LoadingFallback />}>
