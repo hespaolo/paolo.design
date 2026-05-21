@@ -1,203 +1,386 @@
 .whoami-section {
-  min-height: 100vh;
   margin-top: var(--dt-spacing-20);
-  background: linear-gradient(to bottom, transparent 0%, var(--dt-color-semantic-background-secondary) 10%, var(--dt-color-semantic-background-secondary) 90%, transparent 100%);
-  overflow: hidden;
+  padding: clamp(56px, 8vh, 120px) 0;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.whoami-intersecting-circles {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--dt-spacing-12);
-  margin-top: var(--dt-spacing-16);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.whoami-circle-first {
-  position: relative;
-  width: 300px;
-  height: 300px;
-  border-radius: var(--dt-border-radius-circle);
-  background-color: var(--dt-color-semantic-background-whoami-design);
-  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-stroke);
+  min-height: auto;
   overflow: hidden;
-  clip-path: circle(50% at 50% 50%);
-  flex-shrink: 0;
 }
 
-.whoami-circle-second {
-  position: relative;
-  width: 300px;
-  height: 300px;
-  border-radius: var(--dt-border-radius-circle);
-  background-color: var(--dt-color-semantic-background-whoami-it);
-  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-stroke);
-  overflow: hidden;
-  clip-path: circle(50% at 50% 50%);
-  flex-shrink: 0;
-  margin-left: -80px;
+.whoami-container {
+  width: 100%;
+  max-width: 1208px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 96px);
 }
 
-.whoami-intersection-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-medium);
-  color: var(--dt-color-semantic-text-primary);
+/* ───────────────────────── Header ───────────────────────── */
+
+.whoami-header {
   text-align: center;
-  white-space: nowrap;
-  z-index: 10;
-  pointer-events: auto;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  margin: 0;
-  padding: 0;
+  margin-bottom: clamp(40px, 6vh, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.4vh, 18px);
 }
 
-.whoami-circle-text {
-  position: absolute;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 1;
-  overflow: visible;
+.whoami-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dt-color-semantic-text-secondary, #5b5a54);
+}
+
+.whoami-headline {
+  margin: 0 0 clamp(20px, 3vh, 40px);
+  font-family: var(--font-futurbol, "FuturBol"), var(--font-sf-pro);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(42px, 8.5vw, 82px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--dt-color-semantic-text-primary, #121212);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.whoami-headline-line {
+  display: block;
+}
+
+.whoami-tag {
+  margin: 0;
+  max-width: 540px;
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.45;
+  font-weight: var(--dt-typography-fontWeight-normal);
+  white-space: pre-line;
+  color: var(--dt-color-semantic-text-primary, #121212);
+}
+
+.whoami-tag-accent {
+  font-weight: var(--dt-typography-fontWeight-bold);
+}
+
+/* ───────────────────────── Grid (desktop) ───────────────────────── */
+
+.whoami-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 30px;
+  justify-content: center;
+  outline: none;
+}
+
+.whoami-grid:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-primary, #121212);
+  outline-offset: 12px;
+  border-radius: 24px;
+}
+
+/* ───────────────────────── Card ───────────────────────── */
+
+.triptych-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  height: 100%;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  background: var(--card-bg);
+  color: var(--card-fg);
+  transition: box-shadow 280ms ease;
+  will-change: transform;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.triptych-card[data-variant="designer"] {
+  --card-bg: #121212;
+  --card-fg: #ffffff;
+  --card-fg-hover: #ffffff;
+  --card-eyebrow-fg: rgba(255, 255, 255, 0.7);
+  --card-eyebrow-fg-hover: rgba(18, 18, 18, 0.7);
+  --card-chip-bg: rgba(255, 255, 255, 0.08);
+  --card-chip-border: rgba(255, 255, 255, 0.22);
+  --img-filter: grayscale(1) contrast(1.08);
+  transform-origin: top right;
+}
+
+.triptych-card[data-variant="designer"] .triptych-card-heading {
+  mix-blend-mode: difference;
+}
+
+.triptych-card[data-variant="nerd"] {
+  --card-bg: #ecece7;
+  --card-fg: #121212;
+  --card-fg-hover: #ffffff;
+  --card-eyebrow-fg: rgba(18, 18, 18, 0.7);
+  --card-eyebrow-fg-hover: rgba(255, 255, 255, 0.7);
+  --card-chip-bg: rgba(0, 0, 0, 0.06);
+  --card-chip-border: rgba(0, 0, 0, 0.12);
+  --img-filter: grayscale(1) contrast(1.1) brightness(0.95);
   transform-origin: center;
 }
 
-.whoami-circle-text-content {
-  display: inline-block;
-  color: var(--dt-color-semantic-text-primary);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-medium);
-  opacity: var(--dt-effect-opacity-high);
-  animation: scroll-horizontal 15s linear infinite;
-  animation-delay: calc(var(--delay, 0) * -1s);
+.triptych-card[data-variant="storyteller"] {
+  --card-bg: linear-gradient(180deg, #ffd9c7 0%, #ffb094 100%);
+  --card-fg: #121212;
+  --card-fg-hover: #ffffff;
+  --card-eyebrow-fg: rgba(18, 18, 18, 0.7);
+  --card-eyebrow-fg-hover: rgba(255, 255, 255, 0.7);
+  --card-chip-bg: rgba(0, 0, 0, 0.08);
+  --card-chip-border: rgba(0, 0, 0, 0.16);
+  --img-filter: saturate(1.2) contrast(1.05);
+  transform-origin: top left;
+}
+
+@media (hover: hover) {
+  .triptych-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.triptych-card-eyebrow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--card-eyebrow-fg, currentColor);
+  transition: color 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.triptych-card-heading {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-futurbol, "FuturBol"), var(--font-sf-pro);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(40px, 4.6vw, 56px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--card-fg);
+  display: flex;
+  flex-direction: column;
+  transition: color 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.triptych-card-heading-line {
+  display: block;
+}
+
+.triptych-card-heading-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: -0.05em;
+  margin-right: 0.04em;
+}
+
+.triptych-card-image-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.triptych-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: var(--img-filter, none);
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
   will-change: transform;
 }
 
-.whoami-circle-first .whoami-circle-text-content {
-  animation-duration: 18s;
+.triptych-card-cover {
+  position: absolute;
+  inset: 0;
+  background-position: 50% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: var(--img-filter, none);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  clip-path: inset(30% 8% 18% 8% round 10px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.whoami-circle-second .whoami-circle-text-content {
-  animation-duration: 15s;
-}
-
-@keyframes scroll-horizontal {
-  0% {
-    transform: translateX(-200px);
+@media (hover: hover) {
+  .triptych-card:hover .triptych-card-cover {
+    opacity: 1;
+    clip-path: inset(0 round 0);
   }
-  100% {
-    transform: translateX(200px);
+  .triptych-card:hover .triptych-card-heading,
+  .triptych-card:hover .triptych-card-chip {
+    color: var(--card-fg-hover);
   }
-}
-
-@media (min-width: 1024px) {
-  .whoami-circle-first,
-  .whoami-circle-second {
-    width: clamp(320px, 22vw, 420px);
-    height: clamp(320px, 22vw, 420px);
-  }
-
-  .whoami-circle-second {
-    margin-left: clamp(-100px, -6vw, -70px);
-  }
-
-  .whoami-intersecting-circles {
-    gap: var(--dt-spacing-16);
-  }
-
-  @keyframes scroll-horizontal {
-    0% { transform: translateX(-280px); }
-    100% { transform: translateX(280px); }
+  .triptych-card:hover .triptych-card-eyebrow {
+    color: var(--card-eyebrow-fg-hover);
   }
 }
 
-/* 1024–1439: gap is 64px, so need stronger overlap so circles actually intersect */
-@media (min-width: 1024px) and (max-width: 1439px) {
-  .whoami-circle-second {
-    margin-left: clamp(-150px, -12vw, -120px);
+.triptych-card-chips {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.triptych-card-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--card-chip-bg);
+  border: 1px solid var(--card-chip-border);
+  transition: color 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-size: 12px;
+  font-weight: var(--dt-typography-fontWeight-bold);
+  color: var(--card-fg);
+  white-space: nowrap;
+}
+
+/* ───────────────────────── Dots (mobile only) ───────────────────────── */
+
+.whoami-dots {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.whoami-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.25);
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease, width 220ms ease;
+}
+
+.whoami-dot[data-active="true"] {
+  background: var(--dt-color-semantic-text-primary, #121212);
+  width: 22px;
+}
+
+.whoami-dot:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-primary, #121212);
+  outline-offset: 3px;
+}
+
+/* ───────────────────────── Mobile: horizontal scroll-snap carousel ───────────────────────── */
+
+@media (max-width: 1023px) {
+  .whoami-grid {
+    display: flex;
+    grid-template-columns: none;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-padding-inline: 8vw;
+    padding: 24px 8vw 32px;
+    /* Pull padding out so cards can peek at viewport edges */
+    margin: 0 calc(-1 * clamp(24px, 5vw, 96px));
+  }
+
+  .whoami-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .triptych-card {
+    flex: 0 0 84vw;
+    max-width: 380px;
+    scroll-snap-align: center;
+  }
+
+  .triptych-card[data-variant="nerd"] .triptych-card-chip:nth-child(4) {
+    display: none;
+  }
+
+  .whoami-dots {
+    display: flex;
   }
 }
 
-@media (min-width: 1440px) {
-  .whoami-circle-first,
-  .whoami-circle-second {
-    width: clamp(380px, 20vw, 480px);
-    height: clamp(380px, 20vw, 480px);
-  }
-
+/* Small phones: tighten paddings */
+@media (max-width: 480px) {
   .whoami-section {
-    padding: var(--dt-spacing-24) var(--dt-spacing-10);
+    margin-top: var(--dt-spacing-12);
+    padding: clamp(40px, 6vh, 80px) 0;
   }
 
-  .whoami-circle-second {
-    margin-left: clamp(-120px, -7vw, -80px);
+  .whoami-headline {
+    font-size: clamp(40px, 12vw, 60px);
   }
 
-  .whoami-circle-text-content {
-    font-size: var(--dt-typography-fontSize-base);
+  .whoami-tag {
+    font-size: 16px;
+  }
+}
+
+/* Extra-large screens: a bit more breathing room */
+@media (min-width: 1440px) {
+  .whoami-container {
+    max-width: 1280px;
   }
 
-  .whoami-intersection-text {
-    font-size: var(--dt-typography-fontSize-base);
+  .whoami-grid {
+    gap: 36px;
   }
 }
 
 @media (min-width: 2560px) {
   .whoami-section {
-    margin-top: var(--dt-spacing-24);
-    padding: clamp(120px, 8vh, 180px) var(--dt-spacing-10);
+    padding: clamp(120px, 8vh, 180px) 0;
   }
-
-  .whoami-circle-first,
-  .whoami-circle-second {
-    width: clamp(450px, 18vw, 560px);
-    height: clamp(450px, 18vw, 560px);
-  }
-
-  .whoami-circle-second {
-    margin-left: clamp(-140px, -8vw, -100px);
-  }
-
-  .whoami-circle-text-content {
-    font-size: clamp(16px, 1vw, 20px);
-  }
-
-  .whoami-intersection-text {
-    font-size: clamp(16px, 1vw, 20px);
-  }
-
-  @keyframes scroll-horizontal {
-    0% { transform: translateX(-360px); }
-    100% { transform: translateX(360px); }
+  .whoami-container {
+    max-width: 1480px;
   }
 }
 
-@media (max-width: 768px) {
-  .whoami-section {
-    margin-top: var(--dt-spacing-16);
-  }
-}
-
-@media (max-width: 480px) {
-  .whoami-section {
-    margin-top: var(--dt-spacing-12);
-  }
-}
+/* ───────────────────────── Reduced motion ───────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .whoami-circle-text-content {
-    animation: none;
+  .triptych-card,
+  .triptych-card-image,
+  .whoami-dot {
+    transition: none;
+  }
+
+  .triptych-card:hover .triptych-card-image {
+    transform: none;
   }
 }

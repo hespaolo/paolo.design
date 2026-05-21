@@ -24,6 +24,9 @@ blob-report/
 # graphify knowledge graph (rebuild locally with `graphify update .`)
 graphify-out/
 
+# Claude design hand-off scratch folder
+.claude/from-claude-design/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
