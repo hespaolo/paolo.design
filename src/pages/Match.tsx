@@ -10,6 +10,7 @@ import { useRoutePageState } from '../hooks/useRoutePageState'
 import { buildMatchItems, type MatchItemData } from '../utils/buildSwipeItem'
 import { trackSwipe } from '../utils/analytics'
 import matchItemsData from '../data/matchItems.json'
+import Seo from '../components/seo/Seo'
 import './Match.css'
 
 const Match = memo(() => {
@@ -41,6 +42,7 @@ const Match = memo(() => {
         colorScheme: 'light only',
       }}
     >
+      <Seo routeKey="match" />
       <SwipeTinder
         items={items}
         onSwipeLeft={(item) => trackSwipe('left', item)}

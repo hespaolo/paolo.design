@@ -1,0 +1,26 @@
+{
+  "name": "PAOLO.DESIGN — Paolo Frassato",
+  "short_name": "paolo.design",
+  "description": "Paolo Frassato — 3D web designer and UI/UX designer. I design in 3D for the web. Not for all, but perfect for the bold.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon/apple-touch-icon.webp",
+      "type": "image/webp",
+      "sizes": "180x180",
+      "purpose": "any"
+    }
+  ]
+}

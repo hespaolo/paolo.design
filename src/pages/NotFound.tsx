@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { useI18n } from '../i18n'
 import { useLangNavigate } from '../hooks/useLangNavigate'
 import Button from '../components/common/Button'
+import Seo from '../components/seo/Seo'
 import './NotFound.css'
 
 const NotFound = memo(() => {
@@ -13,6 +14,7 @@ const NotFound = memo(() => {
 
   return (
     <div className="not-found-page">
+      <Seo routeKey="not-found" />
       <div className="not-found-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

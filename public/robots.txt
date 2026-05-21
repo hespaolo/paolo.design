@@ -1,9 +1,72 @@
 # https://www.robotstxt.org/robotstxt.html
+# paolo.design — open to search engines and AI assistants
+
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://paolo.design/sitemap.xml
+# Explicit allow for major AI crawlers (no-op when User-agent: * already allows,
+# but some bots only honor a directive scoped to their own UA token).
+User-agent: GPTBot
+Allow: /
 
-# Disallow admin/private paths (none currently)
-# Disallow: /admin/
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+Sitemap: https://paolo.design/sitemap.xml

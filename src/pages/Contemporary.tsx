@@ -6,6 +6,7 @@ import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
+import Seo from '../components/seo/Seo'
 import './Home.css'
 
 const Contemporary = memo(() => {
@@ -20,6 +21,7 @@ const Contemporary = memo(() => {
 
   return (
     <div className="home-page contemporary-page">
+      <Seo routeKey="contemporary" />
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
         <PaoloSfera imageSrc="/bono.webp" />
       </ThreeScene>

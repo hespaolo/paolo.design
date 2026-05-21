@@ -5,6 +5,7 @@ import BuzzerButton from '../components/common/BuzzerButton'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import LogoButton from '../components/navigation/LogoButton'
 import Footer from '../components/home/Footer'
+import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
 
 const VARIANTS = ['primary', 'secondary', 'outline-dark', 'outline-light', 'circle', 'match'] as const
@@ -187,6 +188,7 @@ const DesignSystem = memo(() => {
       margin: '0 auto',
       transition: 'background 0.3s, color 0.3s',
     }}>
+      <Seo routeKey="design-system" />
       {/* ============================================ */}
       {/* HEADER */}
       {/* ============================================ */}

@@ -5,28 +5,89 @@
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.webp">
-    
+    <link rel="manifest" href="/manifest.webmanifest">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Paolo Frassato - 3D Web Designer specializing in UI/UX, Creative Design, and Interactive Web Experiences. Portfolio showcasing innovative digital projects." />
-    <meta name="keywords" content="Paolo Frassato, 3D Web Design, UI/UX Design, Creative Portfolio, Three.js, React, Interactive Web, Digital Design" />
+    <meta name="keywords" content="Paolo Frassato, 3D web design, UI/UX design, creative portfolio, Three.js, React, interactive web, digital design, web designer Italy" />
     <meta name="author" content="Paolo Frassato" />
-    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#000000" />
     <meta name="darkreader-lock">
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="PAOLO.DESIGN - 3D Web Designer" />
-    <meta property="og:description" content="I design in 3D for the web. Not for all, but perfect for the bold." />
-    <meta property="og:url" content="https://paolo.design" />
-    <meta property="og:site_name" content="PAOLO.DESIGN" />
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PAOLO.DESIGN - 3D Web Designer" />
-    <meta name="twitter:description" content="I design in 3D for the web. Not for all, but perfect for the bold." />
-    
-    <title>PAOLO.DESIGN - 3D Web Designer | Paolo Frassato</title>
+
+    <!--
+      Tags below carry data-static-default so the prerender script can strip
+      them after Helmet has applied per-route overrides. They remain in the
+      SPA shell (dist/index.html) as sane defaults for any unprerendered URL.
+    -->
+    <meta data-static-default name="description" content="Paolo Frassato — 3D web designer and UI/UX designer. I design in 3D for the web. Not for all, but perfect for the bold. Portfolio of interactive websites, 3D experiences, and creative direction." />
+    <meta data-static-default name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link data-static-default rel="canonical" href="https://paolo.design/en/home" />
+    <link data-static-default rel="alternate" hreflang="en" href="https://paolo.design/en/home" />
+    <link data-static-default rel="alternate" hreflang="it" href="https://paolo.design/it/home" />
+    <link data-static-default rel="alternate" hreflang="da" href="https://paolo.design/dk/home" />
+    <link data-static-default rel="alternate" hreflang="x-default" href="https://paolo.design/en/home" />
+    <meta data-static-default property="og:type" content="website" />
+    <meta data-static-default property="og:title" content="PAOLO.DESIGN — 3D Web Designer" />
+    <meta data-static-default property="og:description" content="I design in 3D for the web. Not for all, but perfect for the bold." />
+    <meta data-static-default property="og:url" content="https://paolo.design" />
+    <meta data-static-default property="og:site_name" content="PAOLO.DESIGN" />
+    <meta data-static-default property="og:locale" content="en_US" />
+    <meta data-static-default property="og:locale:alternate" content="it_IT" />
+    <meta data-static-default property="og:locale:alternate" content="da_DK" />
+    <meta data-static-default property="og:image" content="https://paolo.design/bono.webp" />
+    <meta data-static-default property="og:image:alt" content="Paolo Frassato — 3D web designer" />
+    <meta data-static-default name="twitter:card" content="summary_large_image" />
+    <meta data-static-default name="twitter:title" content="PAOLO.DESIGN — 3D Web Designer" />
+    <meta data-static-default name="twitter:description" content="I design in 3D for the web. Not for all, but perfect for the bold." />
+    <meta data-static-default name="twitter:image" content="https://paolo.design/bono.webp" />
+
+    <title data-static-default>PAOLO.DESIGN — 3D Web Designer | Paolo Frassato</title>
+
+    <!-- Structured data: identifies Paolo (Person) and the site (WebSite) for search engines and AI crawlers -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://paolo.design/#paolo",
+          "name": "Paolo Frassato",
+          "alternateName": "PAOLO.DESIGN",
+          "url": "https://paolo.design",
+          "image": "https://paolo.design/bono.webp",
+          "jobTitle": "3D Web Designer",
+          "description": "3D web designer and UI/UX designer specializing in interactive web experiences, brand identity, and 3D design. Past collaborations include Reply and Regione Lombardia.",
+          "email": "mailto:paolo.frassato@gmail.com",
+          "knowsAbout": [
+            "3D Web Design",
+            "UI/UX Design",
+            "Three.js",
+            "React",
+            "TypeScript",
+            "Blender",
+            "Visual Design",
+            "Brand Identity",
+            "Typography",
+            "Interactive Web Experiences"
+          ],
+          "knowsLanguage": ["en", "it", "da"],
+          "nationality": { "@type": "Country", "name": "Italy" },
+          "sameAs": [
+            "https://www.linkedin.com/in/paolo-frassato/",
+            "https://www.instagram.com/http.paolo.design/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://paolo.design/#website",
+          "url": "https://paolo.design",
+          "name": "PAOLO.DESIGN",
+          "description": "Portfolio of Paolo Frassato, 3D web designer and UI/UX designer.",
+          "publisher": { "@id": "https://paolo.design/#paolo" },
+          "inLanguage": ["en", "it", "da"]
+        }
+      ]
+    }
+    </script>
 
     <!-- Google tag (gtag.js) with Consent Mode v2 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJEN5W4CN8"></script>

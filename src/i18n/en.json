@@ -343,5 +343,26 @@
   "legal.cookie.browser.body": "You can disable or delete cookies directly from your browser settings. Instructions on the official pages:\n- Chrome: https://support.google.com/chrome/answer/95647\n- Firefox: https://support.mozilla.org/kb/cookie\n- Safari: https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\n- Edge: https://support.microsoft.com/microsoft-edge",
   "legal.cookie.manage.title": "Manage your consent",
   "legal.cookie.manage.body": "You can change your choice about analytics cookies at any time by clicking the button below.",
-  "legal.cookie.manage.button": "Open cookie preferences"
+  "legal.cookie.manage.button": "Open cookie preferences",
+
+  "seo.home.title": "Paolo Frassato — 3D Web Designer | PAOLO.DESIGN",
+  "seo.home.description": "Paolo Frassato — 3D web designer and UI/UX designer. I design in 3D for the web — not for all, but perfect for the bold. Explore the portfolio.",
+  "seo.match.title": "Projects · Swipe & Match — Paolo Frassato",
+  "seo.match.description": "Swipe through Paolo Frassato's portfolio Tinder-style. UI/UX, 3D design, brand identity, and interactive web projects, with full case studies behind every card.",
+  "seo.world.title": "My World — 3D Room | Paolo Frassato",
+  "seo.world.description": "Step into Paolo Frassato's 3D world: a draggable, explorable room full of interactive objects representing personal projects, hobbies, and obsessions.",
+  "seo.allarme-regio.title": "Allarme Regio — Case Study | Paolo Frassato",
+  "seo.allarme-regio.description": "Allarme Regio: a real-time alert system designed during a collaboration with Regione Lombardia. UI, integration, and operational design by Paolo Frassato.",
+  "seo.contemporary.title": "Contemporary — Visual Essay | Paolo Frassato",
+  "seo.contemporary.description": "Is Paolo's persona just one? Are you? A visual essay on identity, multiplicity, and the masks we wear in the digital age.",
+  "seo.queer.title": "Queer — Visual Project | Paolo Frassato",
+  "seo.queer.description": "A personal visual project by Paolo Frassato exploring identity, self-expression, and the visual language of being seen.",
+  "seo.design-system.title": "Design System — paolo.design",
+  "seo.design-system.description": "Internal token reference for paolo.design — colors, typography, spacing, motion.",
+  "seo.privacy.title": "Privacy Policy — paolo.design",
+  "seo.privacy.description": "How paolo.design handles personal data: GDPR-compliant privacy notice, including Google Analytics consent and data subject rights.",
+  "seo.cookie-policy.title": "Cookie Policy — paolo.design",
+  "seo.cookie-policy.description": "Cookie usage at paolo.design: technical and analytics cookies, retention, and how to change your consent.",
+  "seo.not-found.title": "Page Not Found — paolo.design",
+  "seo.not-found.description": "The page you're looking for doesn't exist or has been moved."
 }

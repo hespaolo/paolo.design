@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import express from 'express'
 import path from 'path'
-import { readFileSync } from 'fs'
+import { readFileSync, existsSync } from 'fs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -96,9 +96,20 @@ app.post('/api/trigger-alarm', async (req, res) => {
 })
 
 // Serve static frontend (Vite build output)
-app.use(express.static(path.join(__dirname, '../dist')))
-app.get('/*splat', (_, res) => {
-  res.sendFile(path.join(__dirname, '../dist/index.html'))
+const DIST_DIR = path.join(__dirname, '../dist')
+app.use(express.static(DIST_DIR))
+
+// Clean-URL resolution: GET /en/home -> dist/en/home/index.html if prerendered.
+// Falls back to the SPA shell otherwise so React Router can handle the route.
+app.get('/*splat', (req, res) => {
+  const cleanPath = req.path.replace(/\/+$/, '') // strip trailing slash
+  if (cleanPath && !cleanPath.includes('.')) {
+    const prerendered = path.join(DIST_DIR, cleanPath, 'index.html')
+    if (existsSync(prerendered)) {
+      return res.sendFile(prerendered)
+    }
+  }
+  res.sendFile(path.join(DIST_DIR, 'index.html'))
 })
 
 app.listen(PORT, () => {

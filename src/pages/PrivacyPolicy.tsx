@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { useI18n } from '../i18n'
 import LegalPageLayout, { LegalSection } from '../components/legal/LegalPageLayout'
+import Seo from '../components/seo/Seo'
 
 const SECTIONS = [
   'intro',
@@ -20,6 +21,7 @@ const PrivacyPolicy = memo(() => {
   const { t } = useI18n()
   return (
     <LegalPageLayout title={t('legal.privacy.title')} lastUpdated={t('legal.privacy.updated_date')}>
+      <Seo routeKey="privacy" />
       {SECTIONS.map((key) => (
         <LegalSection
           key={key}

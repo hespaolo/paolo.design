@@ -12,6 +12,7 @@ import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
 import HobbiesSection from '../components/home/HobbiesSection'
 import Footer from '../components/home/Footer'
+import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
 import './Home.css'
 
@@ -77,6 +78,7 @@ const Home = memo(() => {
   
   return (
     <div className="home-page">
+      <Seo routeKey="home" />
       <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
         <PaoloSfera imageSrc="/bono.webp" />
       </ThreeScene>

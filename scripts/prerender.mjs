@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+/**
+ * Post-build prerender: walks every (lang, route) the React app exposes,
+ * loads it in headless Chromium, waits for react-helmet-async to flush, and
+ * writes a static HTML file the host can serve directly.
+ *
+ * Why this matters: most AI crawlers (and some search bots) do not execute
+ * JavaScript. Without these files they would see `<div id="root"></div>` and
+ * nothing else. With them, every route ships a real <title>, <meta>, og tags
+ * and JSON-LD baked into the HTML — visible to GPTBot, ClaudeBot, Perplexity,
+ * Google, Bing, link previewers, etc.
+ *
+ * Output: dist/{lang}/{route}/index.html for each prerendered URL.
+ * Vercel resolves filesystem before rewrites, so these take priority over
+ * the SPA fallback automatically.
+ */
+import http from 'node:http'
+import { promises as fs } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chromium } from 'playwright'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(__dirname, '..')
+const DIST = path.join(ROOT, 'dist')
+
+const LANGS = ['en', 'it', 'dk']
+const ROUTES = [
+  'home',
+  'match',
+  'world',
+  'allarme-regio',
+  'contemporary',
+  'queer',
+  'design-system',
+  'privacy',
+  'cookie-policy',
+]
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.otf': 'font/otf',
+  '.ttf': 'font/ttf',
+  '.mp3': 'audio/mpeg',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+}
+
+function startStaticServer(rootDir) {
+  return new Promise(resolve => {
+    const server = http.createServer(async (req, res) => {
+      try {
+        const url = new URL(req.url, 'http://localhost')
+        let filePath = path.join(rootDir, decodeURIComponent(url.pathname))
+        // SPA fallback: any path that does not resolve to an existing file
+        // serves index.html so React Router can hydrate it.
+        try {
+          const stat = await fs.stat(filePath)
+          if (stat.isDirectory()) filePath = path.join(filePath, 'index.html')
+        } catch {
+          filePath = path.join(rootDir, 'index.html')
+        }
+        const ext = path.extname(filePath).toLowerCase()
+        const data = await fs.readFile(filePath)
+        res.writeHead(200, { 'Content-Type': MIME[ext] ?? 'application/octet-stream' })
+        res.end(data)
+      } catch (err) {
+        res.writeHead(500)
+        res.end(String(err))
+      }
+    })
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address()
+      resolve({ server, port })
+    })
+  })
+}
+
+async function prerenderOne(browser, baseUrl, lang, route) {
+  const url = `${baseUrl}/${lang}/${route}?prerender=1`
+  const ctx = await browser.newContext()
+  const page = await ctx.newPage()
+
+  // Silence noisy WebGL errors in headless — we only care about <head> + DOM text.
+  page.on('pageerror', () => {})
+  page.on('console', () => {})
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+    // Wait for the active route's <Seo> to mount and Helmet to flush.
+    // Lazy-loaded chunks (DesignSystem, NotFound, legal pages) only mount
+    // after their JS arrives, so this is more reliable than a fixed timeout.
+    await page.waitForFunction(
+      () => document.documentElement.getAttribute('data-seo-applied') === 'true',
+      null,
+      { timeout: 20_000 },
+    )
+    // Tiny grace period for any deferred head mutations.
+    await page.waitForTimeout(100)
+
+    const html = await page.evaluate(() => {
+      // Strip the static fallback head tags that Helmet has now overridden.
+      // They live in index.html with data-static-default so unprerendered URLs
+      // still get sane defaults, but per-route HTML doesn't carry duplicates.
+      document.querySelectorAll('head [data-static-default]').forEach(el => el.remove())
+      return '<!doctype html>\n' + document.documentElement.outerHTML
+    })
+    const outDir = path.join(DIST, lang, route)
+    await fs.mkdir(outDir, { recursive: true })
+    await fs.writeFile(path.join(outDir, 'index.html'), html, 'utf-8')
+    return { ok: true, url }
+  } catch (err) {
+    return { ok: false, url, error: err?.message ?? String(err) }
+  } finally {
+    await ctx.close()
+  }
+}
+
+async function main() {
+  const t0 = Date.now()
+  console.log('[prerender] starting static server on dist/…')
+  const { server, port } = await startStaticServer(DIST)
+  const baseUrl = `http://127.0.0.1:${port}`
+
+  console.log('[prerender] launching headless Chromium…')
+  const browser = await chromium.launch({ args: ['--disable-gpu', '--no-sandbox'] })
+
+  const matrix = []
+  for (const lang of LANGS) {
+    for (const route of ROUTES) matrix.push({ lang, route })
+  }
+
+  console.log(`[prerender] generating ${matrix.length} pages…`)
+  const concurrency = 3
+  const results = []
+  for (let i = 0; i < matrix.length; i += concurrency) {
+    const batch = matrix.slice(i, i + concurrency)
+    const out = await Promise.all(
+      batch.map(({ lang, route }) => prerenderOne(browser, baseUrl, lang, route)),
+    )
+    results.push(...out)
+    out.forEach(r => {
+      const status = r.ok ? 'OK ' : 'ERR'
+      console.log(`  [${status}] ${r.url}${r.error ? '  — ' + r.error : ''}`)
+    })
+  }
+
+  await browser.close()
+  server.close()
+
+  const failed = results.filter(r => !r.ok)
+  const ms = Date.now() - t0
+  if (failed.length) {
+    console.error(`\n[prerender] ${failed.length}/${results.length} pages failed in ${ms}ms`)
+    process.exitCode = 1
+  } else {
+    console.log(`\n[prerender] all ${results.length} pages OK in ${ms}ms`)
+  }
+}
+
+main().catch(err => {
+  console.error('[prerender] fatal:', err)
+  process.exit(1)
+})

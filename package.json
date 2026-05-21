@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "dev:server": "PORT=3001 node server/index.js",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "build:no-prerender": "tsc -b && vite build",
+    "prerender": "node scripts/prerender.mjs",
     "start": "node server/index.js",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -30,6 +32,7 @@
     "gsap": "^3.13.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-helmet-async": "^3.0.0",
     "react-router-dom": "^7.9.3",
     "three": "^0.180.0"
   },

@@ -331,5 +331,26 @@
   "legal.cookie.browser.body": "Puoi disabilitare o eliminare i cookie direttamente dalle impostazioni del tuo browser. Trovi le istruzioni alle pagine ufficiali:\n- Chrome: https://support.google.com/chrome/answer/95647\n- Firefox: https://support.mozilla.org/kb/cookie\n- Safari: https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\n- Edge: https://support.microsoft.com/microsoft-edge",
   "legal.cookie.manage.title": "Gestisci il tuo consenso",
   "legal.cookie.manage.body": "Puoi modificare in qualsiasi momento la tua scelta sui cookie analitici cliccando il pulsante qui sotto.",
-  "legal.cookie.manage.button": "Apri preferenze cookie"
+  "legal.cookie.manage.button": "Apri preferenze cookie",
+
+  "seo.home.title": "Paolo Frassato — 3D Web Designer | PAOLO.DESIGN",
+  "seo.home.description": "Paolo Frassato è un 3D web designer e UI/UX designer. Disegno in 3D per il web — non per tutti, ma perfetto per chi è audace. Scopri il portfolio.",
+  "seo.match.title": "Progetti · Swipe & Match — Paolo Frassato",
+  "seo.match.description": "Sfoglia il portfolio di Paolo Frassato in stile Tinder. UI/UX, design 3D, brand identity e progetti web interattivi, con i case study completi dietro ogni card.",
+  "seo.world.title": "My World — Stanza 3D | Paolo Frassato",
+  "seo.world.description": "Entra nel mondo 3D di Paolo Frassato: una stanza esplorabile e trascinabile, piena di oggetti interattivi che raccontano progetti, hobby e ossessioni personali.",
+  "seo.allarme-regio.title": "Allarme Regio — Case Study | Paolo Frassato",
+  "seo.allarme-regio.description": "Allarme Regio: un sistema di allerta in tempo reale progettato durante una collaborazione con Regione Lombardia. UI, integrazione e design operativo di Paolo Frassato.",
+  "seo.contemporary.title": "Contemporary — Saggio Visivo | Paolo Frassato",
+  "seo.contemporary.description": "La persona di Paolo è una sola? E la tua? Un saggio visivo sull'identità, la molteplicità e le maschere che indossiamo nell'era digitale.",
+  "seo.queer.title": "Queer — Progetto Visivo | Paolo Frassato",
+  "seo.queer.description": "Un progetto visivo personale di Paolo Frassato sull'identità, l'espressione di sé e il linguaggio visivo dell'essere visti.",
+  "seo.design-system.title": "Design System — paolo.design",
+  "seo.design-system.description": "Riferimento interno dei token per paolo.design — colori, tipografia, spaziature, motion.",
+  "seo.privacy.title": "Privacy Policy — paolo.design",
+  "seo.privacy.description": "Come paolo.design tratta i dati personali: informativa GDPR, consenso Google Analytics e diritti dell'interessato.",
+  "seo.cookie-policy.title": "Cookie Policy — paolo.design",
+  "seo.cookie-policy.description": "Utilizzo dei cookie su paolo.design: cookie tecnici e analitici, conservazione e come modificare il consenso.",
+  "seo.not-found.title": "Pagina non trovata — paolo.design",
+  "seo.not-found.description": "La pagina che cerchi non esiste o è stata spostata."
 }

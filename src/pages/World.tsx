@@ -1,4 +1,5 @@
 import { memo, lazy, Suspense } from 'react'
+import Seo from '../components/seo/Seo'
 
 // Lazy-load the heavy Three.js scene (incl. GLTFLoader/DRACOLoader/OrbitControls/gsap)
 // so its ~100KB+ of code lands in a /world chunk instead of the main bundle.
@@ -8,9 +9,12 @@ const World = memo(() => {
   // MyRoomScene renders its own progress loader once mounted; a transparent
   // fallback avoids a double flash between chunk-fetch and scene-init.
   return (
-    <Suspense fallback={<div className="my-room-scene" aria-hidden />}>
-      <MyRoomScene />
-    </Suspense>
+    <>
+      <Seo routeKey="world" />
+      <Suspense fallback={<div className="my-room-scene" aria-hidden />}>
+        <MyRoomScene />
+      </Suspense>
+    </>
   )
 })
 

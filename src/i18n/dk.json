@@ -331,5 +331,26 @@
   "legal.cookie.browser.body": "Du kan deaktivere eller slette cookies direkte fra dine browserindstillinger. Instruktioner på de officielle sider:\n- Chrome: https://support.google.com/chrome/answer/95647\n- Firefox: https://support.mozilla.org/kb/cookie\n- Safari: https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\n- Edge: https://support.microsoft.com/microsoft-edge",
   "legal.cookie.manage.title": "Administrer dit samtykke",
   "legal.cookie.manage.body": "Du kan ændre dit valg om analytics-cookies til enhver tid ved at klikke på knappen nedenfor.",
-  "legal.cookie.manage.button": "Åbn cookieindstillinger"
+  "legal.cookie.manage.button": "Åbn cookieindstillinger",
+
+  "seo.home.title": "Paolo Frassato — 3D Web Designer | PAOLO.DESIGN",
+  "seo.home.description": "Paolo Frassato er 3D-webdesigner og UI/UX-designer. Jeg designer i 3D til nettet — ikke for alle, men perfekt for de modige. Udforsk porteføljen.",
+  "seo.match.title": "Projekter · Swipe & Match — Paolo Frassato",
+  "seo.match.description": "Swipe gennem Paolo Frassatos portefølje Tinder-style. UI/UX, 3D-design, brand identity og interaktive webprojekter, med fulde cases bag hvert kort.",
+  "seo.world.title": "My World — 3D-rum | Paolo Frassato",
+  "seo.world.description": "Træd ind i Paolo Frassatos 3D-verden: et trækbart, udforskbart rum fyldt med interaktive objekter, der repræsenterer projekter, hobbyer og personlige besættelser.",
+  "seo.allarme-regio.title": "Allarme Regio — Case Study | Paolo Frassato",
+  "seo.allarme-regio.description": "Allarme Regio: et realtidsalarmsystem designet i samarbejde med Regione Lombardia. UI, integration og operationelt design af Paolo Frassato.",
+  "seo.contemporary.title": "Contemporary — Visuelt Essay | Paolo Frassato",
+  "seo.contemporary.description": "Er Paolos persona kun én? Er du kun én? Et visuelt essay om identitet, mangfoldighed og maskerne, vi bærer i den digitale tidsalder.",
+  "seo.queer.title": "Queer — Visuelt Projekt | Paolo Frassato",
+  "seo.queer.description": "Et personligt visuelt projekt af Paolo Frassato om identitet, selvudtryk og det visuelle sprog ved at blive set.",
+  "seo.design-system.title": "Design System — paolo.design",
+  "seo.design-system.description": "Internt token-referenceark for paolo.design — farver, typografi, spacing, motion.",
+  "seo.privacy.title": "Privacy Policy — paolo.design",
+  "seo.privacy.description": "Sådan håndterer paolo.design persondata: GDPR-overholdende privatlivserklæring, Google Analytics-samtykke og dine rettigheder.",
+  "seo.cookie-policy.title": "Cookie Policy — paolo.design",
+  "seo.cookie-policy.description": "Cookies på paolo.design: tekniske og analytiske cookies, opbevaring og hvordan du ændrer dit samtykke.",
+  "seo.not-found.title": "Siden blev ikke fundet — paolo.design",
+  "seo.not-found.description": "Den side, du leder efter, findes ikke eller er blevet flyttet."
 }

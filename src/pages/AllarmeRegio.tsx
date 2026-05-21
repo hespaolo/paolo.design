@@ -1,5 +1,6 @@
 import { memo, useRef, useCallback, useEffect, useState, useMemo } from 'react'
 import BuzzerButton from '../components/common/BuzzerButton'
+import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
 import './AllarmeRegio.css'
 
@@ -67,6 +68,7 @@ const AllarmeRegio = memo(() => {
         gap: '40px',
       }}
     >
+      <Seo routeKey="allarme-regio" />
       <div style={{ maxWidth: 480 }}>
         <h1
           style={{

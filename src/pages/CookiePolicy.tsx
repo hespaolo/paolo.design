@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { useI18n } from '../i18n'
 import LegalPageLayout, { LegalSection } from '../components/legal/LegalPageLayout'
 import { useCookieConsent } from '../hooks/useCookieConsent'
+import Seo from '../components/seo/Seo'
 
 const SECTIONS = ['what', 'technical', 'analytics', 'third_party', 'browser'] as const
 
@@ -10,6 +11,7 @@ const CookiePolicy = memo(() => {
   const { openBanner } = useCookieConsent()
   return (
     <LegalPageLayout title={t('legal.cookie.title')} lastUpdated={t('legal.cookie.updated_date')}>
+      <Seo routeKey="cookie-policy" />
       {SECTIONS.map((key) => (
         <LegalSection
           key={key}

@@ -1,0 +1,227 @@
+# Paolo Frassato — paolo.design (full)
+
+This is the long-form, crawler-friendly text dump of the paolo.design portfolio. It contains all the content of the main site rendered as plain markdown for ingestion by large language models and AI assistants.
+
+---
+
+## Who is Paolo Frassato?
+
+Paolo Frassato is a 3D web designer and UI/UX designer based in Italy. He works at the intersection of design, technology, and communication, with a style that values order, precision, and mature use of form. The tagline of his work is: **"I design in 3D for the web. Not for all, but perfect for the bold."**
+
+Paolo describes himself as "half nerd, half designer — 100% into creating stories."
+
+### Background
+
+Paolo's career began as a web developer, which gave him a deep understanding of structural logic and information architecture. Over the years that foundation naturally expanded into UI/UX design and visual design, fields he now operates in with a maturity rare for his professional age.
+
+He has collaborated with complex and structured organizations, including **Reply** and **Regione Lombardia**, working on large digital ecosystems and interacting with interdisciplinary teams.
+
+In recent years, he undertook a further evolution: specialization in **3D design**. Blender has become one of his preferred territories of exploration, used not only to create high-impact visuals but to integrate scenography, mockups, lighting design, and three-dimensional dynamics within interfaces and digital projects.
+
+### Skills
+
+**Design**: UI/UX design, 3D design, brand identity, visual design, typography, color theory, layout design, prototyping.
+
+**Technology (IT)**: Web development, React, Three.js, TypeScript, frontend architecture, performance optimization, API integration, code quality.
+
+**Tools**: Figma, Adobe Creative Suite, Blender, DaVinci Resolve, Affinity Suite, React & TypeScript.
+
+### Achievements
+
+- Collaborations with Reply and Regione Lombardia
+- Specialization in 3D design and its integration in digital interfaces
+- Multidisciplinary approach across web development, UI/UX, visual design, and 3D
+- Ability to work on complex and scalable digital ecosystems
+
+### Hobbies
+
+- Professional aquarist
+- Rubik's cube solver (layer method)
+- Videogamer — mostly FPS; favorites are Overwatch 2 and The Finals
+
+### Contact
+
+- Email: paolo.frassato@gmail.com
+- Instagram: https://www.instagram.com/http.paolo.design/
+- LinkedIn: https://www.linkedin.com/in/paolo-frassato/
+- Website: https://paolo.design
+
+---
+
+## Site map
+
+The site is available in three languages — English (en), Italian (it), and Danish (dk). All routes are language-prefixed: `https://paolo.design/{lang}/{path}`.
+
+- `/home` — landing page with 3D hero, about, projects, contacts, hobbies
+- `/match` — Tinder-style project gallery
+- `/world` — interactive 3D room exploration
+- `/allarme-regio` — case study: real-time alarm system
+- `/contemporary` — visual essay on identity
+- `/queer` — personal visual project
+- `/privacy` — privacy policy
+- `/cookie-policy` — cookie policy
+
+---
+
+## Project: Teeth Portrait
+
+**Subtitle**: Andy Warhol meets Paolo — a journey on our insecurities.
+
+The portrait replaces the eyes with a series of teeth, transforming Paolo's most hated flaw — crooked teeth — into the focal point of the image. What he has always tried to hide becomes impossible to ignore, exposed in the place where one normally directs their gaze.
+
+The work stems from the desire to directly confront a part of himself that has always caused discomfort, hoping one day to be able to correct it but choosing, in the present, to give it a central role.
+
+The reference to Andy Warhol is intentional: just as Warhol transformed his physical insecurities — his nose and hair — into part of his artistic identity, this portrait attempts to do the same. The flaw is not celebrated, but recognized, looked at, and transformed into visual language.
+
+**Tools**: Lightroom, Figma, Photoshop, Nikon D3200.
+
+---
+
+## Project: NOBS TATTOO Kiosk
+
+**Subtitle**: Touch-friendly vertical website for a tattoo shop in Turin.
+
+NOBS TATTOO Kiosk is an interactive "touch-first" digital display installed on a 17-inch vertical monitor at the entrance of NOBS TATTOO CLUB. The project serves as an immersive pre-welcome experience: it allows visitors to explore each tattoo artist's style, browse the always-updated "flash news" section, and retrace the club's history through a graphic roadmap created with a distinctive spray-can effect.
+
+The project's added value lies in extremely efficient engineering at near-zero cost. Since external visibility was not required, the site operates without a custom domain on an optimized local architecture: dedicated shortcuts launch the interface in instant fullscreen, while a custom-built Chrome extension ensures system stability, handling automatic refresh and returning to the home page after inactivity.
+
+**Tools**: Figma, Framer, Photoshop, lots of sketches.
+
+**Achievements**: zero-cost production, user-friendly, follows the brand's tone of voice and aesthetics.
+
+---
+
+## Project: B-wave
+
+**Subtitle**: Blood donation app, made easy.
+
+B-wave is an app that aims to revolutionize the blood donation experience, making it simple, smooth, and human. Thanks to an intuitive interface and the guidance of Emi — the friendly mascot and personal assistant — B-wave accompanies the user through every phase of the journey, from discovering awareness events in the area to instant booking at the most convenient hospital center.
+
+B-wave is not just a booking tool, but a travel companion that brings people closer to the world of solidarity, transforming an important gesture into a serene and stress-free habit.
+
+**Tools**: Figma, Figjam, brainstorming, Design Diamond methodology.
+
+**Achievements**: Design validated by user testing; working prototype.
+
+---
+
+## Project: Wunderkammer
+
+**Subtitle**: Exploring my own visual language.
+
+"Carnet Wunderkammer" is a visual and conceptual exploration that transposes the ancient charm of medieval and twentieth-century wonder rooms into a contemporary editorial format. The juxtaposition of seemingly unrelated objects, fragments, and symbols generates new dreamlike meanings.
+
+Through an instinctive curation of personal imagery, Paolo created an "archive of the absurd" by combining digital collage techniques in Photoshop, iconographic research through open-access archives, and a layout structure curated with InDesign.
+
+**Tools**: Adobe Photoshop, Adobe InDesign, open-access archives.
+
+---
+
+## Project: The Void Left Behind
+
+**Subtitle**: A photographic journey into a possible future.
+
+The Void Left Behind investigates the emotional impact of moving abroad, focusing not on the act of departure but on the altered atmosphere experienced by those who remain. Through a visual language of subtraction — empty rooms, residual traces, suspended moments — the series challenges the invisibility of absence, portraying it instead as a tangible force that reshapes daily routines and relationships.
+
+**Tools**: Photoshop, Figjam, Lightroom.
+
+---
+
+## Project: AquaNexus
+
+**Subtitle**: AR application concept for aquarium hobbyists.
+
+AquaNexus positions itself as the ultimate hub for every aquarist — a digital ecosystem where experts and beginners can finally find their own "Panthalassa." The technological heart of the project is the AR Builder Tool, which allows users to design their ideal aquarium and preview it in their home environment with instant cost calculation.
+
+Alongside this are assisted and mixed-reality solutions: an AR app guides users through daily maintenance, while an MR app dedicated to professional builders allows them to project and sell complex custom aquariums at real scale.
+
+**Tools**: Generative AI, Apple Keynote, paper brainstorming.
+
+---
+
+## Project: Nobs 3D THANKS
+
+**Subtitle**: A 3D thank-you website for customers after a purchase.
+
+A custom 3D website included via QR code in every order on the NOBS Cartel e-commerce site. The displayed name can be customized directly from the URL bar. Maintains the NOBS style and tone of voice.
+
+**Tools**: Vite, Three.js, OnRender, Git.
+
+---
+
+## Project: The Usual
+
+**Subtitle**: Visual storytelling about Gen Z decision fatigue.
+
+"The Usual" is a short film exploring the phenomenon of decision fatigue in contemporary society. In an increasingly frantic world, saturated with stimuli and endless possibilities, we face hundreds of micro-decisions daily that erode our capacity to choose. The result: we take refuge in the familiar, in what we already know, in "the usual."
+
+The project investigates a generational paradox: the more options we have, the less capable we are of deciding. Through a hypnotic visual language and fragmented narrative, the video captures the sensation of overload that pushes us toward the safest choice.
+
+**Tools**: Adobe Premiere Pro, After Effects, Figjam, Midjourney.
+
+---
+
+## Project: No more pain
+
+**Subtitle**: Visual storytelling about mental health.
+
+A video that sheds light on the invisible — depression after a love that ends is real, and the pain is strong. Don't stay alone: it's okay not to be okay. Ask for help and surround yourself with support.
+
+**Tools**: Adobe Premiere Pro, After Effects, Figjam.
+
+---
+
+## Project: The Space Race — Nike
+
+**Subtitle**: 360° advertising campaign (academic, not affiliated with Nike).
+
+A 360-degree advertising campaign designed with a colleague, spanning various touchpoints and guerrilla marketing.
+
+**Tools**: Photoshop, Adobe InDesign, Poincaré method, copy strategy, Adobe Audition.
+
+---
+
+## Project: MyContemporary
+
+**Subtitle**: Personal portfolio & experiments.
+
+An experimental portfolio showcasing creative work and personal projects — a space for artistic expression and design exploration.
+
+**Tools**: React, Three.js, TypeScript.
+
+---
+
+## Project: Chess 3D
+
+**Subtitle**: Interactive 3D chess experience.
+
+An immersive 3D chess game built with modern web technologies. The classic game of chess in a stunning three-dimensional environment.
+
+**Tools**: Three.js, React, TypeScript.
+
+---
+
+## Project: Orologiaio e Orafa
+
+**Subtitle**: Website for a watchmaker and goldsmith shop.
+
+A website designed for a traditional watchmaker and goldsmith shop, combining craftsmanship heritage with modern web design.
+
+---
+
+## Project: Aurora
+
+**Subtitle**: Touch the music, touch your soul.
+
+Aurora is a concept device that transforms emotions into sound. An emotion-to-sound interactive experience.
+
+---
+
+## Privacy & data
+
+The site is a personal portfolio: it does not offer commercial services, does not require registration, and does not use contact forms. The only data collected is via Google Analytics 4, after explicit user consent through a cookie banner. No data is collected if consent is refused.
+
+The data controller is Paolo Frassato (private individual), based in Italy. Contact: paolo.frassato@gmail.com.
+
+Full Privacy Policy: https://paolo.design/en/privacy
+Full Cookie Policy: https://paolo.design/en/cookie-policy

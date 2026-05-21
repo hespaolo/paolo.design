@@ -1,4 +1,5 @@
 import { memo, useRef, useState, useCallback, useEffect } from 'react'
+import Seo from '../components/seo/Seo'
 import './Queer.css'
 
 function formatTime(seconds: number): string {
@@ -102,6 +103,7 @@ const Queer = memo(() => {
 
   return (
     <div className="queer-page">
+      <Seo routeKey="queer" />
       <audio ref={audioRef} src="/contemporary/MI PIACE.mp3" preload="metadata" />
 
       <div className="queer-player">
