@@ -440,8 +440,9 @@ body.navbar-menu-open .navigation {
     left: 0;
     bottom: -3px;
     width: 100%;
-    height: 1.5px;
+    height: 2px;
     background: currentColor;
+    border-radius: 1px;
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.35s cubic-bezier(.2,.8,.2,1);

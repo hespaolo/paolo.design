@@ -105,10 +105,7 @@ const WhoAmISection = memo(() => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="whoami-header"
         >
-          <p className="whoami-eyebrow" id="about-title">
-            {t('home.about.title')}
-          </p>
-          <h2 className="whoami-headline">
+          <h2 className="whoami-headline" id="about-title">
             <span className="whoami-headline-line">{t('home.about.headline.line1')}</span>
             <span className="whoami-headline-line">{t('home.about.headline.line2')}</span>
           </h2>

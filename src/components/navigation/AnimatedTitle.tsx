@@ -1,9 +1,9 @@
 import { memo, useEffect, useRef } from 'react'
 
-// Sliding "PAOLO.DESIGN" frames — runs only while the tab is hidden, so the
-// foreground title remains whatever react-helmet-async set for the active route.
-// This keeps the playful "come back!" effect without polluting the title that
-// search engines and AI crawlers actually read.
+// Sliding "PAOLO.DESIGN" frames — runs continuously (foreground + background)
+// and takes over the tab title as soon as the component mounts. Prerender visits
+// skip the animation entirely, keeping the title search engines and AI crawlers
+// read intact.
 const ANIMATION_FRAMES = [
   '__________PAOLO.DESIGN__________',
   '_________PAOLO.DESIGN___________',
@@ -42,49 +42,26 @@ const ANIMATION_FRAMES = [
 const FRAME_INTERVAL_MS = 1000
 
 const AnimatedTitle = memo(() => {
-  const savedTitleRef = useRef<string>('')
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const frameIndexRef = useRef(0)
 
   useEffect(() => {
-    // Crawlers / prerender visits never see the animation — they must record
-    // the real Helmet title.
+    // Prerender visits never see the animation — they must record the real
+    // Helmet title.
     if (typeof window !== 'undefined' && window.location.search.includes('prerender=1')) {
       return
     }
 
-    const start = () => {
-      if (timerRef.current !== null) return
-      savedTitleRef.current = document.title
-      frameIndexRef.current = 0
-      timerRef.current = setInterval(() => {
-        document.title = ANIMATION_FRAMES[frameIndexRef.current]
-        frameIndexRef.current = (frameIndexRef.current + 1) % ANIMATION_FRAMES.length
-      }, FRAME_INTERVAL_MS)
-    }
+    timerRef.current = setInterval(() => {
+      document.title = ANIMATION_FRAMES[frameIndexRef.current]
+      frameIndexRef.current = (frameIndexRef.current + 1) % ANIMATION_FRAMES.length
+    }, FRAME_INTERVAL_MS)
 
-    const stop = () => {
+    return () => {
       if (timerRef.current !== null) {
         clearInterval(timerRef.current)
         timerRef.current = null
       }
-      if (savedTitleRef.current) {
-        document.title = savedTitleRef.current
-      }
-    }
-
-    const onVisibility = () => {
-      if (document.hidden) {
-        start()
-      } else {
-        stop()
-      }
-    }
-
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => {
-      document.removeEventListener('visibilitychange', onVisibility)
-      stop()
     }
   }, [])
 
