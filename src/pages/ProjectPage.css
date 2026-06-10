@@ -19,13 +19,13 @@
   --pp-glass-pill-strong: var(--dt-color-semantic-background-glassPillStrong);
   --pp-border-glass: var(--dt-color-semantic-border-glass);
   --pp-border-glass-subtle: var(--dt-color-semantic-border-glassSubtle);
-  --pp-grad-primary: linear-gradient(90deg, #6d2d8e, #847bd5);
-  --pp-ease-cubic: cubic-bezier(0.16, 1, 0.3, 1);
-  --pp-dur-normal: 0.2s;
-  --pp-dur-medium: 0.3s;
-  --pp-dur-slow: 0.4s;
-  --pp-dur-slower: 0.5s;
-  --pp-dur-slowest: 0.6s;
+  --pp-grad-primary: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
+  --pp-ease-cubic: var(--dt-transition-easing-cubic);
+  --pp-dur-normal: var(--dt-transition-duration-normal);
+  --pp-dur-medium: var(--dt-transition-duration-medium);
+  --pp-dur-slow: var(--dt-transition-duration-slow);
+  --pp-dur-slower: var(--dt-transition-duration-slower);
+  --pp-dur-slowest: var(--dt-transition-duration-slowest);
 
   background: var(--pp-black);
   color: var(--pp-fg-inverse);
@@ -35,7 +35,7 @@
   overflow-x: clip;
 }
 
-.project-page ::selection { background: rgba(132, 123, 213, 0.5); }
+.project-page ::selection { background: var(--dt-color-highlight-primary-alpha50); }
 .project-page img { display: block; max-width: 100%; }
 .project-page a { color: inherit; }
 
@@ -70,12 +70,12 @@
 }
 .project-page .l3-hero .glow {
   position: absolute; top: 18%; right: 6%; width: 480px; height: 480px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(132, 123, 213, 0.5), transparent 65%);
+  background: radial-gradient(circle, var(--dt-color-highlight-primary-alpha50), transparent 65%);
   filter: blur(40px); z-index: 0; pointer-events: none;
 }
 .project-page .l3-hero > * { position: relative; z-index: 1; }
 .project-page .pp-eyebrow {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.18em;
+  font-size: var(--dt-typography-fontSize-eyebrow); font-weight: var(--dt-typography-fontWeight-extrabold); letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
   text-transform: uppercase; color: var(--pp-on-dark-subtle); margin-bottom: 24px;
 }
 
@@ -92,20 +92,20 @@
 }
 .project-page .pp-back:hover { color: var(--pp-fg-inverse); }
 .project-page .l3-hero h1 {
-  font-family: var(--pp-font-display); font-weight: 800; color: var(--pp-fg-inverse);
-  font-size: clamp(44px, 8vw, 112px); line-height: 0.9; letter-spacing: -0.03em; margin: 0;
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); color: var(--pp-fg-inverse);
+  font-size: clamp(44px, 8vw, 112px); line-height: 0.9; letter-spacing: var(--dt-typography-letterSpacing-tightest); margin: 0;
 }
 .project-page .pp-lede {
-  font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45; font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45; font-weight: var(--dt-typography-fontWeight-medium);
   letter-spacing: -0.01em; color: var(--pp-fg-inverse); max-width: 600px; margin: 30px 0 0;
 }
 .project-page .l3-metarow { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
 .project-page .pp-meta-k {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: var(--dt-typography-fontSize-xs); font-weight: var(--dt-typography-fontWeight-bold); letter-spacing: var(--dt-typography-letterSpacing-meta); text-transform: uppercase;
   color: var(--pp-on-dark-subtle); margin: 0 0 6px;
 }
 .project-page .pp-meta-v {
-  font-size: 17px; font-weight: 600; color: var(--pp-fg-inverse); margin: 0;
+  font-size: 17px; font-weight: var(--dt-typography-fontWeight-semibold); color: var(--pp-fg-inverse); margin: 0;
 }
 .project-page .l3-hero-cta { margin-top: 40px; }
 
@@ -113,7 +113,7 @@
    Aligned to the design-system `btn-outline-light` variant + the
    `showHighlight` halo (src/components/common/Button.css) — driven by
    --dt-* tokens, not hardcoded values. Kept as an <a> for new-tab CTAs. */
-.project-page .pp-btnwrap { position: relative; display: inline-block; border-radius: 999px; }
+.project-page .pp-btnwrap { position: relative; display: inline-block; border-radius: var(--dt-border-radius-button); }
 .project-page .pp-btnwrap .halo {
   position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
@@ -127,8 +127,8 @@
   background: var(--dt-color-semantic-background-button-instagram);
   color: var(--dt-color-semantic-text-primary);
   border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
-  border-radius: 999px; height: 60px; padding: 0 28px;
-  font-family: var(--pp-font-body); font-size: 16px; font-weight: 700;
+  border-radius: var(--dt-border-radius-button); height: 60px; padding: 0 28px;
+  font-family: var(--pp-font-body); font-size: var(--dt-typography-fontSize-base); font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: 0.02em; line-height: 1;
   transition: background var(--pp-dur-normal), border-color var(--pp-dur-normal), transform var(--pp-dur-normal) var(--pp-ease-cubic);
 }
@@ -139,7 +139,7 @@
 }
 .project-page .btn:active { transform: translateY(1px); }
 .project-page .btn svg { width: 18px; height: 18px; }
-.project-page .btn.lg { height: 72px; padding: 0 34px; font-size: 18px; }
+.project-page .btn.lg { height: 72px; padding: 0 34px; font-size: var(--dt-typography-fontSize-lg); }
 
 /* ===================== SCROLLYTELLING =====================
    Single-column cage (matches legal-page__container width). The steps text
@@ -157,19 +157,19 @@
 }
 .project-page .l3-steps > [data-step].on { opacity: 1; }
 .project-page .l3-steps .num {
-  font-family: var(--pp-font-display); font-weight: 800; font-size: 22px;
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: var(--dt-typography-fontSize-subtitle);
   color: var(--pp-on-dark-subtle); margin-bottom: 18px;
 }
 .project-page .l3-steps h3 {
-  font-family: var(--pp-font-display); font-weight: 800; font-size: clamp(30px, 3.4vw, 48px);
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: clamp(30px, 3.4vw, 48px);
   line-height: 1.05; letter-spacing: -0.01em; color: var(--pp-fg-inverse); margin: 0 0 18px;
 }
-.project-page .l3-steps p { font-size: 18px; line-height: 1.7; color: var(--pp-on-dark); margin: 0; }
+.project-page .l3-steps p { font-size: var(--dt-typography-fontSize-lg); line-height: 1.7; color: var(--pp-on-dark); margin: 0; }
 
 /* tech / list chips inside a step */
 .project-page .l3-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .project-page .l3-chip {
-  padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  padding: 9px 18px; border-radius: var(--dt-border-radius-button); font-size: var(--dt-typography-fontSize-sm); font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--pp-fg-inverse); background: var(--pp-glass);
   border: 1px solid var(--pp-border-glass-subtle); backdrop-filter: blur(8px);
   white-space: nowrap;
@@ -177,11 +177,11 @@
 .project-page .l3-list { margin: 18px 0 0; padding: 0; list-style: none; }
 .project-page .l3-list li {
   position: relative; padding-left: 22px; margin-top: 12px;
-  font-size: 18px; line-height: 1.6; color: var(--pp-on-dark);
+  font-size: var(--dt-typography-fontSize-lg); line-height: 1.6; color: var(--pp-on-dark);
 }
 .project-page .l3-list li::before {
   content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 8px;
-  border-radius: 50%; background: linear-gradient(90deg, #6d2d8e, #847bd5);
+  border-radius: 50%; background: var(--pp-grad-primary);
 }
 
 /* floating, tilted media card — overlays the right of the content cell, stays
@@ -191,8 +191,8 @@
   position: sticky; top: 14vh; margin-right: -32px;
   width: clamp(280px, 34vw, 380px); height: clamp(340px, 50vh, 460px);
   border-radius: 24px; overflow: hidden;
-  border: 1px solid var(--pp-border-glass); background: #0a0a0c;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--pp-border-glass); background: var(--dt-color-semantic-background-mediaCard);
+  box-shadow: var(--dt-shadow-mediaHero);
   transform: rotate(-3deg);
   animation: pp-float 7s ease-in-out infinite;
   will-change: transform;
@@ -208,17 +208,17 @@
 .project-page .l3-frame.on { opacity: 1; transform: scale(1); }
 .project-page .l3-frame img { width: 100%; height: 100%; object-fit: cover; }
 .project-page .l3-frame .cap {
-  position: absolute; left: 20px; bottom: 20px; z-index: 2; padding: 8px 16px; border-radius: 999px;
-  background: var(--pp-glass-pill-strong); backdrop-filter: blur(10px); color: #fff;
-  font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  position: absolute; left: 20px; bottom: 20px; z-index: 2; padding: 8px 16px; border-radius: var(--dt-border-radius-button);
+  background: var(--pp-glass-pill-strong); backdrop-filter: blur(var(--dt-effect-blur-md)); color: var(--dt-color-base-white);
+  font-size: var(--dt-typography-fontSize-eyebrow); font-weight: var(--dt-typography-fontWeight-bold); letter-spacing: 0.04em;
 }
 .project-page .l3-frame.tint {
-  background: linear-gradient(150deg, #6d2d8e, #2d448e);
+  background: linear-gradient(150deg, var(--dt-gradient-highlight-secondary), var(--dt-color-accent-blue));
   display: flex; align-items: center; justify-content: center;
 }
 .project-page .l3-frame.tint .big {
-  font-family: var(--pp-font-display); font-weight: 800; font-size: clamp(40px, 5vw, 72px);
-  color: #fff; text-align: center; line-height: 1; letter-spacing: -0.02em; padding: 24px;
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: clamp(40px, 5vw, 72px);
+  color: var(--dt-color-base-white); text-align: center; line-height: 1; letter-spacing: var(--dt-typography-letterSpacing-tighter); padding: 24px;
 }
 
 /* CTA band after the scrolly section */
@@ -228,14 +228,14 @@
 }
 .project-page .l3-ctaband p {
   font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -0.01em;
-  font-family: var(--pp-font-display); font-weight: 800; color: var(--pp-fg-inverse);
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); color: var(--pp-fg-inverse);
   margin: 0; max-width: 760px;
 }
 
 /* ===================== GALLERY =========================== */
 .project-page .l3-gallery { max-width: 760px; margin: 0 auto; padding: 40px var(--dt-spacing-8) 90px; }
 .project-page .l3-gallery h2 {
-  font-family: var(--pp-font-display); font-weight: 800;
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.01em;
   color: var(--pp-fg-inverse); margin: 0 0 28px;
 }
@@ -268,29 +268,29 @@
 .project-page .pp-shot:hover img { transform: scale(1.05); }
 .project-page .pp-shot .tag {
   position: absolute; left: 14px; bottom: 14px; z-index: 2;
-  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: var(--dt-border-radius-button); font-size: var(--dt-typography-fontSize-xs); font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: 0.08em; text-transform: uppercase;
-  background: var(--pp-glass-pill-strong); backdrop-filter: blur(8px); color: #fff;
+  background: var(--pp-glass-pill-strong); backdrop-filter: blur(8px); color: var(--dt-color-base-white);
 }
 
 /* ===================== LIGHTBOX ========================== */
 .project-page .pp-lightbox {
   position: fixed; inset: 0; z-index: 200; display: flex;
   align-items: center; justify-content: center; padding: 5vh 5vw;
-  background: rgba(8, 6, 10, 0.82); backdrop-filter: blur(16px);
+  background: var(--dt-color-semantic-background-lightbox); backdrop-filter: blur(16px);
   animation: pp-fade 0.25s var(--pp-ease-cubic);
 }
 @keyframes pp-fade { from { opacity: 0; } to { opacity: 1; } }
 .project-page .pp-lightbox img {
   max-width: 100%; max-height: 90vh; border-radius: 14px;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--dt-shadow-mediaLarge);
 }
 .project-page .pp-lightbox .lb-btn {
-  position: absolute; border-radius: 50%; cursor: pointer; color: #fff;
+  position: absolute; border-radius: 50%; cursor: pointer; color: var(--dt-color-base-white);
   border: 1px solid var(--pp-border-glass); background: var(--pp-glass-strong);
   display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
 }
-.project-page .pp-lightbox .lb-x { top: 24px; right: 28px; width: 46px; height: 46px; font-size: 22px; }
+.project-page .pp-lightbox .lb-x { top: 24px; right: 28px; width: 46px; height: 46px; font-size: var(--dt-typography-fontSize-subtitle); }
 .project-page .pp-lightbox .lb-nav { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; }
 .project-page .pp-lightbox .lb-prev { left: 24px; }
 .project-page .pp-lightbox .lb-next { right: 24px; }
