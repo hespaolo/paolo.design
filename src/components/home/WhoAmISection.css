@@ -28,9 +28,9 @@
 
 .whoami-eyebrow {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--dt-typography-fontSize-eyebrow);
   font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: 0.18em;
+  letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
   text-transform: uppercase;
   color: var(--dt-color-semantic-text-secondary, #5b5a54);
 }
@@ -40,8 +40,8 @@
   font-family: var(--font-futurbol, "FuturBol"), var(--font-sf-pro);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: clamp(42px, 8.5vw, 82px);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  line-height: var(--dt-typography-lineHeight-tight);
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
   color: var(--dt-color-semantic-text-primary, #121212);
   display: flex;
   flex-direction: column;
@@ -80,7 +80,7 @@
 .whoami-grid:focus-visible {
   outline: 2px solid var(--dt-color-semantic-text-primary, #121212);
   outline-offset: 12px;
-  border-radius: 24px;
+  border-radius: var(--dt-border-radius-focusRing);
 }
 
 /* ───────────────────────── Card ───────────────────────── */
@@ -92,8 +92,8 @@
   gap: 18px;
   padding: 20px;
   height: 100%;
-  border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  border-radius: var(--dt-border-radius-cardLarge);
+  box-shadow: var(--dt-shadow-card);
   background: var(--card-bg);
   color: var(--card-fg);
   transition: box-shadow 280ms ease;
@@ -103,13 +103,13 @@
 }
 
 .triptych-card[data-variant="designer"] {
-  --card-bg: #121212;
-  --card-fg: #ffffff;
-  --card-fg-hover: #ffffff;
-  --card-eyebrow-fg: rgba(255, 255, 255, 0.7);
-  --card-eyebrow-fg-hover: rgba(18, 18, 18, 0.7);
-  --card-chip-bg: rgba(255, 255, 255, 0.08);
-  --card-chip-border: rgba(255, 255, 255, 0.22);
+  --card-bg: var(--dt-color-whoami-card-designer-bg);
+  --card-fg: var(--dt-color-base-white);
+  --card-fg-hover: var(--dt-color-base-white);
+  --card-eyebrow-fg: var(--dt-color-semantic-text-onDark);
+  --card-eyebrow-fg-hover: var(--dt-color-semantic-text-onLight);
+  --card-chip-bg: var(--dt-color-semantic-background-glass);
+  --card-chip-border: var(--dt-color-semantic-border-glassChip);
   --img-filter: grayscale(1) contrast(1.08);
   transform-origin: top right;
 }
@@ -119,32 +119,32 @@
 }
 
 .triptych-card[data-variant="nerd"] {
-  --card-bg: #ecece7;
-  --card-fg: #121212;
-  --card-fg-hover: #ffffff;
-  --card-eyebrow-fg: rgba(18, 18, 18, 0.7);
-  --card-eyebrow-fg-hover: rgba(255, 255, 255, 0.7);
-  --card-chip-bg: rgba(0, 0, 0, 0.06);
-  --card-chip-border: rgba(0, 0, 0, 0.12);
+  --card-bg: var(--dt-color-whoami-card-nerd-bg);
+  --card-fg: var(--dt-color-base-ink);
+  --card-fg-hover: var(--dt-color-base-white);
+  --card-eyebrow-fg: var(--dt-color-semantic-text-onLight);
+  --card-eyebrow-fg-hover: var(--dt-color-semantic-text-onDark);
+  --card-chip-bg: var(--dt-color-semantic-background-inkSubtle);
+  --card-chip-border: var(--dt-color-semantic-border-ink);
   --img-filter: grayscale(1) contrast(1.1) brightness(0.95);
   transform-origin: center;
 }
 
 .triptych-card[data-variant="storyteller"] {
-  --card-bg: linear-gradient(180deg, #ffd9c7 0%, #ffb094 100%);
-  --card-fg: #121212;
-  --card-fg-hover: #ffffff;
-  --card-eyebrow-fg: rgba(18, 18, 18, 0.7);
-  --card-eyebrow-fg-hover: rgba(255, 255, 255, 0.7);
-  --card-chip-bg: rgba(0, 0, 0, 0.08);
-  --card-chip-border: rgba(0, 0, 0, 0.16);
+  --card-bg: linear-gradient(180deg, var(--dt-color-whoami-storyteller-from) 0%, var(--dt-color-whoami-storyteller-to) 100%);
+  --card-fg: var(--dt-color-base-ink);
+  --card-fg-hover: var(--dt-color-base-white);
+  --card-eyebrow-fg: var(--dt-color-semantic-text-onLight);
+  --card-eyebrow-fg-hover: var(--dt-color-semantic-text-onDark);
+  --card-chip-bg: var(--dt-color-semantic-background-ink08);
+  --card-chip-border: var(--dt-color-semantic-border-inkStrong);
   --img-filter: saturate(1.2) contrast(1.05);
   transform-origin: top left;
 }
 
 @media (hover: hover) {
   .triptych-card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--dt-shadow-cardHover);
   }
 }
 
@@ -155,12 +155,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 11px;
+  font-size: var(--dt-typography-fontSize-2xs);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  letter-spacing: 0.18em;
+  letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
   text-transform: uppercase;
   color: var(--card-eyebrow-fg, currentColor);
-  transition: color 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: color var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
 }
 
 .triptych-card-heading {
@@ -171,11 +171,11 @@
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: clamp(40px, 4.6vw, 56px);
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
   color: var(--card-fg);
   display: flex;
   flex-direction: column;
-  transition: color 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: color var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
 }
 
 .triptych-card-heading-line {
@@ -197,8 +197,8 @@
   aspect-ratio: 4 / 5;
   width: 100%;
   overflow: hidden;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.06);
+  border-radius: var(--dt-border-radius-image);
+  background: var(--dt-color-semantic-background-inkSubtle);
 }
 
 .triptych-card-image {
@@ -209,7 +209,7 @@
   object-fit: cover;
   object-position: 50% 50%;
   filter: var(--img-filter, none);
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform var(--dt-transition-duration-slower) var(--dt-transition-easing-softSpring);
   will-change: transform;
 }
 
@@ -225,8 +225,8 @@
   z-index: 1;
   clip-path: inset(30% 8% 18% 8% round 10px);
   transition:
-    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    clip-path 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring),
+    clip-path var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
 }
 
 @media (hover: hover) {
@@ -256,11 +256,11 @@
   display: inline-flex;
   align-items: center;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--dt-border-radius-button);
   background: var(--card-chip-bg);
-  border: 1px solid var(--card-chip-border);
-  transition: color 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  font-size: 12px;
+  border: var(--dt-border-width-thin) solid var(--card-chip-border);
+  transition: color var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
+  font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-bold);
   color: var(--card-fg);
   white-space: nowrap;
@@ -280,8 +280,8 @@
   height: 8px;
   padding: 0;
   border: none;
-  border-radius: 999px;
-  background: rgba(18, 18, 18, 0.25);
+  border-radius: var(--dt-border-radius-button);
+  background: var(--dt-color-whoami-dot);
   cursor: pointer;
   transition: background 220ms ease, transform 220ms ease, width 220ms ease;
 }

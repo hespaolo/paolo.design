@@ -1,7 +1,7 @@
 .projects-section {
   margin-top: var(--dt-spacing-20);
   padding: var(--dt-spacing-24) 0;
-  background: linear-gradient(to bottom, transparent 0%, rgba(100, 84, 180, 0.36) 15%, rgba(100, 84, 180, 0.36) 85%, transparent 100%);
+  background: linear-gradient(to bottom, transparent 0%, var(--dt-color-projects-aurora) 15%, var(--dt-color-projects-aurora) 85%, transparent 100%);
 }
 
 .projects-container {
@@ -121,7 +121,7 @@
 
   .bento-card {
     min-height: 320px;
-    border-radius: 20px;
+    border-radius: var(--dt-border-radius-cardXl);
   }
 
   .bento-grid .bento-card:nth-child(1),
@@ -171,11 +171,11 @@
 .ws-panel {
   position: relative;
   height: 80px;
-  border-radius: 16px;
+  border-radius: var(--dt-border-radius-card);
   overflow: hidden;
   cursor: pointer;
   background: var(--dt-color-base-black);
-  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: height var(--dt-transition-duration-slower) var(--dt-transition-easing-cubic);
 }
 
 .ws-panel.open {
@@ -192,7 +192,7 @@
   inset: 0;
   background-size: cover;
   background-position: center;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dt-transition-duration-slowest) var(--dt-transition-easing-cubic);
 }
 
 .ws-panel.open .ws-panel-image {
@@ -202,7 +202,7 @@
 .ws-panel-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent 60%);
+  background: linear-gradient(to top, var(--dt-gradient-overlay-strong), transparent 60%);
 }
 
 /* Spine = the title shown on a collapsed panel.
@@ -236,8 +236,8 @@
   padding: var(--dt-spacing-7) var(--dt-spacing-7) var(--dt-spacing-8);
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  transition: opacity var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic) 0.12s,
+              transform var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic) 0.12s;
 }
 
 .ws-panel.open .ws-panel-reveal {
@@ -313,8 +313,8 @@
     flex: 1;
     min-width: 64px;
     height: auto;
-    border-radius: 20px;
-    transition: flex 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: var(--dt-border-radius-cardXl);
+    transition: flex var(--dt-transition-duration-slowest) var(--dt-transition-easing-cubic);
   }
 
   .ws-panel.open {
@@ -368,7 +368,7 @@
 .bento-card {
   position: relative;
   min-height: 240px;
-  border-radius: 16px;
+  border-radius: var(--dt-border-radius-card);
   overflow: hidden;
   cursor: pointer;
   background: var(--dt-color-semantic-background-glassSubtle);
@@ -405,9 +405,9 @@
   height: 100%;
   background: linear-gradient(
     135deg,
-    rgba(0, 0, 0, 0.7) 0%,
-    rgba(0, 0, 0, 0.4) 50%,
-    rgba(0, 0, 0, 0.6) 100%
+    var(--dt-gradient-overlay-deep) 0%,
+    var(--dt-gradient-overlay-mid) 50%,
+    var(--dt-gradient-overlay-soft) 100%
   );
 }
 
@@ -441,7 +441,7 @@
   color: var(--dt-color-semantic-text-onDarkMuted);
   padding: 2px var(--dt-spacing-2);
   background: var(--dt-color-semantic-background-glassPill);
-  border-radius: 12px;
+  border-radius: var(--dt-border-radius-chip);
 }
 
 .bento-card-title {
