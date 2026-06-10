@@ -46,19 +46,6 @@
     margin-right: auto;
   }
 
-  .carousel-card {
-    width: 340px;
-    height: 430px;
-  }
-
-  .carousel-card-title {
-    font-size: var(--dt-typography-fontSize-subtitle);
-  }
-
-  .carousel-card-subtitle {
-    font-size: var(--dt-typography-fontSize-smLarge);
-  }
-
   .bento-card-title {
     font-size: var(--dt-typography-fontSize-xl);
   }
@@ -70,15 +57,6 @@
 
   .bento-card-subtitle {
     font-size: var(--dt-typography-fontSize-smLarge);
-  }
-
-  .carousel-wrapper {
-    padding-left: 0;
-  }
-
-  .carousel-track {
-    padding-left: max(var(--dt-spacing-8), calc(50vw - 600px));
-    padding-right: var(--dt-spacing-8);
   }
 }
 
@@ -95,13 +73,8 @@
     max-width: 800px;
   }
 
-  .carousel-card {
-    width: 380px;
-    height: 480px;
-  }
-
   .bento-grid {
-    
+
     grid-auto-rows: minmax(220px, auto);
     gap: var(--dt-spacing-6);
   }
@@ -136,9 +109,8 @@
     line-height: 1.7;
   }
 
-  .carousel-nav-arrow {
-    width: 64px;
-    height: 64px;
+  .ws-panels {
+    height: clamp(540px, 52vh, 680px);
   }
 
   .bento-grid {
@@ -182,191 +154,186 @@
   color: var(--dt-color-semantic-text-primary);
 }
 
-.carousel-wrapper {
-  position: relative;
-  width: 100%;
-  padding: var(--dt-spacing-4) 0;
-  padding-left: var(--dt-spacing-7);
-}
-
-.carousel-container {
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  padding: var(--dt-spacing-4) 0;
-}
-
-.carousel-container::-webkit-scrollbar {
-  display: none;
-}
-
-.carousel-track {
+/* ============================================================
+   MY WEBSITES — Expanding Panels (Option 06)
+   Mobile-first: vertical tap-accordion. Desktop: horizontal
+   hover-accordion (panels expand, others collapse to spines).
+   ============================================================ */
+.ws-panels {
   display: flex;
-  gap: var(--dt-spacing-6);
-  padding: 0 var(--dt-spacing-8);
-  width: max-content;
+  flex-direction: column;
+  gap: var(--dt-spacing-3);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--dt-spacing-4) var(--dt-spacing-5);
 }
 
-.carousel-card {
+.ws-panel {
   position: relative;
-  flex-shrink: 0;
-  width: 340px;
-  height: 420px;
-  border-radius: 20px;
+  height: 80px;
+  border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
-  background: var(--dt-color-semantic-background-glass);
-  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
-  backdrop-filter: blur(var(--dt-effect-blur-md));
-  scroll-snap-align: start;
+  background: var(--dt-color-base-black);
+  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.carousel-card:focus-visible {
-  outline: 2px solid var(--dt-color-semantic-text-primary);
-  outline-offset: 4px;
+.ws-panel.open {
+  height: 400px;
 }
 
-.carousel-card-image {
+.ws-panel:focus-visible {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 3px;
+}
+
+.ws-panel-image {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-size: cover;
   background-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.carousel-card-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to top,
-    var(--dt-gradient-overlay-top) 0%,
-    var(--dt-gradient-overlay-mid) 40%,
-    rgba(0, 0, 0, 0.1) 70%,
-    transparent 100%
-  );
+.ws-panel.open .ws-panel-image {
+  transform: scale(1.04);
 }
 
-.carousel-card-content {
+.ws-panel-overlay {
   position: absolute;
-  bottom: 0;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent 60%);
+}
+
+/* Spine = the title shown on a collapsed panel.
+   Mobile: horizontal, pinned bottom-left. Desktop: vertical. */
+.ws-panel-spine {
+  position: absolute;
   left: 0;
   right: 0;
-  padding: var(--dt-spacing-6);
+  bottom: 0;
   z-index: 2;
+  padding: var(--dt-spacing-5);
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: var(--dt-typography-fontSize-lg);
+  color: var(--dt-color-base-white);
+  letter-spacing: 0.02em;
+  opacity: 1;
+  transition: opacity 0.3s ease;
 }
 
-.carousel-card-year {
+.ws-panel.open .ws-panel-spine {
+  opacity: 0;
+}
+
+.ws-panel-reveal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--dt-spacing-7) var(--dt-spacing-7) var(--dt-spacing-8);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.ws-panel.open .ws-panel-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.ws-panel-year {
   display: inline-block;
   font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-semibold);
-  color: var(--dt-color-semantic-text-onDark);
-  text-transform: uppercase;
   letter-spacing: var(--dt-typography-letterSpacing-wide);
-  margin-bottom: var(--dt-spacing-2);
+  text-transform: uppercase;
+  color: var(--dt-color-base-white);
   padding: var(--dt-spacing-1) var(--dt-spacing-3);
   background: var(--dt-color-semantic-background-glassPill);
-  border-radius: 20px;
+  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
+  border-radius: var(--dt-border-radius-button);
   backdrop-filter: blur(var(--dt-effect-blur-sm));
 }
 
-.carousel-card-title {
-  font-size: var(--dt-typography-fontSize-xl);
-  font-weight: var(--dt-typography-fontWeight-bold);
+.ws-panel-title {
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(24px, 3vw, 40px);
   color: var(--dt-color-base-white);
-  margin: 0 0 var(--dt-spacing-2) 0;
   line-height: var(--dt-typography-lineHeight-snug);
+  margin: var(--dt-spacing-3) 0 var(--dt-spacing-2);
 }
 
-.carousel-card-subtitle {
-  font-size: var(--dt-typography-fontSize-sm);
+.ws-panel-subtitle {
+  font-size: var(--dt-typography-fontSize-base);
   color: var(--dt-color-semantic-text-onDark);
   margin: 0;
+  max-width: 42ch;
   line-height: var(--dt-typography-lineHeight-normal);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.carousel-card-link-indicator {
+.ws-panel-indicator {
   position: absolute;
   top: var(--dt-spacing-4);
   right: var(--dt-spacing-4);
-  width: 36px;
-  height: 36px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--dt-color-semantic-background-glassPillStrong);
+  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
   border-radius: var(--dt-border-radius-circle);
   color: var(--dt-color-base-white);
   backdrop-filter: blur(var(--dt-effect-blur-sm));
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.carousel-nav-container {
-  display: none;
-  justify-content: center;
-  align-items: center;
-  gap: var(--dt-spacing-4);
-  margin-top: var(--dt-spacing-6);
-  padding: 0 var(--dt-spacing-8);
+.ws-panel.open .ws-panel-indicator {
+  opacity: 1;
 }
 
-.carousel-nav-arrow {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--dt-border-radius-circle);
-  background: var(--dt-color-semantic-background-glassStrong);
-  backdrop-filter: blur(var(--dt-effect-blur-md));
-  color: var(--dt-color-base-white);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
-}
-
-.carousel-nav-disabled {
-  opacity: var(--dt-effect-opacity-disabled);
-  cursor: not-allowed;
-}
-
-@media (min-width: 1025px) {
-  .carousel-nav-container {
-    display: flex;
+/* Desktop: horizontal hover-accordion */
+@media (min-width: 1024px) {
+  .ws-panels {
+    flex-direction: row;
+    gap: var(--dt-spacing-4);
+    height: clamp(460px, 58vh, 540px);
+    max-width: 1280px;
+    padding: var(--dt-spacing-4) var(--dt-spacing-8);
   }
-}
 
-.carousel-scroll-hint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--dt-spacing-2);
-  margin-top: var(--dt-spacing-6);
-  color: var(--dt-color-semantic-text-secondary);
-  font-size: var(--dt-typography-fontSize-sm);
-  opacity: 0.7;
-}
+  .ws-panel {
+    flex: 1;
+    min-width: 64px;
+    height: auto;
+    border-radius: 20px;
+    transition: flex 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-.carousel-scroll-hint svg {
-  animation: bounceRight 1.5s ease-in-out infinite;
-}
+  .ws-panel.open {
+    flex: 5.4;
+    height: auto;
+  }
 
-@keyframes bounceRight {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(6px); }
-}
-
-@media (min-width: 1025px) {
-  .carousel-scroll-hint {
-    display: none;
+  .ws-panel-spine {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    margin: 0 auto;
+    height: 60%;
+    padding: 0;
+    text-align: center;
+    font-size: var(--dt-typography-fontSize-xl);
+    letter-spacing: 0.04em;
   }
 }
 
@@ -517,11 +484,6 @@
 }
 
 @media (max-width: 1200px) {
-  .carousel-card {
-    width: 300px;
-    height: 380px;
-  }
-  
   .bento-grid {
     gap: var(--dt-spacing-4);
     grid-auto-rows: minmax(160px, auto);
@@ -537,17 +499,7 @@
     margin-top: var(--dt-spacing-16);
     padding: var(--dt-spacing-20) 0;
   }
-  
-  .carousel-card {
-    width: 280px;
-    height: 360px;
-  }
-  
-  .carousel-track {
-    padding: 0 var(--dt-spacing-6);
-    gap: var(--dt-spacing-5);
-  }
-  
+
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: minmax(180px, auto);
@@ -594,25 +546,11 @@
   .projects-header-other {
     margin-top: 80px;
   }
-  
-  .carousel-card {
-    width: 260px;
-    height: 340px;
+
+  .ws-panel-title {
+    font-size: clamp(22px, 6vw, 30px);
   }
-  
-  .carousel-track {
-    padding: 0 var(--dt-spacing-5);
-    gap: var(--dt-spacing-4);
-  }
-  
-  .carousel-card-content {
-    padding: var(--dt-spacing-5);
-  }
-  
-  .carousel-card-title {
-    font-size: var(--dt-typography-fontSize-lg);
-  }
-  
+
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: minmax(160px, auto);
@@ -664,35 +602,19 @@
   .projects-header-other {
     margin-top: 60px;
   }
-  
-  .carousel-card {
-    width: 240px;
-    height: 300px;
-  }
-  
-  .carousel-track {
-    padding: 0 var(--dt-spacing-4);
-    gap: var(--dt-spacing-3);
-  }
-  
-  .carousel-card-content {
+
+  .ws-panels {
     padding: var(--dt-spacing-4);
   }
-  
-  .carousel-card-title {
-    font-size: var(--dt-typography-fontSize-base);
+
+  .ws-panel-reveal {
+    padding: var(--dt-spacing-5);
   }
-  
-  .carousel-card-subtitle {
-    font-size: var(--dt-typography-fontSize-xs);
-    -webkit-line-clamp: 1;
+
+  .ws-panel-subtitle {
+    font-size: var(--dt-typography-fontSize-sm);
   }
-  
-  .carousel-scroll-hint {
-    font-size: var(--dt-typography-fontSize-xs);
-    margin-top: var(--dt-spacing-4);
-  }
-  
+
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: minmax(180px, auto);
@@ -718,11 +640,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carousel-container {
-    scroll-behavior: auto;
-  }
-
-  .carousel-scroll-hint svg {
-    animation: none;
+  .ws-panel,
+  .ws-panel-image,
+  .ws-panel-spine,
+  .ws-panel-reveal,
+  .ws-panel-indicator {
+    transition: none;
   }
 }

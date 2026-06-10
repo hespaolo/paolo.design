@@ -33,6 +33,25 @@ function getArrayFromTranslations(
 }
 
 /**
+ * Helper to collect step objects ({ title, content }) from translations.
+ * Stops as soon as a step's `.title` key is missing.
+ */
+function getStepsFromTranslations(
+  baseKey: string,
+  t: Translate,
+  maxItems: number = 12
+): { title: string; content: string }[] {
+  const steps: { title: string; content: string }[] = []
+  for (let i = 0; i < maxItems; i++) {
+    const titleKey = `${baseKey}.${i}.title`
+    const title = t(titleKey)
+    if (title === titleKey) break
+    steps.push({ title, content: t(`${baseKey}.${i}.content`) })
+  }
+  return steps
+}
+
+/**
  * Build a SwipeItem from match item data for use in ExpandedProjectView.
  */
 export function buildSwipeItem(
@@ -52,6 +71,10 @@ export function buildSwipeItem(
     `match.items.${itemId}.projectDetails.hobbies`,
     t
   )
+  const steps = getStepsFromTranslations(
+    `match.items.${itemId}.projectDetails.steps`,
+    t
+  )
 
   return {
     id: itemData.id,
@@ -67,6 +90,7 @@ export function buildSwipeItem(
       technologies: technologies.length > 0 ? technologies : undefined,
       achievements: achievements.length > 0 ? achievements : undefined,
       hobbies: hobbies.length > 0 ? hobbies : undefined,
+      steps: steps.length > 0 ? steps : undefined,
     },
   }
 }

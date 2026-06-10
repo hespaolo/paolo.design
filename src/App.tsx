@@ -27,6 +27,7 @@ import World from './pages/World'
 import AllarmeRegio from './pages/AllarmeRegio'
 import Contemporary from './pages/Contemporary'
 import Queer from './pages/Queer'
+import ProjectPage from './pages/ProjectPage'
 import CookieBanner from './components/legal/CookieBanner'
 
 // Secondary routes: lazy-loaded via Suspense (see <Suspense> wrapper around <Routes>).
@@ -185,6 +186,7 @@ const AnimatedRoutes = memo(() => {
           <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
           <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
           <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
+          <Route path="project/:id" element={<AnimatedRouteWrapper routeKey="project"><ProjectPage /></AnimatedRouteWrapper>} />
           <Route path="privacy" element={<AnimatedRouteWrapper routeKey="privacy"><PrivacyPolicy /></AnimatedRouteWrapper>} />
           <Route path="cookie-policy" element={<AnimatedRouteWrapper routeKey="cookie-policy"><CookiePolicy /></AnimatedRouteWrapper>} />
           <Route path="*" element={<AnimatedRouteWrapper routeKey="not-found"><NotFound /></AnimatedRouteWrapper>} />
@@ -201,6 +203,7 @@ const AnimatedRoutes = memo(() => {
         <Route path="/allarme-regio" element={<LangRedirect />} />
         <Route path="/contemporary" element={<LangRedirect />} />
         <Route path="/queer" element={<LangRedirect />} />
+        <Route path="/project/:id" element={<LangRedirect />} />
         <Route path="/privacy" element={<LangRedirect />} />
         <Route path="/cookie-policy" element={<LangRedirect />} />
         <Route path="*" element={<RootRedirect />} />

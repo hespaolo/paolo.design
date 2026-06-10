@@ -11,6 +11,7 @@ export type RouteKey =
   | 'allarme-regio'
   | 'contemporary'
   | 'queer'
+  | 'project'
   | 'design-system'
   | 'privacy'
   | 'cookie-policy'
@@ -46,6 +47,9 @@ export const ROUTE_CONFIGS: Record<RouteKey, RouteConfig> = {
   'allarme-regio': { path: 'allarme-regio', priority: 0.7, isCreativeWork: true },
   contemporary: { path: 'contemporary', priority: 0.7, isCreativeWork: true },
   queer: { path: 'queer', priority: 0.7, isCreativeWork: true },
+  // Per-project case-study pages live at /:lang/project/:id. The slug here is the
+  // shared base — Seo receives per-project title/description overrides at runtime.
+  project: { path: 'project', priority: 0.6, isCreativeWork: true },
   'design-system': { path: 'design-system', noindex: true },
   privacy: { path: 'privacy', priority: 0.3, changeFreq: 'yearly' },
   'cookie-policy': { path: 'cookie-policy', priority: 0.3, changeFreq: 'yearly' },

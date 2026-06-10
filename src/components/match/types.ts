@@ -14,5 +14,6 @@ export interface SwipeItem {
     achievements?: string[]
     hobbies?: string[]
     role?: string
+    steps?: { title: string; content: string }[]
   }
 }

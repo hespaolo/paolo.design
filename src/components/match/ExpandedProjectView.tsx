@@ -6,6 +6,7 @@ import Button from '../common/Button'
 import { getMailtoUrl } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
+import { renderRichText } from '../../utils/renderRichText'
 import './ExpandedProjectView.css'
 
 const DESKTOP_BREAKPOINT = 1024
@@ -116,6 +117,43 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
   const images = project.imageUrls || (project.imageUrl ? [project.imageUrl] : [])
 
+  const stepsContent = project.projectDetails?.steps?.length ? (
+    <div>
+      <h3 style={{ fontSize: 'var(--dt-typography-fontSize-lg)', fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)', marginBottom: 'var(--dt-spacing-6)' }}>
+        {t('match.expanded.section.steps')}
+      </h3>
+      <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-8)' }}>
+        {project.projectDetails.steps.map((step, index) => (
+          <li key={index} style={{ display: 'flex', gap: 'var(--dt-spacing-4)' }}>
+            <span
+              aria-hidden
+              style={{
+                flexShrink: 0,
+                width: 28,
+                height: 28,
+                borderRadius: '50%',
+                display: 'grid',
+                placeItems: 'center',
+                fontSize: 'var(--dt-typography-fontSize-sm)',
+                fontWeight: 600,
+                background: 'var(--dt-color-semantic-background-secondary)',
+                color: 'var(--dt-color-semantic-text-primary)',
+              }}
+            >
+              {index + 1}
+            </span>
+            <div>
+              <h4 style={{ margin: 0, fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)' }}>{step.title}</h4>
+              <p style={{ margin: 'var(--dt-spacing-1) 0 0', lineHeight: 1.6, color: 'var(--dt-color-semantic-text-secondary)', whiteSpace: 'pre-line' }}>
+                {renderRichText(step.content)}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : null
+
   const heroSection = (
     <>
       {images.length > 0 && (
@@ -154,14 +192,15 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
           {project.projectDetails.description && (
             <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, fontSize: 'var(--dt-typography-fontSize-lg)', whiteSpace: 'pre-line', margin: 0 }}>
-              {project.projectDetails.description}
+              {renderRichText(project.projectDetails.description)}
             </p>
           )}
           {project.projectDetails.role && (
             <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
-              {project.projectDetails.role}
+              {renderRichText(project.projectDetails.role)}
             </p>
           )}
+          {stepsContent}
           {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
               {project.projectDetails.technologies.map((tech, index) => (
@@ -373,14 +412,15 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
                 {project.projectDetails.description && (
                   <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, fontSize: 'var(--dt-typography-fontSize-lg)', whiteSpace: 'pre-line', margin: 0 }}>
-                    {project.projectDetails.description}
+                    {renderRichText(project.projectDetails.description)}
                   </p>
                 )}
                 {project.projectDetails.role && (
                   <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
-                    {project.projectDetails.role}
+                    {renderRichText(project.projectDetails.role)}
                   </p>
                 )}
+                {stepsContent}
                 {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
                     {project.projectDetails.technologies.map((tech, index) => (

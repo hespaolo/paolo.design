@@ -180,19 +180,18 @@
 }
 
 .expanded-modal-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: var(--dt-spacing-5);
+  columns: 420px;
+  column-gap: var(--dt-spacing-5);
 }
 
 .expanded-modal-gallery-img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
   border-radius: var(--dt-border-radius-sm);
   box-shadow: var(--dt-shadow-md);
   display: block;
+  margin-bottom: var(--dt-spacing-5);
+  break-inside: avoid;
 }
 
 /* Mobile sheet: gallery uses the same markup but with the smaller minmax fits
@@ -203,8 +202,12 @@
   }
 
   .expanded-modal-gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--dt-spacing-4);
+    columns: 280px;
+    column-gap: var(--dt-spacing-4);
+  }
+
+  .expanded-modal-gallery-img {
+    margin-bottom: var(--dt-spacing-4);
   }
 }
 
