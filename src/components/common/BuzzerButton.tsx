@@ -5,7 +5,6 @@ const PRESS_ANIMATION_MS = 300
 
 interface BuzzerButtonProps {
   onPress?: () => void
-  size?: number
 }
 
 const BuzzerButton = memo(({ onPress }: BuzzerButtonProps) => {
@@ -29,7 +28,6 @@ const BuzzerButton = memo(({ onPress }: BuzzerButtonProps) => {
       type="button"
       className={`buzzer-button${pressed ? ' buzzer-button--pressed' : ''}`}
       onPointerDown={handlePointerDown}
-      style={{ fontSize: 'clamp(0.875rem, 2vw, 1.25rem)' }}
     >
       <span className="button-outer" aria-hidden>
         <span className="button-inner">

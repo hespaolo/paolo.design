@@ -546,7 +546,7 @@ const DesignSystem = memo(() => {
 
         <h3 style={subheading}>Small (120px)</h3>
         <div style={{ ...previewBox, padding: '48px', display: 'flex', justifyContent: 'center' }}>
-          <BuzzerButton onPress={() => {}} size={120} />
+          <BuzzerButton onPress={() => {}} />
         </div>
       </section>
     </div>
