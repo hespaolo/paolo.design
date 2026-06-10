@@ -135,6 +135,7 @@
   /* Design Tokens - Colors */
   --dt-color-base-black: #000000;
   --dt-color-base-white: #FFFFFF;
+  --dt-color-base-ink: #121212;
   --dt-color-base-transparent: transparent;
   
   --dt-color-semantic-background-primary: #000000;
@@ -142,6 +143,11 @@
   --dt-color-semantic-background-tertiary: #ecece7;
   --dt-color-semantic-background-overlay: rgba(0, 0, 0, 0.8);
   --dt-color-semantic-background-overlayLight: rgba(0, 0, 0, 0.4);
+  --dt-color-semantic-background-overlayHeavy: rgba(0, 0, 0, 0.9);
+  --dt-color-semantic-background-lightbox: rgba(8, 6, 10, 0.82);
+  --dt-color-semantic-background-mediaCard: #0a0a0c;
+  --dt-color-semantic-background-inkSubtle: rgba(0, 0, 0, 0.06);
+  --dt-color-semantic-background-ink08: rgba(0, 0, 0, 0.08);
   --dt-color-semantic-background-card: rgba(255, 255, 255, 0.6);
   --dt-color-semantic-background-cardHover: rgba(255, 255, 255, 0.7);
   
@@ -156,6 +162,7 @@
   --dt-color-semantic-background-button-world: rgba(42, 42, 42, 0.8);
   
   --dt-color-semantic-background-match-page: hsl(8 40% 98% / 1);
+  --dt-color-semantic-background-match-pageTranslucent: hsl(8 40% 98% / 0.7);
   --dt-color-semantic-background-match-overlay: #ecd4d0;
   --dt-color-semantic-background-world-overlay: #250e30;
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
@@ -170,6 +177,16 @@
   
   --dt-color-semantic-background-whoami-design: rgba(109, 45, 142, 0.2);
   --dt-color-semantic-background-whoami-it: rgba(45, 68, 142, 0.2);
+
+  /* WhoAmI triptych card variant palettes */
+  --dt-color-whoami-card-designer-bg: var(--dt-color-base-ink);
+  --dt-color-whoami-card-nerd-bg: var(--dt-color-semantic-background-tertiary);
+  --dt-color-whoami-storyteller-from: #ffd9c7;
+  --dt-color-whoami-storyteller-to: #ffb094;
+  --dt-color-whoami-dot: rgba(18, 18, 18, 0.25);
+
+  /* Projects section aurora background */
+  --dt-color-projects-aurora: rgba(100, 84, 180, 0.36);
   
   --dt-color-semantic-background-queer-page: #121212;
   --dt-color-semantic-background-queer-seekBar: #535353;
@@ -187,6 +204,9 @@
   --dt-color-semantic-text-onDarkMuted: rgba(255, 255, 255, 0.5);
   --dt-color-semantic-text-muted: #b3b3b3;
   --dt-color-semantic-text-accentGreen: #1db954;
+  --dt-color-semantic-text-onLight: rgba(18, 18, 18, 0.7);
+  --dt-color-accent-blue: #2d448e;
+  --dt-color-highlight-primary-alpha50: rgba(132, 123, 213, 0.5);
   
   /* Legal pages (forced light scheme) */
   --dt-color-legal-page-bg: #FFFFFF;
@@ -224,7 +244,10 @@
   --dt-color-semantic-border-stroke: rgba(91, 90, 84, 0.8);
   --dt-color-semantic-border-glass: rgba(255, 255, 255, 0.15);
   --dt-color-semantic-border-glassSubtle: rgba(255, 255, 255, 0.12);
+  --dt-color-semantic-border-glassChip: rgba(255, 255, 255, 0.22);
   --dt-color-semantic-border-divider: rgba(255, 255, 255, 0.1);
+  --dt-color-semantic-border-ink: rgba(0, 0, 0, 0.12);
+  --dt-color-semantic-border-inkStrong: rgba(0, 0, 0, 0.16);
 
   /* Legacy variables for backward compatibility */
   --stroke-color: var(--dt-color-semantic-border-default);
@@ -238,7 +261,9 @@
   --dt-typography-fontFamily-primary: "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --dt-typography-fontFamily-heading: "FuturBol", var(--font-sf-pro);
   
+  --dt-typography-fontSize-2xs: 11px;
   --dt-typography-fontSize-xs: 12px;
+  --dt-typography-fontSize-eyebrow: 13px;
   --dt-typography-fontSize-sm: 14px;
   --dt-typography-fontSize-smLarge: 15px;
   --dt-typography-fontSize-base: 16px;
@@ -270,6 +295,7 @@
   --dt-typography-fontSize-responsive-heroSubtitle-clamp: clamp(18px, 1.4vw, 24px);
   --dt-typography-fontSize-responsive-heroSubtitle-large-clamp: clamp(20px, 1.5vw, 28px);
   --dt-typography-fontSize-responsive-heroSubtitle-4k-clamp: clamp(24px, 1.5vw, 32px);
+  --dt-typography-fontSize-responsive-buzzer-clamp: clamp(0.875rem, 2vw, 1.25rem);
   
   --dt-typography-fontWeight-normal: 400;
   --dt-typography-fontWeight-medium: 500;
@@ -287,6 +313,11 @@
   --dt-typography-letterSpacing-normal: 0.03em;
   --dt-typography-letterSpacing-wide: 0.1em;
   --dt-typography-letterSpacing-extraWide: 0.15em;
+  /* note: `tight` above is positive tracking; tighter/tightest are negative (display headings) */
+  --dt-typography-letterSpacing-tighter: -0.02em;
+  --dt-typography-letterSpacing-tightest: -0.03em;
+  --dt-typography-letterSpacing-eyebrow: 0.18em;
+  --dt-typography-letterSpacing-meta: 0.14em;
 
   /* Design Tokens - Spacing */
   --dt-spacing-0: 0;
@@ -333,6 +364,12 @@
   /* Design Tokens - Border */
   --dt-border-radius-none: 0;
   --dt-border-radius-sm: 8px;
+  --dt-border-radius-image: 10px;
+  --dt-border-radius-chip: 12px;
+  --dt-border-radius-card: 16px;
+  --dt-border-radius-cardLarge: 18px;
+  --dt-border-radius-cardXl: 20px;
+  --dt-border-radius-focusRing: 24px;
   --dt-border-radius-md: 50px;
   --dt-border-radius-lg: 50px;
   --dt-border-radius-full: 50%;
@@ -352,6 +389,9 @@
   --dt-gradient-match-start: rgba(251, 43, 122, 1);
   --dt-gradient-match-end: rgba(254, 114, 86, 1);
   --dt-gradient-overlay-top: rgba(0, 0, 0, 0.85);
+  --dt-gradient-overlay-strong: rgba(0, 0, 0, 0.82);
+  --dt-gradient-overlay-deep: rgba(0, 0, 0, 0.7);
+  --dt-gradient-overlay-soft: rgba(0, 0, 0, 0.6);
   --dt-gradient-overlay-mid: rgba(0, 0, 0, 0.4);
 
   /* Design Tokens - Shadow */
@@ -364,6 +404,18 @@
   --dt-shadow-projectNode: 0 4px 16px rgba(0, 0, 0, 0.1);
   --dt-shadow-projectNodeHover: 0 8px 24px rgba(0, 0, 0, 0.12);
   --dt-shadow-cookieBanner: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --dt-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07);
+  --dt-shadow-cardHover: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --dt-shadow-thumb: 0 0 2px rgba(0, 0, 0, 0.3);
+  --dt-shadow-mediaLarge: 0 30px 90px rgba(0, 0, 0, 0.6);
+  --dt-shadow-mediaHero: 0 40px 90px rgba(0, 0, 0, 0.6);
+  /* white sticker outline (used as text-shadow on Match swipe labels) */
+  --dt-shadow-stickerOutline:
+    1px 1px 0 rgba(255, 255, 255, 0.9),
+    -1px -1px 0 rgba(255, 255, 255, 0.9),
+    1px -1px 0 rgba(255, 255, 255, 0.9),
+    -1px 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.12);
 
   /* Design Tokens - Effect */
   --dt-effect-blur-sm: 6px;
@@ -386,6 +438,7 @@
   --dt-transition-duration-slow: 0.4s;
   --dt-transition-duration-slower: 0.5s;
   --dt-transition-duration-slowest: 0.6s;
+  --dt-transition-duration-reveal: 0.7s;
   --dt-transition-duration-menu: 2.05s;
   
   --dt-transition-easing-default: ease;
@@ -396,6 +449,7 @@
   --dt-transition-easing-cubicFast: cubic-bezier(0.4, 0.0, 1, 1);
   --dt-transition-easing-cubicSmooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --dt-transition-easing-cubicBounce: cubic-bezier(.2,.8,.2,1);
+  --dt-transition-easing-softSpring: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* iOS Safe Area Insets - for liquid glass and notch/dynamic island */
   --safe-area-inset-top: env(safe-area-inset-top, 0px);
