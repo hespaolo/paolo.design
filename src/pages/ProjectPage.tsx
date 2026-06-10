@@ -7,6 +7,8 @@ import { useI18n } from '../i18n'
 import matchItemsData from '../data/matchItems.json'
 import { buildSwipeItem, type MatchItemData } from '../utils/buildSwipeItem'
 import { trackClick } from '../utils/analytics'
+import Eyebrow from '../components/ui/Eyebrow'
+import Chip from '../components/ui/Chip'
 import './ProjectPage.css'
 
 const matchItems = matchItemsData as MatchItemData[]
@@ -249,17 +251,17 @@ const ProjectPageContent = memo(
           <div className="l3-metarow reveal" data-d="3">
             {data.projectDetails?.role && (
               <div>
-                <p className="pp-meta-k">{t('match.expanded.section.role')}</p>
+                <Eyebrow variant="meta" className="pp-meta-k">{t('match.expanded.section.role')}</Eyebrow>
                 <p className="pp-meta-v">{data.projectDetails.role}</p>
               </div>
             )}
             <div>
-              <p className="pp-meta-k">{t('project.meta.year')}</p>
+              <Eyebrow variant="meta" className="pp-meta-k">{t('project.meta.year')}</Eyebrow>
               <p className="pp-meta-v">{item.year}</p>
             </div>
             {item.category && (
               <div>
-                <p className="pp-meta-k">{t('project.meta.category')}</p>
+                <Eyebrow variant="meta" className="pp-meta-k">{t('project.meta.category')}</Eyebrow>
                 <p className="pp-meta-v">{item.category}</p>
               </div>
             )}
@@ -282,7 +284,7 @@ const ProjectPageContent = memo(
                 )}
                 {step.chips && (
                   <div className="l3-chips" aria-label={t('match.expanded.section.technologies')}>
-                    {step.chips.map((c, n) => <span key={n} className="l3-chip">{c}</span>)}
+                    {step.chips.map((c, n) => <Chip key={n} variant="tech" className="l3-chip">{c}</Chip>)}
                   </div>
                 )}
               </div>

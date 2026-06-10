@@ -26,15 +26,6 @@
   gap: clamp(12px, 1.4vh, 18px);
 }
 
-.whoami-eyebrow {
-  margin: 0;
-  font-size: var(--dt-typography-fontSize-eyebrow);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
-  text-transform: uppercase;
-  color: var(--dt-color-semantic-text-secondary, #5b5a54);
-}
-
 .whoami-headline {
   margin: 0 0 clamp(20px, 3vh, 40px);
   font-family: var(--font-futurbol, "FuturBol"), var(--font-sf-pro);
@@ -148,6 +139,7 @@
   }
 }
 
+/* typography/geometry comes from the <Eyebrow variant="card"> atom */
 .triptych-card-eyebrow {
   position: relative;
   z-index: 2;
@@ -155,10 +147,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: var(--dt-typography-fontSize-2xs);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
-  text-transform: uppercase;
   color: var(--card-eyebrow-fg, currentColor);
   transition: color var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
 }
@@ -252,18 +240,12 @@
   margin-top: auto;
 }
 
+/* geometry/typography comes from the <Chip variant="card"> atom */
 .triptych-card-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: var(--dt-border-radius-button);
   background: var(--card-chip-bg);
-  border: var(--dt-border-width-thin) solid var(--card-chip-border);
+  border-color: var(--card-chip-border);
   transition: color var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-bold);
   color: var(--card-fg);
-  white-space: nowrap;
 }
 
 /* ───────────────────────── Dots (mobile only) ───────────────────────── */

@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import matchItemsData from '../../data/matchItems.json'
 import { trackClick } from '../../utils/analytics'
+import Eyebrow from '../ui/Eyebrow'
+import Chip from '../ui/Chip'
 import './ProjectsSection.css'
 
 interface MatchItem {
@@ -198,10 +200,12 @@ const ProjectsSection = memo(() => {
                 </div>
                 <div className="bento-card-content">
                   <div className="bento-card-meta">
-                    <span className="bento-card-year">{project.year}</span>
-                    <span className="bento-card-type">
+                    <Eyebrow as="span" variant="tag" className="bento-card-year">
+                      {project.year}
+                    </Eyebrow>
+                    <Chip variant="tag" className="bento-card-type">
                       {project.category || 'Project'}
-                    </span>
+                    </Chip>
                   </div>
                   <h3 className="bento-card-title">
                     {t(`match.items.${project.id}.title`)}

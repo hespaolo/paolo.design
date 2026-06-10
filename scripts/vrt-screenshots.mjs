@@ -17,7 +17,7 @@ const ROUTES = [
   ['design-system', '/it/design-system'],
   ['privacy', '/it/privacy'],
   ['cookie-policy', '/it/cookie-policy'],
-  ['project-1', '/it/project/1'],
+  ['project-2', '/it/project/2'],
   ['not-found', '/it/this-route-does-not-exist'],
 ]
 const WIDTHS = [360, 375, 480, 640, 768, 1024, 1440]

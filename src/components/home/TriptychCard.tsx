@@ -1,5 +1,7 @@
 import { forwardRef, memo, Fragment, useMemo } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import Eyebrow from '../ui/Eyebrow'
+import Chip from '../ui/Chip'
 
 export type TriptychVariant = 'designer' | 'nerd' | 'storyteller'
 
@@ -72,10 +74,10 @@ const TriptychCard = memo(
               }
         }
       >
-        <div className="triptych-card-eyebrow">
+        <Eyebrow as="div" variant="card" className="triptych-card-eyebrow">
           <span>{eyebrow}</span>
           <span>{sideLabel}</span>
-        </div>
+        </Eyebrow>
         <h3 className="triptych-card-heading">
           {headingLines.map((line, i) => (
             <span key={i} className="triptych-card-heading-line">
@@ -95,9 +97,9 @@ const TriptychCard = memo(
         </div>
         <div className="triptych-card-chips">
           {chips.map((chip, i) => (
-            <span key={i} className="triptych-card-chip">
+            <Chip key={i} variant="card" className="triptych-card-chip">
               {chip}
-            </span>
+            </Chip>
           ))}
         </div>
         <div

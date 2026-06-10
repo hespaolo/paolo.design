@@ -74,11 +74,6 @@
   filter: blur(40px); z-index: 0; pointer-events: none;
 }
 .project-page .l3-hero > * { position: relative; z-index: 1; }
-.project-page .pp-eyebrow {
-  font-size: var(--dt-typography-fontSize-eyebrow); font-weight: var(--dt-typography-fontWeight-extrabold); letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
-  text-transform: uppercase; color: var(--pp-on-dark-subtle); margin-bottom: 24px;
-}
-
 /* back link — same plain-text treatment as .legal-page__back (no pill, no fill,
    `←` arrow); pinned to the top of the hero while the title block stays bottom-
    aligned, via margin-bottom:auto on the flex column. Dark-surface colors. */
@@ -100,8 +95,8 @@
   letter-spacing: -0.01em; color: var(--pp-fg-inverse); max-width: 600px; margin: 30px 0 0;
 }
 .project-page .l3-metarow { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
+/* typography comes from the <Eyebrow variant="meta"> atom */
 .project-page .pp-meta-k {
-  font-size: var(--dt-typography-fontSize-xs); font-weight: var(--dt-typography-fontWeight-bold); letter-spacing: var(--dt-typography-letterSpacing-meta); text-transform: uppercase;
   color: var(--pp-on-dark-subtle); margin: 0 0 6px;
 }
 .project-page .pp-meta-v {
@@ -168,11 +163,10 @@
 
 /* tech / list chips inside a step */
 .project-page .l3-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+/* geometry/typography comes from the <Chip variant="tech"> atom */
 .project-page .l3-chip {
-  padding: 9px 18px; border-radius: var(--dt-border-radius-button); font-size: var(--dt-typography-fontSize-sm); font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--pp-fg-inverse); background: var(--pp-glass);
-  border: 1px solid var(--pp-border-glass-subtle); backdrop-filter: blur(8px);
-  white-space: nowrap;
+  border-color: var(--pp-border-glass-subtle);
 }
 .project-page .l3-list { margin: 18px 0 0; padding: 0; list-style: none; }
 .project-page .l3-list li {

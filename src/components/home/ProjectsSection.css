@@ -427,21 +427,15 @@
   margin-bottom: var(--dt-spacing-2);
 }
 
+/* typography comes from the <Eyebrow variant="tag"> atom */
 .bento-card-year {
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--dt-color-semantic-text-onDarkSubtle);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
+/* geometry/typography comes from the <Chip variant="tag"> atom */
 .bento-card-type {
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-medium);
   color: var(--dt-color-semantic-text-onDarkMuted);
-  padding: 2px var(--dt-spacing-2);
   background: var(--dt-color-semantic-background-glassPill);
-  border-radius: var(--dt-border-radius-chip);
 }
 
 .bento-card-title {
