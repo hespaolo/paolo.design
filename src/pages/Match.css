@@ -394,12 +394,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  text-shadow:
-    1px 1px 0 rgba(255, 255, 255, 0.9),
-    -1px -1px 0 rgba(255, 255, 255, 0.9),
-    1px -1px 0 rgba(255, 255, 255, 0.9),
-    -1px 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 1px rgba(0, 0, 0, 0.12);
+  text-shadow: var(--dt-shadow-stickerOutline);
   transform-origin: center center;
   transition: filter 0.15s ease;
   will-change: transform;
@@ -503,7 +498,7 @@
   pointer-events: auto;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  background-color: hsl(8 40% 98% / 0.7);
+  background-color: var(--dt-color-semantic-background-match-pageTranslucent);
 }
 
 /* Card area - covers the swipe card region */

@@ -43,7 +43,7 @@
 .not-found-actions {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: var(--dt-spacing-3);
 }
 
 .not-found-actions .btn-secondary {
@@ -75,7 +75,7 @@
 
   .not-found-actions {
     bottom: 30px;
-    gap: 12px;
+    gap: var(--dt-spacing-4);
   }
 
   .not-found-actions .btn-wrap,
