@@ -3,6 +3,7 @@
     "base": {
       "black": "#000000",
       "white": "#FFFFFF",
+      "ink": "#121212",
       "transparent": "transparent"
     },
     "semantic": {
@@ -12,6 +13,11 @@
         "tertiary": "#ecece7",
         "overlay": "rgba(0, 0, 0, 0.8)",
         "overlayLight": "rgba(0, 0, 0, 0.4)",
+        "overlayHeavy": "rgba(0, 0, 0, 0.9)",
+        "lightbox": "rgba(8, 6, 10, 0.82)",
+        "mediaCard": "#0a0a0c",
+        "inkSubtle": "rgba(0, 0, 0, 0.06)",
+        "ink08": "rgba(0, 0, 0, 0.08)",
         "card": "rgba(255, 255, 255, 0.6)",
         "cardHover": "rgba(255, 255, 255, 0.7)",
         "button": {
@@ -27,6 +33,7 @@
         },
         "match": {
           "page": "hsl(8 40% 98% / 1)",
+          "pageTranslucent": "hsl(8 40% 98% / 0.7)",
           "overlay": "#ecd4d0"
         },
         "world": {
@@ -62,11 +69,12 @@
         "onDarkSubtle": "rgba(255, 255, 255, 0.65)",
         "onDarkMuted": "rgba(255, 255, 255, 0.5)",
         "muted": "#b3b3b3",
-        "accentGreen": "#1db954"
+        "accentGreen": "#1db954",
+        "onLight": "rgba(18, 18, 18, 0.7)"
       },
       "border": {
         "default": "#5B5A54",
-        "opacity": 0.8,
+        "opacity": 0.7,
         "width": "2px",
         "instagram": "rgba(91, 90, 84, 0.3)",
         "instagramHover": "rgba(91, 90, 84, 0.5)",
@@ -74,10 +82,13 @@
         "stroke": "rgba(91, 90, 84, 0.8)",
         "glass": "rgba(255, 255, 255, 0.15)",
         "glassSubtle": "rgba(255, 255, 255, 0.12)",
-        "divider": "rgba(255, 255, 255, 0.1)"
+        "glassChip": "rgba(255, 255, 255, 0.22)",
+        "divider": "rgba(255, 255, 255, 0.1)",
+        "ink": "rgba(0, 0, 0, 0.12)",
+        "inkStrong": "rgba(0, 0, 0, 0.16)"
       },
       "gradient": {
-        "buttonHighlight": {
+        "highlight": {
           "primary": "#847bd5",
           "secondary": "#6d2d8e"
         },
@@ -85,32 +96,90 @@
           "start": "rgba(109, 45, 142, 1)",
           "end": "rgba(170, 100, 206, 1)"
         },
-        "menuMatch": {
+        "match": {
           "start": "rgba(251, 43, 122, 1)",
           "end": "rgba(254, 114, 86, 1)"
-        },
-        "logoMatch": {
-          "start": "rgba(251, 43, 122, 1)",
-          "end": "rgba(254, 114, 86, 1)"
-        },
-        "whoami": {
-          "design": {
-            "start": "rgba(230, 220, 250, 0.7)",
-            "end": "rgba(255, 255, 255, 0.6)"
-          },
-          "it": {
-            "start": "rgba(220, 240, 255, 0.7)",
-            "end": "rgba(255, 255, 255, 0.6)"
-          }
-        },
-        "projects": {
-          "section": "rgba(100, 84, 180, 0.36)"
         },
         "overlay": {
-          "top": "rgba(0, 0, 0, 0.8)",
-          "middle": "rgba(0, 0, 0, 0.4)",
-          "bottom": "transparent"
+          "top": "rgba(0, 0, 0, 0.85)",
+          "strong": "rgba(0, 0, 0, 0.82)",
+          "deep": "rgba(0, 0, 0, 0.7)",
+          "soft": "rgba(0, 0, 0, 0.6)",
+          "mid": "rgba(0, 0, 0, 0.4)"
         }
+      }
+    },
+    "whoami": {
+      "card": {
+        "designer": {
+          "bg": "#121212"
+        },
+        "nerd": {
+          "bg": "#ecece7"
+        }
+      },
+      "storyteller": {
+        "from": "#ffd9c7",
+        "to": "#ffb094"
+      },
+      "dot": "rgba(18, 18, 18, 0.25)"
+    },
+    "projects": {
+      "aurora": "rgba(100, 84, 180, 0.36)"
+    },
+    "accent": {
+      "blue": "#2d448e"
+    },
+    "highlight": {
+      "primary": {
+        "alpha50": "rgba(132, 123, 213, 0.5)"
+      }
+    },
+    "legal": {
+      "page": {
+        "bg": "#FFFFFF"
+      },
+      "text": {
+        "strong": "#111111",
+        "body": "#2A2A2A",
+        "meta": "#555555",
+        "faded": "#777777"
+      }
+    },
+    "cookie": {
+      "banner": {
+        "bg": "rgba(20, 20, 20, 0.96)",
+        "button": {
+          "border": "rgba(255, 255, 255, 0.3)",
+          "accept": {
+            "hover": "#E8E8E8"
+          }
+        }
+      }
+    },
+    "match": {
+      "like": {
+        "from": "#C4F040",
+        "to": "#6ED63E"
+      },
+      "nope": {
+        "from": "#FF2D7A",
+        "to": "#FF6B4A"
+      }
+    },
+    "buzzer": {
+      "shadow": {
+        "deep": "rgba(60, 0, 0, 0.75)"
+      },
+      "face": {
+        "bright": "rgba(230, 70, 70, 1)",
+        "dark": "rgba(180, 35, 35, 1)"
+      }
+    },
+    "home": {
+      "cream": {
+        "light": "#FCF9F8",
+        "warm": "#F8F7F2"
       }
     }
   },
@@ -120,7 +189,9 @@
       "heading": "\"FuturBol\", var(--font-sf-pro)"
     },
     "fontSize": {
+      "2xs": "11px",
       "xs": "12px",
+      "eyebrow": "13px",
       "sm": "14px",
       "smLarge": "15px",
       "base": "16px",
@@ -139,31 +210,66 @@
       "10xl": "96px",
       "responsive": {
         "title": {
+          "clamp": "clamp(48px, 8vw, 96px)",
           "min": "48px",
-          "max": "96px",
-          "clamp": "clamp(48px, 8vw, 96px)"
+          "max": "96px"
         },
         "subtitle": {
+          "clamp": "clamp(18px, 2.5vw, 28px)",
           "min": "18px",
-          "max": "28px",
-          "clamp": "clamp(18px, 2.5vw, 28px)"
+          "max": "28px"
         },
         "subtitleLarge": {
+          "clamp": "clamp(20px, 3vw, 32px)",
           "min": "20px",
-          "max": "32px",
-          "clamp": "clamp(20px, 3vw, 32px)"
+          "max": "32px"
         },
         "tagline": {
+          "clamp": "clamp(18px, 2.5vw, 24px)",
           "min": "18px",
-          "max": "24px",
-          "clamp": "clamp(18px, 2.5vw, 24px)"
+          "max": "24px"
         },
         "menu": {
+          "clamp": "clamp(22px, 5vw, 30px)",
           "min": "22px",
-          "max": "30px",
-          "clamp": "clamp(22px, 5vw, 30px)"
+          "max": "30px"
         },
-        "verticalTitle": "5rem"
+        "verticalTitle": "5rem",
+        "hero": {
+          "clamp": "clamp(96px, 8vw, 140px)",
+          "min": "96px",
+          "max": "140px",
+          "large": {
+            "clamp": "clamp(110px, 7vw, 160px)",
+            "min": "110px",
+            "max": "160px"
+          },
+          "4k": {
+            "clamp": "clamp(140px, 8vw, 180px)",
+            "min": "140px",
+            "max": "180px"
+          }
+        },
+        "heroSubtitle": {
+          "clamp": "clamp(18px, 1.4vw, 24px)",
+          "min": "18px",
+          "max": "24px",
+          "large": {
+            "clamp": "clamp(20px, 1.5vw, 28px)",
+            "min": "20px",
+            "max": "28px"
+          },
+          "4k": {
+            "clamp": "clamp(24px, 1.5vw, 32px)",
+            "min": "24px",
+            "max": "32px"
+          }
+        },
+        "buzzer": {
+          "clamp": "clamp(0.875rem, 2vw, 1.25rem)",
+          "min": "0.875rem",
+          "max": "1.25rem"
+        }
       }
     },
     "fontWeight": {
@@ -184,7 +290,11 @@
       "tight": "0.02em",
       "normal": "0.03em",
       "wide": "0.1em",
-      "extraWide": "0.15em"
+      "extraWide": "0.15em",
+      "tighter": "-0.02em",
+      "tightest": "-0.03em",
+      "eyebrow": "0.18em",
+      "meta": "0.14em"
     }
   },
   "spacing": {
@@ -478,17 +588,25 @@
       "mobile": "480px",
       "tablet": "768px",
       "desktop": "1024px",
-      "large": "1440px"
+      "large": "1440px",
+      "4k": "2560px"
     },
     "container": {
       "maxWidth": "1400px",
-      "maxWidthMenu": "1440px"
+      "maxWidthMenu": "1440px",
+      "maxWidth4k": "2000px"
     }
   },
   "border": {
     "radius": {
       "none": "0",
       "sm": "8px",
+      "image": "10px",
+      "chip": "12px",
+      "card": "16px",
+      "cardLarge": "18px",
+      "cardXl": "20px",
+      "focusRing": "24px",
       "md": "50px",
       "lg": "50px",
       "full": "50%",
@@ -510,7 +628,14 @@
     "button": "0 4px 12px rgba(0, 0, 0, 0.15)",
     "buttonHover": "0 6px 16px rgba(0, 0, 0, 0.2)",
     "projectNode": "0 4px 16px rgba(0, 0, 0, 0.1)",
-    "projectNodeHover": "0 8px 24px rgba(0, 0, 0, 0.12)"
+    "projectNodeHover": "0 8px 24px rgba(0, 0, 0, 0.12)",
+    "cookieBanner": "0 8px 32px rgba(0, 0, 0, 0.4)",
+    "card": "0 8px 24px rgba(0, 0, 0, 0.07)",
+    "cardHover": "0 12px 32px rgba(0, 0, 0, 0.1)",
+    "thumb": "0 0 2px rgba(0, 0, 0, 0.3)",
+    "mediaLarge": "0 30px 90px rgba(0, 0, 0, 0.6)",
+    "mediaHero": "0 40px 90px rgba(0, 0, 0, 0.6)",
+    "stickerOutline": "1px 1px 0 rgba(255, 255, 255, 0.9), -1px -1px 0 rgba(255, 255, 255, 0.9), 1px -1px 0 rgba(255, 255, 255, 0.9), -1px 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.12)"
   },
   "effect": {
     "blur": {
@@ -520,12 +645,6 @@
       "xl": "20px",
       "buttonHighlight": "16px"
     },
-    "backdropBlur": {
-      "sm": "blur(6px)",
-      "md": "blur(10px)",
-      "lg": "blur(15px)",
-      "xl": "blur(20px)"
-    },
     "opacity": {
       "disabled": 0.3,
       "subtle": 0.4,
@@ -533,6 +652,12 @@
       "high": 0.7,
       "veryHigh": 0.8,
       "full": 1
+    },
+    "backdropBlur": {
+      "sm": "blur(6px)",
+      "md": "blur(10px)",
+      "lg": "blur(15px)",
+      "xl": "blur(20px)"
     }
   },
   "transition": {
@@ -543,6 +668,7 @@
       "slow": "0.4s",
       "slower": "0.5s",
       "slowest": "0.6s",
+      "reveal": "0.7s",
       "menu": "2.05s"
     },
     "easing": {
@@ -554,6 +680,7 @@
       "cubicFast": "cubic-bezier(0.4, 0.0, 1, 1)",
       "cubicSmooth": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
       "cubicBounce": "cubic-bezier(.2,.8,.2,1)",
+      "softSpring": "cubic-bezier(0.2, 0.7, 0.2, 1)",
       "spring": {
         "damping": 25,
         "stiffness": 300
@@ -608,4 +735,3 @@
     }
   }
 }
-

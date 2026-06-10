@@ -10,7 +10,7 @@ A modern React application built with Vite, Three.js, and React Three Fiber. Por
 - **React Router** – Client-side routing
 - **Framer Motion & GSAP** – Animations
 - **i18n** – English, Italian, Danish
-- **Design tokens** – Centralized theming (`src/design-tokens.json`)
+- **Design tokens** – Centralized theming; source of truth is `src/index.css` `:root` (`src/design-tokens.json` is generated via `npm run tokens:generate`)
 - **Tailwind CSS** – Utility-first styling
 - **Express server** – Static serving + trigger-alarm API + Telegram webhook (Render)
 - **Vercel serverless** – Alternative trigger-alarm API (`api/trigger-alarm.ts`)
@@ -77,7 +77,7 @@ src/
 ├── config/              # contact.ts
 ├── i18n/                # en, it, dk + index
 ├── assets/              # SVGs and static assets
-├── design-tokens.json   # Design system tokens
+├── design-tokens.json   # Design system tokens (GENERATED from index.css — npm run tokens:generate)
 ├── App.tsx
 ├── App.css
 ├── main.tsx
@@ -108,7 +108,7 @@ scripts/                 # Manual utilities
 - **Framer Motion** – UI animations
 - **GSAP** – Advanced animations
 - **Tailwind CSS** – Styling
-- **Design tokens** – `src/design-tokens.json` + `src/utils/designTokens.ts`
+- **Design tokens** – `src/index.css` `:root` (source of truth) → generated `src/design-tokens.json` + `src/utils/designTokens.ts`
 - **Express** – Node server (Render)
 - **Vercel serverless** – Optional API deploy
 

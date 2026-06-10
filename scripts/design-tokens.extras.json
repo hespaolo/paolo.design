@@ -1,0 +1,311 @@
+{
+  "spacing": {
+    "component": {
+      "button": {
+        "paddingX": "20px",
+        "paddingY": "12px",
+        "height": "64px",
+        "gap": "8px"
+      },
+      "section": {
+        "padding": "120px 16px",
+        "paddingMobile": "80px 16px",
+        "paddingSmall": "60px 16px"
+      },
+      "container": {
+        "maxWidth": "1400px",
+        "padding": "16px"
+      },
+      "navigation": {
+        "top": "1rem",
+        "secondaryTop": "22px",
+        "bottom": "16px",
+        "height": "56px",
+        "width": "56px",
+        "secondaryHeight": "48px",
+        "secondaryHeightMobile": "44px",
+        "secondaryHeightSmall": "40px"
+      },
+      "home": {
+        "overlayPaddingTop": {
+          "min": "100px",
+          "max": "160px",
+          "clamp": "clamp(100px, 12vh, 160px)"
+        },
+        "overlayPaddingTopLandscape": {
+          "min": "73px",
+          "max": "160px",
+          "clamp": "clamp(73px, 12vh, 160px)"
+        },
+        "titleMarginTop": "50px",
+        "titleMarginTopLandscape": "10px",
+        "subtitlePaddingRight": "30px",
+        "subtitlePaddingLeft": "5px"
+      },
+      "whoami": {
+        "headerMarginBottom": "80px",
+        "headerMarginBottomMobile": "60px",
+        "headerMarginBottomSmall": "40px",
+        "titleMarginBottom": "24px",
+        "circlesGap": "60px",
+        "circlesGapTablet": "40px",
+        "circlesPaddingRight": "5%",
+        "circle": {
+          "design": {
+            "size": "800px",
+            "sizeTablet": "600px",
+            "sizeMobile": "500px",
+            "sizeSmall": "400px",
+            "padding": "80px",
+            "paddingTablet": "60px",
+            "paddingMobile": "50px",
+            "paddingSmall": "40px",
+            "labelTop": "60px",
+            "labelTopTablet": "45px",
+            "labelTopMobile": "35px",
+            "labelTopSmall": "30px",
+            "labelFontSize": "48px",
+            "labelFontSizeTablet": "36px",
+            "labelFontSizeMobile": "30px",
+            "labelFontSizeSmall": "24px",
+            "contentGap": "32px",
+            "contentGapTablet": "24px",
+            "contentGapMobile": "20px",
+            "contentGapSmall": "16px",
+            "contentMarginTop": "80px",
+            "contentMarginTopTablet": "60px",
+            "contentMarginTopMobile": "50px",
+            "contentMarginTopSmall": "40px",
+            "contentMaxHeight": "560px",
+            "contentMaxHeightTablet": "420px",
+            "contentMaxHeightMobile": "350px",
+            "contentMaxHeightSmall": "280px",
+            "itemFontSize": "32px",
+            "itemFontSizeTablet": "24px",
+            "itemFontSizeMobile": "20px",
+            "itemFontSizeSmall": "16px",
+            "itemPadding": "16px 32px",
+            "itemPaddingTablet": "12px 24px",
+            "itemPaddingMobile": "10px 20px",
+            "itemPaddingSmall": "8px 16px"
+          },
+          "it": {
+            "size": "400px",
+            "sizeTablet": "300px",
+            "sizeMobile": "250px",
+            "sizeSmall": "200px",
+            "padding": "40px",
+            "paddingTablet": "30px",
+            "paddingMobile": "25px",
+            "paddingSmall": "20px",
+            "labelTop": "30px",
+            "labelTopMobile": "20px",
+            "labelTopSmall": "15px",
+            "labelFontSize": "24px",
+            "labelFontSizeMobile": "18px",
+            "labelFontSizeSmall": "16px",
+            "contentGap": "16px",
+            "contentGapMobile": "12px",
+            "contentMarginTop": "40px",
+            "contentMarginTopMobile": "30px",
+            "contentMarginTopSmall": "25px",
+            "contentMaxHeight": "280px",
+            "contentMaxHeightMobile": "180px",
+            "contentMaxHeightSmall": "140px",
+            "itemFontSize": "16px",
+            "itemFontSizeMobile": "14px",
+            "itemFontSizeSmall": "12px",
+            "itemPadding": "8px 16px",
+            "itemPaddingMobile": "6px 12px",
+            "itemPaddingSmall": "5px 10px"
+          },
+          "containerHeight": "600px",
+          "containerHeightMobile": "500px",
+          "containerHeightSmall": "400px"
+        }
+      },
+      "projects": {
+        "headerMarginBottom": "80px",
+        "headerMarginBottomMobile": "60px",
+        "headerOtherMarginTop": "120px",
+        "headerOtherMarginTopMobile": "80px",
+        "headerOtherMarginBottom": "60px",
+        "titleMarginBottom": "24px",
+        "contentMinHeight": "600px",
+        "contentMinHeightTablet": "250px",
+        "contentMinHeightMobile": "200px",
+        "contentMinHeightSmall": "300px",
+        "centerNode": {
+          "top": "50px",
+          "size": "60px",
+          "sizeMobile": "50px"
+        },
+        "grid": {
+          "gap": "40px",
+          "gapTablet": "30px",
+          "gapMobile": "24px",
+          "gapSmall": "20px",
+          "padding": "120px 20px 40px",
+          "paddingTablet": "100px 20px 40px",
+          "paddingMobile": "80px 16px 32px",
+          "paddingSmall": "60px 16px 24px"
+        },
+        "other": {
+          "containerMinHeight": "300px",
+          "containerMinHeightTablet": "250px",
+          "containerMinHeightMobile": "200px",
+          "containerMinHeightSmall": "300px",
+          "containerMarginTop": "40px",
+          "containerMarginTopMobile": "30px",
+          "linesHeight": "200px",
+          "linesHeightTablet": "150px",
+          "linesHeightMobile": "120px",
+          "linesHeightSmall": "200px",
+          "linesMaxWidth": "900px",
+          "gridGap": "60px",
+          "gridGapTablet": "40px",
+          "gridGapMobile": "24px",
+          "gridGapSmall": "20px",
+          "gridPadding": "40px 20px"
+        },
+        "node": {
+          "padding": "20px",
+          "maxWidth": "280px",
+          "minWidthPill": "180px",
+          "minWidthPillMobile": "140px",
+          "sizeCircle": "120px",
+          "sizeCircleTablet": "100px",
+          "sizeCircleMobile": "80px",
+          "sizeCircleSmall": "100px",
+          "paddingCircle": "20px",
+          "paddingCircleMobile": "16px",
+          "paddingPill": "16px 32px",
+          "paddingPillMobile": "12px 24px",
+          "titleFontSize": "18px",
+          "titleFontSizeMobile": "16px",
+          "subtitleFontSize": "14px",
+          "subtitleFontSizeMobile": "12px",
+          "iconSize": "40px",
+          "titlePadding": "12px"
+        }
+      },
+      "contacts": {
+        "headerMarginBottom": "80px",
+        "headerMarginBottomMobile": "60px",
+        "headerMarginBottomSmall": "40px",
+        "titleMarginBottom": "24px",
+        "buttonsGap": "24px",
+        "buttonsGapMobile": "20px",
+        "buttonsMaxWidth": "500px",
+        "buttonsPadding": "0 30px"
+      },
+      "menu": {
+        "overlayPadding": "96px 24px 48px",
+        "overlayPaddingMobile": "80px 16px 32px",
+        "overlayListGap": "18px",
+        "overlayListGapMobile": "14px",
+        "toggleWidth": "100px",
+        "toggleHeight": "22px",
+        "hamburgerWidth": "22px",
+        "hamburgerPaddingOpen": "26px",
+        "languageSelectorWidth": "100px",
+        "languageSelectorHeight": "22px",
+        "languageOptionGap": "8px",
+        "languageOptionGapMobile": "6px",
+        "languageOptionWidth": "22px",
+        "centerButtonSize": "56px",
+        "verticalTitleRight": "-7px"
+      },
+      "world": {
+        "navButtonsBottom": "40px",
+        "navButtonsBottomMobile": "30px",
+        "navButtonsGap": "16px",
+        "navButtonsGapMobile": "12px",
+        "navButtonSize": "44px",
+        "navButtonSizeMobile": "40px",
+        "navButtonIconSize": "20px",
+        "navButtonIconSizeMobile": "18px",
+        "actionBarBottom": "40px",
+        "actionBarBottomMobile": "30px",
+        "actionBarGap": "16px",
+        "actionBarGapMobile": "12px",
+        "actionBarMinWidth": "210px",
+        "backButtonBottom": "40px",
+        "backButtonBottomMobile": "30px",
+        "backButtonPadding": "12px 32px",
+        "backButtonPaddingMobile": "10px 28px",
+        "gradientOverlayHeight": "200px"
+      },
+      "expanded": {
+        "closeButtonTop": "24px",
+        "closeButtonRight": "24px",
+        "heroMinHeight": "400px",
+        "contentMaxWidth": "1024px",
+        "contentPadding": "24px",
+        "contentPaddingY": "48px",
+        "sectionGap": "32px",
+        "ctaMarginTop": "64px",
+        "ctaMarginBottom": "48px",
+        "ctaPaddingTop": "48px",
+        "ctaButtonPadding": "32px",
+        "techTagPadding": "8px 16px",
+        "techTagGap": "8px"
+      }
+    }
+  },
+  "transition": {
+    "easing": {
+      "spring": {
+        "damping": 25,
+        "stiffness": 300
+      }
+    }
+  },
+  "animation": {
+    "duration": {
+      "spin": "20s",
+      "scaleIn": "0.4s",
+      "slideUp": "0.4s",
+      "scrollContent": "20s"
+    },
+    "timing": {
+      "linear": "linear",
+      "infinite": "infinite"
+    }
+  },
+  "component": {
+    "button": {
+      "height": "64px",
+      "borderRadius": "999px",
+      "paddingX": "20px",
+      "paddingY": "12px",
+      "fontSize": "16px",
+      "fontWeight": 700,
+      "letterSpacing": "0.02em",
+      "lineHeight": 1,
+      "highlight": {
+        "blur1": {
+          "color": "#847bd5",
+          "opacity": 0.7
+        },
+        "blur2": {
+          "color": "#6d2d8e",
+          "opacity": 0.7,
+          "mixBlendMode": "screen"
+        }
+      }
+    },
+    "logo": {
+      "size": "40px",
+      "buttonSize": "56px",
+      "borderRadius": "50%"
+    },
+    "card": {
+      "borderRadius": "12px",
+      "shadow": "0 8px 30px rgba(0, 0, 0, 0.12)"
+    },
+    "swipe": {
+      "cardBottomPadding": "80px"
+    }
+  }
+}

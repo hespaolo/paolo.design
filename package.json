@@ -17,6 +17,8 @@
     "images:webp": "node scripts/convert-images-to-webp.mjs",
     "images:cleanup": "node scripts/remove-original-images-after-webp.mjs",
     "images:mobile": "node scripts/generate-mobile-variants.mjs",
+    "tokens:generate": "node scripts/generate-design-tokens.mjs",
+    "tokens:check": "node scripts/generate-design-tokens.mjs --check",
     "prepare": "husky",
     "test": "vitest",
     "test:run": "vitest run",
