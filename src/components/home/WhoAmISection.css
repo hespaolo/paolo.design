@@ -320,7 +320,7 @@
 /* Small phones: tighten paddings */
 @media (max-width: 480px) {
   .whoami-section {
-    margin-top: var(--dt-spacing-12);
+    margin-top: var(--dt-spacing-14);
     padding: clamp(40px, 6vh, 80px) 0;
   }
 

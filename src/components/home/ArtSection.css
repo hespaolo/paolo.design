@@ -85,7 +85,7 @@
 
 @media (max-width: 768px) {
   .art-section {
-    margin-top: var(--dt-spacing-16);
+    margin-top: var(--dt-spacing-18);
     padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-5) var(--dt-spacing-18);
   }
 
@@ -96,7 +96,7 @@
 
 @media (max-width: 480px) {
   .art-section {
-    margin-top: var(--dt-spacing-12);
+    margin-top: var(--dt-spacing-14);
     padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-5) var(--dt-spacing-15);
   }
 

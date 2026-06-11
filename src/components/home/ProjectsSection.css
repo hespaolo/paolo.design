@@ -593,7 +593,7 @@
 
 @media (max-width: 768px) {
   .projects-section {
-    margin-top: var(--dt-spacing-12);
+    margin-top: var(--dt-spacing-14);
     padding: var(--dt-spacing-16) 0;
   }
   
@@ -667,7 +667,7 @@
 
 @media (max-width: 480px) {
   .projects-section {
-    margin-top: var(--dt-spacing-10);
+    margin-top: var(--dt-spacing-12);
     padding: var(--dt-spacing-12) 0;
   }
   

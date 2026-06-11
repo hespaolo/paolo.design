@@ -168,7 +168,7 @@ const ProjectPageContent = memo(
       <div className="project-page">
         <Seo
           routeKey="project"
-          titleOverride={`${data.title} — PAOLO.DESIGN`}
+          titleOverride={`${data.title} | PAOLO.DESIGN`}
           descriptionOverride={data.subtitle}
         />
 

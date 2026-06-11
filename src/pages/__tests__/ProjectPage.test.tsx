@@ -21,14 +21,14 @@ describe('ProjectPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NOBS TATTOO kiosk')
     // Authored step titles from i18n — not the old derived "The project / The outcome" trio.
     expect(screen.getByText('The starting point')).toBeInTheDocument()
-    expect(screen.getByText('Co-design with Alice')).toBeInTheDocument()
-    expect(screen.getByText('Near-zero-cost engineering')).toBeInTheDocument()
+    expect(screen.getByText('Co design with Alice')).toBeInTheDocument()
+    expect(screen.getByText('Near zero cost engineering')).toBeInTheDocument()
   })
 
   it('renders rich-text markers as elements, not literal asterisks', () => {
     renderProject('/en/project/3')
-    // description: "A **touch-first** digital display…"
-    const bold = screen.getByText('touch-first')
+    // description: "A **touch first** digital display…"
+    const bold = screen.getByText('touch first')
     expect(bold.tagName).toBe('STRONG')
     expect(document.body.textContent).not.toContain('**')
   })

@@ -99,7 +99,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
                   {[0, 1, 2, 3].map(i => (
                     <span key={i} className="contacts-marquee-item">
                       <span className="contacts-marquee-text">{t(`home.contacts.marquee.${i}`)}</span>
-                      <img src={paoloLogo} alt="" className="contacts-marquee-logo" loading="lazy" />
+                      <img src={paoloLogo} alt="" className="contacts-marquee-logo" loading="eager" decoding="async" />
                     </span>
                   ))}
                 </span>
@@ -113,7 +113,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
                   {[0, 1, 2, 3].map(i => (
                     <span key={i} className="contacts-marquee-item">
                       <span className="contacts-marquee-text">{t('home.contacts.marquee.sub')}</span>
-                      <img src={paoloLogo} alt="" className="contacts-marquee-logo" loading="lazy" />
+                      <img src={paoloLogo} alt="" className="contacts-marquee-logo" loading="eager" decoding="async" />
                     </span>
                   ))}
                 </span>

@@ -23,7 +23,10 @@
 
 /* ===== Counter spinning marquees ===== */
 .contacts-marquees {
-  width: 100%;
+  /* full-bleed: escape the centered container's max-width and span the viewport */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   display: flex;
   flex-direction: column;
   gap: var(--dt-spacing-6);
@@ -38,32 +41,38 @@
 .contacts-marquee-track {
   display: flex;
   width: max-content;
-  animation: contacts-marquee-left 36s linear infinite;
+  animation: contacts-marquee-left 60s linear infinite;
+  /* GPU-composite the track so the loop wrap is repaint-free and seam-free */
   will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .contacts-marquee-track--reverse {
-  animation: contacts-marquee-right 26s linear infinite;
+  animation: contacts-marquee-right 44s linear infinite;
 }
 
-.contacts-marquee:hover .contacts-marquee-track {
-  animation-play-state: paused;
-}
-
+/* translate3d keeps the two identical halves on a single GPU layer; -50% lands
+   exactly one half over, so the reset from end→start is visually identical */
 @keyframes contacts-marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes contacts-marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 
 .contacts-marquee-half,
 .contacts-marquee-item {
   display: inline-flex;
   align-items: center;
+}
+
+/* never let the copies compress — width drift between halves breaks the seam */
+.contacts-marquee-half {
+  flex-shrink: 0;
 }
 
 .contacts-marquee-item {
@@ -74,7 +83,7 @@
 .contacts-marquee--title .contacts-marquee-text {
   font-family: var(--font-futurbol);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(40px, 6vw, 96px);
+  font-size: clamp(48px, 6vw, 96px);
   line-height: 1.1;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
   text-transform: uppercase;
@@ -86,15 +95,21 @@
   font-family: var(--font-sf-pro);
   font-weight: var(--dt-typography-fontWeight-semibold);
   font-size: clamp(16px, 2vw, 26px);
+  text-transform: uppercase;
   color: var(--dt-color-semantic-text-onDark);
   white-space: nowrap;
 }
 
 .contacts-marquee-logo {
-  height: 0.72em;
+  height: 1.05em;
   width: auto;
   /* the source logo is dark ink: flatten to pure white for the black band */
   filter: brightness(0) invert(1);
+}
+
+/* 2x larger logo in the big title strip */
+.contacts-marquee--title .contacts-marquee-logo {
+  height: 2.1em;
 }
 
 /* ===== Stage: one primary split control ===== */
@@ -258,8 +273,8 @@
 
 @media (max-width: 768px) {
   .contacts-section {
-    margin-top: var(--dt-spacing-16);
-    padding: var(--dt-spacing-16) 0 var(--dt-spacing-16);
+    margin-top: var(--dt-spacing-18);
+    padding: var(--dt-spacing-18) 0 var(--dt-spacing-18);
   }
 
   .contacts-header {
@@ -269,8 +284,8 @@
 
 @media (max-width: 480px) {
   .contacts-section {
-    margin-top: var(--dt-spacing-12);
-    padding: var(--dt-spacing-12) 0 var(--dt-spacing-15);
+    margin-top: var(--dt-spacing-14);
+    padding: var(--dt-spacing-15) 0 var(--dt-spacing-16);
   }
 
   .contacts-header {
