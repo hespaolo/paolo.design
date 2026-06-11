@@ -1,13 +1,13 @@
-import { memo, useEffect } from 'react'
+import { memo, lazy, Suspense, useEffect } from 'react'
 import { useI18n } from '../i18n'
 import { motion } from 'framer-motion'
-import ThreeScene from '../components/home/ThreeScene'
-import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
 import Seo from '../components/seo/Seo'
 import './Home.css'
+
+const SphereBackground = lazy(() => import('../components/home/SphereBackground'))
 
 const Contemporary = memo(() => {
   const { t } = useI18n()
@@ -22,9 +22,9 @@ const Contemporary = memo(() => {
   return (
     <div className="home-page contemporary-page">
       <Seo routeKey="contemporary" />
-      <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PaoloSfera imageSrc="/bono.webp" />
-      </ThreeScene>
+      <Suspense fallback={null}>
+        <SphereBackground />
+      </Suspense>
 
       <div className="home-overlay">
         <motion.div

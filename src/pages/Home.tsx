@@ -1,11 +1,8 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, lazy, Suspense, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
-import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
-import ThreeScene from '../components/home/ThreeScene'
-import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
@@ -16,26 +13,9 @@ import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
 import './Home.css'
 
-const Scene = memo(() => {
-  return (
-    <>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[10, 10, 10]} />
-      <Text
-        position={[0, 0, 0]}
-        fontSize={2}
-        color="#2c2c2c"
-        anchorX="center"
-        anchorY="middle"
-        material-toneMapped={false}
-      >
-        PAOLO.DESIGN
-      </Text>
-    </>
-  )
-})
-
-Scene.displayName = 'Scene'
+// Loads three.js off the critical path: the page paints first, the sphere
+// fades in once its chunk arrives (page bg matches the scene bg, no flash).
+const SphereBackground = lazy(() => import('../components/home/SphereBackground'))
 
 const Home = memo(() => {
   const { t } = useI18n()
@@ -79,9 +59,9 @@ const Home = memo(() => {
   return (
     <div className="home-page">
       <Seo routeKey="home" />
-      <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PaoloSfera imageSrc="/bono.webp" />
-      </ThreeScene>
+      <Suspense fallback={null}>
+        <SphereBackground />
+      </Suspense>
 
       <div className="home-overlay">
         <motion.div

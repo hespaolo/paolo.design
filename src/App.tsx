@@ -20,21 +20,33 @@ console.log(
   "font-family: 'Futura', 'Futura-Bold', sans-serif; font-weight: bold; font-size: 72px; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
 )
 
-// Primary flows: eager-loaded so first-paint never waits on a chunk.
+// Home is the entry route: eager so first paint never waits on a chunk.
 import Home from './pages/Home'
-import Match from './pages/Match'
-import World from './pages/World'
-import AllarmeRegio from './pages/AllarmeRegio'
-import Contemporary from './pages/Contemporary'
-import Queer from './pages/Queer'
-import ProjectPage from './pages/ProjectPage'
 import CookieBanner from './components/legal/CookieBanner'
 
-// Secondary routes: lazy-loaded via Suspense (see <Suspense> wrapper around <Routes>).
+// Everything else is lazy — off the critical path, then warmed by an
+// idle-time prefetch (prefetchRoutes below) so transitions stay instant.
+const Match = lazy(() => import('./pages/Match'))
+const World = lazy(() => import('./pages/World'))
+const AllarmeRegio = lazy(() => import('./pages/AllarmeRegio'))
+const Contemporary = lazy(() => import('./pages/Contemporary'))
+const Queer = lazy(() => import('./pages/Queer'))
+const ProjectPage = lazy(() => import('./pages/ProjectPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const DesignSystem = lazy(() => import('./pages/DesignSystem'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'))
+
+// import() shares the module registry with React.lazy, so routes prefetched
+// here mount with no LoadingFallback flash on navigation.
+const prefetchRoutes = () => {
+  import('./pages/ProjectPage')
+  import('./pages/Match')
+  import('./pages/World')
+  import('./pages/Contemporary')
+  import('./pages/Queer')
+  import('./pages/AllarmeRegio')
+}
 
 // Optimized loading component
 const LoadingFallback = memo(() => {
@@ -216,6 +228,17 @@ AnimatedRoutes.displayName = 'AnimatedRoutes'
 
 const AppShell = memo(() => {
   const { hideChrome } = useRoutePageState()
+
+  // Warm the lazy route chunks once the main thread is idle (setTimeout
+  // fallback: requestIdleCallback is a recent addition on iOS Safari).
+  useEffect(() => {
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(prefetchRoutes, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(prefetchRoutes, 2500)
+    return () => window.clearTimeout(id)
+  }, [])
 
   return (
     <div className="app">

@@ -31,12 +31,19 @@ export default defineConfig({
     // Optimize chunk splitting
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Separate Three.js and related libraries into their own chunk
-          'three': ['three'],
-          'react-three': ['@react-three/fiber', '@react-three/drei'],
-          // Keep React and React Router separate
-          'react-vendor': ['react', 'react-dom', 'react-router-dom']
+        // Function form so shared helper modules (jsx-runtime, scheduler…)
+        // can't be hoisted into the react-three chunk — that would drag
+        // three.js back onto the eager critical path.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (/node_modules\/(three|three-stdlib)\//.test(id)) return 'three'
+          // @react-three/* is NOT pinned: a manual chunk for it gets shared
+          // helpers hoisted in and ends up statically imported by the entry.
+          // Left automatic, Rollup keeps it behind the lazy route boundaries.
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) {
+            return 'react-vendor'
+          }
+          return undefined
         },
         // Optimize chunk naming
         chunkFileNames: 'assets/[name]-[hash].js',
