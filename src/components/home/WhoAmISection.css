@@ -1,11 +1,24 @@
+/* Scroll track for the pinned zoom reveal: the extra height beyond the sticky
+   child (~75svh) is how long the section stays pinned while it zooms in.
+   overflow must be `clip`, not `hidden` — hidden creates a scroll container
+   and silently disables position: sticky on descendants. */
 .whoami-section {
   margin-top: var(--dt-spacing-20);
-  padding: clamp(56px, 8vh, 120px) 0;
+  min-height: 175vh;
+  min-height: 175svh;
+  overflow: clip;
+}
+
+/* Pinned viewport-filling frame the content zooms inside of */
+.whoami-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: auto;
-  overflow: hidden;
+  padding: clamp(56px, 8vh, 120px) 0;
 }
 
 .whoami-container {
@@ -91,6 +104,7 @@
   will-change: transform;
   isolation: isolate;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .triptych-card[data-variant="designer"] {
@@ -265,7 +279,14 @@
   border-radius: var(--dt-border-radius-button);
   background: var(--dt-color-whoami-dot);
   cursor: pointer;
+  /* Snappy taps: no 300ms delay, no grey flash on touch. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background 220ms ease, transform 220ms ease, width 220ms ease;
+}
+
+.whoami-dot:active {
+  transform: scale(0.9);
 }
 
 .whoami-dot[data-active="true"] {
@@ -281,6 +302,10 @@
 /* ───────────────────────── Mobile: horizontal scroll-snap carousel ───────────────────────── */
 
 @media (max-width: 1023px) {
+  .whoami-header {
+    margin-bottom: clamp(12px, 2vh, 20px);
+  }
+
   .whoami-grid {
     display: flex;
     grid-template-columns: none;
@@ -314,13 +339,47 @@
 
   .whoami-dots {
     display: flex;
+    margin-top: clamp(20px, 3vh, 32px);
+  }
+
+  /* ── Scroll-driven pan mode (mobile, motion allowed) ──
+     The .is-pan class is set from JS only when the breakpoint is mobile and the
+     user hasn't requested reduced motion. The track stops being a native swipe
+     carousel; instead the cards are translated horizontally by scroll progress
+     while the section stays pinned. A taller track gives the pan room to breathe. */
+  .whoami-section.is-pan {
+    min-height: 260vh;
+    min-height: 260svh;
+  }
+
+  .is-pan .whoami-grid {
+    overflow: visible;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    /* Symmetric inset so the first and last card rest dead-centre; the rest of
+       the pan distance is measured at runtime (scrollWidth − clientWidth). */
+    padding: 8px calc((100vw - 80vw) / 2) 16px;
+    /* Let vertical scrolling start instantly — no horizontal-intent detection. */
+    touch-action: pan-y;
+    will-change: transform;
+  }
+
+  .is-pan .triptych-card {
+    flex: 0 0 80vw;
+    max-width: none;
+    scroll-snap-align: none;
   }
 }
 
-/* Small phones: tighten paddings */
+/* Small phones: tighten paddings and shorten the pinned track */
 @media (max-width: 480px) {
   .whoami-section {
-    margin-top: var(--dt-spacing-14);
+    margin-top: var(--dt-spacing-18);
+    min-height: 165vh;
+    min-height: 165svh;
+  }
+
+  .whoami-sticky {
     padding: clamp(40px, 6vh, 80px) 0;
   }
 
@@ -345,7 +404,7 @@
 }
 
 @media (min-width: 2560px) {
-  .whoami-section {
+  .whoami-sticky {
     padding: clamp(120px, 8vh, 180px) 0;
   }
   .whoami-container {
@@ -356,6 +415,17 @@
 /* ───────────────────────── Reduced motion ───────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
+  /* no pin: the section is content-sized and static, the JS side keeps the
+     container at full opacity/scale */
+  .whoami-section {
+    min-height: auto;
+  }
+
+  .whoami-sticky {
+    position: static;
+    min-height: auto;
+  }
+
   .triptych-card,
   .triptych-card-image,
   .whoami-dot {

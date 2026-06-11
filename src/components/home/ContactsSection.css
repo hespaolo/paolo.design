@@ -337,8 +337,8 @@
 
 @media (max-width: 480px) {
   .contacts-section {
-    margin-top: var(--dt-spacing-14);
-    padding: var(--dt-spacing-12) 0;
+    margin-top: var(--dt-spacing-16);
+    padding: var(--dt-spacing-14) 0;
   }
 
   .contacts-header {

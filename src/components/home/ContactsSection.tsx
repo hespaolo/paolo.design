@@ -1,5 +1,6 @@
 import { memo, useRef, useState, useEffect, useCallback, forwardRef } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { gsap } from '../../utils/gsapScroll'
 import { getMailtoUrl, CONTACT } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
 import { useI18n } from '../../i18n'
@@ -34,17 +35,42 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
   // Use external ref if provided, otherwise use internal ref
   const sectionRef = (ref && typeof ref !== 'function') ? ref : internalRef
   const reduce = useReducedMotion()
+  const stageRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const [copied, setCopied] = useState(false)
   const copyTimerRef = useRef<number | null>(null)
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start']
-  })
-
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
-  const scale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.95, 1, 1, 0.98])
+  // Scroll-scrubbed parallax on the stage (GSAP): subtle fade + scale near the
+  // section edges, full presence through the middle. Geometry mirrors the
+  // previous framer offset ['start end', 'end start']. Skipped under reduced
+  // motion (the stage then renders at full opacity/scale).
+  useEffect(() => {
+    const section = sectionRef.current
+    const stage = stageRef.current
+    if (!section || !stage || reduce) return
+    const ctx = gsap.context(() => {
+      gsap.to(stage, {
+        keyframes: {
+          '0%': { opacity: 0, scale: 0.95 },
+          '20%': { opacity: 1 },
+          '30%': { scale: 1 },
+          '70%': { scale: 1 },
+          '80%': { opacity: 1 },
+          '100%': { opacity: 0, scale: 0.98 },
+          easeEach: 'none',
+        },
+        ease: 'none',
+        duration: 1,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.4,
+        },
+      })
+    }, section)
+    return () => ctx.revert()
+  }, [reduce, sectionRef])
 
   // On mobile the scrolling marquees are replaced by a static, centered headline
   // that cycles through the phrases — far more legible on a small screen.
@@ -203,7 +229,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
         </motion.div>
         )}
 
-        <motion.div className="contacts-stage" style={{ opacity, scale }}>
+        <div className="contacts-stage" ref={stageRef}>
           {/* One primary control: send an email, or copy the address */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -331,7 +357,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
               </Button>
             </motion.a>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

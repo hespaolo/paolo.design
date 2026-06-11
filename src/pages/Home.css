@@ -10,7 +10,7 @@ body.match-page {
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
   width: 100%;
-  height: 100dvh;
+  height: 170dvh;
   display: flex;
   align-items: flex-start;
   justify-content: center;

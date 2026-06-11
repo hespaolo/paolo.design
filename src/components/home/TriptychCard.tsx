@@ -34,28 +34,30 @@ export type TriptychCardProps = {
   imageSrc: string
   imageAlt: string
   chips: string[]
+  /** Drop the resting tilt — used by the mobile pan gallery so cards sit square. */
+  flat?: boolean
 }
 
 const TriptychCard = memo(
   forwardRef<HTMLElement, TriptychCardProps>(function TriptychCard(
-    { variant, eyebrow, sideLabel, heading, imageSrc, imageAlt, chips },
+    { variant, eyebrow, sideLabel, heading, imageSrc, imageAlt, chips, flat = false },
     ref,
   ) {
     const reduced = useReducedMotion()
-    const tilt = reduced ? 0 : TILTS[variant]
+    const tilt = reduced || flat ? 0 : TILTS[variant]
     const headingLines = heading.split('\n')
 
     const variants = useMemo(
       () => ({
-        hidden: { opacity: 0, y: 40, rotate: 0 },
+        hidden: { opacity: 0, scale: reduced ? 1 : 0.94, rotate: 0 },
         visible: {
           opacity: 1,
-          y: 0,
+          scale: 1,
           rotate: tilt,
           transition: { duration: 0.6, ease: [0.2, 0.7, 0.2, 1] as const },
         },
       }),
-      [tilt],
+      [tilt, reduced],
     )
 
     return (

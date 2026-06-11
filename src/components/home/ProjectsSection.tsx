@@ -1,6 +1,7 @@
 import { memo, useRef, useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { gsap } from '../../utils/gsapScroll'
 import { useI18n } from '../../i18n'
 import matchItemsData from '../../data/matchItems.json'
 import { trackClick } from '../../utils/analytics'
@@ -51,6 +52,7 @@ const ProjectsSection = memo(() => {
   const navigate = useNavigate()
   const reduce = useReducedMotion()
   const sectionRef = useRef<HTMLDivElement>(null)
+  const viewsRef = useRef<HTMLDivElement>(null)
   const tablistRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   // Hover-capable (desktop) devices open a panel on hover/focus and navigate on click.
@@ -60,12 +62,34 @@ const ProjectsSection = memo(() => {
   const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
   const [view, setView] = useState<ProjectView>('websites')
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start']
-  })
-
-  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0])
+  // Scroll-scrubbed parallax fade (GSAP): in at the section's entry, full
+  // through the middle, out toward the exit. Geometry mirrors the previous
+  // framer offset ['start end', 'end start']. Skipped under reduced motion.
+  useEffect(() => {
+    const section = sectionRef.current
+    const views = viewsRef.current
+    if (!section || !views || reduce) return
+    const ctx = gsap.context(() => {
+      gsap.to(views, {
+        keyframes: {
+          '0%': { opacity: 0 },
+          '15%': { opacity: 1 },
+          '85%': { opacity: 1 },
+          '100%': { opacity: 0 },
+          easeEach: 'none',
+        },
+        ease: 'none',
+        duration: 1,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.4,
+        },
+      })
+    }, section)
+    return () => ctx.revert()
+  }, [reduce])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -187,7 +211,7 @@ const ProjectsSection = memo(() => {
           </div>
         </motion.div>
 
-        <motion.div className="projects-views" style={{ opacity }}>
+        <div className="projects-views" ref={viewsRef}>
           <AnimatePresence mode="wait" initial={false}>
             {view === 'websites' ? (
               <motion.div
@@ -299,7 +323,7 @@ const ProjectsSection = memo(() => {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
