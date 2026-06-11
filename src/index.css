@@ -106,10 +106,12 @@
   --font-great-vibes: "Great Vibes", cursive;
 }
 
+/* Fonts are subset to latin + latin-ext (en/dk/it coverage verified);
+   originals live in fonts-src/ — regenerate with fontTools.subset if new
+   glyphs are ever needed. */
 @font-face {
   font-family: "SF Pro";
-  src: url("/fonts/SF-Pro.woff2") format("woff2"),
-       url("/fonts/SF-Pro.ttf") format("truetype");
+  src: url("/fonts/SF-Pro.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -117,7 +119,7 @@
 
 @font-face {
   font-family: "FuturBol";
-  src: url("/fonts/FuturBol.otf") format("opentype");
+  src: url("/fonts/FuturBol.woff2") format("woff2");
   font-weight: 700 900;
   font-style: normal;
   font-display: swap;
