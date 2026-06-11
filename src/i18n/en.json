@@ -509,6 +509,7 @@
   "queer.ctrl.pause": "Pause",
   "queer.ctrl.next": "Next",
   "queer.ctrl.queue": "Queue",
+  "queer.ctrl.seek": "Seek",
   "seo.project.title": "Project — PAOLO.DESIGN",
   "seo.project.description": "A project case study by Paolo Frassato — design, craft, and the live result."
 }

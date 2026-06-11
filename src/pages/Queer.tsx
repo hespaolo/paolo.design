@@ -130,6 +130,7 @@ const Queer = memo(() => {
           <input
             type="range"
             className="queer-seek-bar"
+            aria-label={t('queer.ctrl.seek')}
             min="0"
             max="100"
             step="0.1"

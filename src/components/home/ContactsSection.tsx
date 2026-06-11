@@ -103,7 +103,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
               className="contacts-button-link"
               aria-label="Instagram"
             >
-              <Button variant="circle" size="sm" trackingLabel="contacts-instagram">
+              <Button variant="circle" size="sm" trackingLabel="contacts-instagram" aria-label="Instagram">
                 <svg 
                   viewBox="0 0 24 24" 
                   fill="none" 
