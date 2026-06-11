@@ -7,6 +7,7 @@ import { useHideOnScroll } from '../../hooks/useHideOnScroll'
 import { useRoutePageState } from '../../hooks/useRoutePageState'
 import { stripLangPrefix, isValidLang } from '../../utils/routeState'
 import { trackClick } from '../../utils/analytics'
+import { smoothScrollTo } from '../../utils/smoothScroll'
 import LogoButton from './LogoButton'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 
@@ -126,10 +127,7 @@ const Navbar = memo(() => {
           const elementPosition = rect.top
           const offsetPosition = elementPosition + window.pageYOffset - offset
 
-          window.scrollTo({
-            top: Math.max(0, offsetPosition), // Ensure non-negative
-            behavior: 'smooth'
-          })
+          smoothScrollTo(offsetPosition)
           return // Successfully scrolled, exit
         }
       }
@@ -275,11 +273,11 @@ const Navbar = memo(() => {
       pendingSectionRef.current = null
       currentScrollTargetRef.current = null
       if (item.path === '/home' && strippedPath === '/home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0)
       } else {
         navigate(`/${lang}${item.path}`)
         if (item.path === '/home') {
-          setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100)
+          setTimeout(() => smoothScrollTo(0), 100)
         }
       }
       setIsMenuOpen(false)
@@ -358,11 +356,11 @@ const Navbar = memo(() => {
               currentScrollTargetRef.current = null
 
               if (strippedPath === '/home') {
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                smoothScrollTo(0)
               } else {
                 navigate(`/${lang}/home`)
                 setTimeout(() => {
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  smoothScrollTo(0)
                 }, 100)
               }
             }}

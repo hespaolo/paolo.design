@@ -11,6 +11,7 @@ import ArtSection from '../components/home/ArtSection'
 import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
+import { smoothScrollTo } from '../utils/smoothScroll'
 import './Home.css'
 
 // Loads three.js off the critical path: the page paints first, the sphere
@@ -60,48 +61,8 @@ const Home = memo(() => {
     const el = document.getElementById('contacts-section')
     if (!el) return
     const offset = 80 // navbar height
-    const target = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - offset)
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) {
-      window.scrollTo({ top: target })
-      return
-    }
-
-    const start = window.pageYOffset
-    const distance = target - start
-    if (distance === 0) return
-
-    const duration = 1400 // ms — long, slow glide
-    // easeInOutCubic: gentle acceleration in, gentle deceleration out
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-
-    let startTime: number | null = null
-    let cancelled = false
-
-    // Let the user interrupt the animation by scrolling themselves.
-    const cancel = () => { cancelled = true }
-    window.addEventListener('wheel', cancel, { passive: true, once: true })
-    window.addEventListener('touchstart', cancel, { passive: true, once: true })
-
-    const step = (now: number) => {
-      if (cancelled) {
-        window.removeEventListener('wheel', cancel)
-        window.removeEventListener('touchstart', cancel)
-        return
-      }
-      if (startTime === null) startTime = now
-      const elapsed = now - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      window.scrollTo({ top: start + distance * ease(progress) })
-      if (progress < 1) {
-        requestAnimationFrame(step)
-      } else {
-        window.removeEventListener('wheel', cancel)
-        window.removeEventListener('touchstart', cancel)
-      }
-    }
-    requestAnimationFrame(step)
+    const target = el.getBoundingClientRect().top + window.pageYOffset - offset
+    smoothScrollTo(target, { duration: 1400 }) // long, slow glide
   }, [])
 
   return (
