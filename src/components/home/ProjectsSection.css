@@ -1,7 +1,7 @@
 .projects-section {
   margin-top: var(--dt-spacing-20);
   padding: var(--dt-spacing-24) 0;
-  background: linear-gradient(to bottom, transparent 0%, var(--dt-color-projects-aurora) 15%, var(--dt-color-projects-aurora) 85%, transparent 100%);
+  background: transparent;
 }
 
 .projects-container {

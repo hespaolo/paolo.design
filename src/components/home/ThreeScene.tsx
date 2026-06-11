@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom'
 import * as THREE from 'three'
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
 import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
-import { ScrollContext, useScroll } from '../../contexts/ScrollContext'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollContext, useScroll, createDefaultChoreo } from '../../contexts/ScrollContext'
 import { probeWebGL, getRendererOptions } from '../../utils/webgl'
 import { useI18n } from '../../i18n'
 import type { ReactNode } from 'react'
@@ -16,6 +18,8 @@ interface ThreeSceneProps {
   backgroundColor?: string
   asBackground?: boolean
   trackScroll?: boolean
+  /** GSAP ScrollTrigger choreography across the home sections. */
+  choreograph?: boolean
 }
 
 /* Context-loss recovery tuning.
@@ -55,7 +59,8 @@ const ThreeScene = memo(({
   fov = 60,
   backgroundColor = '#000',
   asBackground = false,
-  trackScroll = false
+  trackScroll = false,
+  choreograph = false
 }: ThreeSceneProps) => {
   const { t } = useI18n()
   const [webglAvailable] = useState(probeWebGL)
@@ -68,7 +73,8 @@ const ThreeScene = memo(({
   // Scroll progress lives in a ref so scrolling never re-renders the Canvas
   // tree — consumers (PaoloSfera, ScrollCameraController) read it per-frame.
   const progressRef = useRef(0)
-  const scrollValue = useMemo(() => ({ progressRef }), [])
+  const choreoRef = useRef(createDefaultChoreo())
+  const scrollValue = useMemo(() => ({ progressRef, choreoRef }), [])
   // The only scroll-driven state: pause the render loop once the sphere has
   // fully faded out (saves GPU/battery on the long Home scroll).
   const [idle, setIdle] = useState(false)
@@ -96,6 +102,50 @@ const ThreeScene = memo(({
 
     return () => window.removeEventListener('scroll', handleScroll)
   }, [trackScroll])
+
+  /* Scroll choreography: chained scrub tweens write stage directions into
+     choreoRef; camera + PaoloSfera read them per frame. Each tween uses
+     immediateRender:false so it picks up from the previous section's state.
+     Skipped (legacy fade-out behavior) under reduced motion or when the
+     home sections aren't in the DOM (e.g. Contemporary). */
+  useEffect(() => {
+    if (!choreograph) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!document.getElementById('about-section')) return
+
+    gsap.registerPlugin(ScrollTrigger)
+    const choreo = choreoRef.current
+    choreo.active = true
+
+    const seg = (
+      trigger: string,
+      vars: Record<string, number>,
+      start = 'top 92%',
+      end = 'top 30%'
+    ) =>
+      gsap.to(choreo, {
+        ...vars,
+        ease: 'none',
+        immediateRender: false,
+        scrollTrigger: { trigger, start, end, scrub: 0.6 },
+      })
+
+    const ctx = gsap.context(() => {
+      // hero -> who am I: pull back, the sphere parks at the right margin
+      seg('#about-section', { camZ: 70, x: 34, y: 18, scale: 0.85, opacity: 0.9 }, 'top bottom', 'top 35%')
+      // -> selected work: loosens into a faint slow cloud drifting left
+      seg('#websites-section', { camZ: 95, x: -42, y: 0, scale: 1.9, opacity: 0.2 })
+      // -> contacts: regroups into a small tight sphere above the title
+      seg('#contacts-section', { camZ: 55, x: 0, y: 13, scale: 0.55, opacity: 0.85 })
+      // -> art: dives toward the camera and dissolves (door to the gallery)
+      seg('#art-section', { camZ: 18, x: 0, y: 0, scale: 1.1, opacity: 0 })
+    })
+
+    return () => {
+      choreo.active = false
+      ctx.revert()
+    }
+  }, [choreograph])
 
   const clearTimers = useCallback(() => {
     if (restoreTimerRef.current !== null) {
@@ -189,7 +239,7 @@ const ThreeScene = memo(({
         camera={{ position: cameraPosition, fov }}
         dpr={isMobile ? [1, 1.5] : [1, 2]}
         performance={{ min: 0.5 }}
-        frameloop={trackScroll && idle ? 'never' : 'always'}
+        frameloop={!choreograph && trackScroll && idle ? 'never' : 'always'}
         gl={getRendererOptions(isMobile)}
         style={{
           position: asBackground ? 'fixed' : 'absolute',
@@ -271,7 +321,7 @@ ThreeScene.displayName = 'ThreeScene'
 // Component to handle camera zoom out based on scroll
 const ScrollCameraController = memo(() => {
   const { camera } = useThree()
-  const { progressRef } = useScroll()
+  const { progressRef, choreoRef } = useScroll()
   const initialZRef = useRef<number | null>(null)
   const prevScrollProgressRef = useRef<number>(0)
   const easedProgressRef = useRef<number>(0)
@@ -291,6 +341,12 @@ const ScrollCameraController = memo(() => {
   const finalZ = 200
 
   useFrame(() => {
+    // Choreographed mode: GSAP scrub owns the dolly, FOV stays put.
+    if (choreoRef.current.active) {
+      camera.position.z = choreoRef.current.camZ
+      return
+    }
+
     const scrollProgress = progressRef.current
 
     // Initialize refs if needed
