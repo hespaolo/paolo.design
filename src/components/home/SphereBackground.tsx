@@ -7,8 +7,8 @@ import PaoloSfera from './PaoloSfera'
  * Kept in its own module so the three.js / @react-three chunks load
  * lazily after first paint instead of on the critical path.
  */
-const SphereBackground = memo(({ choreograph = false }: { choreograph?: boolean }) => (
-  <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll choreograph={choreograph}>
+const SphereBackground = memo(() => (
+  <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
     <PaoloSfera imageSrc="/bono.webp" />
   </ThreeScene>
 ))

@@ -60,7 +60,7 @@ const Home = memo(() => {
     <div className="home-page">
       <Seo routeKey="home" />
       <Suspense fallback={null}>
-        <SphereBackground choreograph />
+        <SphereBackground />
       </Suspense>
 
       <div className="home-overlay">

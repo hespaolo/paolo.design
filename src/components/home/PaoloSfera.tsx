@@ -39,19 +39,7 @@ export default function PaoloSfera({
   const groupRef = useRef<THREE.Group>(null)
   const activePlanes = useRef<THREE.Mesh[]>([])
   const [textureOk, setTextureOk] = useState<boolean>(true)
-  const { progressRef, choreoRef } = useScroll()
-  // Normalized pointer position for the parallax drift (fine pointers only).
-  const pointerRef = useRef({ x: 0, y: 0 })
-
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return
-    const onMove = (e: PointerEvent) => {
-      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1
-      pointerRef.current.y = (e.clientY / window.innerHeight) * 2 - 1
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [])
+  const { progressRef } = useScroll()
 
   const texture = useMemo(() => {
     const loader = new THREE.TextureLoader()
@@ -191,24 +179,11 @@ export default function PaoloSfera({
     groupRef.current.rotation.z = scrollProgress * Math.PI * 0.1
     groupRef.current.rotation.x = Math.sin(scrollProgress * Math.PI) * 0.2
 
-    // Stage directions: GSAP choreography when active, legacy fade-out otherwise.
-    const choreo = choreoRef.current
-    let scrollOpacity: number
-    if (choreo.active) {
-      // Keep lateral offsets on screen for narrow viewports.
-      const cam = camera as THREE.PerspectiveCamera
-      const aspectScale = Math.min(1, (cam.aspect ?? 1.6) / 1.6)
-      const pointer = pointerRef.current
-      groupRef.current.position.x = choreo.x * aspectScale + pointer.x * 1.2
-      groupRef.current.position.y = choreo.y - pointer.y * 0.8
-      groupRef.current.scale.setScalar(choreo.scale)
-      scrollOpacity = choreo.opacity
-    } else {
-      const fadeStart = 0.05
-      const fadeEnd = 0.15
-      const fadeProgress = Math.max(0, Math.min(1, (scrollProgress - fadeStart) / (fadeEnd - fadeStart)))
-      scrollOpacity = 1 - fadeProgress
-    }
+    // Calculate scroll opacity once
+    const fadeStart = 0.05
+    const fadeEnd = 0.15
+    const fadeProgress = Math.max(0, Math.min(1, (scrollProgress - fadeStart) / (fadeEnd - fadeStart)))
+    const scrollOpacity = 1 - fadeProgress
 
     // Process planes - iterate with index to safely handle removals
     const planes = activePlanes.current
