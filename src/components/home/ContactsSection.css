@@ -21,7 +21,7 @@
   text-align: center;
 }
 
-/* ===== Stage: availability + giant email + copy + socials ===== */
+/* ===== Stage: one primary split control ===== */
 .contacts-stage {
   display: flex;
   flex-direction: column;
@@ -30,137 +30,106 @@
   width: 100%;
 }
 
-/* Availability badge with a soft pulse */
-.contacts-availability {
+.contacts-split-magnet {
+  position: relative;
+  display: inline-block;
+  border-radius: var(--dt-border-radius-button);
+}
+
+/* purple halo behind the pill (same recipe as Button showHighlight) */
+.contacts-split-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
+  filter: blur(var(--dt-effect-blur-buttonHighlight));
+  opacity: var(--dt-effect-opacity-high);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity var(--dt-transition-duration-medium) var(--dt-transition-easing-cubic);
+}
+
+.contacts-split-magnet:hover .contacts-split-halo {
+  opacity: 1;
+}
+
+/* the pill: mail action + copy action, one control */
+.contacts-split {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: stretch;
+  height: 64px;
+  border-radius: var(--dt-border-radius-button);
+  background: var(--dt-color-semantic-background-button-primary);
+  color: var(--dt-color-base-white);
+  overflow: hidden;
+  box-shadow: var(--dt-shadow-md);
+}
+
+.contacts-split-main {
   display: inline-flex;
   align-items: center;
-  gap: var(--dt-spacing-2);
-  margin: 0;
-  padding: var(--dt-spacing-2) var(--dt-spacing-5);
-  border-radius: var(--dt-border-radius-button);
-  background: var(--dt-color-semantic-background-ink08);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  color: var(--dt-color-semantic-text-secondary);
-}
-
-.contacts-availability-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--dt-color-semantic-text-accentGreen);
-  animation: contacts-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes contacts-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.45); }
-  50% { box-shadow: 0 0 0 7px rgba(29, 185, 84, 0); }
-}
-
-/* The email IS the CTA: one giant magnetic link */
-.contacts-email-magnet {
-  display: inline-block;
-}
-
-.contacts-email {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.18em;
+  gap: var(--dt-spacing-3);
+  padding: 0 var(--dt-spacing-9) 0 var(--dt-spacing-10);
+  color: inherit;
   text-decoration: none;
-  color: var(--dt-color-semantic-text-primary);
-  font-family: var(--font-futurbol);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(26px, 5.4vw, 82px);
-  line-height: 1.05;
-  letter-spacing: var(--dt-typography-letterSpacing-tighter);
-  text-align: center;
-  word-break: break-word;
-  /* gradient underline grows from 0 to full width on hover/focus */
-  background-image: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 0.08em;
-  padding-bottom: 0.12em;
-  transition: background-size var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic);
+  font-family: var(--font-sf-pro);
+  font-size: var(--dt-typography-fontSize-base);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: 0.02em;
+  transition: background var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
-.contacts-email:hover,
-.contacts-email:focus-visible {
-  background-size: 100% 0.08em;
-}
-
-.contacts-email-arrow {
-  width: 0.5em;
-  height: 0.5em;
-  flex: 0 0 auto;
-  align-self: center;
-  transition: transform var(--dt-transition-duration-medium) var(--dt-transition-easing-cubic);
-}
-
-.contacts-email:hover .contacts-email-arrow,
-.contacts-email:focus-visible .contacts-email-arrow {
-  transform: translate(0.12em, -0.12em);
-}
-
-/* Copy to clipboard chip with swap feedback */
-.contacts-copy {
+.contacts-split-copy {
+  position: relative;
   appearance: none;
+  border: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 var(--dt-spacing-7);
-  border-radius: var(--dt-border-radius-button);
-  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-background-inkSubtle);
+  width: 64px;
   background: transparent;
-  color: var(--dt-color-semantic-text-secondary);
-  font-family: var(--font-sf-pro);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  overflow: hidden;
-  transition:
-    color var(--dt-transition-duration-medium) var(--dt-transition-easing-default),
-    border-color var(--dt-transition-duration-medium) var(--dt-transition-easing-default),
-    background var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
-  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  border-left: var(--dt-border-width-thin) solid rgba(255, 255, 255, 0.18);
+  transition: background var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    color var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
-.contacts-copy:hover {
-  background: var(--dt-color-semantic-background-ink08);
-  color: var(--dt-color-semantic-text-primary);
+.contacts-split-main:hover,
+.contacts-split-copy:hover {
+  background: var(--dt-color-semantic-background-button-primaryHover);
 }
 
-.contacts-copy.is-copied {
+.contacts-split-copy.is-copied {
   color: var(--dt-color-semantic-text-accentGreen);
-  border-color: currentColor;
 }
 
-.contacts-copy-label {
+.contacts-split-copy-icon {
   display: inline-flex;
-  align-items: center;
-  gap: var(--dt-spacing-2);
 }
 
-.contacts-copy-label svg {
-  width: 16px;
-  height: 16px;
+.contacts-split-copy-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
-/* Socials + CV */
-.contacts-socials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--dt-spacing-4);
-  margin-top: var(--dt-spacing-4);
-  flex-wrap: wrap;
-}
-
-.contacts-button-link {
-  display: inline-block;
-  position: relative;
-  text-decoration: none;
+/* floating "Copied!" pill above the copy segment (anchored to the magnet
+   wrapper, outside the pill's overflow clip) */
+.contacts-copied-pill {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  padding: var(--dt-spacing-1) var(--dt-spacing-4);
+  border-radius: var(--dt-border-radius-button);
+  background: var(--dt-color-semantic-background-button-primary);
+  color: var(--dt-color-semantic-text-accentGreen);
+  font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  white-space: nowrap;
+  box-shadow: var(--dt-shadow-sm);
+  pointer-events: none;
 }
 
 @media (min-width: 1024px) {
@@ -209,12 +178,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contacts-availability-dot {
-    animation: none;
-  }
-
-  .contacts-email,
-  .contacts-email-arrow {
+  .contacts-split-main,
+  .contacts-split-copy,
+  .contacts-split-halo {
     transition: none;
   }
 }

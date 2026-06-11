@@ -31,7 +31,7 @@ test.describe('Navigation', () => {
       await expect(page.locator('.menu-overlay.open')).toBeVisible()
       await expect(page.locator('.menu-overlay-link').filter({ hasText: 'Home' })).toBeVisible()
       await expect(page.locator('.menu-overlay-link').filter({ hasText: 'About' })).toBeVisible()
-      await expect(page.locator('.menu-overlay-link').filter({ hasText: 'Projects' })).toBeVisible()
+      await expect(page.locator('.menu-overlay-link').filter({ hasText: 'Selected Work' })).toBeVisible()
       await expect(page.locator('.menu-overlay-link').filter({ hasText: 'Contacts & CV' })).toBeVisible()
       await expect(page.locator('.menu-overlay-link').filter({ hasText: 'Discover my art' })).toBeVisible()
       await expect(page.locator('.menu-overlay-link').filter({ hasText: 'Do we Match?' })).toBeVisible()
@@ -77,11 +77,11 @@ test.describe('Navigation', () => {
       await expect(page.locator('#about-section')).toBeInViewport({ timeout: 5_000 })
     })
 
-    test('clicking Projects on home scrolls to websites section', async ({ page }) => {
+    test('clicking Selected Work on home scrolls to websites section', async ({ page }) => {
       await page.goto('/en/home')
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.getByLabel(/toggle menu/i).click()
-      await page.locator('.menu-overlay-link').filter({ hasText: 'Projects' }).click()
+      await page.locator('.menu-overlay-link').filter({ hasText: 'Selected Work' }).click()
       await expect(page).toHaveURL(/\/en\/home/)
       await expect(page.locator('#websites-section')).toBeInViewport({ timeout: 5_000 })
     })
@@ -127,7 +127,7 @@ test.describe('Navigation', () => {
       await expect(page.locator('.desktop-nav-links')).toBeVisible()
       await expect(page.locator('.desktop-nav-link').filter({ hasText: 'Home' })).toBeVisible()
       await expect(page.locator('.desktop-nav-link').filter({ hasText: 'About' })).toBeVisible()
-      await expect(page.locator('.desktop-nav-link').filter({ hasText: 'Projects' })).toBeVisible()
+      await expect(page.locator('.desktop-nav-link').filter({ hasText: 'Selected Work' })).toBeVisible()
       await expect(page.locator('.desktop-nav-link').filter({ hasText: 'Contacts & CV' })).toBeVisible()
       await expect(page.locator('.desktop-nav-link').filter({ hasText: 'Discover my art' })).toBeVisible()
       await expect(page.locator('.desktop-nav-link').filter({ hasText: 'Do we Match?' })).toBeVisible()
@@ -161,10 +161,10 @@ test.describe('Navigation', () => {
       await expect(page.locator('#about-section')).toBeInViewport({ timeout: 5_000 })
     })
 
-    test('clicking Projects on home scrolls to websites section (desktop)', async ({ page }) => {
+    test('clicking Selected Work on home scrolls to websites section (desktop)', async ({ page }) => {
       await page.goto('/en/home')
       await page.evaluate(() => window.scrollTo(0, 0))
-      await page.locator('.desktop-nav-link').filter({ hasText: 'Projects' }).click()
+      await page.locator('.desktop-nav-link').filter({ hasText: 'Selected Work' }).click()
       await expect(page).toHaveURL(/\/en\/home/)
       await expect(page.locator('#websites-section')).toBeInViewport({ timeout: 5_000 })
     })

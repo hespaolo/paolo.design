@@ -141,7 +141,13 @@ const ProjectsSection = memo(() => {
             {t('home.projects.title')}
           </h2>
           <p className="projects-subtitle section-subtitle">
-            {t('home.projects.subtitle')}
+            {view === 'websites' ? (
+              t('home.projects.subtitle.websites')
+            ) : (
+              <>
+                {t('home.projects.subtitle.other')} <strong>{t('home.projects.subtitle.other.https')}</strong>
+              </>
+            )}
           </p>
 
           {/* Segmented control */}
