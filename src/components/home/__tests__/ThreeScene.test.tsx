@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render } from '@testing-library/react'
+import { render as rtlRender } from '@testing-library/react'
+import type { ReactNode } from 'react'
 
 // Mock probeWebGL before importing the component
 vi.mock('../../../utils/webgl', async (importOriginal) => {
@@ -10,17 +11,12 @@ vi.mock('../../../utils/webgl', async (importOriginal) => {
   }
 })
 
-// Mock useWebGLContext since Canvas won't work in jsdom
-vi.mock('../../../hooks/useWebGLContext', () => ({
-  useWebGLContext: () => ({
-    isContextLost: false,
-    restoreContext: vi.fn(),
-    setRestoreCallback: vi.fn(),
-  }),
-}))
-
 import ThreeScene from '../ThreeScene'
 import { probeWebGL } from '../../../utils/webgl'
+import { I18nProvider } from '../../../i18n'
+
+// ThreeScene reads i18n for its failed-state retry panel.
+const render = (ui: ReactNode) => rtlRender(<I18nProvider defaultLang="en">{ui}</I18nProvider>)
 
 describe('ThreeScene', () => {
   beforeEach(() => {
