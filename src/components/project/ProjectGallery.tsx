@@ -1,0 +1,54 @@
+import { useState } from 'react'
+import { getResponsiveImageProps } from '../../utils/imageVariants'
+
+export interface ProjectGalleryProps {
+  /** Raw URLs — the full image set, not leftovers. */
+  images: string[]
+  projectTitle: string
+  onSelect: (index: number) => void
+  t: (key: string) => string
+}
+
+/**
+ * Full-bleed scroll-snap strip over the complete image set, with a "drag"
+ * hint pill that fades out after the first scroll.
+ */
+const ProjectGallery = ({ images, projectTitle, onSelect, t }: ProjectGalleryProps) => {
+  const [scrolled, setScrolled] = useState(false)
+
+  return (
+    <section className="pp-gallery">
+      <h2 className="reveal">{t('match.expanded.section.gallery')}</h2>
+      <div className="pp-gallery-wrap">
+        <div className="pp-gallery-row" onScroll={scrolled ? undefined : () => setScrolled(true)}>
+          <div className="pp-gallery-track">
+            {images.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                className="pp-shot"
+                onClick={() => onSelect(i)}
+                aria-label={`${projectTitle} — ${i + 1}`}
+              >
+                <span className="tag">{String(i + 1).padStart(2, '0')}</span>
+                <img
+                  {...getResponsiveImageProps(src, { sizes: '(max-width: 860px) 80vw, 600px' })}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+        {images.length > 2 && (
+          <span className={`pp-drag-hint${scrolled ? ' is-hidden' : ''}`} aria-hidden="true">
+            {t('project.gallery.drag')}
+          </span>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export default ProjectGallery

@@ -1,8 +1,10 @@
 /* ============================================================
-   PROJECT PAGE — Layout 03 "Sticky-Media Scrollytelling" (dark)
-   Ported from the Claude Design handoff (work/03-scrolly-teeth.html
-   + shared.css). Everything is scoped under .project-page so the
-   global body / site chrome (Navbar, Footer) stay untouched.
+   PROJECT PAGE — Editorial case study (dark)
+   Hero with lead image → intro statement → alternating narrative
+   chapters (authored i18n steps) → craft card → outcome →
+   CTA band → scroll-snap gallery → next project. Everything is
+   scoped under .project-page so the global body / site chrome
+   (Navbar, Footer) stay untouched.
    ============================================================ */
 
 .project-page {
@@ -26,6 +28,9 @@
   --pp-dur-slow: var(--dt-transition-duration-slow);
   --pp-dur-slower: var(--dt-transition-duration-slower);
   --pp-dur-slowest: var(--dt-transition-duration-slowest);
+  /* layout cages */
+  --pp-max: 1200px;
+  --pp-prose: 900px;
 
   background: var(--pp-black);
   color: var(--pp-fg-inverse);
@@ -48,73 +53,96 @@
 .project-page .reveal[data-d="1"].in { transition-delay: 0.08s; }
 .project-page .reveal[data-d="2"].in { transition-delay: 0.16s; }
 .project-page .reveal[data-d="3"].in { transition-delay: 0.24s; }
+.project-page .reveal[data-d="4"].in { transition-delay: 0.32s; }
+/* horizontal variant (ghost chapter index) */
+.project-page .reveal.reveal--x { transform: translateX(-24px); }
+/* line-mask variant: the wrapper stays opaque, the inner line rises */
+.project-page .reveal.pp-mask { opacity: 1; transform: none; overflow: hidden; }
+.project-page .pp-mask .pp-mask-inner {
+  display: block; transform: translateY(110%);
+  transition: transform 0.9s var(--pp-ease-cubic);
+}
+.project-page .pp-mask.in .pp-mask-inner { transform: none; transition-delay: 0.08s; }
 @media (prefers-reduced-motion: reduce) {
   .project-page .reveal { opacity: 1 !important; transform: none !important; }
+  .project-page .pp-mask .pp-mask-inner { transform: none !important; }
 }
 
-/* ===================== READING PROGRESS ==================== */
+/* ===================== READING PROGRESS ====================
+   A framer-motion scaleX bar (transform-origin left). */
 .project-page .pp-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 3px;
-  z-index: 60; background: transparent; pointer-events: none;
-}
-.project-page .pp-progress > i {
-  display: block; height: 100%; width: 0%;
+  z-index: 60; pointer-events: none;
   background: var(--pp-grad-primary);
-  transition: width 0.08s linear;
+  transform-origin: 0 50%;
 }
 
 /* ===================== HERO =============================== */
-.project-page .l3-hero {
-  min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end;
-  max-width: 760px; margin: 0 auto; padding: 140px var(--dt-spacing-8) 64px; position: relative;
+.project-page .pp-hero { position: relative; padding-top: 120px; }
+.project-page .pp-hero-inner {
+  min-height: 78vh; display: flex; flex-direction: column; justify-content: flex-end;
+  max-width: var(--pp-max); margin: 0 auto; padding: 20px var(--dt-spacing-8) 56px; position: relative;
 }
-.project-page .l3-hero .glow {
-  position: absolute; top: 18%; right: 6%; width: 480px; height: 480px; border-radius: 50%;
+.project-page .pp-hero .glow {
+  position: absolute; top: 14%; right: 6%; width: 480px; height: 480px; border-radius: 50%;
   background: radial-gradient(circle, var(--dt-color-highlight-primary-alpha50), transparent 65%);
   filter: blur(40px); z-index: 0; pointer-events: none;
 }
-.project-page .l3-hero > * { position: relative; z-index: 1; }
-/* back link — same plain-text treatment as .legal-page__back (no pill, no fill,
-   `←` arrow); pinned to the top of the hero while the title block stays bottom-
-   aligned, via margin-bottom:auto on the flex column. Dark-surface colors. */
+.project-page .pp-hero-inner > * { position: relative; z-index: 1; }
+/* back link — same plain-text treatment as .legal-page__back; pinned to the top
+   of the hero while the title block stays bottom-aligned (margin-bottom:auto). */
 .project-page .pp-back {
   align-self: flex-start; margin-bottom: auto;
-  position: relative; z-index: 2; /* above the oversized <h1> box, which otherwise eats the click */
+  position: relative; z-index: 2;
   display: inline-block;
   color: var(--pp-on-dark); text-decoration: none; cursor: pointer;
   font-family: var(--pp-font-body); font-size: var(--dt-typography-fontSize-sm);
   transition: color var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
 }
 .project-page .pp-back:hover { color: var(--pp-fg-inverse); }
-.project-page .l3-hero h1 {
+.project-page .pp-hero-eyebrow { color: var(--pp-on-dark-subtle); margin-bottom: 18px; }
+.project-page .pp-hero h1 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); color: var(--pp-fg-inverse);
-  font-size: clamp(44px, 8vw, 112px); line-height: 0.9; letter-spacing: var(--dt-typography-letterSpacing-tightest); margin: 0;
+  font-size: clamp(44px, 9vw, 128px); line-height: 0.92; letter-spacing: var(--dt-typography-letterSpacing-tightest); margin: 0;
 }
 .project-page .pp-lede {
   font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45; font-weight: var(--dt-typography-fontWeight-medium);
-  letter-spacing: -0.01em; color: var(--pp-fg-inverse); max-width: 600px; margin: 30px 0 0;
+  letter-spacing: -0.01em; color: var(--pp-fg-inverse); max-width: 640px; margin: 30px 0 0;
 }
-.project-page .l3-metarow { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
+.project-page .pp-metarow { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
 /* typography comes from the <Eyebrow variant="meta"> atom */
-.project-page .pp-meta-k {
-  color: var(--pp-on-dark-subtle); margin: 0 0 6px;
-}
+.project-page .pp-meta-k { color: var(--pp-on-dark-subtle); margin: 0 0 6px; }
 .project-page .pp-meta-v {
   font-size: 17px; font-weight: var(--dt-typography-fontWeight-semibold); color: var(--pp-fg-inverse); margin: 0;
 }
-.project-page .l3-hero-cta { margin-top: 40px; }
+.project-page .pp-hero-cta { margin-top: 40px; }
+
+/* lead image — finally shown LARGE; framer settles it (scale 1.12 → 1) */
+.project-page .pp-heroimg {
+  max-width: var(--pp-max); margin: 24px auto 0; padding: 0 var(--dt-spacing-8);
+}
+.project-page .pp-heroimg .pp-figure-btn {
+  display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  padding: 0; border: 1px solid var(--pp-border-glass); border-radius: 24px;
+  background: var(--dt-color-semantic-background-mediaCard);
+  box-shadow: var(--dt-shadow-mediaHero); cursor: zoom-in;
+}
+.project-page .pp-heroimg img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 
 /* ===================== PRIMARY CTA (white pill + halo) ====
    Aligned to the design-system `btn-outline-light` variant + the
    `showHighlight` halo (src/components/common/Button.css) — driven by
-   --dt-* tokens, not hardcoded values. Kept as an <a> for new-tab CTAs. */
+   --dt-* tokens, not hardcoded values. Kept as an <a> for new-tab CTAs.
+   The wrapper is a motion.div that leans toward fine pointers (magnet). */
 .project-page .pp-btnwrap { position: relative; display: inline-block; border-radius: var(--dt-border-radius-button); }
 .project-page .pp-btnwrap .halo {
   position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
   filter: blur(var(--dt-effect-blur-buttonHighlight)); opacity: var(--dt-effect-opacity-high);
   z-index: 0; pointer-events: none;
+  transition: opacity var(--pp-dur-medium) var(--pp-ease-cubic);
 }
+.project-page .pp-btnwrap:hover .halo { opacity: 1; }
 .project-page .btn {
   position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -133,40 +161,109 @@
   transform: scale(1.03);
 }
 .project-page .btn:active { transform: translateY(1px); }
-.project-page .btn svg { width: 18px; height: 18px; }
+.project-page .btn svg { width: 18px; height: 18px; transition: transform var(--pp-dur-normal) var(--pp-ease-cubic); }
+.project-page .btn:hover svg { transform: translate(2px, -2px); }
 .project-page .btn.lg { height: 72px; padding: 0 34px; font-size: var(--dt-typography-fontSize-lg); }
 
-/* ===================== SCROLLYTELLING =====================
-   Single-column cage (matches legal-page__container width). The steps text
-   sits to the left; the media is a tilted card that FLOATS over the content
-   on the right, staying in view (sticky) and crossfading as steps change. */
-.project-page .l3-scrolly {
-  max-width: 760px; margin: 0 auto; padding: 40px var(--dt-spacing-8) 60px;
-  display: grid; grid-template-columns: 1fr; align-items: start;
+/* ===================== INTRO STATEMENT ===================== */
+.project-page .pp-intro { max-width: var(--pp-prose); margin: 0 auto; padding: 110px var(--dt-spacing-8) 30px; }
+.project-page .pp-intro p {
+  font-size: clamp(24px, 2.7vw, 38px); line-height: 1.35; letter-spacing: -0.01em;
+  font-weight: var(--dt-typography-fontWeight-medium); color: var(--pp-fg-inverse); margin: 0;
+  white-space: pre-line;
 }
-/* overlay stack — both children share the same grid cell */
-.project-page .l3-steps { grid-area: 1 / 1; max-width: 440px; }
-.project-page .l3-steps > [data-step] {
-  min-height: 78vh; display: flex; flex-direction: column; justify-content: center;
-  opacity: 0.35; transition: opacity var(--pp-dur-slower) var(--pp-ease-cubic);
+/* the one **bold** keyphrase gets the brand gradient */
+.project-page .pp-intro strong {
+  background: var(--pp-grad-primary);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: var(--dt-typography-fontWeight-bold);
 }
-.project-page .l3-steps > [data-step].on { opacity: 1; }
-.project-page .l3-steps .num {
-  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: var(--dt-typography-fontSize-subtitle);
-  color: var(--pp-on-dark-subtle); margin-bottom: 18px;
+
+/* ===================== NARRATIVE CHAPTERS ================== */
+.project-page .pp-chapters { padding: 40px 0 20px; }
+.project-page .pp-chapter {
+  max-width: var(--pp-max); margin: 0 auto; padding: 70px var(--dt-spacing-8);
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center;
 }
-.project-page .l3-steps h3 {
+.project-page .pp-chapter.is-flip .pp-chapter-text { order: 2; }
+.project-page .pp-chapter.is-flip .pp-figure { order: 1; }
+/* no dedicated image → centered prose block with a gradient rule accent */
+.project-page .pp-chapter.is-textonly { grid-template-columns: 1fr; max-width: 760px; }
+.project-page .pp-chapter.is-textonly .pp-chapter-text::before {
+  content: ""; display: block; width: 72px; height: 2px; margin-bottom: 28px;
+  background: var(--pp-grad-primary); border-radius: 2px;
+}
+.project-page .pp-chapter-index {
+  display: block; font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(56px, 7vw, 104px); line-height: 1; color: var(--pp-on-dark-subtle); opacity: 0.4;
+  margin-bottom: 10px;
+}
+.project-page .pp-chapter h2 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: clamp(30px, 3.4vw, 48px);
   line-height: 1.05; letter-spacing: -0.01em; color: var(--pp-fg-inverse); margin: 0 0 18px;
 }
-.project-page .l3-steps p { font-size: var(--dt-typography-fontSize-lg); line-height: 1.7; color: var(--pp-on-dark); margin: 0; }
+.project-page .pp-chapter p {
+  font-size: var(--dt-typography-fontSize-lg); line-height: 1.7; color: var(--pp-on-dark); margin: 0;
+  max-width: 620px; white-space: pre-line;
+}
+.project-page .pp-chapter strong { color: var(--pp-fg-inverse); }
 
-/* tech / list chips inside a step */
+/* parallax media frame — img is 120% tall so the ±8% drift never shows gaps */
+.project-page .pp-figure {
+  position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--pp-border-glass); background: var(--dt-color-semantic-background-mediaCard);
+  box-shadow: var(--dt-shadow-mediaHero);
+}
+.project-page .pp-figure .pp-figure-btn {
+  position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: zoom-in;
+}
+.project-page .pp-figure img {
+  position: absolute; left: 0; top: -10%; width: 100%; height: 120%;
+  object-fit: cover; will-change: transform;
+  transition: filter var(--pp-dur-slower) var(--pp-ease-cubic);
+}
+.project-page .pp-figure:hover img { filter: brightness(1.06); }
+.project-page .pp-figure .cap {
+  position: absolute; left: 20px; bottom: 20px; z-index: 2; padding: 8px 16px; border-radius: var(--dt-border-radius-button);
+  background: var(--pp-glass-pill-strong); backdrop-filter: blur(var(--dt-effect-blur-md)); color: var(--dt-color-base-white);
+  font-size: var(--dt-typography-fontSize-eyebrow); font-weight: var(--dt-typography-fontWeight-bold); letter-spacing: 0.04em;
+  pointer-events: none;
+  transition: transform var(--pp-dur-medium) var(--pp-ease-cubic);
+}
+.project-page .pp-figure:hover .cap { transform: translateY(-4px); }
+
+/* ===================== APPROACH & CRAFT ==================== */
+.project-page .pp-craft {
+  max-width: var(--pp-prose); margin: 60px auto 0; padding: clamp(32px, 4vw, 56px);
+  border-radius: 24px; border: 1px solid var(--pp-border-glass-subtle);
+  background: var(--pp-glass); backdrop-filter: blur(var(--dt-effect-blur-md));
+}
+.project-page .pp-craft h2 {
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--pp-fg-inverse); margin: 0 0 18px;
+}
+.project-page .pp-craft p {
+  font-size: var(--dt-typography-fontSize-lg); line-height: 1.7; color: var(--pp-on-dark);
+  margin: 0; white-space: pre-line;
+}
+
+/* tech / list chips */
 .project-page .l3-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 /* geometry/typography comes from the <Chip variant="tech"> atom */
 .project-page .l3-chip {
   color: var(--pp-fg-inverse); background: var(--pp-glass);
   border-color: var(--pp-border-glass-subtle);
+  transition: background var(--pp-dur-normal), transform var(--pp-dur-normal) var(--pp-ease-cubic);
+}
+.project-page .l3-chip:hover { background: var(--pp-glass-strong); transform: translateY(-2px); }
+
+/* ===================== OUTCOME ============================ */
+.project-page .pp-outcome { max-width: var(--pp-prose); margin: 0 auto; padding: 80px var(--dt-spacing-8) 20px; }
+.project-page .pp-outcome h2 {
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--pp-fg-inverse); margin: 0 0 8px;
 }
 .project-page .l3-list { margin: 18px 0 0; padding: 0; list-style: none; }
 .project-page .l3-list li {
@@ -177,83 +274,45 @@
   content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 8px;
   border-radius: 50%; background: var(--pp-grad-primary);
 }
+.project-page .l3-list.is-cols { columns: 2; column-gap: 48px; }
+.project-page .l3-list.is-cols li { break-inside: avoid; }
 
-/* floating, tilted media card — overlays the right of the content cell, stays
-   in view (sticky) through the story, and gently bobs (pp-float). */
-.project-page .l3-media {
-  grid-area: 1 / 1; justify-self: end; align-self: start; z-index: 3;
-  position: sticky; top: 14vh; margin-right: -32px;
-  width: clamp(280px, 34vw, 380px); height: clamp(340px, 50vh, 460px);
-  border-radius: 24px; overflow: hidden;
-  border: 1px solid var(--pp-border-glass); background: var(--dt-color-semantic-background-mediaCard);
-  box-shadow: var(--dt-shadow-mediaHero);
-  transform: rotate(-3deg);
-  animation: pp-float 7s ease-in-out infinite;
-  will-change: transform;
+/* ===================== CTA BAND =========================== */
+.project-page .pp-ctaband {
+  max-width: var(--pp-prose); margin: 0 auto; padding: 70px var(--dt-spacing-8) 80px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
 }
-@keyframes pp-float {
-  0%, 100% { transform: rotate(-3deg) translateY(0); }
-  50%      { transform: rotate(-1.5deg) translateY(-16px); }
-}
-.project-page .l3-frame {
-  position: absolute; inset: 0; opacity: 0; transform: scale(1.04);
-  transition: opacity var(--pp-dur-slowest) var(--pp-ease-cubic), transform 1.2s var(--pp-ease-cubic);
-}
-.project-page .l3-frame.on { opacity: 1; transform: scale(1); }
-.project-page .l3-frame img { width: 100%; height: 100%; object-fit: cover; }
-.project-page .l3-frame .cap {
-  position: absolute; left: 20px; bottom: 20px; z-index: 2; padding: 8px 16px; border-radius: var(--dt-border-radius-button);
-  background: var(--pp-glass-pill-strong); backdrop-filter: blur(var(--dt-effect-blur-md)); color: var(--dt-color-base-white);
-  font-size: var(--dt-typography-fontSize-eyebrow); font-weight: var(--dt-typography-fontWeight-bold); letter-spacing: 0.04em;
-}
-.project-page .l3-frame.tint {
-  background: linear-gradient(150deg, var(--dt-gradient-highlight-secondary), var(--dt-color-accent-blue));
-  display: flex; align-items: center; justify-content: center;
-}
-.project-page .l3-frame.tint .big {
-  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: clamp(40px, 5vw, 72px);
-  color: var(--dt-color-base-white); text-align: center; line-height: 1; letter-spacing: var(--dt-typography-letterSpacing-tighter); padding: 24px;
-}
-
-/* CTA band after the scrolly section */
-.project-page .l3-ctaband {
-  max-width: 760px; margin: 0 auto; padding: 20px var(--dt-spacing-8) 80px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
-}
-.project-page .l3-ctaband p {
+.project-page .pp-ctaband p {
   font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -0.01em;
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); color: var(--pp-fg-inverse);
-  margin: 0; max-width: 760px;
+  margin: 0;
 }
 
-/* ===================== GALLERY =========================== */
-.project-page .l3-gallery { max-width: 760px; margin: 0 auto; padding: 40px var(--dt-spacing-8) 90px; }
-.project-page .l3-gallery h2 {
+/* ===================== GALLERY ============================ */
+.project-page .pp-gallery { max-width: var(--pp-max); margin: 0 auto; padding: 20px var(--dt-spacing-8) 90px; }
+.project-page .pp-gallery h2 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.01em;
   color: var(--pp-fg-inverse); margin: 0 0 28px;
 }
-/* full-bleed one-row strip — breaks out of the 760 cage to the viewport edges */
-.project-page .l3-gallery-row {
-  width: 100vw; position: relative; left: 50%; margin-left: -50vw; margin-top: 28px;
+.project-page .pp-gallery-wrap { position: relative; }
+/* full-bleed one-row strip — breaks out of the cage to the viewport edges */
+.project-page .pp-gallery-row {
+  width: 100vw; position: relative; left: 50%; margin-left: -50vw;
   overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity; scroll-padding-left: var(--dt-spacing-8);
+  cursor: grab;
 }
-.project-page .l3-gallery-row::-webkit-scrollbar { display: none; }
-.project-page .l3-gallery-track {
-  display: flex; width: max-content; padding-left: var(--dt-spacing-8);
+.project-page .pp-gallery-row:active { cursor: grabbing; }
+.project-page .pp-gallery-row::-webkit-scrollbar { display: none; }
+.project-page .pp-gallery-track {
+  display: flex; width: max-content; padding-left: var(--dt-spacing-8); padding-right: var(--dt-spacing-8);
 }
-/* > 4 images → infinite auto-scroll marquee (one row, no manual scroll) */
-.project-page .l3-gallery-row.is-marquee { overflow: hidden; }
-.project-page .l3-gallery-row.is-marquee .l3-gallery-track {
-  padding-left: 0; animation: l3-marquee 40s linear infinite; will-change: transform;
-}
-.project-page .l3-gallery-row.is-marquee:hover .l3-gallery-track { animation-play-state: paused; }
-@keyframes l3-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
 .project-page .pp-shot {
   flex: 0 0 auto; height: clamp(300px, 46vh, 460px); margin-right: 16px;
   position: relative; overflow: hidden; border-radius: 20px; cursor: zoom-in;
-  background: var(--pp-glass); border: 1px solid var(--pp-border-glass);
+  padding: 0; border: 1px solid var(--pp-border-glass);
+  background: var(--pp-glass); scroll-snap-align: start;
 }
 .project-page .pp-shot img {
   height: 100%; width: auto; display: block;
@@ -266,15 +325,49 @@
   letter-spacing: 0.08em; text-transform: uppercase;
   background: var(--pp-glass-pill-strong); backdrop-filter: blur(8px); color: var(--dt-color-base-white);
 }
+/* "drag" affordance — fades after the first scroll */
+.project-page .pp-drag-hint {
+  position: absolute; right: var(--dt-spacing-8); bottom: 18px; z-index: 3;
+  padding: 8px 18px; border-radius: var(--dt-border-radius-button);
+  background: var(--pp-glass-pill-strong); backdrop-filter: blur(var(--dt-effect-blur-md));
+  color: var(--dt-color-base-white); font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-bold); letter-spacing: 0.1em; text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity var(--pp-dur-slow) var(--pp-ease-cubic);
+}
+.project-page .pp-drag-hint.is-hidden { opacity: 0; }
+
+/* ===================== NEXT PROJECT ======================= */
+.project-page .pp-next {
+  display: block; max-width: var(--pp-max); margin: 0 auto;
+  padding: 30px var(--dt-spacing-8) 110px; text-decoration: none;
+}
+.project-page .pp-next-k { color: var(--pp-on-dark-subtle); margin-bottom: 14px; }
+.project-page .pp-next-title {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: var(--dt-typography-letterSpacing-tightest);
+  color: var(--pp-fg-inverse);
+  /* gradient underline grows from 0 → 100% on hover */
+  background-image: var(--pp-grad-primary);
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 4px;
+  padding-bottom: 10px;
+  transition: background-size var(--pp-dur-slow) var(--pp-ease-cubic);
+}
+.project-page .pp-next:hover .pp-next-title,
+.project-page .pp-next:focus-visible .pp-next-title { background-size: 100% 4px; }
+.project-page .pp-next-title svg {
+  width: 0.62em; height: 0.62em; flex: 0 0 auto;
+  transition: transform var(--pp-dur-medium) var(--pp-ease-cubic);
+}
+.project-page .pp-next:hover .pp-next-title svg { transform: translateX(8px); }
 
 /* ===================== LIGHTBOX ========================== */
 .project-page .pp-lightbox {
   position: fixed; inset: 0; z-index: 200; display: flex;
   align-items: center; justify-content: center; padding: 5vh 5vw;
   background: var(--dt-color-semantic-background-lightbox); backdrop-filter: blur(16px);
-  animation: pp-fade 0.25s var(--pp-ease-cubic);
 }
-@keyframes pp-fade { from { opacity: 0; } to { opacity: 1; } }
 .project-page .pp-lightbox img {
   max-width: 100%; max-height: 90vh; border-radius: 14px;
   box-shadow: var(--dt-shadow-mediaLarge);
@@ -291,26 +384,29 @@
 
 /* ===================== MOBILE ============================ */
 @media (max-width: 860px) {
-  .project-page .l3-hero { padding: 120px var(--dt-spacing-8) 48px; }
-  /* no text overlap on narrow screens — stack: floating card on top, steps below */
-  .project-page .l3-scrolly { padding: 24px var(--dt-spacing-8) 40px; grid-template-rows: auto auto; }
-  .project-page .l3-steps { grid-area: 2 / 1; max-width: none; }
-  .project-page .l3-media {
-    grid-area: 1 / 1; justify-self: stretch; width: auto; height: 46vh;
-    top: 72px; margin-right: 0; margin-bottom: 24px;
-  }
-  .project-page .l3-metarow { gap: 24px; }
-  .project-page .l3-gallery { padding: 24px var(--dt-spacing-8) 64px; }
+  .project-page .pp-hero { padding-top: 100px; }
+  .project-page .pp-hero-inner { min-height: 0; padding: 8px var(--dt-spacing-8) 40px; }
+  .project-page .pp-back { margin-bottom: 48px; }
+  .project-page .pp-metarow { gap: 24px; }
+  .project-page .pp-heroimg .pp-figure-btn { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .project-page .pp-intro { padding: 70px var(--dt-spacing-8) 16px; }
+  /* chapters stack: index/title/body, then image — no alternation */
+  .project-page .pp-chapter { grid-template-columns: 1fr; gap: 28px; padding: 48px var(--dt-spacing-8); }
+  .project-page .pp-chapter.is-flip .pp-chapter-text { order: 0; }
+  .project-page .pp-chapter.is-flip .pp-figure { order: 0; }
+  .project-page .pp-figure { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .project-page .pp-craft { margin: 40px var(--dt-spacing-8) 0; }
+  .project-page .pp-outcome { padding: 56px var(--dt-spacing-8) 8px; }
+  .project-page .l3-list.is-cols { columns: 1; }
+  .project-page .pp-ctaband { padding: 48px var(--dt-spacing-8) 56px; }
+  .project-page .pp-gallery { padding: 8px var(--dt-spacing-8) 64px; }
   .project-page .pp-shot { height: clamp(240px, 38vh, 360px); }
-  .project-page .l3-ctaband { padding: 8px var(--dt-spacing-8) 56px; }
+  .project-page .pp-next { padding: 16px var(--dt-spacing-8) 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-page .l3-steps > [data-step] { opacity: 1; }
-  .project-page .l3-frame { transition: opacity var(--pp-dur-normal) linear; }
-  /* no bobbing — keep the static tilt */
-  .project-page .l3-media { animation: none; transform: rotate(-3deg); }
-  /* no auto-scroll — fall back to a manually scrollable one-row strip */
-  .project-page .l3-gallery-row.is-marquee { overflow-x: auto; }
-  .project-page .l3-gallery-row.is-marquee .l3-gallery-track { animation: none; padding-left: var(--dt-spacing-8); }
+  .project-page .pp-shot img,
+  .project-page .pp-figure img { transition: none; }
+  .project-page .pp-shot:hover img { transform: none; }
+  .project-page .pp-next:hover .pp-next-title svg { transform: none; }
 }

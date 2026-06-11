@@ -23,12 +23,15 @@ globalThis.ResizeObserver = class ResizeObserver {
   constructor(_callback: ResizeObserverCallback) {}
 } as unknown as typeof globalThis.ResizeObserver
 
-// Mock IntersectionObserver (not available in jsdom)
-globalThis.IntersectionObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-})) as unknown as typeof globalThis.IntersectionObserver
+// Mock IntersectionObserver (not available in jsdom) — must be a proper class
+// so `new IntersectionObserver(...)` works; callbacks are never fired.
+globalThis.IntersectionObserver = class IntersectionObserver {
+  observe = vi.fn()
+  unobserve = vi.fn()
+  disconnect = vi.fn()
+  takeRecords = vi.fn(() => [])
+  constructor(_callback: IntersectionObserverCallback, _options?: IntersectionObserverInit) {}
+} as unknown as typeof globalThis.IntersectionObserver
 
 // Mock canvas getContext for WebGL probing
 HTMLCanvasElement.prototype.getContext = vi.fn().mockImplementation((type: string) => {
