@@ -20,8 +20,10 @@ const SphereBackground = lazy(() => import('../components/home/SphereBackground'
 
 const Home = memo(() => {
   const { t } = useI18n()
-  const [isFooterVisible, setIsFooterVisible] = useState(false)
-  
+  // The bottom bar (mobile/tablet only — hidden ≥1024px in CSS) shows only on the
+  // hero, fading out as soon as the about section (.whoami-container) enters view.
+  const [showBottomBar, setShowBottomBar] = useState(true)
+
   useEffect(() => {
     document.body.classList.add('home-page')
     return () => {
@@ -29,32 +31,19 @@ const Home = memo(() => {
     }
   }, [])
 
-  // Detect when Footer enters viewport to hide bottom bar
   useEffect(() => {
-    const footerObserver = new IntersectionObserver(
+    const trigger = document.querySelector('.whoami-container')
+    if (!trigger) return
+    const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsFooterVisible(entry.isIntersecting)
+        // Visible only while the about section is still below the viewport.
+        // Hide once it enters; the `top > 0` guard keeps it hidden below it too.
+        setShowBottomBar(!entry.isIntersecting && entry.boundingClientRect.top > 0)
       },
-      { 
-        threshold: 0.1,
-        rootMargin: '0px 0px 0px 0px'
-      }
+      { threshold: 0 },
     )
-
-    const timeoutId = setTimeout(() => {
-      const footer = document.querySelector('.footer')
-      if (footer) {
-        footerObserver.observe(footer)
-      }
-    }, 200)
-
-    return () => {
-      clearTimeout(timeoutId)
-      const footer = document.querySelector('.footer')
-      if (footer) {
-        footerObserver.unobserve(footer)
-      }
-    }
+    observer.observe(trigger)
+    return () => observer.disconnect()
   }, [])
 
   const scrollToContacts = useCallback(() => {
@@ -138,7 +127,7 @@ const Home = memo(() => {
         buttonHighlight
         buttonVariant="match"
         showLeftText={true}
-        isVisible={!isFooterVisible}
+        isVisible={showBottomBar}
       />
       <WhoAmISection />
       <ProjectsSection />

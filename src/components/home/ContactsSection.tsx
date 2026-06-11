@@ -9,6 +9,25 @@ import './ContactsSection.css'
 
 const COPY_FEEDBACK_MS = 2000
 
+// Mobile shows a single centered headline that cycles through these phrases
+// (home.contacts.marquee.0..3) instead of the scrolling marquees.
+const MARQUEE_PHRASE_COUNT = 4
+const PHRASE_CYCLE_MS = 2800
+
+// Break a phrase before its parenthetical so "Call me (if you really have to)"
+// renders on two lines in the mobile cycler. Language-safe: all locales use " (".
+function renderPhraseLines(phrase: string) {
+  const at = phrase.indexOf(' (')
+  if (at === -1) return phrase
+  return (
+    <>
+      {phrase.slice(0, at)}
+      <br />
+      <span className="contacts-cycler-paren">{phrase.slice(at + 1)}</span>
+    </>
+  )
+}
+
 const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
   const { t } = useI18n()
   const internalRef = useRef<HTMLElement>(null)
@@ -26,6 +45,37 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
 
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
   const scale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.95, 1, 1, 0.98])
+
+  // On mobile the scrolling marquees are replaced by a static, centered headline
+  // that cycles through the phrases — far more legible on a small screen.
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
+  const [phraseIndex, setPhraseIndex] = useState(0)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)')
+    const update = () => setIsMobile(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+
+  // Auto-cycle the headline only on mobile, and not under reduced-motion
+  // (auto-updating text would violate the user's motion preference).
+  useEffect(() => {
+    if (!isMobile || reduce) return
+    const id = window.setInterval(() => {
+      setPhraseIndex(i => (i + 1) % MARQUEE_PHRASE_COUNT)
+    }, PHRASE_CYCLE_MS)
+    return () => window.clearInterval(id)
+  }, [isMobile, reduce])
+
+  // Mobile subhead: keep its natural case and break the last comma-separated
+  // segment onto its own line ("No forms, no spam" / "just me").
+  const subRaw = t('home.contacts.marquee.sub')
+  const subSplitAt = subRaw.lastIndexOf(',')
+  const subLine1 = subSplitAt >= 0 ? subRaw.slice(0, subSplitAt) : subRaw
+  const subLine2 = subSplitAt >= 0 ? subRaw.slice(subSplitAt + 1).trim() : ''
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -84,7 +134,37 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
           {t('home.contacts.title')}
         </h2>
 
-        {/* Counter spinning marquees: phrases alternated with the white logo */}
+        {/* Mobile: a single centered headline that cycles through the phrases,
+            with a static subhead. More legible than a scrolling marquee. */}
+        {isMobile ? (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="contacts-cycler"
+            aria-hidden="true"
+          >
+            <div className="contacts-cycler-title">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={phraseIndex}
+                  className="contacts-cycler-title-text"
+                  initial={reduce ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -14 }}
+                  transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
+                >
+                  {renderPhraseLines(t(`home.contacts.marquee.${phraseIndex}`))}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            <p className="contacts-cycler-sub section-subtitle">
+              {subLine1}
+              {subLine2 && <><br />{subLine2}</>}
+            </p>
+          </motion.div>
+        ) : (
+        /* Desktop: counter-spinning marquees, phrases alternated with the white logo */
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
@@ -121,6 +201,7 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
             </div>
           </div>
         </motion.div>
+        )}
 
         <motion.div className="contacts-stage" style={{ opacity, scale }}>
           {/* One primary control: send an email, or copy the address */}
