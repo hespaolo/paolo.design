@@ -202,17 +202,20 @@ const Navbar = memo(() => {
     }
 
     const updateActiveSection = () => {
+      // Active = the LAST section (document order) whose top has crossed the
+      // threshold line. Requiring the line to be INSIDE a section's rect made
+      // the underline fall back to Home inside the margin gaps between
+      // sections (margins are not part of getBoundingClientRect), flickering
+      // Home -> next link on every section boundary.
+      let current: string | null = null
       for (const id of HOME_SECTION_IDS) {
         const el = document.getElementById(id)
         if (!el) continue
-        const rect = el.getBoundingClientRect()
-        // Section that contains the threshold line (just below navbar) is active
-        if (rect.top <= ACTIVE_SECTION_THRESHOLD && rect.bottom > ACTIVE_SECTION_THRESHOLD) {
-          setActiveSectionId(id)
-          return
+        if (el.getBoundingClientRect().top <= ACTIVE_SECTION_THRESHOLD) {
+          current = id
         }
       }
-      setActiveSectionId(null)
+      setActiveSectionId(current)
     }
 
     const onScroll = () => {

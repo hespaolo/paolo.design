@@ -1,4 +1,4 @@
-import { memo, lazy, Suspense, useEffect, useState } from 'react'
+import { memo, lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import { motion } from 'framer-motion'
 import Button from '../components/common/Button'
@@ -55,7 +55,15 @@ const Home = memo(() => {
       }
     }
   }, [])
-  
+
+  const scrollToContacts = useCallback(() => {
+    const el = document.getElementById('contacts-section')
+    if (!el) return
+    const offset = 80 // navbar height
+    const top = el.getBoundingClientRect().top + window.pageYOffset - offset
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  }, [])
+
   return (
     <div className="home-page">
       <Seo routeKey="home" />
@@ -116,9 +124,9 @@ const Home = memo(() => {
             <LangLink to="/match" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
               <Button showHighlight variant="match">{t('home.cta_match')}</Button>
             </LangLink>
-            <LangLink to="/world" aria-label={t('home.cta_explore_world')} style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <Button variant="outline-light">{t('home.cta_explore_world')}</Button>
-            </LangLink>
+            <Button variant="outline-light" aria-label={t('home.cta_contact')} onClick={scrollToContacts}>
+              {t('home.cta_contact')}
+            </Button>
           </motion.div>
         </motion.div>
       </div>
