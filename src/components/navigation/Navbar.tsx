@@ -8,6 +8,7 @@ import { useRoutePageState } from '../../hooks/useRoutePageState'
 import { stripLangPrefix, isValidLang } from '../../utils/routeState'
 import { trackClick } from '../../utils/analytics'
 import LogoButton from './LogoButton'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
 
 const DESKTOP_BREAKPOINT = 1024
 
@@ -22,7 +23,11 @@ const Navbar = memo(() => {
   const [selectedLanguage, setSelectedLanguage] = useState('en')
   const [isDesktop, setIsDesktop] = useState(false)
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
+  const menuOverlayRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+
+  // Keep Tab inside the full-screen menu while it's open.
+  useFocusTrap(menuOverlayRef, isMenuOpen)
   const { t, lang, setLang, available } = useI18n()
   const { isExpanded } = useExpansion()
   const { location, pageType } = useRoutePageState()
@@ -362,7 +367,7 @@ const Navbar = memo(() => {
         )}
 
         {/* Language Selector on the right */}
-        <div className="language-selector">
+        <div className="language-selector" role="group" aria-label={t('aria.language_selector')}>
           <div className="language-options">
             {languages.map((lang) => (
               <button
@@ -379,7 +384,14 @@ const Navbar = memo(() => {
         </div>
       </div>
 
-      <div className={`menu-overlay ${isMenuOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
+      <div
+        ref={menuOverlayRef}
+        className={`menu-overlay ${isMenuOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('aria.menu')}
+        aria-hidden={!isMenuOpen}
+      >
         <div className="menu-overlay-inner">
           <ul className="menu-overlay-list">
             {menuItems.map((item) => {

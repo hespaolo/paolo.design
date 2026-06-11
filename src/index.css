@@ -203,7 +203,7 @@
   --dt-color-semantic-text-world: #ffffff;
   --dt-color-semantic-text-onDark: rgba(255, 255, 255, 0.7);
   --dt-color-semantic-text-onDarkSubtle: rgba(255, 255, 255, 0.65);
-  --dt-color-semantic-text-onDarkMuted: rgba(255, 255, 255, 0.5);
+  --dt-color-semantic-text-onDarkMuted: rgba(255, 255, 255, 0.62); /* ≥4.5:1 on black (WCAG AA) */
   --dt-color-semantic-text-muted: #b3b3b3;
   --dt-color-semantic-text-accentGreen: #1db954;
   --dt-color-semantic-text-onLight: rgba(18, 18, 18, 0.7);
@@ -540,4 +540,48 @@ body.match-page,
 body.match-page * {
   --darkreader-bg--dt-color-semantic-background-match-page: unset !important;
   --darkreader-text--dt-color-semantic-text-primary: unset !important;
+}
+/* ===================== ACCESSIBILITY UTILITIES ===================== */
+
+/* Visually hidden, still announced by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip link: hidden until keyboard-focused, then pinned top-left */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--dt-spacing-4);
+  z-index: 10010;
+  padding: var(--dt-spacing-4) var(--dt-spacing-6);
+  background: var(--dt-color-base-black);
+  color: var(--dt-color-base-white);
+  border: 1px solid var(--dt-color-semantic-border-glass);
+  border-radius: var(--dt-border-radius-sm);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  text-decoration: none;
+  transition: top var(--dt-transition-duration-fast) ease;
+}
+.skip-link:focus-visible {
+  top: var(--dt-spacing-4);
+}
+
+/* Keyboard-only focus ring on all interactives — invisible to mouse users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }

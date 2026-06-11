@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState, useCallback, type ReactNode, type PointerEvent } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, useCallback, type ReactNode, type PointerEvent } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import Seo from '../components/seo/Seo'
@@ -7,6 +7,7 @@ import { useI18n } from '../i18n'
 import matchItemsData from '../data/matchItems.json'
 import { buildSwipeItem, type MatchItemData } from '../utils/buildSwipeItem'
 import { renderRichText } from '../utils/renderRichText'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 import { trackClick } from '../utils/analytics'
 import Chip from '../components/ui/Chip'
 import ProjectHero from '../components/project/ProjectHero'
@@ -111,6 +112,9 @@ const ProjectPageContent = memo(
     }, [item.id])
 
     const [lightbox, setLightbox] = useState<number | null>(null)
+    const lightboxRef = useRef<HTMLDivElement>(null)
+    // Keep Tab inside the lightbox; restores focus to the trigger on close.
+    useFocusTrap(lightboxRef, lightbox !== null)
 
     // ---- reading progress (spring-smoothed) -------------------------------
     const reduce = useReducedMotion()
@@ -296,9 +300,11 @@ const ProjectPageContent = memo(
         <AnimatePresence>
           {lightbox !== null && images[lightbox] && (
             <motion.div
+              ref={lightboxRef}
               className="pp-lightbox"
               role="dialog"
               aria-modal="true"
+              aria-label={t('project.lightbox_label')}
               onClick={closeLightbox}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

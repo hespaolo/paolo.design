@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import Navbar from './components/navigation/Navbar'
 import AnimatedTitle from './components/navigation/AnimatedTitle'
 import ErrorBoundary from './components/common/ErrorBoundary'
+import RouteAnnouncer from './components/common/RouteAnnouncer'
 import { ExpansionProvider } from './contexts/ExpansionContext'
 import tokens from './utils/designTokens'
 import './App.css'
@@ -48,6 +49,18 @@ const prefetchRoutes = () => {
   import('./pages/AllarmeRegio')
 }
 
+/** Keyboard users jump straight past the chrome to the page content. */
+const SkipLink = memo(() => {
+  const { t } = useI18n()
+  return (
+    <a href="#main" className="skip-link">
+      {t('a11y.skip_to_content')}
+    </a>
+  )
+})
+
+SkipLink.displayName = 'SkipLink'
+
 // Optimized loading component
 const LoadingFallback = memo(() => {
   const { t } = useI18n()
@@ -67,13 +80,12 @@ const LoadingFallback = memo(() => {
         alignItems: 'center',
         gap: tokens.spacing.scale['5']
       }}>
-        <div style={{
+        <div className="loading-spinner" style={{
           width: tokens.spacing.scale['12'],
           height: tokens.spacing.scale['12'],
           border: 'var(--stroke)',
           borderTop: `${tokens.border.width.thick} solid ${tokens.color.base.white}`,
-          borderRadius: tokens.border.radius.circle,
-          animation: 'spin 1s linear infinite'
+          borderRadius: tokens.border.radius.circle
         }} />
         <span>{t('common.loading')}</span>
       </div>
@@ -242,9 +254,13 @@ const AppShell = memo(() => {
 
   return (
     <div className="app">
+      <SkipLink />
       <AnimatedTitle />
       {!hideChrome && <Navbar />}
-      <AnimatedRoutes />
+      <main id="main">
+        <AnimatedRoutes />
+      </main>
+      <RouteAnnouncer />
       <CookieBanner />
     </div>
   )

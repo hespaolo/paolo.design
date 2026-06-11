@@ -71,6 +71,7 @@ const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage
               {...getResponsiveImageProps(image, { sizes: '(max-width: 860px) 100vw, 1200px' })}
               alt={title}
               decoding="async"
+              fetchPriority="high"
               style={reduce ? undefined : { scale, y }}
             />
           </button>

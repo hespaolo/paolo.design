@@ -79,14 +79,14 @@ const Home = memo(() => {
             PAOLO.<br className="home-title-br" />
             DESIGN
           </motion.h1>
-          <motion.h6
+          <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.7, ease: 'easeOut' }}
             className="home-byline"
           >
             BY PAOLO FRASSATO
-          </motion.h6>
+          </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}

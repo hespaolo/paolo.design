@@ -61,7 +61,7 @@ const Contemporary = memo(() => {
             {t('contemporary.tagline.line2')}<br className="tagline-br" />
             {t('contemporary.tagline.line3')}
           </motion.p>
-          <motion.h5
+          <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.7, ease: 'easeOut' }}
@@ -69,7 +69,7 @@ const Contemporary = memo(() => {
             style={{ padding: 'revert', letterSpacing: 'normal', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)' }}
           >
             NO!
-          </motion.h5>
+          </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 8 }}

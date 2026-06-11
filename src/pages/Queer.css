@@ -211,3 +211,13 @@
     font-size: var(--dt-typography-fontSize-subtitle);
   }
 }
+
+/* ≥44px effective touch targets without visual change */
+.queer-ctrl-btn {
+  position: relative;
+}
+.queer-ctrl-btn::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}

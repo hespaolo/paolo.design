@@ -7,6 +7,7 @@ import { getMailtoUrl } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { renderRichText } from '../../utils/renderRichText'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
 import './ExpandedProjectView.css'
 
 const DESKTOP_BREAKPOINT = 1024
@@ -16,16 +17,10 @@ interface ExpandedProjectViewProps {
   onClose: () => void
 }
 
-function getFocusableElements(container: HTMLElement): HTMLElement[] {
-  const selector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-  return Array.from(container.querySelectorAll<HTMLElement>(selector))
-}
-
 const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps) => {
   const { t } = useI18n()
   const [isDesktop, setIsDesktop] = useState(false)
   const modalRef = useRef<HTMLDivElement>(null)
-  const previousActiveElement = useRef<HTMLElement | null>(null)
 
   const handleClose = useCallback(() => {
     trackClick('expanded-project-close', {
@@ -76,42 +71,9 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
     return () => window.removeEventListener('keydown', handleEscape)
   }, [handleEscape])
 
-  useEffect(() => {
-    if (!project || !isDesktop) return
-    previousActiveElement.current = document.activeElement as HTMLElement | null
-    const el = modalRef.current
-    if (!el) return
-    const focusable = getFocusableElements(el)
-    const first = focusable[0]
-    if (first) {
-      requestAnimationFrame(() => first.focus())
-    }
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab' || !el.contains(document.activeElement)) return
-      const focusable = getFocusableElements(el)
-      if (focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      if (previousActiveElement.current?.focus) {
-        previousActiveElement.current.focus()
-      }
-    }
-  }, [project, isDesktop])
+  // Trap focus inside the dialog (desktop panel and mobile sheet alike) and
+  // restore it to the trigger on close.
+  useFocusTrap(modalRef, !!project)
 
   if (!project) return null
 
@@ -175,7 +137,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 className="expanded-hero-visit-link"
               >
                 <span>{project.company || 'Visit Project'}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                 </svg>
               </a>
@@ -299,7 +261,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
           onClick={onClose}
           aria-hidden
         />
-        <div className="expanded-modal-wrap" aria-hidden>
+        <div className="expanded-modal-wrap">
           <motion.div
             ref={modalRef}
             role="dialog"
@@ -319,7 +281,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               className="expanded-modal-close"
               aria-label={t('aria.close')}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -347,6 +309,10 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
         onClick={onClose}
       />
       <motion.div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
         id="expanded-project-view-container"
         data-scrollable="true"
         className="expanded-sheet"
@@ -363,7 +329,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
             className="expanded-sheet-close"
             aria-label={t('aria.close')}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -399,7 +365,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     }}
                   >
                     {project.company || 'Visit Project'}
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                     </svg>
                   </a>
