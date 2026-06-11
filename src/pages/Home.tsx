@@ -7,7 +7,7 @@ import HomeBottomBar from '../components/home/HomeBottomBar'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
-import HobbiesSection from '../components/home/HobbiesSection'
+import ArtSection from '../components/home/ArtSection'
 import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
@@ -134,7 +134,7 @@ const Home = memo(() => {
       <WhoAmISection />
       <ProjectsSection />
       <ContactsSection />
-      <HobbiesSection />
+      <ArtSection />
       <Footer />
     </div>
   )

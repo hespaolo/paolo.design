@@ -1,4 +1,4 @@
-.hobbies-section {
+.art-section {
   margin-top: var(--dt-spacing-20);
   padding: calc(var(--dt-spacing-24) + 80px) var(--dt-spacing-5) var(--dt-spacing-24);
   background: transparent;
@@ -7,7 +7,7 @@
   justify-content: center;
 }
 
-.hobbies-container {
+.art-container {
   position: relative;
   max-width: var(--dt-layout-container-maxWidth);
   margin: 0 auto;
@@ -17,11 +17,11 @@
   justify-content: flex-start;
 }
 
-.hobbies-header {
+.art-header {
   position: relative;
 }
 
-.hobbies-subtitle {
+.art-subtitle {
   margin: 0 0 var(--dt-spacing-6) 0;
   text-align: center;
   max-width: 800px;
@@ -29,7 +29,7 @@
   margin-right: auto;
 }
 
-.hobbies-disclaimer {
+.art-disclaimer {
   font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-secondary);
@@ -40,67 +40,67 @@
   text-align: center;
 }
 
-.hobbies-cta-link {
+.art-cta-link {
   display: inline-block;
   margin-top: var(--dt-spacing-10);
   text-decoration: none;
 }
 
 @media (min-width: 1024px) {
-  .hobbies-container {
+  .art-container {
     max-width: 1200px;
     padding: 0 var(--dt-spacing-8);
   }
 
-  .hobbies-subtitle {
+  .art-subtitle {
     max-width: 700px;
   }
 }
 
 @media (min-width: 1440px) {
-  .hobbies-container {
+  .art-container {
     max-width: 1200px;
   }
 
-  .hobbies-header {
+  .art-header {
     margin-bottom: clamp(80px, 6vh, 120px);
   }
 
-  .hobbies-subtitle {
+  .art-subtitle {
     font-size: clamp(20px, 1.3vw, 26px);
     max-width: 800px;
   }
 }
 
 @media (min-width: 2560px) {
-  .hobbies-section {
+  .art-section {
     margin-top: var(--dt-spacing-24);
     padding: calc(clamp(120px, 8vh, 180px) + 100px) var(--dt-spacing-10) clamp(120px, 8vh, 180px);
   }
 
-  .hobbies-container {
+  .art-container {
     max-width: 1200px;
   }
 }
 
 @media (max-width: 768px) {
-  .hobbies-section {
+  .art-section {
     margin-top: var(--dt-spacing-16);
     padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-5) var(--dt-spacing-18);
   }
 
-  .hobbies-header {
+  .art-header {
     margin-bottom: var(--dt-spacing-15);
   }
 }
 
 @media (max-width: 480px) {
-  .hobbies-section {
+  .art-section {
     margin-top: var(--dt-spacing-12);
     padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-5) var(--dt-spacing-15);
   }
 
-  .hobbies-header {
+  .art-header {
     margin-bottom: var(--dt-spacing-12);
   }
 }

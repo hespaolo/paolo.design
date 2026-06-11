@@ -1,6 +1,6 @@
-import { memo, useEffect, useMemo, useRef, useState, useCallback, type ReactNode, type PointerEvent } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import Seo from '../components/seo/Seo'
 import Footer from '../components/home/Footer'
 import { useI18n } from '../i18n'
@@ -8,6 +8,7 @@ import matchItemsData from '../data/matchItems.json'
 import { buildSwipeItem, type MatchItemData } from '../utils/buildSwipeItem'
 import { renderRichText } from '../utils/renderRichText'
 import { useFocusTrap } from '../hooks/useFocusTrap'
+import Magnetic from '../components/common/Magnetic'
 import { trackClick } from '../utils/analytics'
 import Chip from '../components/ui/Chip'
 import ProjectHero from '../components/project/ProjectHero'
@@ -20,41 +21,6 @@ const matchItems = matchItemsData as MatchItemData[]
 
 // Case-study reading order: websites carousel order, then the bento grid.
 const PROJECT_ORDER = [3, 8, 15, 13, 12, 14, 2, 4, 6, 7, 9, 10, 11]
-
-const MAGNET_RANGE = 6
-
-/** Halo CTA wrapper that leans up to ±6px toward a fine pointer. */
-const MagneticWrap = ({ children }: { children: ReactNode }) => {
-  const reduce = useReducedMotion()
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const sx = useSpring(x, { stiffness: 220, damping: 18 })
-  const sy = useSpring(y, { stiffness: 220, damping: 18 })
-  const finePointer = useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches,
-    []
-  )
-
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!finePointer || reduce) return
-    const r = e.currentTarget.getBoundingClientRect()
-    const relX = (e.clientX - (r.left + r.width / 2)) / (r.width / 2)
-    const relY = (e.clientY - (r.top + r.height / 2)) / (r.height / 2)
-    x.set(Math.max(-1, Math.min(1, relX)) * MAGNET_RANGE)
-    y.set(Math.max(-1, Math.min(1, relY)) * MAGNET_RANGE)
-  }
-  const onLeave = () => {
-    x.set(0)
-    y.set(0)
-  }
-
-  return (
-    <motion.div className="pp-btnwrap" style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <span className="halo" aria-hidden="true" />
-      {children}
-    </motion.div>
-  )
-}
 
 const ProjectPage = memo(() => {
   const { id } = useParams<{ id: string }>()
@@ -177,7 +143,8 @@ const ProjectPageContent = memo(
     }, [item.id, data.title, data.companyLink])
 
     const Cta = ({ size }: { size?: 'lg' }) => (
-      <MagneticWrap>
+      <Magnetic className="pp-btnwrap">
+        <span className="halo" aria-hidden="true" />
         <a
           className={`btn${size === 'lg' ? ' lg' : ''}`}
           href={data.companyLink}
@@ -192,7 +159,7 @@ const ProjectPageContent = memo(
             <path d="M7 7h10v10" />
           </svg>
         </a>
-      </MagneticWrap>
+      </Magnetic>
     )
 
     const { description, role, technologies, achievements } = data.projectDetails ?? {}

@@ -3,9 +3,9 @@ import { motion } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import Button from '../common/Button'
 import LangLink from '../common/LangLink'
-import './HobbiesSection.css'
+import './ArtSection.css'
 
-const HobbiesSection = memo(() => {
+const ArtSection = memo(() => {
   const { t } = useI18n()
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -37,32 +37,32 @@ const HobbiesSection = memo(() => {
   return (
     <section
       ref={sectionRef}
-      className="hobbies-section section-base"
-      id="hobbies-section"
-      aria-labelledby="hobbies-title"
+      className="art-section section-base"
+      id="art-section"
+      aria-labelledby="art-title"
     >
-      <div className="hobbies-container">
+      <div className="art-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="hobbies-header section-header"
+          className="art-header section-header"
         >
           
 
-          <h2 id="hobbies-title" className="section-title">
-            {t('home.hobbies.title')}
+          <h2 id="art-title" className="section-title">
+            {t('home.art.title')}
           </h2>
-          <p className="hobbies-subtitle section-subtitle">
-            {t('home.hobbies.subtitle')}
+          <p className="art-subtitle section-subtitle">
+            {t('home.art.subtitle')}
           </p>
-          <LangLink to="/world" className="hobbies-cta-link" aria-label={t('home.hobbies.cta')}>
+          <LangLink to="/world" className="art-cta-link" aria-label={t('home.art.cta')}>
             <Button variant="primary" size="md" showHighlight>
-              {t('home.hobbies.cta')}
+              {t('home.art.cta')}
             </Button>
           </LangLink>
-          <p className="hobbies-disclaimer">
-            {t('home.hobbies.disclaimer')}
+          <p className="art-disclaimer">
+            {t('home.art.disclaimer')}
           </p>
         </motion.div>
       </div>
@@ -70,6 +70,6 @@ const HobbiesSection = memo(() => {
   )
 })
 
-HobbiesSection.displayName = 'HobbiesSection'
+ArtSection.displayName = 'ArtSection'
 
-export default HobbiesSection
+export default ArtSection

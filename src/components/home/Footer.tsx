@@ -82,7 +82,7 @@ const Footer = memo(() => {
                 to="/world"
                 className="footer-link"
               >
-                {t('footer.misc.hobbies')}
+                {t('footer.misc.art')}
               </LangLink>
             </li>
           </ul>
