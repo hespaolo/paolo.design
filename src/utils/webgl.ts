@@ -29,7 +29,9 @@ export function getRendererOptions(mobile: boolean): WebGLContextAttributes {
   return {
     antialias: !mobile,          // MSAA disabled on mobile for 60fps
     alpha: false,                // Opaque canvas — avoids compositing overhead
-    powerPreference: 'high-performance',
+    // 'high-performance' on iOS raises the odds of the OS reclaiming the
+    // context under memory pressure — prefer the default GPU on mobile.
+    powerPreference: mobile ? 'default' : 'high-performance',
     failIfMajorPerformanceCaveat: false, // Don't block on slow GPUs
   }
 }

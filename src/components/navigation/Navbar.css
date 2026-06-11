@@ -573,7 +573,10 @@ body.navbar-menu-open .navigation {
   background: var(--dt-color-semantic-background-tertiary);
   color: var(--dt-color-semantic-text-tertiary);
   transform: translateY(-101%); /* Slightly more to prevent peek-through */
-  transition: transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* visibility flips after the slide-up finishes so the closed menu is
+     unreachable by Tab / screen readers without breaking the animation */
+  visibility: hidden;
+  transition: transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 2.05s;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
@@ -582,6 +585,8 @@ body.navbar-menu-open .navigation {
 
 .menu-overlay.open {
   transform: translateY(0);
+  visibility: visible;
+  transition: transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
   pointer-events: auto;
 }
 
@@ -650,7 +655,7 @@ body.navbar-menu-open .navigation {
 }
 
 .menu-overlay-link:hover,
-.menu-overlay-link:focus {
+.menu-overlay-link:focus-visible {
   text-decoration: underline;
 }
 

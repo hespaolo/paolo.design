@@ -1,7 +1,7 @@
 .projects-section {
   margin-top: var(--dt-spacing-20);
   padding: var(--dt-spacing-24) 0;
-  background: linear-gradient(to bottom, transparent 0%, var(--dt-color-projects-aurora) 15%, var(--dt-color-projects-aurora) 85%, transparent 100%);
+  background: transparent;
 }
 
 .projects-container {
@@ -18,11 +18,6 @@
   max-width: 900px;
 }
 
-.projects-header-other {
-  margin-top: 100px;
-  margin-bottom: var(--dt-spacing-10);
-}
-
 .projects-title {
   margin-bottom: var(--dt-spacing-2);
   color: var(--dt-color-semantic-text-primary);
@@ -32,6 +27,76 @@
   max-width: 600px;
   color: var(--dt-color-semantic-text-secondary);
   white-space: pre-line;
+}
+
+/* ===== Segmented control (websites / everything else) ===== */
+.seg-control {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: var(--dt-spacing-8);
+  padding: 4px;
+  border-radius: var(--dt-border-radius-button);
+  background: var(--dt-color-semantic-background-ink08);
+  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-background-inkSubtle);
+}
+
+.seg-option {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dt-spacing-2);
+  min-height: 44px;
+  padding: 0 var(--dt-spacing-7);
+  border-radius: var(--dt-border-radius-button);
+  font-family: var(--font-sf-pro);
+  font-size: var(--dt-typography-fontSize-base);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-secondary);
+  transition: color var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seg-option.is-active {
+  color: var(--dt-color-base-white);
+}
+
+/* sliding thumb (framer layoutId) */
+.seg-thumb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--dt-color-base-ink);
+  box-shadow: var(--dt-shadow-sm);
+}
+
+.seg-label,
+.seg-count {
+  position: relative;
+  z-index: 1;
+}
+
+.seg-count {
+  font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: var(--dt-border-radius-button);
+  background: var(--dt-color-semantic-background-ink08);
+  transition: background var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+}
+
+.seg-option.is-active .seg-count {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* the two tab panels swap in place */
+.projects-views {
+  position: relative;
 }
 
 @media (min-width: 1024px) {
@@ -528,7 +593,7 @@
 
 @media (max-width: 768px) {
   .projects-section {
-    margin-top: var(--dt-spacing-12);
+    margin-top: var(--dt-spacing-14);
     padding: var(--dt-spacing-16) 0;
   }
   
@@ -539,6 +604,24 @@
   
   .projects-header-other {
     margin-top: 80px;
+  }
+
+  /* Widen the control to fill the row but shrink the text so the longer
+     "everything else" label stays on a single line. */
+  .seg-control {
+    display: flex;
+    width: 100%;
+  }
+
+  .seg-option {
+    flex: 1;
+    justify-content: center;
+    padding: 0 var(--dt-spacing-4);
+    font-size: var(--dt-typography-fontSize-sm);
+  }
+
+  .seg-label {
+    white-space: nowrap;
   }
 
   .ws-panel-title {
@@ -584,7 +667,7 @@
 
 @media (max-width: 480px) {
   .projects-section {
-    margin-top: var(--dt-spacing-10);
+    margin-top: var(--dt-spacing-12);
     padding: var(--dt-spacing-12) 0;
   }
   

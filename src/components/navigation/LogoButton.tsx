@@ -26,7 +26,6 @@ const LogoButton = memo(() => {
         className="logo-button"
         onClick={handleClick}
         aria-label={t('aria.go_to_homepage')}
-        aria-controls="primary-navigation"
       >
         
           <img 

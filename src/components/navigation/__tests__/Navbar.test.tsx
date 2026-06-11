@@ -87,9 +87,9 @@ describe('Navbar', () => {
     const overlay = screen.getByRole('dialog')
     expect(within(overlay).getByText('Home')).toBeInTheDocument()
     expect(within(overlay).getByText('About')).toBeInTheDocument()
-    expect(within(overlay).getByText('Websites')).toBeInTheDocument()
-    expect(within(overlay).getByText('Contacts & CV')).toBeInTheDocument()
-    expect(within(overlay).getByText('My World')).toBeInTheDocument()
+    expect(within(overlay).getByText('Selected Work')).toBeInTheDocument()
+    expect(within(overlay).getByText('Contacts')).toBeInTheDocument()
+    expect(within(overlay).getByText('Discover my art')).toBeInTheDocument()
     expect(within(overlay).getByText('Do we Match?')).toBeInTheDocument()
   })
 
@@ -146,9 +146,9 @@ describe('Desktop navbar – nav link clicks', () => {
     const links = getDesktopLinks()
     expect(links.getByText('Home')).toBeInTheDocument()
     expect(links.getByText('About')).toBeInTheDocument()
-    expect(links.getByText('Websites')).toBeInTheDocument()
-    expect(links.getByText('Contacts & CV')).toBeInTheDocument()
-    expect(links.getByText('My World')).toBeInTheDocument()
+    expect(links.getByText('Selected Work')).toBeInTheDocument()
+    expect(links.getByText('Contacts')).toBeInTheDocument()
+    expect(links.getByText('Discover my art')).toBeInTheDocument()
     expect(links.getByText('Do we Match?')).toBeInTheDocument()
   })
 
@@ -158,9 +158,9 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(homeBtn).toHaveAttribute('aria-current', 'page')
   })
 
-  it('marks My World as active on /en/world', () => {
+  it('marks Discover my art as active on /en/world', () => {
     renderNavbarWithLocation('/en/world')
-    const worldBtn = getDesktopLinks().getByText('My World')
+    const worldBtn = getDesktopLinks().getByText('Discover my art')
     expect(worldBtn).toHaveAttribute('aria-current', 'page')
   })
 
@@ -193,11 +193,11 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })
 
-  it('clicking My World navigates to /en/world', async () => {
+  it('clicking Discover my art navigates to /en/world', async () => {
     const user = setupUser()
     renderNavbarWithLocation('/en/home')
 
-    await user.click(getDesktopLinks().getByText('My World'))
+    await user.click(getDesktopLinks().getByText('Discover my art'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/world')
   })
@@ -223,24 +223,24 @@ describe('Desktop navbar – nav link clicks', () => {
     getElementSpy.mockRestore()
   })
 
-  it('clicking Websites on /home scrolls to websites-section (stays on /home)', async () => {
+  it('clicking Selected Work on /home scrolls to websites-section (stays on /home)', async () => {
     const user = setupUser()
     const getElementSpy = vi.spyOn(document, 'getElementById')
     renderNavbarWithLocation('/en/home')
 
-    await user.click(getDesktopLinks().getByText('Websites'))
+    await user.click(getDesktopLinks().getByText('Selected Work'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
     expect(getElementSpy).toHaveBeenCalledWith('websites-section')
     getElementSpy.mockRestore()
   })
 
-  it('clicking Contacts & CV on /home scrolls to contacts-section (stays on /home)', async () => {
+  it('clicking Contacts on /home scrolls to contacts-section (stays on /home)', async () => {
     const user = setupUser()
     const getElementSpy = vi.spyOn(document, 'getElementById')
     renderNavbarWithLocation('/en/home')
 
-    await user.click(getDesktopLinks().getByText('Contacts & CV'))
+    await user.click(getDesktopLinks().getByText('Contacts'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
     expect(getElementSpy).toHaveBeenCalledWith('contacts-section')
@@ -256,20 +256,20 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })
 
-  it('clicking Websites from /match navigates to /en/home', async () => {
+  it('clicking Selected Work from /match navigates to /en/home', async () => {
     const user = setupUser()
     renderNavbarWithLocation('/en/match')
 
-    await user.click(getDesktopLinks().getByText('Websites'))
+    await user.click(getDesktopLinks().getByText('Selected Work'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })
 
-  it('clicking Contacts & CV from /world navigates to /en/home', async () => {
+  it('clicking Contacts from /world navigates to /en/home', async () => {
     const user = setupUser()
     renderNavbarWithLocation('/en/world')
 
-    await user.click(getDesktopLinks().getByText('Contacts & CV'))
+    await user.click(getDesktopLinks().getByText('Contacts'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })

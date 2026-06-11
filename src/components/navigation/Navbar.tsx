@@ -7,7 +7,9 @@ import { useHideOnScroll } from '../../hooks/useHideOnScroll'
 import { useRoutePageState } from '../../hooks/useRoutePageState'
 import { stripLangPrefix, isValidLang } from '../../utils/routeState'
 import { trackClick } from '../../utils/analytics'
+import { smoothScrollTo } from '../../utils/smoothScroll'
 import LogoButton from './LogoButton'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
 
 const DESKTOP_BREAKPOINT = 1024
 
@@ -22,7 +24,11 @@ const Navbar = memo(() => {
   const [selectedLanguage, setSelectedLanguage] = useState('en')
   const [isDesktop, setIsDesktop] = useState(false)
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
+  const menuOverlayRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+
+  // Keep Tab inside the full-screen menu while it's open.
+  useFocusTrap(menuOverlayRef, isMenuOpen)
   const { t, lang, setLang, available } = useI18n()
   const { isExpanded } = useExpansion()
   const { location, pageType } = useRoutePageState()
@@ -121,10 +127,7 @@ const Navbar = memo(() => {
           const elementPosition = rect.top
           const offsetPosition = elementPosition + window.pageYOffset - offset
 
-          window.scrollTo({
-            top: Math.max(0, offsetPosition), // Ensure non-negative
-            behavior: 'smooth'
-          })
+          smoothScrollTo(offsetPosition)
           return // Successfully scrolled, exit
         }
       }
@@ -197,17 +200,20 @@ const Navbar = memo(() => {
     }
 
     const updateActiveSection = () => {
+      // Active = the LAST section (document order) whose top has crossed the
+      // threshold line. Requiring the line to be INSIDE a section's rect made
+      // the underline fall back to Home inside the margin gaps between
+      // sections (margins are not part of getBoundingClientRect), flickering
+      // Home -> next link on every section boundary.
+      let current: string | null = null
       for (const id of HOME_SECTION_IDS) {
         const el = document.getElementById(id)
         if (!el) continue
-        const rect = el.getBoundingClientRect()
-        // Section that contains the threshold line (just below navbar) is active
-        if (rect.top <= ACTIVE_SECTION_THRESHOLD && rect.bottom > ACTIVE_SECTION_THRESHOLD) {
-          setActiveSectionId(id)
-          return
+        if (el.getBoundingClientRect().top <= ACTIVE_SECTION_THRESHOLD) {
+          current = id
         }
       }
-      setActiveSectionId(null)
+      setActiveSectionId(current)
     }
 
     const onScroll = () => {
@@ -267,11 +273,11 @@ const Navbar = memo(() => {
       pendingSectionRef.current = null
       currentScrollTargetRef.current = null
       if (item.path === '/home' && strippedPath === '/home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0)
       } else {
         navigate(`/${lang}${item.path}`)
         if (item.path === '/home') {
-          setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100)
+          setTimeout(() => smoothScrollTo(0), 100)
         }
       }
       setIsMenuOpen(false)
@@ -350,11 +356,11 @@ const Navbar = memo(() => {
               currentScrollTargetRef.current = null
 
               if (strippedPath === '/home') {
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                smoothScrollTo(0)
               } else {
                 navigate(`/${lang}/home`)
                 setTimeout(() => {
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  smoothScrollTo(0)
                 }, 100)
               }
             }}
@@ -362,7 +368,7 @@ const Navbar = memo(() => {
         )}
 
         {/* Language Selector on the right */}
-        <div className="language-selector">
+        <div className="language-selector" role="group" aria-label={t('aria.language_selector')}>
           <div className="language-options">
             {languages.map((lang) => (
               <button
@@ -379,7 +385,14 @@ const Navbar = memo(() => {
         </div>
       </div>
 
-      <div className={`menu-overlay ${isMenuOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
+      <div
+        ref={menuOverlayRef}
+        className={`menu-overlay ${isMenuOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('aria.menu')}
+        aria-hidden={!isMenuOpen}
+      >
         <div className="menu-overlay-inner">
           <ul className="menu-overlay-list">
             {menuItems.map((item) => {

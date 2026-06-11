@@ -1,41 +1,22 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
-import { Text } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
-import ThreeScene from '../components/home/ThreeScene'
-import PaoloSfera from '../components/home/PaoloSfera'
 import HomeBottomBar from '../components/home/HomeBottomBar'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
-import HobbiesSection from '../components/home/HobbiesSection'
+import ArtSection from '../components/home/ArtSection'
 import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
+import { smoothScrollTo } from '../utils/smoothScroll'
 import './Home.css'
 
-const Scene = memo(() => {
-  return (
-    <>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[10, 10, 10]} />
-      <Text
-        position={[0, 0, 0]}
-        fontSize={2}
-        color="#2c2c2c"
-        anchorX="center"
-        anchorY="middle"
-        material-toneMapped={false}
-      >
-        PAOLO.DESIGN
-      </Text>
-    </>
-  )
-})
-
-Scene.displayName = 'Scene'
+// Loads three.js off the critical path: the page paints first, the sphere
+// fades in once its chunk arrives (page bg matches the scene bg, no flash).
+const SphereBackground = lazy(() => import('../components/home/SphereBackground'))
 
 const Home = memo(() => {
   const { t } = useI18n()
@@ -75,13 +56,21 @@ const Home = memo(() => {
       }
     }
   }, [])
-  
+
+  const scrollToContacts = useCallback(() => {
+    const el = document.getElementById('contacts-section')
+    if (!el) return
+    const offset = 80 // navbar height
+    const target = el.getBoundingClientRect().top + window.pageYOffset - offset
+    smoothScrollTo(target, { duration: 1400 }) // long, slow glide
+  }, [])
+
   return (
     <div className="home-page">
       <Seo routeKey="home" />
-      <ThreeScene enableZoom={false} backgroundColor="hsl(48, 26%, 96%)" asBackground trackScroll>
-        <PaoloSfera imageSrc="/bono.webp" />
-      </ThreeScene>
+      <Suspense fallback={null}>
+        <SphereBackground />
+      </Suspense>
 
       <div className="home-overlay">
         <motion.div
@@ -99,14 +88,14 @@ const Home = memo(() => {
             PAOLO.<br className="home-title-br" />
             DESIGN
           </motion.h1>
-          <motion.h6
+          <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.7, ease: 'easeOut' }}
             className="home-byline"
           >
             BY PAOLO FRASSATO
-          </motion.h6>
+          </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -136,9 +125,9 @@ const Home = memo(() => {
             <LangLink to="/match" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
               <Button showHighlight variant="match">{t('home.cta_match')}</Button>
             </LangLink>
-            <LangLink to="/world" aria-label={t('home.cta_explore_world')} style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <Button variant="outline-light">{t('home.cta_explore_world')}</Button>
-            </LangLink>
+            <Button variant="outline-light" aria-label={t('home.cta_contact')} onClick={scrollToContacts}>
+              {t('home.cta_contact')}
+            </Button>
           </motion.div>
         </motion.div>
       </div>
@@ -154,7 +143,7 @@ const Home = memo(() => {
       <WhoAmISection />
       <ProjectsSection />
       <ContactsSection />
-      <HobbiesSection />
+      <ArtSection />
       <Footer />
     </div>
   )

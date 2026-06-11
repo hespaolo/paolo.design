@@ -67,7 +67,7 @@
         "world": "#ffffff",
         "onDark": "rgba(255, 255, 255, 0.7)",
         "onDarkSubtle": "rgba(255, 255, 255, 0.65)",
-        "onDarkMuted": "rgba(255, 255, 255, 0.5)",
+        "onDarkMuted": "rgba(255, 255, 255, 0.62)",
         "muted": "#b3b3b3",
         "accentGreen": "#1db954",
         "onLight": "rgba(18, 18, 18, 0.7)"

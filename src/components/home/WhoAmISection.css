@@ -220,7 +220,7 @@
 @media (hover: hover) {
   .triptych-card:hover .triptych-card-cover {
     opacity: 1;
-    clip-path: inset(0 round 0);
+    clip-path: inset(0 round var(--dt-border-radius-cardLarge));
   }
   .triptych-card:hover .triptych-card-heading,
   .triptych-card:hover .triptych-card-chip {
@@ -320,7 +320,7 @@
 /* Small phones: tighten paddings */
 @media (max-width: 480px) {
   .whoami-section {
-    margin-top: var(--dt-spacing-12);
+    margin-top: var(--dt-spacing-14);
     padding: clamp(40px, 6vh, 80px) 0;
   }
 

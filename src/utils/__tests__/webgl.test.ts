@@ -62,8 +62,8 @@ describe('getRendererOptions', () => {
     expect(getRendererOptions(false).alpha).toBe(false)
   })
 
-  it('prefers high-performance power', () => {
-    expect(getRendererOptions(true).powerPreference).toBe('high-performance')
+  it('prefers high-performance power on desktop, default GPU on mobile', () => {
+    expect(getRendererOptions(true).powerPreference).toBe('default')
     expect(getRendererOptions(false).powerPreference).toBe('high-performance')
   })
 

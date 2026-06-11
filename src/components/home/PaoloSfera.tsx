@@ -39,7 +39,7 @@ export default function PaoloSfera({
   const groupRef = useRef<THREE.Group>(null)
   const activePlanes = useRef<THREE.Mesh[]>([])
   const [textureOk, setTextureOk] = useState<boolean>(true)
-  const { scrollProgress } = useScroll()
+  const { progressRef } = useScroll()
 
   const texture = useMemo(() => {
     const loader = new THREE.TextureLoader()
@@ -164,6 +164,7 @@ export default function PaoloSfera({
   useFrame(() => {
     if (!groupRef.current) return
 
+    const scrollProgress = progressRef.current
     const now = performance.now()
 
     // Ensure minimum planes
