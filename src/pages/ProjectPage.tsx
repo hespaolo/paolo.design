@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState, useCallback } from 'react'
-import { useParams, Navigate } from 'react-router-dom'
+import { useParams, Navigate, useNavigationType } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import Seo from '../components/seo/Seo'
 import Footer from '../components/home/Footer'
@@ -31,10 +31,12 @@ const ProjectPage = memo(() => {
     [id]
   )
 
-  // Reset scroll on entry / id change.
+  // Reset scroll on entry / id change — but not on browser back/forward,
+  // where ScrollMemory (App.tsx) restores the saved position instead.
+  const navType = useNavigationType()
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [id])
+    if (navType !== 'POP') window.scrollTo(0, 0)
+  }, [id, navType])
 
   // Bail out for unknown ids or projects not surfaced on the home page.
   if (!item || !item.showInHome) {

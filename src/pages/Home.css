@@ -72,6 +72,7 @@ body.home-page canvas {
 
 @media (min-width: 1024px) {
   .home-overlay {
+    height: 100dvh;
     align-items: center;
     padding-top: 0;
   }

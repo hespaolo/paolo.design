@@ -1,5 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
-import { memo, Suspense, lazy, useEffect, useLayoutEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation, useNavigationType } from 'react-router-dom'
+import { memo, Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from './components/navigation/Navbar'
@@ -190,6 +190,108 @@ const RootRedirect = memo(() => {
 
 RootRedirect.displayName = 'RootRedirect'
 
+const SCROLL_KEY_PREFIX = 'scroll:'
+// Route swap timing: the AnimatedRouteWrapper fade is 0.3s (mode="wait"), so
+// the incoming page exists only after that — don't assert scroll before it.
+const RESTORE_START_DELAY_MS = 320
+// Give lazy chunks/images this long to grow the page to the saved position.
+const RESTORE_WINDOW_MS = 2500
+
+/**
+ * history.scrollRestoration is 'manual' (the browser would otherwise restore
+ * against the wrong DOM mid route-swap), so back/forward restoration is
+ * re-implemented here: save the outgoing entry's position when the location
+ * changes, and on POP re-assert the saved position until the incoming page is
+ * tall enough to honour it — the route fade unmounts the old page first,
+ * which collapses the document and clamps scroll to 0. Pushed navigations
+ * keep the existing per-page scroll-to-top behaviour. Any user input cancels
+ * the restore.
+ */
+const ScrollMemory = memo(() => {
+  const location = useLocation()
+  const navType = useNavigationType()
+  const prevKeyRef = useRef(location.key)
+
+  const save = (key: string) => {
+    try {
+      sessionStorage.setItem(SCROLL_KEY_PREFIX + key, String(Math.round(window.scrollY)))
+    } catch {
+      // storage full or blocked — restoration just won't happen
+    }
+  }
+
+  // Reload safety: persist the current entry's position as the page unloads,
+  // so a reload (which react-router reports as POP) restores too.
+  useEffect(() => {
+    const onPageHide = () => save(prevKeyRef.current)
+    window.addEventListener('pagehide', onPageHide)
+    return () => window.removeEventListener('pagehide', onPageHide)
+  }, [])
+
+  useEffect(() => {
+    const prevKey = prevKeyRef.current
+    if (prevKey !== location.key) {
+      // The old page is still mounted at this point (the exit fade runs
+      // after), so window.scrollY is still the outgoing entry's position.
+      save(prevKey)
+      prevKeyRef.current = location.key
+    }
+
+    if (navType !== 'POP') return
+    let raw: string | null = null
+    try {
+      raw = sessionStorage.getItem(SCROLL_KEY_PREFIX + location.key)
+    } catch {
+      return
+    }
+    if (raw == null) return
+    const target = Math.max(0, parseInt(raw, 10) || 0)
+
+    let raf = 0
+    let settled = 0
+    const startAt = performance.now() + RESTORE_START_DELAY_MS
+    const deadline = performance.now() + RESTORE_WINDOW_MS
+    const stop = () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchstart', stop)
+      window.removeEventListener('keydown', stop)
+    }
+    window.addEventListener('wheel', stop, { passive: true })
+    window.addEventListener('touchstart', stop, { passive: true })
+    window.addEventListener('keydown', stop)
+
+    const tick = () => {
+      const now = performance.now()
+      if (now >= startAt) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+        if (maxScroll >= target) {
+          if (Math.abs(window.scrollY - target) > 1) window.scrollTo(0, target)
+          // hold for a few frames so late layout shifts can't undo it
+          settled++
+          if (settled >= 3) {
+            stop()
+            return
+          }
+        } else {
+          settled = 0
+        }
+      }
+      if (now < deadline) {
+        raf = requestAnimationFrame(tick)
+      } else {
+        stop()
+      }
+    }
+    raf = requestAnimationFrame(tick)
+    return stop
+  }, [location.key, navType])
+
+  return null
+})
+
+ScrollMemory.displayName = 'ScrollMemory'
+
 const AnimatedRoutes = memo(() => {
   const { location } = useRoutePageState()
 
@@ -199,7 +301,11 @@ const AnimatedRoutes = memo(() => {
 
   return (
     <Suspense fallback={<LoadingFallback />}>
-      <Routes location={location}>
+      {/* No `location` prop here: passing one (even the live location) makes
+          react-router hardcode navigationType to POP for the whole tree,
+          which breaks the PUSH/POP gating in ProjectPage/LegalPageLayout
+          and ScrollMemory's restore logic. */}
+      <Routes>
         {/* Lang-prefixed routes */}
         <Route path="/:lang" element={<LangLayout />}>
           <Route index element={<Navigate to="home" replace />} />
@@ -254,6 +360,7 @@ const AppShell = memo(() => {
 
   return (
     <div className="app">
+      <ScrollMemory />
       <SkipLink />
       <AnimatedTitle />
       {!hideChrome && <Navbar />}

@@ -1,5 +1,6 @@
 import { memo, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
+import { useNavigationType } from 'react-router-dom'
 import LangLink from '../common/LangLink'
 import Footer from '../home/Footer'
 import { useI18n } from '../../i18n'
@@ -14,9 +15,12 @@ interface LegalPageLayoutProps {
 const LegalPageLayout = memo(({ title, lastUpdated, children }: LegalPageLayoutProps) => {
   const { t } = useI18n()
 
+  // Top on entry — but not on browser back/forward, where ScrollMemory
+  // (App.tsx) restores the saved position instead.
+  const navType = useNavigationType()
   useLayoutEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+    if (navType !== 'POP') window.scrollTo(0, 0)
+  }, [navType])
 
   return (
     <div className="legal-page" data-darkreader-mode="disabled">
