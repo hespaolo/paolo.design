@@ -125,16 +125,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* reserve up to two lines so the headline swap never shifts layout */
-  min-height: 2.3em;
+  /* font metrics live here (not on the text span) so the em-based min-height
+     below tracks the real headline size — reserving two full lines means the
+     content below never shifts when a phrase wraps from one line to two */
+  font-size: clamp(28px, 7.5vw, 48px);
+  line-height: 1.05;
+  min-height: 2.1em;
 }
 
 .contacts-cycler-title-text {
   display: block;
   font-family: var(--font-futurbol);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(28px, 7.5vw, 48px);
-  line-height: 1.05;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
   text-transform: uppercase;
   color: var(--dt-color-semantic-text-inverse);

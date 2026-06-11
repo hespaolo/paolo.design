@@ -52,7 +52,15 @@ const ArtSection = memo(() => {
           
 
           <h2 id="art-title" className="section-title">
-            {t('home.art.title')}
+            <span className="art-title-line">{t('home.art.title').split('\n')[0]}</span>
+            <span className="art-title-line art-title-line--graphic">
+              {t('home.art.title').split('\n')[1]}
+              <img
+                src="/contemporary/contemporary-text.svg"
+                alt="contemporary"
+                className="art-title-graphic"
+              />
+            </span>
           </h2>
           <p className="art-subtitle section-subtitle">
             {renderRichText(t('home.art.subtitle'))}

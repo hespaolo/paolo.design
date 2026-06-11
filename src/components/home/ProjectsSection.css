@@ -672,7 +672,9 @@
   }
   
   .projects-header {
-    padding: 0 calc(var(--dt-spacing-4) + var(--dt-spacing-5));
+    /* Match the ws-panels / bento side padding so the header text shares the
+       same left line as the project cards on small phones. */
+    padding: 0 var(--dt-spacing-4);
     margin-bottom: var(--dt-spacing-6);
   }
   

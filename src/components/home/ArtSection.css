@@ -22,12 +22,32 @@
 }
 
 .art-header .section-title {
-  /* "paolo.contemporary" is one long word in a heavy display font;
-     scale it so it never overflows the viewport, and wrap as a last resort. */
+  /* Title is a lockup: "discover" / "paolo." + the CONTEMPORARY wordmark SVG.
+     Size it to fill the available width (the SVG scales with the cap-height),
+     and wrap only as a last resort. */
   white-space: pre-line;
-  font-size: clamp(1.75rem, 6.5vw, 4rem);
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 10.5vw, 4rem);
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+.art-title-line {
+  display: block;
+}
+
+.art-title-line--graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.art-title-graphic {
+  height: 1em;       /* fallback for browsers without `cap` */
+  height: 1.2cap;      /* matches the cap-height of "PAOLO." in the same font */
+  width: auto;       /* preserve the SVG aspect ratio */
+  flex: none;        /* don't let flex shrink it off the cap-height */
 }
 
 .art-subtitle {
@@ -36,6 +56,8 @@
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
+  /* collapse the \n\n paragraph breaks into spaces; mobile restores them */
+  white-space: normal;
 }
 
 /* rich text accents: bold ink, italic, and the signature gradient */
@@ -115,7 +137,19 @@
 @media (max-width: 768px) {
   .art-section {
     margin-top: var(--dt-spacing-18);
-    padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-5) var(--dt-spacing-18);
+    /* Tight side gutters so the long title can grow as large as possible;
+       body copy gets its margins back via padding on the subtitle/disclaimer. */
+    padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-2) var(--dt-spacing-18);
+  }
+
+  .art-subtitle,
+  .art-disclaimer {
+    padding-inline: var(--dt-spacing-3);
+  }
+
+  /* mobile gets the blank-line spacing between the three sentences */
+  .art-subtitle {
+    white-space: pre-line;
   }
 
   .art-header {
@@ -126,7 +160,7 @@
 @media (max-width: 480px) {
   .art-section {
     margin-top: var(--dt-spacing-14);
-    padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-5) var(--dt-spacing-15);
+    padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-2) var(--dt-spacing-15);
   }
 
   .art-header {
