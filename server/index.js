@@ -1,11 +1,13 @@
 import 'dotenv/config'
 import express from 'express'
+import compression from 'compression'
 import path from 'path'
 import { readFileSync, existsSync } from 'fs'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
+app.use(compression())
 const PORT = process.env.PORT ?? 3000
 
 const FALLBACK_SENTENCE =
@@ -97,11 +99,26 @@ app.post('/api/trigger-alarm', async (req, res) => {
 
 // Serve static frontend (Vite build output)
 const DIST_DIR = path.join(__dirname, '../dist')
-app.use(express.static(DIST_DIR))
+const LONG_LIVED = /\.(woff2?|otf|ttf|webp|avif|jpe?g|png|gif|svg|mp3|mp4|wav|glb|gltf)$/i
+app.use(
+  express.static(DIST_DIR, {
+    setHeaders(res, filePath) {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        // Hashed filenames — safe to cache forever.
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      } else if (LONG_LIVED.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000')
+      } else if (filePath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-cache')
+      }
+    },
+  })
+)
 
 // Clean-URL resolution: GET /en/home -> dist/en/home/index.html if prerendered.
 // Falls back to the SPA shell otherwise so React Router can handle the route.
 app.get('/*splat', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache')
   const cleanPath = req.path.replace(/\/+$/, '') // strip trailing slash
   if (cleanPath && !cleanPath.includes('.')) {
     const prerendered = path.join(DIST_DIR, cleanPath, 'index.html')
