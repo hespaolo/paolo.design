@@ -21,6 +21,15 @@
   position: relative;
 }
 
+.art-header .section-title {
+  /* "paolo.contemporary" is one long word in a heavy display font;
+     scale it so it never overflows the viewport, and wrap as a last resort. */
+  white-space: pre-line;
+  font-size: clamp(1.75rem, 6.5vw, 4rem);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .art-subtitle {
   margin: 0 0 var(--dt-spacing-6) 0;
   text-align: center;
@@ -29,15 +38,35 @@
   margin-right: auto;
 }
 
+/* rich text accents: bold ink, italic, and the signature gradient */
+.art-subtitle strong {
+  font-weight: var(--dt-typography-fontWeight-bold);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+.art-subtitle em {
+  font-style: italic;
+}
+
+/* __x__ renders as <u>: repurposed as the gradient keyphrase */
+.art-subtitle u {
+  text-decoration: none;
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  background-image: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .art-disclaimer {
   font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-secondary);
   opacity: 0.7;
   font-style: italic;
-  max-width: 230px;
   margin: var(--dt-spacing-4) auto 0;
   text-align: center;
+  white-space: nowrap;
 }
 
 .art-cta-link {
