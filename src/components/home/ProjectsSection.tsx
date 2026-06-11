@@ -53,7 +53,11 @@ const ProjectsSection = memo(() => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const tablistRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
-  const [openPanel, setOpenPanel] = useState(0)
+  // Hover-capable (desktop) devices open a panel on hover/focus and navigate on click.
+  // Touch devices have no hover, so we keep nothing pre-opened and require a tap to expand.
+  const [hoverCapable] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches)
+  const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
   const [view, setView] = useState<ProjectView>('websites')
 
   const { scrollYProgress } = useScroll({
@@ -84,9 +88,9 @@ const ProjectsSection = memo(() => {
 
   const handleViewChange = useCallback((next: ProjectView) => {
     setView(next)
-    setOpenPanel(0)
+    setOpenPanel(hoverCapable ? 0 : -1)
     trackClick('projects-view-toggle', { source: 'projects-section', view: next })
-  }, [])
+  }, [hoverCapable])
 
   // Roving arrow keys on the segmented control (tablist pattern).
   const handleTablistKeyDown = useCallback((e: React.KeyboardEvent) => {
@@ -110,14 +114,12 @@ const ProjectsSection = memo(() => {
   // Desktop: hover already opened the panel, so a click opens the project page.
   // Touch: first tap expands the panel, a tap on the already-open panel opens it.
   const handlePanelActivate = useCallback((project: MatchItem, index: number) => {
-    const hoverCapable = typeof window !== 'undefined'
-      && window.matchMedia('(hover: hover)').matches
     if (hoverCapable || index === openPanel) {
       handleProjectClick(project, 'projects-panels')
     } else {
       setOpenPanel(index)
     }
-  }, [handleProjectClick, openPanel])
+  }, [hoverCapable, handleProjectClick, openPanel])
 
   const viewTransition = reduce
     ? { duration: 0 }
@@ -203,8 +205,8 @@ const ProjectsSection = memo(() => {
                     <article
                       key={project.id}
                       className={`ws-panel ${index === openPanel ? 'open' : ''}`}
-                      onMouseEnter={() => setOpenPanel(index)}
-                      onFocus={() => setOpenPanel(index)}
+                      onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
+                      onFocus={hoverCapable ? () => setOpenPanel(index) : undefined}
                       onClick={() => handlePanelActivate(project, index)}
                       role="button"
                       tabIndex={0}

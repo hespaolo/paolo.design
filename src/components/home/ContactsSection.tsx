@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { getMailtoUrl, CONTACT } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
 import { useI18n } from '../../i18n'
+import paoloLogo from '../../assets/paolodotdesign.svg'
 import Button from '../common/Button'
 import './ContactsSection.css'
 
@@ -79,18 +80,46 @@ const ContactsSection = memo(forwardRef<HTMLElement>((_props, ref) => {
       aria-labelledby="contacts-title"
     >
       <div className="contacts-container">
+        <h2 id="contacts-title" className="sr-only">
+          {t('home.contacts.title')}
+        </h2>
+
+        {/* Counter spinning marquees: phrases alternated with the white logo */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="contacts-header section-header"
+          className="contacts-marquees"
+          aria-hidden="true"
         >
-          <h2 id="contacts-title" className="section-title">
-            {t('home.contacts.title')}
-          </h2>
-          <p className="contacts-tagline section-subtitle">
-            {t('home.contacts.tagline')}
-          </p>
+          <div className="contacts-marquee contacts-marquee--title">
+            <div className="contacts-marquee-track">
+              {[0, 1].map(half => (
+                <span key={half} className="contacts-marquee-half">
+                  {[0, 1, 2, 3].map(i => (
+                    <span key={i} className="contacts-marquee-item">
+                      <span className="contacts-marquee-text">{t(`home.contacts.marquee.${i}`)}</span>
+                      <img src={paoloLogo} alt="" className="contacts-marquee-logo" loading="lazy" />
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="contacts-marquee contacts-marquee--sub">
+            <div className="contacts-marquee-track contacts-marquee-track--reverse">
+              {[0, 1].map(half => (
+                <span key={half} className="contacts-marquee-half">
+                  {[0, 1, 2, 3].map(i => (
+                    <span key={i} className="contacts-marquee-item">
+                      <span className="contacts-marquee-text">{t('home.contacts.marquee.sub')}</span>
+                      <img src={paoloLogo} alt="" className="contacts-marquee-logo" loading="lazy" />
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         <motion.div className="contacts-stage" style={{ opacity, scale }}>

@@ -1,10 +1,14 @@
 .contacts-section {
   margin-top: var(--dt-spacing-20);
-  padding: calc(var(--dt-spacing-24) + 80px) var(--dt-spacing-5) var(--dt-spacing-24);
-  background: transparent;
+  /* black band sized by its content, not the section-base 100vh default */
+  min-height: auto;
+  padding: var(--dt-spacing-20) 0 var(--dt-spacing-20);
+  background: var(--dt-color-base-black);
+  color: var(--dt-color-semantic-text-inverse);
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  overflow: hidden;
 }
 
 .contacts-container {
@@ -17,8 +21,80 @@
   justify-content: flex-start;
 }
 
-.contacts-tagline {
-  text-align: center;
+/* ===== Counter spinning marquees ===== */
+.contacts-marquees {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-6);
+  margin-bottom: var(--dt-spacing-16);
+}
+
+.contacts-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.contacts-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: contacts-marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.contacts-marquee-track--reverse {
+  animation: contacts-marquee-right 26s linear infinite;
+}
+
+.contacts-marquee:hover .contacts-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes contacts-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes contacts-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.contacts-marquee-half,
+.contacts-marquee-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.contacts-marquee-item {
+  gap: 0.55em;
+  padding-right: 0.55em;
+}
+
+.contacts-marquee--title .contacts-marquee-text {
+  font-family: var(--font-futurbol);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(40px, 6vw, 96px);
+  line-height: 1.1;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
+  text-transform: uppercase;
+  color: var(--dt-color-semantic-text-inverse);
+  white-space: nowrap;
+}
+
+.contacts-marquee--sub .contacts-marquee-text {
+  font-family: var(--font-sf-pro);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  font-size: clamp(16px, 2vw, 26px);
+  color: var(--dt-color-semantic-text-onDark);
+  white-space: nowrap;
+}
+
+.contacts-marquee-logo {
+  height: 0.72em;
+  width: auto;
+  /* the source logo is dark ink: flatten to pure white for the black band */
+  filter: brightness(0) invert(1);
 }
 
 /* ===== Stage: one primary split control ===== */
@@ -61,8 +137,9 @@
   align-items: stretch;
   height: 64px;
   border-radius: var(--dt-border-radius-button);
-  background: var(--dt-color-semantic-background-button-primary);
-  color: var(--dt-color-base-white);
+  /* inverted for the black band: white pill, ink text */
+  background: var(--dt-color-semantic-background-button-instagram);
+  color: var(--dt-color-semantic-text-primary);
   overflow: hidden;
   box-shadow: var(--dt-shadow-md);
 }
@@ -92,14 +169,14 @@
   width: 64px;
   background: transparent;
   color: inherit;
-  border-left: var(--dt-border-width-thin) solid rgba(255, 255, 255, 0.18);
+  border-left: var(--dt-border-width-thin) solid rgba(0, 0, 0, 0.15);
   transition: background var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
     color var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
 .contacts-split-main:hover,
 .contacts-split-copy:hover {
-  background: var(--dt-color-semantic-background-button-primaryHover);
+  background: var(--dt-color-semantic-background-button-instagramHover);
 }
 
 .contacts-split-copy.is-copied {
@@ -123,7 +200,7 @@
   right: 0;
   padding: var(--dt-spacing-1) var(--dt-spacing-4);
   border-radius: var(--dt-border-radius-button);
-  background: var(--dt-color-semantic-background-button-primary);
+  background: var(--dt-color-semantic-background-button-instagram);
   color: var(--dt-color-semantic-text-accentGreen);
   font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-bold);
@@ -147,6 +224,15 @@
   text-decoration: none;
 }
 
+/* invert the stock light-surface button variants for the black band */
+.contacts-section .btn-circle,
+.contacts-section .btn-outline-light {
+  --btn-bg: var(--dt-color-semantic-background-glass);
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: var(--dt-color-semantic-background-glassHover);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-glass);
+}
+
 @media (min-width: 1024px) {
   .contacts-container {
     max-width: 1200px;
@@ -162,7 +248,7 @@
 @media (min-width: 2560px) {
   .contacts-section {
     margin-top: var(--dt-spacing-24);
-    padding: calc(clamp(120px, 8vh, 180px) + 100px) var(--dt-spacing-10) clamp(120px, 8vh, 180px);
+    padding: clamp(120px, 8vh, 180px) 0 clamp(120px, 8vh, 180px);
   }
 
   .contacts-container {
@@ -173,7 +259,7 @@
 @media (max-width: 768px) {
   .contacts-section {
     margin-top: var(--dt-spacing-16);
-    padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-5) var(--dt-spacing-18);
+    padding: var(--dt-spacing-16) 0 var(--dt-spacing-16);
   }
 
   .contacts-header {
@@ -184,7 +270,7 @@
 @media (max-width: 480px) {
   .contacts-section {
     margin-top: var(--dt-spacing-12);
-    padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-5) var(--dt-spacing-15);
+    padding: var(--dt-spacing-12) 0 var(--dt-spacing-15);
   }
 
   .contacts-header {

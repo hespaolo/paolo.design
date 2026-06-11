@@ -51,8 +51,10 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     },
-    // 750kb covers the Three.js chunk (~688kb) without silencing future bloat in the main bundle.
-    chunkSizeWarningLimit: 750,
+    // 800kb covers the lazy Three.js chunk (~770kb on three@0.180) without silencing future
+    // bloat in the main bundle (~340kb) or any other chunk crossing the line. three is loaded
+    // via dynamic import() behind the lazy route boundaries, so it's never on the critical path.
+    chunkSizeWarningLimit: 800,
     // Enable source maps for debugging
     sourcemap: false,
     // Optimize CSS

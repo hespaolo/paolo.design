@@ -220,7 +220,7 @@
 @media (hover: hover) {
   .triptych-card:hover .triptych-card-cover {
     opacity: 1;
-    clip-path: inset(0 round 0);
+    clip-path: inset(0 round var(--dt-border-radius-cardLarge));
   }
   .triptych-card:hover .triptych-card-heading,
   .triptych-card:hover .triptych-card-chip {

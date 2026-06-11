@@ -1,0 +1,82 @@
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dt-color-semantic-background-button-primary);
+  padding: var(--dt-spacing-5);
+}
+
+.error-content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.error-glyph {
+  font-family: var(--font-futurbol);
+  font-size: var(--dt-typography-fontSize-responsive-title-clamp);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  color: var(--dt-color-base-white);
+  line-height: var(--dt-typography-lineHeight-tight);
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.error-title {
+  font-family: var(--font-futurbol);
+  font-size: var(--dt-typography-fontSize-responsive-subtitleLarge-clamp);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  color: var(--dt-color-semantic-text-inverse);
+  line-height: var(--dt-typography-lineHeight-snug);
+  letter-spacing: var(--dt-typography-letterSpacing-normal);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.error-description {
+  font-size: var(--dt-typography-fontSize-lg);
+  color: var(--dt-color-semantic-text-inverse);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  margin-bottom: var(--dt-spacing-12);
+  opacity: 0.8;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--dt-spacing-3);
+}
+
+.error-actions .btn-secondary {
+  --btn-fg: var(--dt-color-semantic-background-button-logo);
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--dt-color-semantic-background-glass);
+}
+
+.error-actions .btn-secondary:hover {
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: var(--dt-color-semantic-background-glassHover);
+}
+
+@media (max-width: 768px) {
+  .error-glyph {
+    font-size: clamp(40px, 12vw, 70px);
+  }
+
+  .error-title {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+
+  .error-description {
+    font-size: var(--dt-typography-fontSize-base);
+  }
+
+  .error-actions {
+    bottom: 30px;
+    gap: var(--dt-spacing-4);
+  }
+
+  .error-actions .btn-wrap,
+  .error-actions .btn {
+    width: 100%;
+  }
+}

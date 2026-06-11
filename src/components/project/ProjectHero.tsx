@@ -36,9 +36,6 @@ const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage
           ← {t('project.back')}
         </LangLink>
         <div className="glow" aria-hidden="true" />
-        <Eyebrow variant="meta" className="pp-hero-eyebrow reveal">
-          {t('project.eyebrow')}{category ? ` · ${category}` : ''}
-        </Eyebrow>
         <h1 className="reveal pp-mask" data-d="1">
           <span className="pp-mask-inner">{title}</span>
         </h1>
