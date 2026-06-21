@@ -3,7 +3,12 @@
 services:
   - type: web
     name: paolo-design-v2-react
-    buildCommand: npm install && npm run build
+    # Prerender (scripts/prerender.mjs) needs the Playwright Chromium binary,
+    # which `npm install` does NOT download — install it before the build so
+    # per-route prerendered HTML (real <title>/<meta>/JSON-LD for crawlers and
+    # link previews) is generated. Without it the browser can't launch and the
+    # SPA ships only static-default <head> tags on every route.
+    buildCommand: npm install && npx playwright install --with-deps chromium && npm run build
     startCommand: npm run start
     envVars:
       - key: NODE_VERSION

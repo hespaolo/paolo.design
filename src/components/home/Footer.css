@@ -82,7 +82,9 @@
 
 .footer-copyright {
   font-size: var(--dt-typography-fontSize-sm);
-  opacity: 0.5;
+  /* 0.5 rendered as #797979 on #121212 = 4.3:1 (below the 4.5:1 AA threshold);
+     0.65 lifts it to ~#989898 for compliant contrast. */
+  opacity: 0.65;
   margin: 0;
 }
 

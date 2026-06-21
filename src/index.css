@@ -112,7 +112,7 @@
 @font-face {
   font-family: "SF Pro";
   src: url("/fonts/SF-Pro.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }

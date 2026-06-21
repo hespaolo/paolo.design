@@ -44,13 +44,13 @@ In recent years, he undertook a further evolution: specialization in **3D design
 - Email: paolo.frassato@gmail.com
 - Instagram: https://www.instagram.com/http.paolo.design/
 - LinkedIn: https://www.linkedin.com/in/paolo-frassato/
-- Website: https://paolo.design
+- Website: https://www.paolo.design
 
 ---
 
 ## Site map
 
-The site is available in three languages — English (en), Italian (it), and Danish (dk). All routes are language-prefixed: `https://paolo.design/{lang}/{path}`.
+The site is available in three languages — English (en), Italian (it), and Danish (dk). All routes are language-prefixed: `https://www.paolo.design/{lang}/{path}`.
 
 - `/home` — landing page with 3D hero, about, projects, contacts, hobbies
 - `/match` — Tinder-style project gallery
@@ -223,5 +223,5 @@ The site is a personal portfolio: it does not offer commercial services, does no
 
 The data controller is Paolo Frassato (private individual), based in Italy. Contact: paolo.frassato@gmail.com.
 
-Full Privacy Policy: https://paolo.design/en/privacy
-Full Cookie Policy: https://paolo.design/en/cookie-policy
+Full Privacy Policy: https://www.paolo.design/en/privacy
+Full Cookie Policy: https://www.paolo.design/en/cookie-policy

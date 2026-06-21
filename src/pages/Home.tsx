@@ -1,6 +1,5 @@
 import { memo, lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
-import { motion } from 'framer-motion'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
 import HomeBottomBar from '../components/home/HomeBottomBar'
@@ -12,10 +11,13 @@ import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
 import { smoothScrollTo } from '../utils/smoothScroll'
+import { useDeferredMount } from '../hooks/useDeferredMount'
 import './Home.css'
 
 // Loads three.js off the critical path: the page paints first, the sphere
 // fades in once its chunk arrives (page bg matches the scene bg, no flash).
+// Mounting is also deferred until the thread is idle (see useDeferredMount) so
+// the chunk fetch + WebGL init never compete with the initial paint.
 const SphereBackground = lazy(() => import('../components/home/SphereBackground'))
 
 const Home = memo(() => {
@@ -23,6 +25,8 @@ const Home = memo(() => {
   // The bottom bar (mobile/tablet only — hidden ≥1024px in CSS) shows only on the
   // hero, fading out as soon as the about section (.whoami-container) enters view.
   const [showBottomBar, setShowBottomBar] = useState(true)
+  // Hold the three.js sphere back until after first paint + idle.
+  const mountSphere = useDeferredMount()
 
   useEffect(() => {
     document.body.classList.add('home-page')
@@ -57,68 +61,36 @@ const Home = memo(() => {
   return (
     <div className="home-page">
       <Seo routeKey="home" />
-      <Suspense fallback={null}>
-        <SphereBackground />
-      </Suspense>
+      {mountSphere && (
+        <Suspense fallback={null}>
+          <SphereBackground />
+        </Suspense>
+      )}
 
       <div className="home-overlay">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="home-overlay-inner"
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.7, ease: 'easeOut' }}
-            className="home-title"
-          >
+        {/* Hero entrance is CSS-driven (see Home.css) so the prerendered text is
+            visible without JS — it's the LCP element on mobile. */}
+        <div className="home-overlay-inner">
+          <h1 className="home-title">
             PAOLO.<br className="home-title-br" />
             DESIGN
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.7, ease: 'easeOut' }}
-            className="home-byline"
-          >
-            BY PAOLO FRASSATO
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.7, ease: 'easeOut' }}
-            className="home-subtitle"
-          >
+          </h1>
+          <p className="home-byline">BY PAOLO FRASSATO</p>
+          <p className="home-subtitle">
             {t('home.tagline.prefix')}
-            <motion.strong
-              style={{ fontWeight: tokens.typography.fontWeight.extrabold }}
-              initial={{ scale: 0.96 }}
-              animate={{ scale: 1 }}
-              transition={{
-                delay: 0.9,
-                duration: 0.6,
-                ease: 'easeOut',
-              }}
-            >
+            <strong style={{ fontWeight: tokens.typography.fontWeight.extrabold }}>
               {t('home.tagline.bold')}.
-            </motion.strong>
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.7, ease: 'easeOut' }}
-            className="hero-cta-group"
-          >
+            </strong>
+          </p>
+          <div className="hero-cta-group">
             <LangLink to="/match" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
               <Button showHighlight variant="match">{t('home.cta_match')}</Button>
             </LangLink>
             <Button variant="outline-light" aria-label={t('home.cta_contact')} onClick={scrollToContacts}>
               {t('home.cta_contact')}
             </Button>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
       <HomeBottomBar 
         leftText={t('home.scroll_hint')}

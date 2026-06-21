@@ -226,7 +226,7 @@ const ProjectsSection = memo(() => {
               >
                 <div className="ws-panels">
                   {websiteMatchProjects.map((project, index) => (
-                    <article
+                    <div
                       key={project.id}
                       className={`ws-panel ${index === openPanel ? 'open' : ''}`}
                       onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
@@ -260,7 +260,7 @@ const ProjectsSection = memo(() => {
                           <path d="M7 7h10v10"/>
                         </svg>
                       </div>
-                    </article>
+                    </div>
                   ))}
                 </div>
               </motion.div>

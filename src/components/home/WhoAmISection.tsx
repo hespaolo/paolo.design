@@ -23,8 +23,8 @@ type CardSpec = {
 
 const CARDS: ReadonlyArray<CardSpec> = [
   { variant: 'designer', imageSrc: '/matchprojects/1paolofrassato/vertical-pfp-linkedin.webp' },
-  { variant: 'nerd', imageSrc: '/about/nerd.jpg' },
-  { variant: 'storyteller', imageSrc: '/about/storyteller.jpg' },
+  { variant: 'nerd', imageSrc: '/about/nerd.webp' },
+  { variant: 'storyteller', imageSrc: '/about/storyteller.webp' },
 ]
 
 const gridMotionVariants = {
@@ -289,7 +289,7 @@ const WhoAmISection = memo(() => {
           ))}
         </motion.div>
 
-        <div className="whoami-dots" role="tablist" aria-label={t('home.about.region.aria')}>
+        <div className="whoami-dots" role="group" aria-label={t('home.about.region.aria')}>
           {cards.map((c, i) => {
             const label = t('home.about.dot.aria').replace('{name}', c.heading.replace('\n', ' '))
             return (

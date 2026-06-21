@@ -6,15 +6,15 @@ This is the official portfolio website of Paolo Frassato. The site is a React + 
 
 ## Primary pages
 
-- [Home](https://paolo.design/en/home): Hero with a live 3D scene, about, projects, contacts, and an interactive hobbies section. Italian: /it/home — Danish: /dk/home.
-- [Match](https://paolo.design/en/match): A Tinder-style swipe through Paolo's projects, with the full case studies behind each card.
-- [My World](https://paolo.design/en/world): A draggable, explorable 3D room with interactive objects representing personal hobbies and projects.
+- [Home](https://www.paolo.design/en/home): Hero with a live 3D scene, about, projects, contacts, and an interactive hobbies section. Italian: /it/home — Danish: /dk/home.
+- [Match](https://www.paolo.design/en/match): A Tinder-style swipe through Paolo's projects, with the full case studies behind each card.
+- [My World](https://www.paolo.design/en/world): A draggable, explorable 3D room with interactive objects representing personal hobbies and projects.
 
 ## Project case studies
 
-- [Allarme Regio](https://paolo.design/en/allarme-regio): Real-time alarm system project built during a Regione Lombardia collaboration.
-- [Contemporary](https://paolo.design/en/contemporary): Visual essay on identity — "Is Paolo's persona just one? Are you just one?" — exploring multiplicity in the digital age.
-- [Queer](https://paolo.design/en/queer): Personal visual project on identity and self-expression.
+- [Allarme Regio](https://www.paolo.design/en/allarme-regio): Real-time alarm system project built during a Regione Lombardia collaboration.
+- [Contemporary](https://www.paolo.design/en/contemporary): Visual essay on identity — "Is Paolo's persona just one? Are you just one?" — exploring multiplicity in the digital age.
+- [Queer](https://www.paolo.design/en/queer): Personal visual project on identity and self-expression.
 
 ## About Paolo
 
@@ -22,11 +22,11 @@ Paolo Frassato is a digital design professional combining technical rigor (web d
 
 ## Legal
 
-- [Privacy Policy](https://paolo.design/en/privacy)
-- [Cookie Policy](https://paolo.design/en/cookie-policy)
+- [Privacy Policy](https://www.paolo.design/en/privacy)
+- [Cookie Policy](https://www.paolo.design/en/cookie-policy)
 
 ## Optional
 
-- [Full content dump for LLMs](https://paolo.design/llms-full.txt): Long-form text of the entire portfolio, ideal for ingestion.
-- [Sitemap](https://paolo.design/sitemap.xml): Machine-readable URL list with language alternates.
+- [Full content dump for LLMs](https://www.paolo.design/llms-full.txt): Long-form text of the entire portfolio, ideal for ingestion.
+- [Sitemap](https://www.paolo.design/sitemap.xml): Machine-readable URL list with language alternates.
 - Contact: paolo.frassato@gmail.com — [Instagram](https://www.instagram.com/http.paolo.design/) — [LinkedIn](https://www.linkedin.com/in/paolo-frassato/)

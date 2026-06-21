@@ -65,6 +65,57 @@ body.home-page canvas {
   white-space: pre-line;
 }
 
+/* Hero entrance — pure CSS so it runs without JS.
+   The page is prerendered; doing this with framer-motion baked an inline
+   opacity:0 into the static HTML, leaving the hero (and the LCP <h1>) invisible
+   until React hydrated — ~9.8s on throttled mobile. CSS animations aren't
+   serialized into the markup, so the prerendered hero paints immediately and
+   animates in on its own. Resting state is fully visible; `both` plays the
+   from-state on load. */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPop {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.home-overlay-inner {
+  animation: heroFadeUp 0.8s ease-out both;
+}
+.home-title {
+  animation: heroFadeUp 0.7s ease-out 0.1s both;
+}
+.home-byline {
+  animation: heroFadeUp 0.7s ease-out 0.25s both;
+}
+.home-subtitle {
+  animation: heroFadeUp 0.7s ease-out 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-overlay-inner,
+  .home-title,
+  .home-byline,
+  .home-subtitle,
+  .hero-cta-group,
+  .home-subtitle strong {
+    animation: none;
+  }
+}
+
 /* Hero CTA buttons — desktop only */
 .hero-cta-group {
   display: none;
@@ -123,6 +174,7 @@ body.home-page canvas {
     gap: var(--dt-spacing-4);
     margin-top: var(--dt-spacing-10);
     pointer-events: auto;
+    animation: heroFadeUp 0.7s ease-out 0.55s both;
   }
 
   .home-page .home-bottom-bar {
@@ -188,6 +240,13 @@ body.home-page canvas {
   display: block;
   text-align: left;
   margin-left: -8px;
+  animation: heroFadeUp 0.7s ease-out 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contemporary-text-svg {
+    animation: none;
+  }
 }
 
 .contemporary-page .home-bottom-bar {

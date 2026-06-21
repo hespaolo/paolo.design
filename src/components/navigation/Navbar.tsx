@@ -375,7 +375,9 @@ const Navbar = memo(() => {
                 key={lang.code}
                 className={`language-option ${selectedLanguage === lang.code ? 'active' : ''}`}
                 onClick={() => handleLanguageChange(lang.code)}
-                aria-label={t('aria.select_language').replace('{language}', lang.name)}
+                // Include the visible code ("dk") so the accessible name matches
+                // the label text (WCAG 2.5.3 label-content-name-mismatch).
+                aria-label={`${t('aria.select_language').replace('{language}', lang.name)} (${lang.code.toLowerCase()})`}
               >
                 <span className="lang-text">{lang.code.toLowerCase()}</span>
                 <span className="underline"></span>

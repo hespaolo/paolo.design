@@ -118,6 +118,15 @@ async function prerenderOne(browser, baseUrl, lang, route) {
       // They live in index.html with data-static-default so unprerendered URLs
       // still get sane defaults, but per-route HTML doesn't carry duplicates.
       document.querySelectorAll('head [data-static-default]').forEach(el => el.remove())
+      // Drop the modulepreload for the three.js chunk. Mounting the sphere is
+      // deferred to idle (useDeferredMount), but the prerender run mounts it and
+      // __vitePreload bakes an eager <link modulepreload> into the captured HTML
+      // — which would pull ~1.2MB of three.js back onto the critical path in real
+      // browsers. The runtime re-adds the preload only when the sphere actually
+      // mounts (post-paint), which is the whole point.
+      document.querySelectorAll('head link[rel="modulepreload"]').forEach(el => {
+        if (/\/assets\/three-/.test(el.getAttribute('href') || '')) el.remove()
+      })
       return '<!doctype html>\n' + document.documentElement.outerHTML
     })
     const outDir = path.join(DIST, lang, route)
@@ -138,7 +147,22 @@ async function main() {
   const baseUrl = `http://127.0.0.1:${port}`
 
   console.log('[prerender] launching headless Chromium…')
-  const browser = await chromium.launch({ args: ['--disable-gpu', '--no-sandbox'] })
+  let browser
+  try {
+    browser = await chromium.launch({ args: ['--disable-gpu', '--no-sandbox'] })
+  } catch (err) {
+    // No Chromium binary (e.g. `npx playwright install chromium` not run) or it
+    // can't start. Don't block the deploy — ship the app with static-default
+    // <head> tags rather than freezing the site on an older build.
+    server.close()
+    console.error(
+      `\n[prerender] ⚠️  could not launch Chromium — skipping prerender.\n` +
+        `  Routes will serve static-default meta until this is fixed.\n` +
+        `  Ensure the build runs: npx playwright install --with-deps chromium\n` +
+        `  Cause: ${err?.message ?? err}`,
+    )
+    return
+  }
 
   const matrix = []
   for (const lang of LANGS) {
@@ -166,14 +190,19 @@ async function main() {
   const failed = results.filter(r => !r.ok)
   const ms = Date.now() - t0
   if (failed.length) {
-    console.error(`\n[prerender] ${failed.length}/${results.length} pages failed in ${ms}ms`)
-    process.exitCode = 1
+    // Warn loudly but don't fail the build: a few flaky routes shouldn't block
+    // the whole site from deploying. The successful routes still ship real meta.
+    console.error(
+      `\n[prerender] ⚠️  ${failed.length}/${results.length} pages failed in ${ms}ms ` +
+        `(deploy continues; failed routes fall back to static-default meta)`,
+    )
   } else {
     console.log(`\n[prerender] all ${results.length} pages OK in ${ms}ms`)
   }
 }
 
 main().catch(err => {
-  console.error('[prerender] fatal:', err)
-  process.exit(1)
+  // Never block the deploy on a prerender crash — log it prominently and let
+  // the build succeed with static-default meta instead of serving a stale build.
+  console.error('[prerender] ⚠️  unexpected error, skipping prerender:', err)
 })

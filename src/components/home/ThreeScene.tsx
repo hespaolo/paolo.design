@@ -1,8 +1,20 @@
-import React, { memo, Component, useMemo, useRef, useEffect, useState, useCallback } from 'react'
+import React, { memo, Component, Suspense, lazy, useMemo, useRef, useEffect, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import * as THREE from 'three'
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
-import { OrbitControls, AdaptiveDpr } from '@react-three/drei'
+// Deep imports (not the `@react-three/drei` barrel): importing from the barrel
+// pulls in drei's heavy optional deps — troika-three-text, lottie, opentype —
+// even though the sphere only uses these two helpers, bloating the lazy chunk
+// by ~1.1MB. The per-module paths reference only what they need.
+import { AdaptiveDpr } from '@react-three/drei/core/AdaptiveDpr'
+
+// OrbitControls drags in three-stdlib (~heavy) and is only used when zoom is
+// enabled — which the sphere background never does. Split it into its own async
+// chunk so it stays off the critical three.js path for the home/contemporary
+// hero; it loads on demand only when a caller passes enableZoom.
+const OrbitControls = lazy(() =>
+  import('@react-three/drei/core/OrbitControls').then((m) => ({ default: m.OrbitControls })),
+)
 import { ScrollContext, useScroll } from '../../contexts/ScrollContext'
 import { probeWebGL, getRendererOptions } from '../../utils/webgl'
 import { useI18n } from '../../i18n'
@@ -242,18 +254,20 @@ const ThreeScene = memo(({
           {children}
         </ScrollContext.Provider>
         {enableZoom && (
-          <OrbitControls
-            enableZoom={true}
-            enableDamping={true}
-            dampingFactor={0.05}
-            enablePan={false}
-            enableRotate={true}
-            makeDefault={false}
-            touches={{
-              ONE: 1,
-              TWO: 2
-            }}
-          />
+          <Suspense fallback={null}>
+            <OrbitControls
+              enableZoom={true}
+              enableDamping={true}
+              dampingFactor={0.05}
+              enablePan={false}
+              enableRotate={true}
+              makeDefault={false}
+              touches={{
+                ONE: 1,
+                TWO: 2
+              }}
+            />
+          </Suspense>
         )}
       </Canvas>
     </CanvasErrorBoundary>

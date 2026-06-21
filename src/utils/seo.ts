@@ -1,6 +1,6 @@
 import type { Lang } from './routeState'
 
-export const SITE_ORIGIN = 'https://paolo.design'
+export const SITE_ORIGIN = 'https://www.paolo.design'
 
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/bono.webp`
 

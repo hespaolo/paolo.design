@@ -267,17 +267,24 @@
 .whoami-dots {
   display: none;
   justify-content: center;
-  gap: 10px;
+  /* Dots now sit in 24px hit boxes (see .whoami-dot), so a small gap keeps the
+     visible spacing close to the original 8px-dot look. */
+  gap: 2px;
   margin-top: 20px;
 }
 
 .whoami-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
+  /* 24x24 touch target (WCAG 2.5.8) with an 8px visible dot: the 8px padding +
+     background-clip: content-box keeps the painted dot small while the button
+     itself stays tappable. */
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 8px;
   border: none;
   border-radius: var(--dt-border-radius-button);
   background: var(--dt-color-whoami-dot);
+  background-clip: content-box;
   cursor: pointer;
   /* Snappy taps: no 300ms delay, no grey flash on touch. */
   touch-action: manipulation;
@@ -291,7 +298,8 @@
 
 .whoami-dot[data-active="true"] {
   background: var(--dt-color-semantic-text-primary, #121212);
-  width: 22px;
+  /* 22px visible pill = 38px element minus the 8px padding on each side. */
+  width: 38px;
 }
 
 .whoami-dot:focus-visible {

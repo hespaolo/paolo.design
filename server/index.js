@@ -102,6 +102,12 @@ const DIST_DIR = path.join(__dirname, '../dist')
 const LONG_LIVED = /\.(woff2?|otf|ttf|webp|avif|jpe?g|png|gif|svg|mp3|mp4|wav|glb|gltf)$/i
 app.use(
   express.static(DIST_DIR, {
+    // Don't 301 extensionless directory paths to a trailing slash. Our canonical
+    // URLs (sitemap, <link rel=canonical>) have NO trailing slash, e.g.
+    // /en/match — letting them fall through to the '/*splat' handler below
+    // serves the prerendered dist/en/match/index.html directly with a 200,
+    // instead of redirecting /en/match -> /en/match/.
+    redirect: false,
     setHeaders(res, filePath) {
       if (filePath.includes(`${path.sep}assets${path.sep}`)) {
         // Hashed filenames — safe to cache forever.

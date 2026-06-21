@@ -69,4 +69,4 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://paolo.design/sitemap.xml
+Sitemap: https://www.paolo.design/sitemap.xml

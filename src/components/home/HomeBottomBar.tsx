@@ -87,7 +87,10 @@ const HomeBottomBar = memo(({
               <motion.p
                 key={leftText}
                 className="home-bottom-text"
-                initial={{ opacity: 0, y: 20 }}
+                // Visible from first paint: this bar is prerendered and is the LCP
+                // element on mobile, so an opacity:0 initial would keep it hidden
+                // until hydration. Exit/crossfade animations still run.
+                initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
