@@ -497,8 +497,12 @@ body.navbar-menu-open .navigation {
     color: var(--dt-color-semantic-text-tertiary);
   }
 
+  /* Black rather than pink: the match page background is pink, so the brand
+     pink no longer reads. The gradient World / Do We Match links override this
+     with a transparent text-fill, so only the four plain links are affected.
+     They stay clickable and keep the shared inactive opacity (0.7) below. */
   .navbar.match-page .desktop-nav-link {
-    color: var(--dt-color-semantic-text-match);
+    color: var(--dt-color-base-black);
   }
 
   .navbar.world-page .desktop-nav-link {

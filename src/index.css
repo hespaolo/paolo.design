@@ -163,8 +163,8 @@
   --dt-color-semantic-background-button-logo: rgba(248, 247, 243, 0.85);
   --dt-color-semantic-background-button-world: rgba(42, 42, 42, 0.8);
   
-  --dt-color-semantic-background-match-page: hsl(8 40% 98% / 1);
-  --dt-color-semantic-background-match-pageTranslucent: hsl(8 40% 98% / 0.7);
+  --dt-color-semantic-background-match-page: #FFE6F5;
+  --dt-color-semantic-background-match-pageTranslucent: rgba(255, 230, 245, 0.7);
   --dt-color-semantic-background-match-overlay: #ecd4d0;
   --dt-color-semantic-background-world-overlay: #250e30;
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);

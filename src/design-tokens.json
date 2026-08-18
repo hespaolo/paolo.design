@@ -32,8 +32,8 @@
           "world": "rgba(42, 42, 42, 0.8)"
         },
         "match": {
-          "page": "hsl(8 40% 98% / 1)",
-          "pageTranslucent": "hsl(8 40% 98% / 0.7)",
+          "page": "#FFE6F5",
+          "pageTranslucent": "rgba(255, 230, 245, 0.7)",
           "overlay": "#ecd4d0"
         },
         "world": {

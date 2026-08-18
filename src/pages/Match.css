@@ -1,6 +1,18 @@
 /* Match Page Styles - Responsive Cards & Dark Mode Blocking */
 
 /* ========================================
+   PAGE BACKGROUND
+   ======================================== */
+
+/* The global html/body background is black; the match page overrides it while
+   the route is mounted (body.match-page is toggled by useMatchPageEffects). */
+html:has(body.match-page),
+body.match-page,
+#match-page-container {
+  background-color: var(--dt-color-semantic-background-match-page);
+}
+
+/* ========================================
    DARK MODE BLOCKING
    ======================================== */
 
