@@ -10,9 +10,15 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
 
 /**
  * Traps keyboard focus inside `containerRef` while `active` is true:
- * moves focus to the first focusable child on activation, wraps Tab /
- * Shift+Tab at the edges, and restores focus to the previously focused
- * element on deactivation. (Pattern extracted from ExpandedProjectView.)
+ * moves focus into the container on activation, wraps Tab / Shift+Tab at the
+ * edges, and restores focus to the previously focused element on deactivation.
+ * (Pattern extracted from ExpandedProjectView.)
+ *
+ * Where focus lands depends on the container: one carrying `tabindex="-1"`
+ * takes the focus itself, otherwise its first focusable child does. Prefer the
+ * former for dialogs opened by tapping, because a scripted `.focus()` on a
+ * control makes Safari paint its `:focus-visible` ring — a stray rectangle
+ * around a menu entry nobody navigated to with a keyboard.
  */
 export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean) {
   const previousActiveElement = useRef<HTMLElement | null>(null)
@@ -23,9 +29,10 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
     const el = containerRef.current
     if (!el) return
 
-    const first = getFocusableElements(el)[0]
-    if (first) {
-      requestAnimationFrame(() => first.focus())
+    const focusesItself = el.getAttribute('tabindex') === '-1'
+    const target = focusesItself ? el : getFocusableElements(el)[0]
+    if (target) {
+      requestAnimationFrame(() => target.focus())
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -35,7 +42,9 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
       const firstEl = focusable[0]
       const lastEl = focusable[focusable.length - 1]
       if (e.shiftKey) {
-        if (document.activeElement === firstEl) {
+        // From the container itself there is nothing before the first child,
+        // so Shift+Tab has to wrap to the end explicitly.
+        if (document.activeElement === firstEl || document.activeElement === el) {
           e.preventDefault()
           lastEl.focus()
         }

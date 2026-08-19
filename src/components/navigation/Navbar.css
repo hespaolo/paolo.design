@@ -594,6 +594,14 @@ body.navbar-menu-open .navigation {
   pointer-events: auto;
 }
 
+/* The dialog takes focus on open (see useFocusTrap); it is a container, not a
+   control, so it must not draw a ring around the whole screen. Its focusable
+   children keep their own :focus-visible outlines. */
+.menu-overlay[tabindex]:focus,
+.menu-overlay[tabindex]:focus-visible {
+  outline: none;
+}
+
 .menu-overlay-inner {
   max-width: 1200px;
   height: 100%;

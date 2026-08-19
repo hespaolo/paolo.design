@@ -395,6 +395,9 @@ const Navbar = memo(() => {
         aria-modal="true"
         aria-label={t('aria.menu')}
         aria-hidden={!isMenuOpen}
+        // The focus trap parks focus on the dialog itself rather than on the
+        // first menu entry, which would otherwise show its focus ring on tap.
+        tabIndex={-1}
       >
         <div className="menu-overlay-inner">
           <ul className="menu-overlay-list">

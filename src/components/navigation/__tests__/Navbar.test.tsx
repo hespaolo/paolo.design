@@ -93,6 +93,22 @@ describe('Navbar', () => {
     expect(within(overlay).getByText('Do we Match?')).toBeInTheDocument()
   })
 
+  it('parks focus on the dialog itself, not on the first menu entry', async () => {
+    // A scripted focus() on a menu button makes Safari paint its focus ring,
+    // which showed up as a stray rectangle around "Home" after a tap.
+    const user = userEvent.setup()
+    renderWithProviders(<Navbar />, {
+      routerProps: { initialEntries: ['/en/home'] },
+    })
+
+    await user.click(screen.getByLabelText(/toggle menu/i))
+
+    const overlay = screen.getByRole('dialog')
+    expect(overlay).toHaveAttribute('tabindex', '-1')
+    await vi.waitFor(() => expect(overlay).toHaveFocus())
+    expect(within(overlay).getByText('Home')).not.toHaveFocus()
+  })
+
   it('closes menu when a menu item is clicked', async () => {
     const user = userEvent.setup()
     renderWithProviders(<Navbar />, {
