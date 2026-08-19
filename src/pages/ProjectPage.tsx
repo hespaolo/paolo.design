@@ -7,8 +7,8 @@ import { useI18n } from '../i18n'
 import matchItemsData from '../data/matchItems.json'
 import { buildSwipeItem, type MatchItemData } from '../utils/buildSwipeItem'
 import { renderRichText } from '../utils/renderRichText'
+import { getMailtoUrl } from '../config/contact'
 import { useFocusTrap } from '../hooks/useFocusTrap'
-import Magnetic from '../components/common/Magnetic'
 import { trackClick } from '../utils/analytics'
 import Chip from '../components/ui/Chip'
 import ProjectHero from '../components/project/ProjectHero'
@@ -135,6 +135,14 @@ const ProjectPageContent = memo(
       }
     }, [lightbox, closeLightbox, stepLightbox])
 
+    const handleContactClick = useCallback(() => {
+      trackClick('project-page-contact', {
+        source: 'project-page-dock',
+        project_id: item.id,
+        project_name: data.title,
+      })
+    }, [item.id, data.title])
+
     const handleCtaClick = useCallback(() => {
       trackClick('project-page-cta', {
         source: 'project-page',
@@ -143,26 +151,6 @@ const ProjectPageContent = memo(
         destination: data.companyLink,
       })
     }, [item.id, data.title, data.companyLink])
-
-    const Cta = ({ size }: { size?: 'lg' }) => (
-      <Magnetic className="pp-btnwrap">
-        <span className="halo" aria-hidden="true" />
-        <a
-          className={`btn${size === 'lg' ? ' lg' : ''}`}
-          href={data.companyLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={handleCtaClick}
-          aria-label={`${t('project.cta')}: ${data.company}`}
-        >
-          {data.company}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7" />
-            <path d="M7 7h10v10" />
-          </svg>
-        </a>
-      </Magnetic>
-    )
 
     const { description, role, technologies, achievements } = data.projectDetails ?? {}
 
@@ -188,7 +176,6 @@ const ProjectPageContent = memo(
           category={item.category}
           image={images[0]}
           onOpenImage={() => setLightbox(0)}
-          cta={<Cta size="lg" />}
           t={t}
         />
 
@@ -239,12 +226,6 @@ const ProjectPageContent = memo(
             </ul>
           </section>
         )}
-
-        {/* ---- CTA BAND ---- */}
-        <section className="pp-ctaband">
-          <p>{t('match.expanded.cta.title')}</p>
-          <Cta size="lg" />
-        </section>
 
         {/* ---- GALLERY — the full set, scroll-snap strip ---- */}
         {images.length > 1 && (
@@ -305,6 +286,40 @@ const ProjectPageContent = memo(
         </AnimatePresence>
 
         <Footer />
+
+        {/* ---- PERSISTENT ACTION BAR — the page's only CTA surface ---- */}
+        <div className={`pp-actionbar${lightbox !== null ? ' is-hidden' : ''}`}>
+          <div className="pp-actionbar-inner">
+            {data.companyLink && (
+              <a
+                className="pp-action pp-action-secondary"
+                href={data.companyLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleCtaClick}
+                aria-label={`${t('project.cta.open_site')}: ${data.company}`}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+                <span>{t('project.cta.open_site')}</span>
+              </a>
+            )}
+            <a
+              className="pp-action pp-action-primary"
+              href={getMailtoUrl()}
+              onClick={handleContactClick}
+              aria-label={t('project.cta.contact')}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+                <path d="m3.5 6.5 8.5 6 8.5-6" />
+              </svg>
+              <span>{t('project.cta.contact')}</span>
+            </a>
+          </div>
+        </div>
       </div>
     )
   }

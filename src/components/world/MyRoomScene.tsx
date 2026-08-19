@@ -15,6 +15,7 @@ import {
   DEFAULT_CAMERA_POSITION,
   disposeSceneResources,
   getWebGLUnavailableMessage,
+  isObjectVisible,
   isTapGesture,
   type OrbData,
   updateRendererViewport,
@@ -89,6 +90,8 @@ const MyRoomScene = memo(() => {
   const touchStartedOnOrbRef = useRef(false);
   const lastTouchInteractionAtRef = useRef(0);
   const isTransitioningRef = useRef(false);
+  // Which kind of camera move is running, so a zoom-in can be interrupted by "go back".
+  const transitionKindRef = useRef<'in' | 'out' | null>(null);
 
   const getOrbNameFromObject = (object: THREE.Object3D | null): string | null => {
     let current: THREE.Object3D | null = object;
@@ -119,7 +122,9 @@ const MyRoomScene = memo(() => {
   const getIntersectionsAtClientPosition = (clientX: number, clientY: number) => {
     const canRaycast = setRayFromClientPosition(clientX, clientY);
     if (!canRaycast) return [];
-    return raycasterRef.current.intersectObjects(clickableObjectsRef.current, true);
+    return raycasterRef.current
+      .intersectObjects(clickableObjectsRef.current, true)
+      .filter((intersection) => isObjectVisible(intersection.object));
   };
 
   const debugWorld = (
@@ -139,6 +144,7 @@ const MyRoomScene = memo(() => {
     activeTimelineRef.current.kill();
     activeTimelineRef.current = null;
     isTransitioningRef.current = false;
+    transitionKindRef.current = null;
   };
 
   useEffect(() => {
@@ -525,6 +531,10 @@ const MyRoomScene = memo(() => {
       debugWorld('object_click_ignored_transitioning', { orbName });
       return;
     }
+    if (isZoomedIn && clickedOrbName === orbName) {
+      debugWorld('object_click_ignored_same_orb', { orbName });
+      return;
+    }
 
     const controls = controlsRef.current;
     const camera = cameraRef.current;
@@ -552,6 +562,7 @@ const MyRoomScene = memo(() => {
     const timeline = gsap.timeline({
       onStart: () => {
         isTransitioningRef.current = true;
+        transitionKindRef.current = 'in';
         controls.enableRotate = false;
         controls.enablePan = false;
         setIsZoomedIn(true);
@@ -559,9 +570,9 @@ const MyRoomScene = memo(() => {
       },
       onComplete: () => {
         isTransitioningRef.current = false;
+        transitionKindRef.current = null;
         activeTimelineRef.current = null;
         controls.enableRotate = true;
-        controls.enablePan = true;
         if (coords.polar) {
           controls.minPolarAngle = coords.polar.min;
           controls.maxPolarAngle = coords.polar.max;
@@ -581,6 +592,7 @@ const MyRoomScene = memo(() => {
       },
       onInterrupt: () => {
         isTransitioningRef.current = false;
+        transitionKindRef.current = null;
         activeTimelineRef.current = null;
       }
     });
@@ -607,8 +619,9 @@ const MyRoomScene = memo(() => {
 
   const returnToOriginalView = () => {
     if (!controlsRef.current || !cameraRef.current) return;
-    if (isTransitioningRef.current) {
-      debugWorld('go_back_ignored_transitioning', {});
+    // A zoom-in in progress is interrupted below; only an in-flight return is a no-op.
+    if (isTransitioningRef.current && transitionKindRef.current === 'out') {
+      debugWorld('go_back_ignored_returning', {});
       return;
     }
 
@@ -626,14 +639,23 @@ const MyRoomScene = memo(() => {
     const timeline = gsap.timeline({
       onStart: () => {
         isTransitioningRef.current = true;
+        transitionKindRef.current = 'out';
         setIsZoomedIn(false);
         setCameraTilt(0); // Reset tilt to center
         controls.minAzimuthAngle = -Math.PI / 12.5;
         controls.maxAzimuthAngle = Math.PI / 12.5;
+        controls.enableRotate = false;
       },
       onComplete: () => {
         isTransitioningRef.current = false;
+        transitionKindRef.current = null;
         activeTimelineRef.current = null;
+        // Restore every room default: the orb view widened the polar limits and an
+        // interrupted zoom-in would otherwise leave them (and rotation) as they were.
+        // Applied on complete, not on start, so update() cannot clamp the camera
+        // mid-flight and make the return jump.
+        applyDefaultControlLimits(controls);
+        controls.enableRotate = true;
         // Show orb again after zoom-out completes
         if (clickedOrb) {
           const orb = orbObjectsRef.current.find(o => o.name === clickedOrb);
@@ -643,7 +665,9 @@ const MyRoomScene = memo(() => {
       },
       onInterrupt: () => {
         isTransitioningRef.current = false;
+        transitionKindRef.current = null;
         activeTimelineRef.current = null;
+        controls.enableRotate = true;
       }
     });
     activeTimelineRef.current = timeline;

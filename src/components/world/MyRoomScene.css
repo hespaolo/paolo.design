@@ -243,8 +243,15 @@
     gap: 12px;
   }
 
+  /* Mobile: the pair spans the full device width - the back button keeps
+     its intrinsic size, the primary action absorbs the remaining space. */
   .orb-action-bar .btn-wrap:last-child {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0; /* override the 210px desktop floor so it can shrink */
+  }
+
+  .orb-action-bar .btn-wrap > .btn {
+    width: 100%;
   }
   
 }
@@ -295,4 +302,19 @@
   to {
     opacity: 1;
   }
+}
+
+/* Hamburger menu open: fade out the fixed bottom controls so they don't
+   overlap the full-screen overlay. Fade-in is delayed to roughly match the
+   overlay's 2.05s slide-out, so they don't reappear on top of it. */
+.orb-action-bar,
+.world-nav-buttons {
+  transition: opacity var(--dt-transition-duration-medium, 0.3s) ease 1.7s;
+}
+
+body.navbar-menu-open .orb-action-bar,
+body.navbar-menu-open .world-nav-buttons {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
 }

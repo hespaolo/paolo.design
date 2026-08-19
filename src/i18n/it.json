@@ -523,5 +523,11 @@
   "queer.ctrl.queue": "Coda",
   "queer.ctrl.seek": "Avanzamento",
   "seo.project.title": "Progetto | PAOLO.DESIGN",
-  "seo.project.description": "Un caso studio di progetto di Paolo Frassato, design, cura dei dettagli e il risultato dal vivo."
+  "seo.project.description": "Un caso studio di progetto di Paolo Frassato, design, cura dei dettagli e il risultato dal vivo.",
+  "home.projects.story.about": "In breve",
+  "home.projects.story.more": "Scopri il progetto",
+  "home.projects.story.close": "Chiudi",
+  "home.projects.story.panels": "Schede del progetto",
+  "project.cta.open_site": "Apri sito",
+  "project.cta.contact": "Contattami"
 }

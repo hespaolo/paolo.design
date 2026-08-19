@@ -31,6 +31,21 @@
   /* layout cages */
   --pp-max: 1200px;
   --pp-prose: 900px;
+  --pp-measure: 66ch;            /* readable line length for body copy */
+  /* vertical rhythm — every section breathes on the same three-step scale */
+  --pp-sec-y: clamp(56px, 8vw, 104px);
+  --pp-sec-y-sm: clamp(32px, 5vw, 64px);
+  --pp-block-y: clamp(20px, 2.6vw, 32px);
+  --pp-gutter: var(--dt-spacing-8);
+  /* one type scale for the whole case study */
+  --pp-fs-display: clamp(44px, 9vw, 128px);
+  --pp-fs-lead: clamp(22px, 2.4vw, 30px);
+  --pp-fs-h2: clamp(30px, 3.4vw, 48px);
+  --pp-fs-h3: clamp(24px, 2.4vw, 34px);
+  --pp-fs-body: clamp(17px, 1.15vw, 19px);
+  --pp-lh-body: 1.7;
+  /* height reserved under the fixed action bar */
+  --pp-dock-h: 92px;
 
   background: var(--pp-black);
   color: var(--pp-fg-inverse);
@@ -103,23 +118,22 @@
 .project-page .pp-hero-eyebrow { color: var(--pp-on-dark-subtle); margin-bottom: 18px; }
 .project-page .pp-hero h1 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); color: var(--pp-fg-inverse);
-  font-size: clamp(44px, 9vw, 128px); line-height: 0.92; letter-spacing: var(--dt-typography-letterSpacing-tightest); margin: 0;
+  font-size: var(--pp-fs-display); line-height: 0.92; letter-spacing: var(--dt-typography-letterSpacing-tightest); margin: 0;
 }
 .project-page .pp-lede {
-  font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45; font-weight: var(--dt-typography-fontWeight-medium);
-  letter-spacing: -0.01em; color: var(--pp-fg-inverse); max-width: 640px; margin: 30px 0 0;
+  font-size: var(--pp-fs-lead); line-height: 1.45; font-weight: var(--dt-typography-fontWeight-medium);
+  letter-spacing: -0.01em; color: var(--pp-fg-inverse); max-width: 42ch; margin: var(--pp-block-y) 0 0;
 }
-.project-page .pp-metarow { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
+.project-page .pp-metarow { display: flex; flex-wrap: wrap; gap: clamp(24px, 3vw, 40px); margin-top: var(--pp-sec-y-sm); }
 /* typography comes from the <Eyebrow variant="meta"> atom */
 .project-page .pp-meta-k { color: var(--pp-on-dark-subtle); margin: 0 0 6px; }
 .project-page .pp-meta-v {
   font-size: 17px; font-weight: var(--dt-typography-fontWeight-semibold); color: var(--pp-fg-inverse); margin: 0;
 }
-.project-page .pp-hero-cta { margin-top: 40px; }
 
 /* lead image — finally shown LARGE; framer settles it (scale 1.12 → 1) */
 .project-page .pp-heroimg {
-  max-width: var(--pp-max); margin: 24px auto 0; padding: 0 var(--dt-spacing-8);
+  max-width: var(--pp-max); margin: var(--pp-block-y) auto 0; padding: 0 var(--pp-gutter);
 }
 .project-page .pp-heroimg .pp-figure-btn {
   display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
@@ -129,48 +143,12 @@
 }
 .project-page .pp-heroimg img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 
-/* ===================== PRIMARY CTA (white pill + halo) ====
-   Aligned to the design-system `btn-outline-light` variant + the
-   `showHighlight` halo (src/components/common/Button.css) — driven by
-   --dt-* tokens, not hardcoded values. Kept as an <a> for new-tab CTAs.
-   The wrapper is a motion.div that leans toward fine pointers (magnet). */
-.project-page .pp-btnwrap { position: relative; display: inline-block; border-radius: var(--dt-border-radius-button); }
-.project-page .pp-btnwrap .halo {
-  position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
-  filter: blur(var(--dt-effect-blur-buttonHighlight)); opacity: var(--dt-effect-opacity-high);
-  z-index: 0; pointer-events: none;
-  transition: opacity var(--pp-dur-medium) var(--pp-ease-cubic);
-}
-.project-page .pp-btnwrap:hover .halo { opacity: 1; }
-.project-page .btn {
-  position: relative; z-index: 1;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  appearance: none; cursor: pointer; text-decoration: none;
-  background: var(--dt-color-semantic-background-button-instagram);
-  color: var(--dt-color-semantic-text-primary);
-  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
-  border-radius: var(--dt-border-radius-button); height: 60px; padding: 0 28px;
-  font-family: var(--pp-font-body); font-size: var(--dt-typography-fontSize-base); font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: 0.02em; line-height: 1;
-  transition: background var(--pp-dur-normal), border-color var(--pp-dur-normal), transform var(--pp-dur-normal) var(--pp-ease-cubic);
-}
-.project-page .btn:hover {
-  background: var(--dt-color-semantic-background-button-instagramHover);
-  border-color: var(--dt-color-semantic-border-instagramHover);
-  transform: scale(1.03);
-}
-.project-page .btn:active { transform: translateY(1px); }
-.project-page .btn svg { width: 18px; height: 18px; transition: transform var(--pp-dur-normal) var(--pp-ease-cubic); }
-.project-page .btn:hover svg { transform: translate(2px, -2px); }
-.project-page .btn.lg { height: 72px; padding: 0 34px; font-size: var(--dt-typography-fontSize-lg); }
-
 /* ===================== INTRO STATEMENT ===================== */
-.project-page .pp-intro { max-width: var(--pp-prose); margin: 0 auto; padding: 110px var(--dt-spacing-8) 30px; }
+.project-page .pp-intro { max-width: var(--pp-prose); margin: 0 auto; padding: var(--pp-sec-y) var(--pp-gutter) 0; }
 .project-page .pp-intro p {
   font-size: clamp(24px, 2.7vw, 38px); line-height: 1.35; letter-spacing: -0.01em;
   font-weight: var(--dt-typography-fontWeight-medium); color: var(--pp-fg-inverse); margin: 0;
-  white-space: pre-line;
+  max-width: 30ch; white-space: pre-line;
 }
 /* the one **bold** keyphrase gets the brand gradient */
 .project-page .pp-intro strong {
@@ -180,9 +158,9 @@
 }
 
 /* ===================== NARRATIVE CHAPTERS ================== */
-.project-page .pp-chapters { padding: 40px 0 20px; }
+.project-page .pp-chapters { padding: 0; }
 .project-page .pp-chapter {
-  max-width: var(--pp-max); margin: 0 auto; padding: 70px var(--dt-spacing-8);
+  max-width: var(--pp-max); margin: 0 auto; padding: var(--pp-sec-y) var(--pp-gutter) 0;
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center;
 }
 .project-page .pp-chapter.is-flip .pp-chapter-text { order: 2; }
@@ -195,16 +173,16 @@
 }
 .project-page .pp-chapter-index {
   display: block; font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(56px, 7vw, 104px); line-height: 1; color: var(--pp-on-dark-subtle); opacity: 0.4;
-  margin-bottom: 10px;
+  font-size: clamp(48px, 6vw, 88px); line-height: 1; color: var(--pp-on-dark-subtle); opacity: 0.4;
+  margin-bottom: 6px;
 }
 .project-page .pp-chapter h2 {
-  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: clamp(30px, 3.4vw, 48px);
-  line-height: 1.05; letter-spacing: -0.01em; color: var(--pp-fg-inverse); margin: 0 0 18px;
+  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); font-size: var(--pp-fs-h2);
+  line-height: 1.05; letter-spacing: -0.01em; color: var(--pp-fg-inverse); margin: 0 0 var(--pp-block-y);
 }
 .project-page .pp-chapter p {
-  font-size: var(--dt-typography-fontSize-lg); line-height: 1.7; color: var(--pp-on-dark); margin: 0;
-  max-width: 620px; white-space: pre-line;
+  font-size: var(--pp-fs-body); line-height: var(--pp-lh-body); color: var(--pp-on-dark); margin: 0;
+  max-width: var(--pp-measure); white-space: pre-line;
 }
 .project-page .pp-chapter strong { color: var(--pp-fg-inverse); }
 
@@ -234,22 +212,22 @@
 
 /* ===================== APPROACH & CRAFT ==================== */
 .project-page .pp-craft {
-  max-width: var(--pp-prose); margin: 60px auto 0; padding: clamp(32px, 4vw, 56px);
+  max-width: var(--pp-prose); margin: var(--pp-sec-y) auto 0; padding: clamp(32px, 4vw, 56px);
   border-radius: 24px; border: 1px solid var(--pp-border-glass-subtle);
   background: var(--pp-glass); backdrop-filter: blur(var(--dt-effect-blur-md));
 }
 .project-page .pp-craft h2 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.01em;
-  color: var(--pp-fg-inverse); margin: 0 0 18px;
+  font-size: var(--pp-fs-h3); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--pp-fg-inverse); margin: 0 0 var(--pp-block-y);
 }
 .project-page .pp-craft p {
-  font-size: var(--dt-typography-fontSize-lg); line-height: 1.7; color: var(--pp-on-dark);
-  margin: 0; white-space: pre-line;
+  font-size: var(--pp-fs-body); line-height: var(--pp-lh-body); color: var(--pp-on-dark);
+  margin: 0; max-width: var(--pp-measure); white-space: pre-line;
 }
 
 /* tech / list chips */
-.project-page .l3-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.project-page .l3-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--pp-block-y); }
 /* geometry/typography comes from the <Chip variant="tech"> atom */
 .project-page .l3-chip {
   color: var(--pp-fg-inverse); background: var(--pp-glass);
@@ -259,16 +237,16 @@
 .project-page .l3-chip:hover { background: var(--pp-glass-strong); transform: translateY(-2px); }
 
 /* ===================== OUTCOME ============================ */
-.project-page .pp-outcome { max-width: var(--pp-prose); margin: 0 auto; padding: 80px var(--dt-spacing-8) 20px; }
+.project-page .pp-outcome { max-width: var(--pp-prose); margin: 0 auto; padding: var(--pp-sec-y) var(--pp-gutter) 0; }
 .project-page .pp-outcome h2 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.01em;
-  color: var(--pp-fg-inverse); margin: 0 0 8px;
+  font-size: var(--pp-fs-h2); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--pp-fg-inverse); margin: 0;
 }
-.project-page .l3-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.project-page .l3-list { margin: var(--pp-block-y) 0 0; padding: 0; list-style: none; }
 .project-page .l3-list li {
   position: relative; padding-left: 22px; margin-top: 12px;
-  font-size: var(--dt-typography-fontSize-lg); line-height: 1.6; color: var(--pp-on-dark);
+  font-size: var(--pp-fs-body); line-height: var(--pp-lh-body); color: var(--pp-on-dark);
 }
 .project-page .l3-list li::before {
   content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 8px;
@@ -277,23 +255,12 @@
 .project-page .l3-list.is-cols { columns: 2; column-gap: 48px; }
 .project-page .l3-list.is-cols li { break-inside: avoid; }
 
-/* ===================== CTA BAND =========================== */
-.project-page .pp-ctaband {
-  max-width: var(--pp-prose); margin: 0 auto; padding: 70px var(--dt-spacing-8) 80px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
-}
-.project-page .pp-ctaband p {
-  font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -0.01em;
-  font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold); color: var(--pp-fg-inverse);
-  margin: 0;
-}
-
 /* ===================== GALLERY ============================ */
-.project-page .pp-gallery { max-width: var(--pp-max); margin: 0 auto; padding: 20px var(--dt-spacing-8) 90px; }
+.project-page .pp-gallery { max-width: var(--pp-max); margin: 0 auto; padding: var(--pp-sec-y) var(--pp-gutter) 0; }
 .project-page .pp-gallery h2 {
   font-family: var(--pp-font-display); font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.01em;
-  color: var(--pp-fg-inverse); margin: 0 0 28px;
+  font-size: var(--pp-fs-h2); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--pp-fg-inverse); margin: 0 0 var(--pp-block-y);
 }
 .project-page .pp-gallery-wrap { position: relative; }
 /* full-bleed one-row strip — breaks out of the cage to the viewport edges */
@@ -340,7 +307,7 @@
 /* ===================== NEXT PROJECT ======================= */
 .project-page .pp-next {
   display: block; max-width: var(--pp-max); margin: 0 auto;
-  padding: 30px var(--dt-spacing-8) 110px; text-decoration: none;
+  padding: var(--pp-sec-y) var(--pp-gutter) var(--pp-sec-y-sm); text-decoration: none;
 }
 .project-page .pp-next-k { color: var(--pp-on-dark-subtle); margin-bottom: 14px; }
 .project-page .pp-next-title {
@@ -389,19 +356,15 @@
   .project-page .pp-back { margin-bottom: 48px; }
   .project-page .pp-metarow { gap: 24px; }
   .project-page .pp-heroimg .pp-figure-btn { aspect-ratio: 4 / 3; border-radius: 18px; }
-  .project-page .pp-intro { padding: 70px var(--dt-spacing-8) 16px; }
+  .project-page .pp-intro { max-width: none; }
   /* chapters stack: index/title/body, then image — no alternation */
-  .project-page .pp-chapter { grid-template-columns: 1fr; gap: 28px; padding: 48px var(--dt-spacing-8); }
+  .project-page .pp-chapter { grid-template-columns: 1fr; gap: var(--pp-block-y); }
   .project-page .pp-chapter.is-flip .pp-chapter-text { order: 0; }
   .project-page .pp-chapter.is-flip .pp-figure { order: 0; }
   .project-page .pp-figure { aspect-ratio: 4 / 3; border-radius: 18px; }
-  .project-page .pp-craft { margin: 40px var(--dt-spacing-8) 0; }
-  .project-page .pp-outcome { padding: 56px var(--dt-spacing-8) 8px; }
+  .project-page .pp-craft { margin: var(--pp-sec-y) var(--pp-gutter) 0; }
   .project-page .l3-list.is-cols { columns: 1; }
-  .project-page .pp-ctaband { padding: 48px var(--dt-spacing-8) 56px; }
-  .project-page .pp-gallery { padding: 8px var(--dt-spacing-8) 64px; }
   .project-page .pp-shot { height: clamp(240px, 38vh, 360px); }
-  .project-page .pp-next { padding: 16px var(--dt-spacing-8) 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -409,4 +372,110 @@
   .project-page .pp-figure img { transition: none; }
   .project-page .pp-shot:hover img { transform: none; }
   .project-page .pp-next:hover .pp-next-title svg { transform: none; }
+}
+
+/* ===================== ACTION BAR =========================
+   The page's single CTA surface: the live site on the left, contact on the
+   right, pinned above the fold for the whole read. Replaces the old hero
+   button + closing CTA band, which repeated the same link three times. */
+.project-page .pp-actionbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120; /* above the page, below the lightbox (200) */
+  padding: 0 var(--pp-gutter)
+    calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  transition: opacity var(--pp-dur-normal) var(--pp-ease-cubic),
+              transform var(--pp-dur-normal) var(--pp-ease-cubic);
+}
+.project-page .pp-actionbar.is-hidden {
+  opacity: 0;
+  transform: translateY(140%);
+}
+/* the glass tray keeps both buttons on one optical baseline */
+.project-page .pp-actionbar-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dt-spacing-3);
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: var(--dt-spacing-3);
+  border-radius: var(--dt-border-radius-button);
+  border: 1px solid var(--pp-border-glass);
+  background: var(--pp-glass-pill-strong);
+  backdrop-filter: blur(var(--dt-effect-blur-lg));
+  -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
+  box-shadow: var(--dt-shadow-lg);
+}
+.project-page .pp-action {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px; /* >= 44pt touch target */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dt-spacing-2);
+  padding: 0 var(--dt-spacing-5);
+  border-radius: var(--dt-border-radius-button);
+  font-family: var(--pp-font-body);
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--pp-dur-normal) var(--pp-ease-cubic),
+              border-color var(--pp-dur-normal) var(--pp-ease-cubic),
+              transform var(--pp-dur-normal) var(--pp-ease-cubic);
+}
+.project-page .pp-action span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-page .pp-action svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.project-page .pp-action:focus-visible {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 3px;
+}
+.project-page .pp-action:active { transform: scale(0.98); }
+
+/* left — quiet, outlined: leaving the case study is the secondary path */
+.project-page .pp-action-secondary {
+  background: transparent;
+  border: 1px solid var(--pp-border-glass);
+  color: var(--pp-fg-inverse);
+}
+.project-page .pp-action-secondary:hover {
+  background: var(--pp-glass-strong);
+  border-color: var(--dt-color-semantic-border-glassChip);
+}
+/* right — the one primary action on the page */
+.project-page .pp-action-primary {
+  background: var(--dt-color-base-white);
+  border: 1px solid var(--dt-color-base-white);
+  color: var(--dt-color-semantic-text-primary);
+}
+.project-page .pp-action-primary:hover {
+  background: var(--dt-color-semantic-background-button-instagramHover);
+}
+
+/* Reserve room so the last section never sits under the bar. */
+.project-page {
+  padding-bottom: calc(var(--pp-dock-h) + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(var(--pp-dock-h) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 480px) {
+  .project-page .pp-action { padding: 0 var(--dt-spacing-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-page .pp-actionbar,
+  .project-page .pp-action { transition: none; }
+  .project-page .pp-action:active { transform: none; }
 }

@@ -7,6 +7,8 @@ import matchItemsData from '../../data/matchItems.json'
 import { trackClick } from '../../utils/analytics'
 import Eyebrow from '../ui/Eyebrow'
 import Chip from '../ui/Chip'
+import ProjectStoryCard, { type StoryOrigin } from './ProjectStoryCard'
+import { useExpansion } from '../../contexts/ExpansionContext'
 import './ProjectsSection.css'
 
 interface MatchItem {
@@ -61,6 +63,10 @@ const ProjectsSection = memo(() => {
     typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches)
   const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
   const [view, setView] = useState<ProjectView>('websites')
+  // Touch only: the tapped project blown up to a fullscreen story card, plus the
+  // rect it was tapped from so the card can grow out of it.
+  const [story, setStory] = useState<{ project: MatchItem; origin: StoryOrigin } | null>(null)
+  const { setIsExpanded } = useExpansion()
 
   // Scroll-scrubbed parallax fade (GSAP): in at the section's entry, full
   // through the middle, out toward the exit. Geometry mirrors the previous
@@ -110,6 +116,13 @@ const ProjectsSection = memo(() => {
     }
   }, [])
 
+  useEffect(() => {
+    setIsExpanded(story !== null)
+    // Navigating out of the section while a story is open must not leave the
+    // navbar permanently hidden.
+    return () => setIsExpanded(false)
+  }, [story, setIsExpanded])
+
   const handleViewChange = useCallback((next: ProjectView) => {
     setView(next)
     setOpenPanel(hoverCapable ? 0 : -1)
@@ -135,15 +148,49 @@ const ProjectsSection = memo(() => {
     navigate(`/${lang}/project/${project.id}`)
   }, [t, lang, navigate])
 
+  const openStory = useCallback((project: MatchItem, element: HTMLElement, source: string) => {
+    const rect = element.getBoundingClientRect()
+    trackClick('project-story-open', {
+      source,
+      project_id: project.id,
+      project_name: t(`match.items.${project.id}.title`),
+    })
+    setStory({
+      project,
+      origin: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+    })
+  }, [t])
+
+  const closeStory = useCallback(() => setStory(null), [])
+
+  const openStoryProject = useCallback((project: { id: number }) => {
+    const full = matchItems.find(item => item.id === project.id)
+    if (!full) return
+    setStory(null)
+    handleProjectClick(full, 'project-story')
+  }, [handleProjectClick])
+
   // Desktop: hover already opened the panel, so a click opens the project page.
-  // Touch: first tap expands the panel, a tap on the already-open panel opens it.
-  const handlePanelActivate = useCallback((project: MatchItem, index: number) => {
-    if (hoverCapable || index === openPanel) {
+  // Touch: first tap expands the panel, a tap on the already-open panel blows it
+  // up into the fullscreen story card.
+  const handlePanelActivate = useCallback((project: MatchItem, index: number, element: HTMLElement) => {
+    if (hoverCapable) {
       handleProjectClick(project, 'projects-panels')
+    } else if (index === openPanel) {
+      openStory(project, element, 'projects-panels')
     } else {
       setOpenPanel(index)
     }
-  }, [hoverCapable, handleProjectClick, openPanel])
+  }, [hoverCapable, handleProjectClick, openPanel, openStory])
+
+  // Bento cards have no accordion step: one tap is the story card on touch.
+  const handleBentoActivate = useCallback((project: MatchItem, element: HTMLElement) => {
+    if (hoverCapable) {
+      handleProjectClick(project, 'projects-bento')
+    } else {
+      openStory(project, element, 'projects-bento')
+    }
+  }, [hoverCapable, handleProjectClick, openStory])
 
   const viewTransition = reduce
     ? { duration: 0 }
@@ -231,7 +278,7 @@ const ProjectsSection = memo(() => {
                       className={`ws-panel ${index === openPanel ? 'open' : ''}`}
                       onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
                       onFocus={hoverCapable ? () => setOpenPanel(index) : undefined}
-                      onClick={() => handlePanelActivate(project, index)}
+                      onClick={(e) => handlePanelActivate(project, index, e.currentTarget)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project, 'projects-panels')}
@@ -283,7 +330,7 @@ const ProjectsSection = memo(() => {
                       initial={reduce ? false : { opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: reduce ? 0 : index * 0.06, ease: 'easeOut' }}
-                      onClick={() => handleProjectClick(project, 'projects-bento')}
+                      onClick={(e) => handleBentoActivate(project, e.currentTarget)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project, 'projects-bento')}
@@ -325,6 +372,13 @@ const ProjectsSection = memo(() => {
           </AnimatePresence>
         </div>
       </div>
+
+      <ProjectStoryCard
+        project={story?.project ?? null}
+        origin={story?.origin ?? null}
+        onClose={closeStory}
+        onOpenProject={openStoryProject}
+      />
     </section>
   )
 })

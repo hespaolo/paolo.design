@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import LangLink from '../common/LangLink'
 import Eyebrow from '../ui/Eyebrow'
@@ -13,16 +13,15 @@ export interface ProjectHeroProps {
   /** Raw URL of the lead image, shown full-width under the title block. */
   image?: string
   onOpenImage?: () => void
-  /** Halo CTA, owned by the page (analytics + magnet live there). */
-  cta: ReactNode
   t: (key: string) => string
 }
 
 /**
- * Editorial hero: back link, masked display title, lede, meta row, halo CTA
- * and the project's lead image settling (scale 1.12 → 1) as it enters view.
+ * Editorial hero: back link, masked display title, lede, meta row and the
+ * project's lead image settling (scale 1.12 → 1) as it enters view. Actions
+ * live in the page's persistent bottom bar, not here.
  */
-const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage, cta, t }: ProjectHeroProps) => {
+const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage, t }: ProjectHeroProps) => {
   const imgRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'start 35%'] })
@@ -58,7 +57,6 @@ const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage
             </div>
           )}
         </div>
-        <div className="pp-hero-cta reveal" data-d="3">{cta}</div>
       </div>
 
       {image && (

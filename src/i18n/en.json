@@ -523,5 +523,11 @@
   "queer.ctrl.queue": "Queue",
   "queer.ctrl.seek": "Seek",
   "seo.project.title": "Project | PAOLO.DESIGN",
-  "seo.project.description": "A project case study by Paolo Frassato, design, craft, and the live result."
+  "seo.project.description": "A project case study by Paolo Frassato, design, craft, and the live result.",
+  "home.projects.story.about": "In short",
+  "home.projects.story.more": "See full project",
+  "home.projects.story.close": "Close",
+  "home.projects.story.panels": "Project panels",
+  "project.cta.open_site": "Open site",
+  "project.cta.contact": "Contact me"
 }

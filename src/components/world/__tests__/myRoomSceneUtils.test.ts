@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest'
+import * as THREE from 'three'
 import {
   DEFAULT_CAMERA_POSITION,
   MAX_RENDERER_PIXEL_RATIO,
   getWebGLUnavailableMessage,
+  isObjectVisible,
   isTapGesture,
 } from '../myRoomSceneUtils'
 
@@ -77,5 +79,35 @@ describe('isTapGesture', () => {
     const touchStart = { x: 100, y: 200, time: Date.now() - 10 }
     const touchEnd = { x: 100, y: 200 }
     expect(isTapGesture(touchStart, touchEnd)).toBe(true)
+  })
+})
+describe('isObjectVisible', () => {
+  it('returns true for a visible object', () => {
+    expect(isObjectVisible(new THREE.Object3D())).toBe(true)
+  })
+
+  it('returns false for a hidden object', () => {
+    const object = new THREE.Object3D()
+    object.visible = false
+    expect(isObjectVisible(object)).toBe(false)
+  })
+
+  it('returns false for a visible child of a hidden parent', () => {
+    const parent = new THREE.Object3D()
+    parent.visible = false
+    const child = new THREE.Object3D()
+    parent.add(child)
+    expect(isObjectVisible(child)).toBe(false)
+  })
+
+  it('returns true when the whole chain is visible', () => {
+    const parent = new THREE.Object3D()
+    const child = new THREE.Object3D()
+    parent.add(child)
+    expect(isObjectVisible(child)).toBe(true)
+  })
+
+  it('returns true for a null object', () => {
+    expect(isObjectVisible(null)).toBe(true)
   })
 })

@@ -157,6 +157,19 @@ export function disposeSceneResources(scene: THREE.Scene) {
   }
 }
 
+/**
+ * three's Raycaster ignores `visible`, so hidden objects still register hits.
+ * Walk the parent chain to decide whether an intersection is actually on screen.
+ */
+export function isObjectVisible(object: THREE.Object3D | null): boolean {
+  let current: THREE.Object3D | null = object
+  while (current) {
+    if (current.visible === false) return false
+    current = current.parent
+  }
+  return true
+}
+
 export function isTapGesture(
   touchStart: { x: number; y: number; time: number },
   touchEnd: { x: number; y: number },

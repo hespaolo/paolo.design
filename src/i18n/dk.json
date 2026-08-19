@@ -523,5 +523,11 @@
   "queer.ctrl.queue": "Kø",
   "queer.ctrl.seek": "Spol",
   "seo.project.title": "Projekt | PAOLO.DESIGN",
-  "seo.project.description": "Et projekt casestudie af Paolo Frassato, design, håndværk og det live resultat."
+  "seo.project.description": "Et projekt casestudie af Paolo Frassato, design, håndværk og det live resultat.",
+  "home.projects.story.about": "Kort fortalt",
+  "home.projects.story.more": "Se hele projektet",
+  "home.projects.story.close": "Luk",
+  "home.projects.story.panels": "Projektpaneler",
+  "project.cta.open_site": "Åbn site",
+  "project.cta.contact": "Kontakt mig"
 }
