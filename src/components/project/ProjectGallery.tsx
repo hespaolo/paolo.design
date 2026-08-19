@@ -28,7 +28,7 @@ const ProjectGallery = ({ images, projectTitle, onSelect, t }: ProjectGalleryPro
                 type="button"
                 className="pp-shot"
                 onClick={() => onSelect(i)}
-                aria-label={`${projectTitle} — ${i + 1}`}
+                aria-label={`${projectTitle} ${i + 1}`}
               >
                 <span className="tag">{String(i + 1).padStart(2, '0')}</span>
                 <img

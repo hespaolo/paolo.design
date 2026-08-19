@@ -1,0 +1,99 @@
+---
+id: 99
+year: 2026
+showInMatch: true
+showInHome: true
+homeSection: "websites"
+category: null
+company: "COMPANY OR LINK LABEL"
+companyLink: "https://example.com"
+context: "client"
+client: null
+teamSize: 1
+imageUrls:
+  - "/matchprojects/99slug/cover.webp"
+---
+
+# EN
+
+## Title
+
+Project title
+
+## Subtitle
+
+One-line hook shown on the swipe card
+
+## Description
+
+Intro paragraph. Supports **bold**, *italic* and __underline__ markers.
+
+## Role
+
+What I did on this project.
+
+## Duration
+
+3 months
+
+## Technologies
+
+- Figma
+- React
+
+## Achievements
+
+- Something measurable
+
+## Steps
+
+### First chapter title
+
+Chapter content. One paragraph per block; blank lines separate paragraphs.
+
+### Second chapter title
+
+Optional external link as the LAST line of a step:
+
+Link: [Label shown to the user](https://example.com)
+
+# IT
+
+## Title
+
+Titolo del progetto
+
+(…same structure as EN: every language must have the same fields,
+the same number of list items and the same steps, or the build fails.)
+
+# DK
+
+## Title
+
+Projekttitel
+
+<!--
+HOW THIS WORKS
+- One file per project in content/projects/, named NN-slug.md (NN = zero-padded id).
+- Files starting with "_" (like this template) are ignored by the build.
+- Frontmatter fields (all required):
+    id           unique number
+    year         number
+    showInMatch  true/false — appears in the swipe deck
+    showInHome   true/false — appears in the home projects section
+    homeSection  "websites" | "other" | null
+    category     free label shown on "other" cards, or null
+    company      label of the external CTA button
+    companyLink  URL of the external CTA button
+    context      "client" | "internship" | "academic" | "personal" | "hackathon"
+    client       client name or null
+    teamSize     number
+    imageUrls    list of paths under public/ (first one is the cover)
+- Language sections: # EN, # IT, # DK — all three required.
+- Fields per language: Title (required), Subtitle, Description, Role, Duration,
+  Technologies / Achievements / Hobbies (bullet lists, max 10 each),
+  Steps (### heading + content, max 12; optional trailing "Link: [label](url)").
+- After editing, run:  npm run projects:build
+  It regenerates src/data/matchItems.json and the match.items.* keys in
+  src/i18n/{en,it,dk}.json. Never edit those by hand.
+-->

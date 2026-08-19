@@ -32,6 +32,7 @@ const ROUTES = [
   'allarme-regio',
   'contemporary',
   'queer',
+  'manifesto',
   'design-system',
   'privacy',
   'cookie-policy',

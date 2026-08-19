@@ -18,28 +18,28 @@ const renderProject = (path: string) =>
 describe('ProjectPage', () => {
   it('renders the authored narrative steps as chapters (id 3)', () => {
     renderProject('/en/project/3')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NOBS TATTOO kiosk')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NOBS: 6 months as UI/UX Designer')
     // Authored step titles from i18n — not the old derived "The project / The outcome" trio.
-    expect(screen.getByText('The starting point')).toBeInTheDocument()
-    expect(screen.getByText('Co design with Alice')).toBeInTheDocument()
-    expect(screen.getByText('Near zero cost engineering')).toBeInTheDocument()
+    expect(screen.getByText('The context')).toBeInTheDocument()
+    expect(screen.getByText('Chapter 1: the kiosk')).toBeInTheDocument()
+    expect(screen.getByText('Chapter 3: NOBS inside club One')).toBeInTheDocument()
   })
 
   it('renders rich-text markers as elements, not literal asterisks', () => {
     renderProject('/en/project/3')
-    // description: "A **touch first** digital display…"
-    const bold = screen.getByText('touch first')
+    // description: "…internship at **NOBS Tattoo Club** in Turin…"
+    const bold = screen.getByText('NOBS Tattoo Club', { selector: 'strong' })
     expect(bold.tagName).toBe('STRONG')
     expect(document.body.textContent).not.toContain('**')
   })
 
   it('shows the full gallery set and a next-project link', () => {
     renderProject('/en/project/3')
-    // 5 images for id 3 → all in the gallery strip.
-    expect(screen.getAllByRole('button', { name: /NOBS TATTOO kiosk — \d/ })).toHaveLength(5)
-    // Next after 3 in the case-study order is 8 (Nobs 3D THANKS).
+    // 10 images for id 3 (kiosk + absorbed 3D thanks) → all in the gallery strip.
+    expect(screen.getAllByRole('button', { name: /NOBS: 6 months as UI\/UX Designer \d/ })).toHaveLength(10)
+    // Next after 3 in the case-study order is 16 (paolo.design).
     expect(screen.getByText('Next project')).toBeInTheDocument()
-    expect(screen.getByText('Nobs 3D THANKS')).toBeInTheDocument()
+    expect(screen.getByText('paolo.design')).toBeInTheDocument()
   })
 
   it('renders no gallery for single-image projects (id 15)', () => {

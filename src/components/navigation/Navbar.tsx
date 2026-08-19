@@ -241,6 +241,7 @@ const Navbar = memo(() => {
     { key: 'nav.about', path: null, sectionId: 'about-section' },
     { key: 'nav.websites', path: null, sectionId: 'websites-section' },
     { key: 'nav.contacts_cv', path: null, sectionId: 'contacts-section' },
+    { key: 'nav.manifesto', path: '/manifesto' },
     { key: 'nav.world', path: '/world', gradient: 'world' },
     { key: 'nav.do_we_match', path: '/match', gradient: 'match' }
   ]

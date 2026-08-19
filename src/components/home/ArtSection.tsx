@@ -70,9 +70,6 @@ const ArtSection = memo(() => {
               {t('home.art.cta')}
             </Button>
           </LangLink>
-          <p className="art-disclaimer">
-            {t('home.art.disclaimer')}
-          </p>
         </motion.div>
       </div>
     </section>

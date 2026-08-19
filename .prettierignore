@@ -1,0 +1,3 @@
+# Project copy is hand-authored markdown parsed by scripts/build-projects-from-md.mjs;
+# prettier would rewrite emphasis markers (__x__ -> **x**) and wrap lines, corrupting it.
+content/projects/

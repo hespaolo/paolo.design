@@ -37,6 +37,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 const DesignSystem = lazy(() => import('./pages/DesignSystem'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'))
+const Manifesto = lazy(() => import('./pages/Manifesto'))
 
 // import() shares the module registry with React.lazy, so routes prefetched
 // here mount with no LoadingFallback flash on navigation.
@@ -47,6 +48,7 @@ const prefetchRoutes = () => {
   import('./pages/Contemporary')
   import('./pages/Queer')
   import('./pages/AllarmeRegio')
+  import('./pages/Manifesto')
 }
 
 /** Keyboard users jump straight past the chrome to the page content. */
@@ -316,6 +318,7 @@ const AnimatedRoutes = memo(() => {
           <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
           <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
           <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
+          <Route path="manifesto" element={<AnimatedRouteWrapper routeKey="manifesto"><Manifesto /></AnimatedRouteWrapper>} />
           <Route path="project/:id" element={<AnimatedRouteWrapper routeKey="project"><ProjectPage /></AnimatedRouteWrapper>} />
           <Route path="privacy" element={<AnimatedRouteWrapper routeKey="privacy"><PrivacyPolicy /></AnimatedRouteWrapper>} />
           <Route path="cookie-policy" element={<AnimatedRouteWrapper routeKey="cookie-policy"><CookiePolicy /></AnimatedRouteWrapper>} />
@@ -333,6 +336,7 @@ const AnimatedRoutes = memo(() => {
         <Route path="/allarme-regio" element={<LangRedirect />} />
         <Route path="/contemporary" element={<LangRedirect />} />
         <Route path="/queer" element={<LangRedirect />} />
+        <Route path="/manifesto" element={<LangRedirect />} />
         <Route path="/project/:id" element={<LangRedirect />} />
         <Route path="/privacy" element={<LangRedirect />} />
         <Route path="/cookie-policy" element={<LangRedirect />} />

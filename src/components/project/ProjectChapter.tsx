@@ -11,6 +11,9 @@ export interface ProjectChapterProps {
   flip?: boolean
   caption?: string
   onOpenImage?: () => void
+  /** Optional external link rendered under the body text. */
+  link?: string
+  linkLabel?: string
 }
 
 /**
@@ -18,7 +21,7 @@ export interface ProjectChapterProps {
  * rich-text body and (when the project has enough images) an alternating
  * parallax figure.
  */
-const ProjectChapter = ({ index, title, content, image, flip, caption, onOpenImage }: ProjectChapterProps) => (
+const ProjectChapter = ({ index, title, content, image, flip, caption, onOpenImage, link, linkLabel }: ProjectChapterProps) => (
   <section className={`pp-chapter${image ? (flip ? ' is-flip' : '') : ' is-textonly'}`}>
     <div className="pp-chapter-text">
       <span className="pp-chapter-index reveal reveal--x" aria-hidden="true">
@@ -26,6 +29,17 @@ const ProjectChapter = ({ index, title, content, image, flip, caption, onOpenIma
       </span>
       <h2 className="reveal" data-d="1">{title}</h2>
       <p className="reveal" data-d="2">{renderRichText(content)}</p>
+      {link && (
+        <a
+          className="pp-chapter-link reveal"
+          data-d="3"
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {linkLabel ?? link} ↗
+        </a>
+      )}
     </div>
     {image && (
       <ProjectFigure

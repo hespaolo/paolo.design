@@ -8,6 +8,9 @@
     "category": null,
     "company": "PAOLO.DESIGN",
     "companyLink": "https://www.paolo.design",
+    "context": "personal",
+    "client": null,
+    "teamSize": 1,
     "imageUrls": [
       "/bono.webp",
       "/matchprojects/1paolofrassato/bono1.webp",
@@ -26,6 +29,9 @@
     "category": "Photography",
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/autoritratto-pf-ita",
+    "context": "academic",
+    "client": null,
+    "teamSize": 2,
     "imageUrls": [
       "/matchprojects/2teethportrait/bono-mockup.webp",
       "/matchprojects/2teethportrait/cheese1-mockup.webp",
@@ -42,14 +48,22 @@
     "showInHome": true,
     "homeSection": "websites",
     "category": null,
-    "company": "NOBS TATTOO KIOSK",
+    "company": "NOBS TATTOO CLUB",
     "companyLink": "https://teal-english-661720.framer.app/",
+    "context": "internship",
+    "client": "NOBS Tattoo Club",
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/3nobstattookiosk/1vertical nobs.webp",
       "/matchprojects/3nobstattookiosk/2.homeDEF.webp",
       "/matchprojects/3nobstattookiosk/3.dhenDEF.webp",
       "/matchprojects/3nobstattookiosk/4.halleyDEF.webp",
-      "/matchprojects/3nobstattookiosk/5.roadmapDEF.webp"
+      "/matchprojects/3nobstattookiosk/5.roadmapDEF.webp",
+      "/matchprojects/8nobs3d/0 thx.webp",
+      "/matchprojects/8nobs3d/1 thx.webp",
+      "/matchprojects/8nobs3d/2 thx.webp",
+      "/matchprojects/8nobs3d/3 thx.webp",
+      "/matchprojects/8nobs3d/4 thx.webp"
     ]
   },
   {
@@ -61,6 +75,9 @@
     "category": "App",
     "company": "OPEN WORKING PROTOTYPE",
     "companyLink": "https://www.figma.com/proto/hOQzKvbpfCj6VPO7wS7N8N/B-wave-GLOBO-DIG2.2-App-donazione-Sangue-Mila?node-id=18-12&p=f&viewport=8152%2C-9571%2C0.61&t=rF1sBXkIasZTcQJG-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=599%3A6108&show-proto-sidebar=1",
+    "context": "academic",
+    "client": null,
+    "teamSize": 5,
     "imageUrls": [
       "/matchprojects/4b-wave/1-v2.webp",
       "/matchprojects/4b-wave/2-v2.webp",
@@ -76,6 +93,9 @@
     "category": null,
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/wunderkammer-carnet-ita",
+    "context": "academic",
+    "client": null,
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/5WUNDERKAMMER/image 11.webp",
       "/matchprojects/5WUNDERKAMMER/image 12.webp",
@@ -110,6 +130,9 @@
     "category": "Photography",
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/esame-fotografia-il-vuoto-dietro-di-me-ita",
+    "context": "academic",
+    "client": null,
+    "teamSize": 2,
     "imageUrls": [
       "/matchprojects/6photographyexam/1_Valigia-min.webp",
       "/matchprojects/6photographyexam/2_scale-min.webp",
@@ -127,6 +150,9 @@
     "category": "AR Concept",
     "company": "Open Full Research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/aquanexus-ita",
+    "context": "academic",
+    "client": null,
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/7aquanexus/on website 1.webp",
       "/matchprojects/7aquanexus/on website 2.webp",
@@ -136,12 +162,15 @@
   {
     "id": 8,
     "year": 2025,
-    "showInMatch": true,
-    "showInHome": true,
+    "showInMatch": false,
+    "showInHome": false,
     "homeSection": "websites",
     "category": null,
     "company": "NOBS TATTOO 3D",
     "companyLink": "https://thankyou-5jcj.onrender.com",
+    "context": "internship",
+    "client": "NOBS Tattoo Club",
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/8nobs3d/0 thx.webp",
       "/matchprojects/8nobs3d/1 thx.webp",
@@ -159,6 +188,9 @@
     "category": "Video",
     "company": "Go to Video (YT)",
     "companyLink": "https://youtu.be/6d_tfjXAKLg",
+    "context": "academic",
+    "client": null,
+    "teamSize": 2,
     "imageUrls": [
       "/matchprojects/9theusual/the ususal 1.webp",
       "/matchprojects/9theusual/the ususal 2.webp",
@@ -175,6 +207,9 @@
     "category": "Video",
     "company": "Go to Video (YT)",
     "companyLink": "https://youtu.be/DlpegI2CmoA",
+    "context": "academic",
+    "client": null,
+    "teamSize": 2,
     "imageUrls": [
       "/matchprojects/10nomorepain/no more pain 1.webp",
       "/matchprojects/10nomorepain/no more pain 2.webp",
@@ -190,6 +225,9 @@
     "category": "Campaign",
     "company": "Go to full research (ITA only)",
     "companyLink": "https://speakerdeck.com/baolo7/nike-the-space-race-ita",
+    "context": "academic",
+    "client": null,
+    "teamSize": 2,
     "imageUrls": [
       "/matchprojects/11nike/the space race 1.webp",
       "/matchprojects/11nike/the space race 2.webp",
@@ -206,6 +244,9 @@
     "category": null,
     "company": "My Contemporary",
     "companyLink": "https://mycontemporary.onrender.com/",
+    "context": "academic",
+    "client": null,
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/12mycontemporary/myContemporary.webp"
     ]
@@ -219,6 +260,9 @@
     "category": null,
     "company": "Chess 3D",
     "companyLink": "https://chess-3d-deploy.onrender.com/",
+    "context": "academic",
+    "client": null,
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/13chess-3d/chess-3d.webp"
     ]
@@ -232,6 +276,9 @@
     "category": null,
     "company": "Orologiaio e Orafa",
     "companyLink": "https://www.orologiaioeorafa.com/",
+    "context": "client",
+    "client": "Orologiaio e Orafa",
+    "teamSize": 1,
     "imageUrls": [
       "/matchprojects/14-orologiaioeorafa/oeo-hero.webp"
     ]
@@ -245,8 +292,31 @@
     "category": null,
     "company": "Aurora by Muv",
     "companyLink": "https://aurora-0uer.onrender.com",
+    "context": "hackathon",
+    "client": null,
+    "teamSize": 5,
     "imageUrls": [
       "/matchprojects/15aurora/aurora_thumbnail.webp"
+    ]
+  },
+  {
+    "id": 16,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "PAOLO.DESIGN",
+    "companyLink": "https://www.paolo.design",
+    "context": "personal",
+    "client": null,
+    "teamSize": 1,
+    "imageUrls": [
+      "/matchprojects/16paolodesign/01-home-hero.webp",
+      "/matchprojects/16paolodesign/02-home-projects.webp",
+      "/matchprojects/16paolodesign/03-match.webp",
+      "/matchprojects/16paolodesign/04-world.webp",
+      "/matchprojects/16paolodesign/05-manifesto.webp"
     ]
   }
 ]

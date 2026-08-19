@@ -1,24 +1,25 @@
-# Paolo Frassato — paolo.design
+# Paolo Frassato, paolo.design
 
-> 3D web designer and UI/UX designer based in Italy. I design in 3D for the web — not for all, but perfect for the bold. Portfolio of interactive websites, 3D experiences, brand work, and creative direction. Past collaborations include Reply and Regione Lombardia.
+> UI designer and creative developer based in Italy. I design interfaces and build them, with a passion for 3D on the web. Portfolio of interactive websites, 3D experiences, brand work, and creative direction.
 
 This is the official portfolio website of Paolo Frassato. The site is a React + Three.js single-page app available in English, Italian, and Danish. Routes follow the pattern `/{lang}/{section}` where `lang ∈ {en, it, dk}`.
 
 ## Primary pages
 
-- [Home](https://www.paolo.design/en/home): Hero with a live 3D scene, about, projects, contacts, and an interactive hobbies section. Italian: /it/home — Danish: /dk/home.
+- [Home](https://www.paolo.design/en/home): Hero with a live 3D scene, about, projects, contacts, and an interactive hobbies section. Italian: /it/home, Danish: /dk/home.
 - [Match](https://www.paolo.design/en/match): A Tinder-style swipe through Paolo's projects, with the full case studies behind each card.
 - [My World](https://www.paolo.design/en/world): A draggable, explorable 3D room with interactive objects representing personal hobbies and projects.
+- [Manifesto](https://www.paolo.design/en/manifesto): How Paolo thinks about design: design as problem solving, his real method (including "I let it settle"), bold minimalism and his north stars.
 
 ## Project case studies
 
-- [Allarme Regio](https://www.paolo.design/en/allarme-regio): Real-time alarm system project built during a Regione Lombardia collaboration.
-- [Contemporary](https://www.paolo.design/en/contemporary): Visual essay on identity — "Is Paolo's persona just one? Are you just one?" — exploring multiplicity in the digital age.
+- [Allarme Regio](https://www.paolo.design/en/allarme-regio): A class meme turned into a real tool: one button that alerts the whole IAAD class when the lesson is at the Regio Parco campus.
+- [Contemporary](https://www.paolo.design/en/contemporary): Visual essay on identity, "Is Paolo's persona just one? Are you just one?", exploring multiplicity in the digital age.
 - [Queer](https://www.paolo.design/en/queer): Personal visual project on identity and self-expression.
 
 ## About Paolo
 
-Paolo Frassato is a digital design professional combining technical rigor (web development background), UI/UX practice, and 3D specialization (Blender, Three.js). He has worked with Reply and Regione Lombardia on large digital ecosystems. Core skills: UI/UX design, 3D design, brand identity, visual design, typography, color theory, prototyping, React, Three.js, TypeScript, frontend architecture.
+Paolo Frassato is a digital design professional combining technical rigor (web development background), UI/UX practice, and a growing 3D practice (Blender, Three.js). He spent six months as a full-stack developer (Angular) on NPRI, the management platform for Lombardy's health authorities and hospitals, consulting through Neosyn (Reply group) for Regione Lombardia, and six months as UI/UX designer at NOBS Tattoo Club in Turin. Core skills: UI/UX design, 3D design, brand identity, visual design, typography, color theory, prototyping, React, Three.js, TypeScript, frontend architecture.
 
 ## Legal
 
@@ -29,4 +30,4 @@ Paolo Frassato is a digital design professional combining technical rigor (web d
 
 - [Full content dump for LLMs](https://www.paolo.design/llms-full.txt): Long-form text of the entire portfolio, ideal for ingestion.
 - [Sitemap](https://www.paolo.design/sitemap.xml): Machine-readable URL list with language alternates.
-- Contact: paolo.frassato@gmail.com — [Instagram](https://www.instagram.com/http.paolo.design/) — [LinkedIn](https://www.linkedin.com/in/paolo-frassato/)
+- Contact: paolo.frassato@gmail.com | [Instagram](https://www.instagram.com/http.paolo.design/) | [LinkedIn](https://www.linkedin.com/in/paolo-frassato/)

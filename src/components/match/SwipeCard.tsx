@@ -242,6 +242,13 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
             </>
           )}
         </div>
+        {item.context && item.id !== 1 && (
+          <div className="swipe-card-context mt-1">
+            <span className="inline-block rounded-full border border-white/40 bg-black/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide">
+              {t(`project.context.${item.context}`)}
+            </span>
+          </div>
+        )}
         {item.subtitle && <div className="swipe-card-subtitle text-sm opacity-90 mt-1">{item.subtitle}</div>}
         {item.description && <div className="swipe-card-description text-xs opacity-80 mt-1">{item.description}</div>}
       </div>

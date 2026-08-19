@@ -185,6 +185,12 @@
   max-width: var(--pp-measure); white-space: pre-line;
 }
 .project-page .pp-chapter strong { color: var(--pp-fg-inverse); }
+.project-page .pp-chapter-link {
+  display: inline-block; margin-top: var(--dt-spacing-4);
+  font-size: var(--pp-fs-body); font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--pp-fg-inverse); text-decoration: underline; text-underline-offset: 4px;
+}
+.project-page .pp-chapter-link:hover { opacity: 0.75; }
 
 /* parallax media frame — img is 120% tall so the ±8% drift never shows gaps */
 .project-page .pp-figure {

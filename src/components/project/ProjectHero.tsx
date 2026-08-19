@@ -7,9 +7,12 @@ import { getResponsiveImageProps } from '../../utils/imageVariants'
 export interface ProjectHeroProps {
   title: string
   subtitle?: string
-  role?: string
   year: number
   category?: string | null
+  context?: string
+  client?: string | null
+  teamSize?: number
+  duration?: string
   /** Raw URL of the lead image, shown full-width under the title block. */
   image?: string
   onOpenImage?: () => void
@@ -21,7 +24,7 @@ export interface ProjectHeroProps {
  * project's lead image settling (scale 1.12 → 1) as it enters view. Actions
  * live in the page's persistent bottom bar, not here.
  */
-const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage, t }: ProjectHeroProps) => {
+const ProjectHero = ({ title, subtitle, year, category, context, client, teamSize, duration, image, onOpenImage, t }: ProjectHeroProps) => {
   const imgRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'start 35%'] })
@@ -40,10 +43,32 @@ const ProjectHero = ({ title, subtitle, role, year, category, image, onOpenImage
         </h1>
         {subtitle && <p className="pp-lede reveal" data-d="2">{subtitle}</p>}
         <div className="pp-metarow reveal" data-d="3">
-          {role && (
+          {context && (
             <div>
-              <Eyebrow variant="meta" className="pp-meta-k">{t('match.expanded.section.role')}</Eyebrow>
-              <p className="pp-meta-v">{role}</p>
+              <Eyebrow variant="meta" className="pp-meta-k">{t('project.meta.context')}</Eyebrow>
+              <p className="pp-meta-v">{t(`project.context.${context}`)}</p>
+            </div>
+          )}
+          {client && (
+            <div>
+              <Eyebrow variant="meta" className="pp-meta-k">{t('project.meta.client')}</Eyebrow>
+              <p className="pp-meta-v">{client}</p>
+            </div>
+          )}
+          {teamSize != null && (
+            <div>
+              <Eyebrow variant="meta" className="pp-meta-k">{t('project.meta.team')}</Eyebrow>
+              <p className="pp-meta-v">
+                {teamSize <= 1
+                  ? t('project.meta.team.solo')
+                  : t('project.meta.team.value').replace('{n}', String(teamSize))}
+              </p>
+            </div>
+          )}
+          {duration && (
+            <div>
+              <Eyebrow variant="meta" className="pp-meta-k">{t('project.meta.duration')}</Eyebrow>
+              <p className="pp-meta-v">{duration}</p>
             </div>
           )}
           <div>

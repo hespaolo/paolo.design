@@ -1,5 +1,8 @@
 #root {
+  /* 100vh includes the collapsed browser chrome on mobile and leaves parasitic
+     scroll; 100dvh tracks the actual visual viewport (vh kept as fallback). */
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   overflow-x: clip;
 }
@@ -7,6 +10,7 @@
 .app {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   background: transparent;
   color: var(--dt-color-base-white);

@@ -109,6 +109,23 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               <p style={{ margin: 'var(--dt-spacing-1) 0 0', lineHeight: 1.6, color: 'var(--dt-color-semantic-text-secondary)', whiteSpace: 'pre-line' }}>
                 {renderRichText(step.content)}
               </p>
+              {step.link && (
+                <a
+                  href={step.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-block',
+                    marginTop: 'var(--dt-spacing-2)',
+                    fontWeight: 600,
+                    color: 'var(--dt-color-semantic-text-primary)',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: 3,
+                  }}
+                >
+                  {step.linkLabel ?? step.link} ↗
+                </a>
+              )}
             </div>
           </li>
         ))}
@@ -127,6 +144,36 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               <h1 id="expanded-project-title">{project.title}</h1>
               {project.year && <span className="expanded-hero-year">{project.year}</span>}
             </div>
+            {project.context && project.id !== 1 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--dt-spacing-2)', marginBottom: 'var(--dt-spacing-2)', fontSize: 'var(--dt-typography-fontSize-sm)', opacity: 0.9 }}>
+                <span
+                  style={{
+                    padding: 'var(--dt-spacing-1) var(--dt-spacing-3)',
+                    borderRadius: 'var(--dt-border-radius-button)',
+                    border: '1px solid rgba(255,255,255,0.4)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    fontSize: 'var(--dt-typography-fontSize-xs)',
+                    fontWeight: 600,
+                  }}
+                >
+                  {t(`project.context.${project.context}`)}
+                </span>
+                <span>
+                  {[
+                    project.client,
+                    project.teamSize != null
+                      ? project.teamSize <= 1
+                        ? t('project.meta.team.solo')
+                        : t('project.meta.team.value').replace('{n}', String(project.teamSize))
+                      : null,
+                    project.projectDetails?.duration,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              </div>
+            )}
             {project.company && !project.companyLink && <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>{project.company}</div>}
             {project.companyLink && (
               <a

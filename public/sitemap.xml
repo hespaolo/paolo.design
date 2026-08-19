@@ -4,14 +4,16 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <!--
-    Site tree for paolo.design — three language variants (en, dk, it) for every
-    indexable route. Excluded: /design-system (developer-only), /:lang/* NotFound.
+    Site tree for paolo.design: three language variants (en, dk, it) for every
+    indexable route. Excluded: /design-system (developer-only), /:lang/* NotFound,
+    and the noindexed semi-hidden pages (/world, /contemporary, /queer,
+    /allarme-regio, see ROUTE_CONFIGS in src/utils/seo.ts).
     Root / 301-redirects to /:lang/home based on stored language preference.
   -->
 
   <url>
     <loc>https://www.paolo.design/en/home</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/home"/>
@@ -21,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/it/home</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/home"/>
@@ -31,7 +33,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/dk/home</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/home"/>
@@ -42,7 +44,7 @@
 
   <url>
     <loc>https://www.paolo.design/en/match</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/match"/>
@@ -52,7 +54,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/it/match</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/match"/>
@@ -62,7 +64,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/dk/match</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/match"/>
@@ -72,132 +74,39 @@
   </url>
 
   <url>
-    <loc>https://www.paolo.design/en/world</loc>
-    <lastmod>2026-05-21</lastmod>
+    <loc>https://www.paolo.design/en/manifesto</loc>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/world"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/world"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/world"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/world"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/manifesto"/>
   </url>
   <url>
-    <loc>https://www.paolo.design/it/world</loc>
-    <lastmod>2026-05-21</lastmod>
+    <loc>https://www.paolo.design/it/manifesto</loc>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/world"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/world"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/world"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/world"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/manifesto"/>
   </url>
   <url>
-    <loc>https://www.paolo.design/dk/world</loc>
-    <lastmod>2026-05-21</lastmod>
+    <loc>https://www.paolo.design/dk/manifesto</loc>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/world"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/world"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/world"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/world"/>
-  </url>
-
-  <url>
-    <loc>https://www.paolo.design/en/allarme-regio</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/allarme-regio"/>
-  </url>
-  <url>
-    <loc>https://www.paolo.design/it/allarme-regio</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/allarme-regio"/>
-  </url>
-  <url>
-    <loc>https://www.paolo.design/dk/allarme-regio</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/allarme-regio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/allarme-regio"/>
-  </url>
-
-  <url>
-    <loc>https://www.paolo.design/en/contemporary</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/contemporary"/>
-  </url>
-  <url>
-    <loc>https://www.paolo.design/it/contemporary</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/contemporary"/>
-  </url>
-  <url>
-    <loc>https://www.paolo.design/dk/contemporary</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/contemporary"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/contemporary"/>
-  </url>
-
-  <url>
-    <loc>https://www.paolo.design/en/queer</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/queer"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/queer"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/queer"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/queer"/>
-  </url>
-  <url>
-    <loc>https://www.paolo.design/it/queer</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/queer"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/queer"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/queer"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/queer"/>
-  </url>
-  <url>
-    <loc>https://www.paolo.design/dk/queer</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/queer"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/queer"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/queer"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/queer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/manifesto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/manifesto"/>
   </url>
 
   <url>
     <loc>https://www.paolo.design/en/privacy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/privacy"/>
@@ -207,7 +116,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/it/privacy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/privacy"/>
@@ -217,7 +126,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/dk/privacy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/privacy"/>
@@ -228,7 +137,7 @@
 
   <url>
     <loc>https://www.paolo.design/en/cookie-policy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/cookie-policy"/>
@@ -238,7 +147,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/it/cookie-policy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/cookie-policy"/>
@@ -248,7 +157,7 @@
   </url>
   <url>
     <loc>https://www.paolo.design/dk/cookie-policy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/cookie-policy"/>

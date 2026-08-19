@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { preloadImage } from '../../utils/preload'
 import SwipeControls from './SwipeControls'
 import SwipeDraggableCard from './SwipeDraggableCard'
-import SwipeEmptyState from './SwipeEmptyState'
+import MatchFinale from './MatchFinale'
 import type { SwipeItem } from './types'
 
 interface SwipeTinderProps {
@@ -25,6 +25,8 @@ const SwipeTinder = memo(({
   className = '',
 }: SwipeTinderProps) => {
   const [index, setIndex] = useState(0)
+  // Direction of every swipe so far; popped on go-back so the like count stays honest
+  const [swipeHistory, setSwipeHistory] = useState<Array<'left' | 'right'>>([])
   const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 200)
   const canSwipe = index < items.length
   const stack = useMemo(() => items.slice(index, index + stackSize), [index, items, stackSize])
@@ -75,11 +77,13 @@ const SwipeTinder = memo(({
       onSwipeLeft?.(item)
     }
 
+    setSwipeHistory((previous) => [...previous, direction])
     setIndex((previous) => previous + 1)
   }, [canSwipe, index, items, onSwipeLeft, onSwipeRight])
 
   const handleGoBack = useCallback(() => {
     if (index > 0) {
+      setSwipeHistory((previous) => previous.slice(0, -1))
       setIndex((previous) => previous - 1)
     }
   }, [index])
@@ -148,7 +152,10 @@ const SwipeTinder = memo(({
           onSwipeRight={() => handleSwipe('right')}
         />
       ) : (
-        <SwipeEmptyState />
+        <MatchFinale
+          likedCount={swipeHistory.filter((direction) => direction === 'right').length}
+          totalCount={items.length}
+        />
       )}
     </div>
   )

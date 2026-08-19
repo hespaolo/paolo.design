@@ -324,6 +324,11 @@
   backdrop-filter: blur(var(--dt-effect-blur-sm));
 }
 
+.ws-panel-context {
+  margin-left: var(--dt-spacing-2);
+  color: var(--dt-color-semantic-text-onDarkMuted);
+}
+
 .ws-panel-title {
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
@@ -499,6 +504,11 @@
 
 /* geometry/typography comes from the <Chip variant="tag"> atom */
 .bento-card-type {
+  color: var(--dt-color-semantic-text-onDarkMuted);
+  background: var(--dt-color-semantic-background-glassPill);
+}
+
+.bento-card-context {
   color: var(--dt-color-semantic-text-onDarkMuted);
   background: var(--dt-color-semantic-background-glassPill);
 }

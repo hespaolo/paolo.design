@@ -11,6 +11,7 @@ export type RouteKey =
   | 'allarme-regio'
   | 'contemporary'
   | 'queer'
+  | 'manifesto'
   | 'project'
   | 'design-system'
   | 'privacy'
@@ -43,10 +44,13 @@ type RouteConfig = {
 export const ROUTE_CONFIGS: Record<RouteKey, RouteConfig> = {
   home: { path: 'home', priority: 1.0 },
   match: { path: 'match', priority: 0.9 },
-  world: { path: 'world', priority: 0.8 },
-  'allarme-regio': { path: 'allarme-regio', priority: 0.7, isCreativeWork: true },
-  contemporary: { path: 'contemporary', priority: 0.7, isCreativeWork: true },
-  queer: { path: 'queer', priority: 0.7, isCreativeWork: true },
+  // world / contemporary / queer / allarme-regio are semi-hidden pages (not in
+  // the main navigation): noindex for now, dedicated case studies will follow.
+  world: { path: 'world', priority: 0.8, noindex: true },
+  'allarme-regio': { path: 'allarme-regio', priority: 0.7, isCreativeWork: true, noindex: true },
+  contemporary: { path: 'contemporary', priority: 0.7, isCreativeWork: true, noindex: true },
+  queer: { path: 'queer', priority: 0.7, isCreativeWork: true, noindex: true },
+  manifesto: { path: 'manifesto', priority: 0.8 },
   // Per-project case-study pages live at /:lang/project/:id. The slug here is the
   // shared base — Seo receives per-project title/description overrides at runtime.
   project: { path: 'project', priority: 0.6, isCreativeWork: true },

@@ -111,6 +111,38 @@ const AllarmeRegio = memo(() => {
 
       <BuzzerButton onPress={handleBuzzerPress} />
 
+      <div style={{ maxWidth: 480 }}>
+        <h2
+          style={{
+            fontFamily: tokens.typography.fontFamily.heading,
+            fontSize: tokens.typography.fontSize.lg,
+            fontWeight: tokens.typography.fontWeight.bold,
+            color: tokens.color.base.white,
+            textTransform: 'uppercase',
+            letterSpacing: tokens.typography.letterSpacing.wide,
+            marginBottom: '12px',
+          }}
+        >
+          la storia vera
+        </h2>
+        <p
+          style={{
+            fontFamily: tokens.typography.fontFamily.primary,
+            fontSize: tokens.typography.fontSize.sm,
+            lineHeight: tokens.typography.lineHeight.relaxed,
+            color: 'rgba(255,255,255,0.6)',
+          }}
+        >
+          IAAD ha due sedi: Via Pisa e Regio Parco. Ogni volta che la lezione era
+          a Regio Parco, qualcuno finiva per sbaglio a Via Pisa. Così ho coniato
+          "allarme regio" 🚨 sul gruppo WhatsApp della classe, e il termine è
+          stato adottato spontaneamente da tutti. Al terzo anno, con le skill
+          maturate, il meme è diventato uno strumento vero: un canale Telegram e
+          questo bottone, che chiunque della classe può premere per avvisare
+          tutti gli altri. Da problema ricorrente a strumento con utenti reali.
+        </p>
+      </div>
+
       {sirenShowerKey > 0 && (
         <div
           className="siren-shower"

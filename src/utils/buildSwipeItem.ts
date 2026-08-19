@@ -1,5 +1,12 @@
 import type { SwipeItem } from '../components/match/types'
 
+export type ProjectContext =
+  | 'client'
+  | 'internship'
+  | 'academic'
+  | 'personal'
+  | 'hackathon'
+
 export interface MatchItemData {
   id: number
   year: number
@@ -9,6 +16,9 @@ export interface MatchItemData {
   category: string | null
   company: string
   companyLink: string
+  context: ProjectContext
+  client: string | null
+  teamSize: number
   imageUrls: string[]
 }
 
@@ -40,13 +50,22 @@ function getStepsFromTranslations(
   baseKey: string,
   t: Translate,
   maxItems: number = 12
-): { title: string; content: string }[] {
-  const steps: { title: string; content: string }[] = []
+): { title: string; content: string; link?: string; linkLabel?: string }[] {
+  const steps: { title: string; content: string; link?: string; linkLabel?: string }[] = []
   for (let i = 0; i < maxItems; i++) {
     const titleKey = `${baseKey}.${i}.title`
     const title = t(titleKey)
     if (title === titleKey) break
-    steps.push({ title, content: t(`${baseKey}.${i}.content`) })
+    const linkKey = `${baseKey}.${i}.link`
+    const link = t(linkKey)
+    const linkLabelKey = `${baseKey}.${i}.linkLabel`
+    const linkLabel = t(linkLabelKey)
+    steps.push({
+      title,
+      content: t(`${baseKey}.${i}.content`),
+      link: link !== linkKey ? link : undefined,
+      linkLabel: linkLabel !== linkLabelKey ? linkLabel : undefined,
+    })
   }
   return steps
 }
@@ -76,6 +95,13 @@ export function buildSwipeItem(
     t
   )
 
+  const durationKey = `match.items.${itemId}.projectDetails.duration`
+  const duration = t(durationKey)
+  const descriptionKey = `match.items.${itemId}.projectDetails.description`
+  const description = t(descriptionKey)
+  const roleKey = `match.items.${itemId}.projectDetails.role`
+  const role = t(roleKey)
+
   return {
     id: itemData.id,
     title: t(`match.items.${itemId}.title`),
@@ -83,10 +109,14 @@ export function buildSwipeItem(
     year: itemData.year,
     company: itemData.company,
     companyLink: itemData.companyLink,
+    context: itemData.context,
+    client: itemData.client,
+    teamSize: itemData.teamSize,
     imageUrls: itemData.imageUrls,
     projectDetails: {
-      description: t(`match.items.${itemId}.projectDetails.description`),
-      role: t(`match.items.${itemId}.projectDetails.role`),
+      description: description !== descriptionKey ? description : undefined,
+      role: role !== roleKey ? role : undefined,
+      duration: duration !== durationKey ? duration : undefined,
       technologies: technologies.length > 0 ? technologies : undefined,
       achievements: achievements.length > 0 ? achievements : undefined,
       hobbies: hobbies.length > 0 ? hobbies : undefined,

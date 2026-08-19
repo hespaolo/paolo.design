@@ -74,6 +74,7 @@ function TestApp({ initialEntries }: { initialEntries: string[] }) {
               <Route path="allarme-regio" element={<StubAllarmeRegio />} />
               <Route path="contemporary" element={<StubContemporary />} />
               <Route path="queer" element={<StubQueer />} />
+              <Route path="manifesto" element={<div data-testid="page-manifesto" />} />
               <Route path="*" element={<StubNotFound />} />
             </Route>
 
@@ -86,6 +87,7 @@ function TestApp({ initialEntries }: { initialEntries: string[] }) {
             <Route path="/allarme-regio" element={<LangRedirect />} />
             <Route path="/contemporary" element={<LangRedirect />} />
             <Route path="/queer" element={<LangRedirect />} />
+            <Route path="/manifesto" element={<LangRedirect />} />
             <Route path="*" element={<RootRedirect />} />
           </Routes>
           <LocationDisplay />
@@ -109,6 +111,11 @@ describe('Routing', () => {
     it('/en/match renders Match', () => {
       render(<TestApp initialEntries={['/en/match']} />)
       expect(screen.getByTestId('page-match')).toBeInTheDocument()
+    })
+
+    it('/en/manifesto renders Manifesto', () => {
+      render(<TestApp initialEntries={['/en/manifesto']} />)
+      expect(screen.getByTestId('page-manifesto')).toBeInTheDocument()
     })
 
     it('/en/world renders World', () => {

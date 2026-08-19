@@ -79,7 +79,7 @@ const Home = memo(() => {
           <p className="home-subtitle">
             {t('home.tagline.prefix')}
             <strong style={{ fontWeight: tokens.typography.fontWeight.extrabold }}>
-              {t('home.tagline.bold')}.
+              {t('home.tagline.bold')}
             </strong>
           </p>
           <div className="hero-cta-group">
@@ -102,6 +102,12 @@ const Home = memo(() => {
         isVisible={showBottomBar}
       />
       <WhoAmISection />
+      <section className="home-manifesto" aria-labelledby="home-manifesto-link">
+        <p className="home-manifesto-excerpt">{t('home.manifesto.excerpt')}</p>
+        <LangLink to="/manifesto" id="home-manifesto-link" className="home-manifesto-link">
+          {t('home.manifesto.link')} →
+        </LangLink>
+      </section>
       <ProjectsSection />
       <ContactsSection />
       <ArtSection />

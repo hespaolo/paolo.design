@@ -20,7 +20,7 @@ import './ProjectPage.css'
 const matchItems = matchItemsData as MatchItemData[]
 
 // Case-study reading order: websites carousel order, then the bento grid.
-const PROJECT_ORDER = [3, 8, 15, 13, 12, 14, 2, 4, 6, 7, 9, 10, 11]
+const PROJECT_ORDER = [3, 16, 15, 13, 12, 14, 2, 4, 6, 7, 9, 10, 11]
 
 const ProjectPage = memo(() => {
   const { id } = useParams<{ id: string }>()
@@ -152,7 +152,7 @@ const ProjectPageContent = memo(
       })
     }, [item.id, data.title, data.companyLink])
 
-    const { description, role, technologies, achievements } = data.projectDetails ?? {}
+    const { description, role, duration, technologies, achievements } = data.projectDetails ?? {}
 
     return (
       <div className="project-page">
@@ -171,9 +171,12 @@ const ProjectPageContent = memo(
         <ProjectHero
           title={data.title}
           subtitle={data.subtitle}
-          role={role}
           year={item.year}
           category={item.category}
+          context={item.id === 1 ? undefined : item.context}
+          client={item.client}
+          teamSize={item.id === 1 ? undefined : item.teamSize}
+          duration={duration}
           image={images[0]}
           onOpenImage={() => setLightbox(0)}
           t={t}
@@ -200,6 +203,8 @@ const ProjectPageContent = memo(
               onOpenImage={
                 chapterMedia[i] ? () => setLightbox(chapterMedia[i]!.lightboxIndex) : undefined
               }
+              link={'link' in chapter ? chapter.link : undefined}
+              linkLabel={'linkLabel' in chapter ? chapter.linkLabel : undefined}
             />
           ))}
         </div>

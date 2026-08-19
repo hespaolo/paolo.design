@@ -9,24 +9,15 @@ import Eyebrow from '../ui/Eyebrow'
 import Chip from '../ui/Chip'
 import ProjectStoryCard, { type StoryOrigin } from './ProjectStoryCard'
 import { useExpansion } from '../../contexts/ExpansionContext'
+import type { MatchItemData } from '../../utils/buildSwipeItem'
 import './ProjectsSection.css'
 
-interface MatchItem {
-  id: number
-  year: number
-  showInMatch: boolean
-  showInHome: boolean
-  homeSection: 'websites' | 'other' | null
-  category: string | null
-  company: string
-  companyLink: string
-  imageUrls: string[]
-}
+type MatchItem = MatchItemData
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Carousel order: 1 nobs tattoo kiosk, 2 nobs 3d thanks, 3 aurora, 4 chess-3d, 5 my contemporary, 6 orologiaio e orafa
-const CAROUSEL_ORDER_IDS = [3, 8, 15, 13, 12, 14]
+// Carousel order: 1 nobs (umbrella case study), 2 paolo.design, 3 aurora, 4 chess-3d, 5 my contemporary, 6 orologiaio e orafa
+const CAROUSEL_ORDER_IDS = [3, 16, 15, 13, 12, 14]
 
 const websiteMatchProjects = matchItems
   .filter(item => item.showInHome && item.homeSection === 'websites')
@@ -294,6 +285,9 @@ const ProjectsSection = memo(() => {
                       </span>
                       <div className="ws-panel-reveal">
                         <span className="ws-panel-year">{project.year}</span>
+                        <span className="ws-panel-year ws-panel-context">
+                          {t(`project.context.${project.context}`)}
+                        </span>
                         <h3 className="ws-panel-title">
                           {t(`match.items.${project.id}.title`)}
                         </h3>
@@ -349,6 +343,9 @@ const ProjectsSection = memo(() => {
                           </Eyebrow>
                           <Chip variant="tag" className="bento-card-type">
                             {project.category || 'Project'}
+                          </Chip>
+                          <Chip variant="tag" className="bento-card-context">
+                            {t(`project.context.${project.context}`)}
                           </Chip>
                         </div>
                         <h3 className="bento-card-title">
