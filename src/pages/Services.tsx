@@ -216,7 +216,7 @@ const Services = memo(() => {
                       </span>
                       <button
                         type="button"
-                        className="services-upsell-info"
+                        className="services-upsell-info tap-44"
                         aria-expanded={openInfo === i}
                         aria-controls={`upsell-note-${i}`}
                         onClick={() => setOpenInfo(prev => (prev === i ? null : i))}

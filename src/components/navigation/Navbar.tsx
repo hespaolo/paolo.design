@@ -348,7 +348,7 @@ const Navbar = memo(() => {
         </nav>
         {/* Menu Toggle on the left */}
         <button
-          className="menu-toggle"
+          className="menu-toggle tap-44"
           onClick={handleMenuToggle}
           aria-label={t('aria.menu_toggle')}
           aria-expanded={isMenuOpen}
@@ -414,7 +414,7 @@ const Navbar = memo(() => {
             {languages.map(lang => (
               <button
                 key={lang.code}
-                className={`language-option ${selectedLanguage === lang.code ? 'active' : ''}`}
+                className={`language-option tap-44 ${selectedLanguage === lang.code ? 'active' : ''}`}
                 onClick={() => handleLanguageChange(lang.code)}
                 // Include the visible code ("dk") so the accessible name matches
                 // the label text (WCAG 2.5.3 label-content-name-mismatch).
@@ -452,7 +452,7 @@ const Navbar = memo(() => {
               return (
                 <li key={item.key} className="menu-overlay-item">
                   <button
-                    className={`menu-overlay-link ${gradientClass} ${isActive ? 'active' : ''}`}
+                    className={`menu-overlay-link tap-44 ${gradientClass} ${isActive ? 'active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => handleMenuItemClick(item)}
                   >

@@ -52,14 +52,6 @@
   opacity: 1;
 }
 
-/* The home page desaturates every canvas on it (`body.home-page canvas`) for
-   the greyscale hero sphere. This one is already ink and grey, so the filter is
-   a no-op today — but it would silently swallow any future colour, so it is
-   switched off here rather than left to chance. */
-.tagline-3d .tagline-3d-canvas {
-  filter: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .tagline-3d-text,
   .tagline-3d-canvas {

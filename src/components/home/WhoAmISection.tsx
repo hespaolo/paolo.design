@@ -83,7 +83,11 @@ const WhoAmISection = memo(() => {
           // reveal was only ~58% done at that point, so jumping here from the
           // menu left the whole section washed out at opacity 0.18.
           end: 'top top+=80',
-          scrub: 0.4,
+          // true, not a number: a numeric scrub smooths the animation over that
+          // many seconds, so on a flick the fade trails the finger by 0.4s and
+          // you scroll through washed-out content that catches up afterwards.
+          // Locked to scroll position it can never lag.
+          scrub: true,
           onUpdate: st => setIsVisible(st.progress > 0.62),
         },
       })
@@ -180,7 +184,7 @@ const WhoAmISection = memo(() => {
                 <button
                   key={c.variant}
                   type="button"
-                  className="whoami-dot"
+                  className="whoami-dot tap-44"
                   aria-label={label}
                   aria-current={i === activeIndex ? 'true' : undefined}
                   data-active={i === activeIndex}

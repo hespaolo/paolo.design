@@ -291,6 +291,14 @@ body.navbar-menu-open .navigation {
 }
 
 /* Language Selector Styles */
+/* The three language chips sit 28px apart. Left at the full 44px the tap areas
+   would overlap by 16px and a thumb aiming at "dk" could land on "en", so the
+   width is capped to the pitch: they touch, never overlap. 28x44 clears the
+   24x24 floor in WCAG 2.5.8 with room to spare, and the design does not move. */
+.language-option {
+  --tap-min: 28px;
+}
+
 .language-selector {
   position: relative;
   height: 22px;

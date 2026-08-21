@@ -28,10 +28,6 @@ body.match-page {
   padding-top: calc(clamp(100px, 12dvh, 160px) + env(safe-area-inset-top, 0px));
 }
 
-body.home-page canvas {
-  filter: grayscale(1);
-}
-
 /* Manifesto excerpt — a quiet bridge between About and Selected Work.
    Kept OUTSIDE WhoAmISection: its GSAP pan is calibrated on section height. */
 .home-manifesto {

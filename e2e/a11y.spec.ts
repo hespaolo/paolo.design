@@ -66,3 +66,50 @@ test('project lightbox traps focus and restores it on close', async ({ page }) =
   // focus restored to the trigger
   await expect(page.locator(':focus')).toHaveClass(/pp-shot/)
 })
+
+/* Tap targets.
+
+   The floor is 44px, the value in --dt-size-button-sm. Controls that are
+   visually smaller carry the `.tap-44` utility, which grows the tappable area
+   with a centred pseudo-element and leaves the layout alone — so the measured
+   box here is the union of the element's own rect and its ::after.
+
+   This guards a fix, not a feature: the menu button shipped at 100x22 and the
+   three language chips at 22x24, and nobody noticed until they were hard to
+   press on a real phone. Inline links inside running text are excluded on
+   purpose — WCAG 2.5.8 exempts them, and padding them out would break the
+   sentence they live in. */
+const TAP_FLOOR = 44
+
+for (const path of ['/it/home', '/it/services', '/it/about']) {
+  test(`tap targets are at least ${TAP_FLOOR}px tall on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(path)
+    await page.waitForTimeout(1800)
+
+    const tooSmall = await page.evaluate(floor => {
+      const controls = 'button, [role="button"], .language-option, .menu-overlay-link'
+      const out: string[] = []
+      for (const el of document.querySelectorAll<HTMLElement>(controls)) {
+        // offset*, not getBoundingClientRect: sections carry a scroll-driven
+        // scale, and a rect measured while an ancestor sits at scale(0.95)
+        // reports a 44px button as 42 and fails for no reason.
+        if (el.offsetWidth === 0 || el.offsetHeight === 0) continue
+        const after = getComputedStyle(el, '::after')
+        const height = Math.max(el.offsetHeight, parseFloat(after.minHeight) || 0)
+        const width = Math.max(el.offsetWidth, parseFloat(after.minWidth) || 0)
+        // 24px is the WCAG 2.5.8 AA floor for width when neighbours are spaced;
+        // height has no such exemption here, everything must clear 44.
+        if (height < floor || width < 24) {
+          const name = (el.getAttribute('aria-label') || el.textContent || el.tagName).trim()
+          out.push(
+            `${el.className || el.tagName} "${name.slice(0, 30)}" ${Math.round(width)}x${Math.round(height)}`,
+          )
+        }
+      }
+      return [...new Set(out)]
+    }, TAP_FLOOR)
+
+    expect(tooSmall).toEqual([])
+  })
+}

@@ -63,6 +63,7 @@ const STATES = [
 
 const SECTIONS = [
   { id: 'buttons', label: 'Button' },
+  { id: 'tap', label: 'Tap target' },
   { id: 'floating-bar', label: 'Floating bar' },
   { id: 'colour', label: 'Colour' },
   { id: 'type', label: 'Typography' },
@@ -250,6 +251,38 @@ const DesignSystem = memo(() => {
               <StateRow key={v} variant={v} />
             ))}
           </div>
+        </Section>
+
+        {/* ------------------------------ Tap target ------------------------------ */}
+        <Section id="tap" title="Tap target" source="src/index.css · .tap-44">
+          <p className="ds-note">
+            The floor is <code>--dt-size-button-sm</code>, 44px — the same token the small button
+            size uses, so a control and a button agree on what &ldquo;small enough to still be
+            pressable&rdquo; means. Anything drawn smaller carries <code>.tap-44</code>, which grows
+            the tappable area with a centred pseudo-element and leaves the layout untouched. Padding
+            would have pushed the design around; this doesn&apos;t move a pixel.
+          </p>
+          <p className="ds-note">
+            Where neighbours sit close together, <code>--tap-min</code> caps the width to the
+            spacing between them: the three language chips are 28px apart, and at a full 44 their
+            areas overlapped by 16px, so a thumb aiming at one could land on the next. Inline links
+            inside running text are left alone — WCAG 2.5.8 exempts them, and padding them out
+            breaks the sentence they live in.
+          </p>
+          <div className="ds-demo ds-demo-row">
+            <span className="ds-tap-demo">
+              <span className="ds-tap-visual">menu</span>
+            </span>
+            <span className="ds-tap-demo" data-capped>
+              <span className="ds-tap-visual">it</span>
+            </span>
+            <span className="ds-matrix-label">dashed = the area a finger can hit</span>
+          </div>
+          <p className="ds-note" style={{ marginTop: 'var(--dt-spacing-5)' }}>
+            <code>e2e/a11y.spec.ts</code> fails the build if any control on the home, services or
+            about page drops below it. That guard exists because the menu button shipped at
+            100&times;22 and nobody noticed until it was hard to press on a real phone.
+          </p>
         </Section>
 
         {/* ---------------------------- FloatingActionBar ---------------------------- */}

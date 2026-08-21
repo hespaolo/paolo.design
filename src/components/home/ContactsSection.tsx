@@ -68,7 +68,11 @@ const ContactsSection = memo(
             trigger: section,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.4,
+            // true, not a number: a numeric scrub smooths the animation over that
+            // many seconds, so on a flick the fade trails the finger by 0.4s and
+            // you scroll through washed-out content that catches up afterwards.
+            // Locked to scroll position it can never lag.
+            scrub: true,
           },
         })
       }, section)

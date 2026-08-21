@@ -163,10 +163,10 @@ const TriptychCard = memo(
             {/* The link and the button do their own thing: stop the click here
                 so it doesn't also bubble up and flip the card underneath. */}
             <div className="triptych-card-back-actions" onClick={e => e.stopPropagation()}>
-              <LangLink to="/about" className="triptych-card-back-link">
+              <LangLink to="/about" className="triptych-card-back-link tap-44">
                 {moreLabel} →
               </LangLink>
-              <button type="button" className="triptych-card-back-close" onClick={toggle}>
+              <button type="button" className="triptych-card-back-close tap-44" onClick={toggle}>
                 {backLabel}
               </button>
             </div>

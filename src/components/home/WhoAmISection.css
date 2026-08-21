@@ -411,7 +411,11 @@
   margin-top: 20px;
 }
 
+/* Same reason as the language chips: 26px is the pitch between dots, so the
+   tap areas meet without overlapping. Height still goes to the full 44. */
 .whoami-dot {
+  --tap-min: 26px;
+
   /* 24x24 touch target (WCAG 2.5.8) with an 8px visible dot: the 8px padding +
      background-clip: content-box keeps the painted dot small while the button
      itself stays tappable. */
