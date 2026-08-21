@@ -129,16 +129,29 @@
   margin-bottom: var(--dt-spacing-18);
 }
 
+/* A single grid cell holding every phrase at once: the hidden sizers plus the
+   visible one. The row is as tall as the longest phrase, whatever the language
+   or the screen width, so nothing below moves while the text cycles. The font
+   metrics live here rather than on the text span so all the copies share them. */
 .contacts-cycler-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* font metrics live here (not on the text span) so the em-based min-height
-     below tracks the real headline size — reserving two full lines means the
-     content below never shifts when a phrase wraps from one line to two */
+  display: grid;
+  place-items: center;
   font-size: clamp(28px, 7.5vw, 48px);
   line-height: 1.05;
-  min-height: 2.1em;
+}
+
+.contacts-cycler-title > * {
+  grid-area: 1 / 1;
+}
+
+/* visibility, not display: the sizers have to keep taking up space */
+.contacts-cycler-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-futurbol);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
+  text-transform: uppercase;
 }
 
 .contacts-cycler-title-text {

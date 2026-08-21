@@ -141,6 +141,40 @@
   margin: 0 0 var(--dt-spacing-3);
 }
 
+/* The three employers link out to their sites. The arrow is part of the link so
+   it can't be read as a separate control, and it stays on the same line as the
+   last word so the label never breaks away from its own affordance. */
+.about-step-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--dt-color-semantic-border-divider);
+  transition:
+    color 180ms var(--dt-transition-easing-default),
+    border-color 180ms var(--dt-transition-easing-default);
+}
+
+.about-step-link svg {
+  /* inline-block, explicitly: the global reset sets svg to display: block, so
+     the arrow dropped onto a line of its own under the company name */
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.28em;
+  vertical-align: baseline;
+}
+
+.about-step-link:hover,
+.about-step-link:focus-visible {
+  color: var(--dt-color-semantic-text-match);
+  border-color: var(--dt-color-semantic-text-match);
+}
+
+.about-step-link:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-match);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 .about-step-body {
   font-family: var(--dt-typography-fontFamily-primary);
   font-size: var(--dt-typography-fontSize-base);

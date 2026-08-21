@@ -15,31 +15,7 @@ p.hero-tagline {
   overflow: visible;
 }
 
-/* ------------------------------- 3D word -------------------------------- */
-
-.hero-tagline-3d {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-
-  display: inline-block;
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  color: var(--dt-color-semantic-text-primary);
-  /* Stacked shadows read as extrusion; the last one is the shadow it casts.
-     In em, not px: this word sits in a subtitle that scales with the viewport,
-     and a fixed 5px depth that looked right at 28px turned the word into a
-     smudge at 18px. */
-  letter-spacing: 0.02em;
-  padding-inline: 0.1em;
-  text-shadow:
-    0.03em 0.03em 0 rgba(18, 18, 18, 0.38),
-    0.06em 0.06em 0 rgba(18, 18, 18, 0.29),
-    0.09em 0.09em 0 rgba(18, 18, 18, 0.2),
-    0.12em 0.12em 0 rgba(18, 18, 18, 0.12),
-    0.15em 0.15em 0.22em rgba(18, 18, 18, 0.2);
-  transform: perspective(420px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transform-style: preserve-3d;
-  will-change: transform;
-}
+/* The 3D word lives in Tagline3DWord.tsx / .css: it is a canvas now. */
 
 /* ----------------------------- glitch word ------------------------------ */
 
@@ -121,10 +97,6 @@ p.hero-tagline {
 
 /* Both effects are decoration. Off means off, not slower. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-tagline-3d {
-    transform: none;
-  }
-
   .hero-tagline-glitch::before,
   .hero-tagline-glitch::after {
     display: none;

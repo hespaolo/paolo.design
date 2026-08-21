@@ -11,11 +11,16 @@ import './About.css'
 
 /**
  * Timeline steps, oldest first. `when` holds a duration or a phase label rather
- * than a year: the years aren't recorded anywhere in the repo, and a plausible
- * guess on a CV is worse than an honest span. Swap them for real dates in the
- * `about.timeline.N.when` keys when they're known.
  */
 const STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const
+
+/** Employer sites, by step. Not in i18n: a URL is not copy, and keeping it out
+ *  of the language files stops the same link from drifting across three of them. */
+const STEP_LINKS: Partial<Record<number, string>> = {
+  1: 'https://www.dierresoftware.com/it',
+  2: 'https://neosyn.it',
+  3: 'https://www.corley.it',
+}
 
 /** The last step is the present one and reads differently from the history above it. */
 const CURRENT_STEP = STEPS[STEPS.length - 1]
@@ -60,7 +65,30 @@ const About = memo(() => {
                 data-current={i === CURRENT_STEP ? 'true' : undefined}
               >
                 <span className="about-step-when">{t(`about.timeline.${i}.when`)}</span>
-                <h3 className="about-step-what">{t(`about.timeline.${i}.what`)}</h3>
+                <h3 className="about-step-what">
+                  {STEP_LINKS[i] ? (
+                    <a
+                      className="about-step-link"
+                      href={STEP_LINKS[i]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t(`about.timeline.${i}.what`)}
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M7 17 17 7M7 7h10v10"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  ) : (
+                    t(`about.timeline.${i}.what`)
+                  )}
+                </h3>
                 <p className="about-step-body">{renderRichText(t(`about.timeline.${i}.body`))}</p>
               </li>
             ))}

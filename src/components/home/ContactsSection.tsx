@@ -178,6 +178,17 @@ const ContactsSection = memo(
               aria-hidden="true"
             >
               <div className="contacts-cycler-title">
+                {/* Invisible copies of every phrase, stacked in the same grid
+                    cell as the visible one. The cell is as tall as the tallest
+                    of them, so the black band keeps one height for the whole
+                    cycle. This replaces a hard-coded two-line reservation that
+                    the longest Italian phrase overflowed by a line, making the
+                    section jump 34px every time it came round. */}
+                {Array.from({ length: MARQUEE_PHRASE_COUNT }, (_, i) => (
+                  <span key={`sizer-${i}`} className="contacts-cycler-sizer">
+                    {renderPhraseLines(t(`home.contacts.marquee.${i}`))}
+                  </span>
+                ))}
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={phraseIndex}
