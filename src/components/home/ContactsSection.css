@@ -1,8 +1,8 @@
 .contacts-section {
-  margin-top: var(--dt-spacing-20);
+  margin-top: 0;
   /* black band sized by its content, not the section-base 100vh default */
   min-height: auto;
-  padding: var(--dt-spacing-20) 0 var(--dt-spacing-20);
+  padding: var(--home-gap-half) 0;
   background: var(--dt-color-base-black);
   color: var(--dt-color-semantic-text-inverse);
   display: flex;
@@ -91,7 +91,7 @@
 .contacts-marquee--title .contacts-marquee-text {
   font-family: var(--font-futurbol);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(48px, 6vw, 96px);
+  font-size: clamp(48px, 4.8vw, 77px);
   line-height: 1.1;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
   text-transform: uppercase;

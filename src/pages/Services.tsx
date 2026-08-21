@@ -174,6 +174,14 @@ const Services = memo(() => {
                   data-active={i === activeTier}
                   className={`services-card${i === FEATURED ? ' services-card--featured' : ''}`}
                 >
+                  {/* Desktop only: below 1024px the same pill rides the tier tab,
+                      which is the control you are actually looking at there. */}
+                  {i === FEATURED && (
+                    <span className="services-card-badge" aria-hidden="true">
+                      {t(`services.packages.${i}.badge`)}
+                    </span>
+                  )}
+
                   <h3 className="services-card-name">{t(`services.packages.${i}.name`)}</h3>
 
                   <p className="services-card-price">

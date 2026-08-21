@@ -294,9 +294,9 @@
   --dt-typography-fontSize-responsive-verticalTitle: 5rem;
 
   /* Home hero — explicit token scale per breakpoint so the hero stays inside the design system */
-  --dt-typography-fontSize-responsive-hero-clamp: clamp(96px, 8vw, 140px);
-  --dt-typography-fontSize-responsive-hero-large-clamp: clamp(110px, 7vw, 160px);
-  --dt-typography-fontSize-responsive-hero-4k-clamp: clamp(140px, 8vw, 180px);
+  --dt-typography-fontSize-responsive-hero-clamp: clamp(77px, 6.4vw, 112px);
+  --dt-typography-fontSize-responsive-hero-large-clamp: clamp(88px, 5.6vw, 128px);
+  --dt-typography-fontSize-responsive-hero-4k-clamp: clamp(112px, 6.4vw, 144px);
   --dt-typography-fontSize-responsive-heroSubtitle-clamp: clamp(18px, 1.4vw, 24px);
   --dt-typography-fontSize-responsive-heroSubtitle-large-clamp: clamp(20px, 1.5vw, 28px);
   --dt-typography-fontSize-responsive-heroSubtitle-4k-clamp: clamp(24px, 1.5vw, 32px);

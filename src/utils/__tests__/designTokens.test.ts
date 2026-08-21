@@ -35,9 +35,13 @@ describe('design tokens structure', () => {
     expect(tokens.animation).toBeDefined()
   })
 
+  // Compared case-insensitively on purpose: index.css is the source of truth and
+  // it goes through prettier, which lowercases hex literals. Asserting the exact
+  // casing made the test fail the first time the tokens were regenerated after a
+  // format run, for a colour that had not changed.
   it('has base colors black and white', () => {
-    expect(tokens.color.base.black).toBe('#000000')
-    expect(tokens.color.base.white).toBe('#FFFFFF')
+    expect(tokens.color.base.black.toLowerCase()).toBe('#000000')
+    expect(tokens.color.base.white.toLowerCase()).toBe('#ffffff')
   })
 })
 

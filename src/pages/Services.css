@@ -140,23 +140,66 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Small marker on the recommended tier. It used to be a full-width pill inside
-   the card, which shouted louder than the price it was meant to qualify. */
-.services-tab-badge {
+/* "Most chosen" pill. One look, two homes: on the tier tab below 1024px, above
+   the featured card above it — whichever of the two you are actually looking at.
+   The gradient is the site's own match pair, so the pill belongs to the same
+   family as the CTA underneath it instead of introducing a fourth pink. */
+.services-tab-badge,
+.services-card-badge {
   position: absolute;
-  top: -9px;
   left: 50%;
-  transform: translateX(-50%);
   white-space: nowrap;
-  padding: 1px var(--dt-spacing-3);
   border-radius: var(--dt-border-radius-button, 999px);
-  background: var(--dt-color-semantic-text-match);
-  color: var(--dt-color-base-black);
-  font-size: 9px;
+  background: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  color: var(--dt-color-base-white);
+  font-family: var(--dt-typography-fontFamily-primary);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: var(--dt-typography-letterSpacing-meta);
   text-transform: uppercase;
   line-height: 1.6;
+  box-shadow: 0 6px 18px rgba(252, 69, 109, 0.32);
+  /* the tilt lives in the keyframes: a static transform here would be
+     overwritten by the animation the moment it starts */
+  animation: services-badge-idle 4.5s ease-in-out infinite;
+}
+
+.services-tab-badge {
+  top: -10px;
+  padding: 2px var(--dt-spacing-3);
+  font-size: 10px;
+}
+
+/* Desktop only: the tabs it would otherwise sit on are hidden from 1024px up. */
+.services-card-badge {
+  display: none;
+  top: -13px;
+  padding: 3px var(--dt-spacing-5);
+  font-size: 11px;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .services-card-badge {
+    display: block;
+  }
+}
+
+@keyframes services-badge-idle {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) rotate(-1.5deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-tab-badge,
+  .services-card-badge {
+    animation: none;
+    transform: translateX(-50%) rotate(-4deg);
+  }
 }
 
 .services-tab.is-active {

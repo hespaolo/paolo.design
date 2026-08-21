@@ -1,6 +1,6 @@
 .art-section {
-  margin-top: var(--dt-spacing-20);
-  padding: calc(var(--dt-spacing-24) + 80px) var(--dt-spacing-5) var(--dt-spacing-24);
+  margin-top: 0;
+  padding: var(--home-gap-half) var(--dt-spacing-5);
   background: transparent;
   display: flex;
   align-items: flex-start;
@@ -27,7 +27,7 @@
      and wrap only as a last resort. */
   white-space: pre-line;
   text-transform: uppercase;
-  font-size: clamp(1.5rem, 10.5vw, 4rem);
+  font-size: clamp(1.5rem, 8.4vw, 3.25rem);
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -44,10 +44,10 @@
 }
 
 .art-title-graphic {
-  height: 1em;       /* fallback for browsers without `cap` */
-  height: 1.2cap;      /* matches the cap-height of "PAOLO." in the same font */
-  width: auto;       /* preserve the SVG aspect ratio */
-  flex: none;        /* don't let flex shrink it off the cap-height */
+  height: 1em; /* fallback for browsers without `cap` */
+  height: 1.2cap; /* matches the cap-height of "PAOLO." in the same font */
+  width: auto; /* preserve the SVG aspect ratio */
+  flex: none; /* don't let flex shrink it off the cap-height */
 }
 
 .art-subtitle {
@@ -74,7 +74,11 @@
 .art-subtitle u {
   text-decoration: none;
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  background-image: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
+  background-image: linear-gradient(
+    90deg,
+    var(--dt-gradient-highlight-secondary),
+    var(--dt-gradient-highlight-primary)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -167,4 +171,3 @@
     margin-bottom: var(--dt-spacing-12);
   }
 }
-

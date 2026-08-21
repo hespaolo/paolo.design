@@ -1,6 +1,6 @@
 .projects-section {
-  margin-top: var(--dt-spacing-20);
-  padding: var(--dt-spacing-24) 0;
+  margin-top: 0;
+  padding: var(--home-gap-half) 0;
   background: transparent;
 }
 
@@ -29,7 +29,7 @@
   margin: 0;
   font-family: var(--font-futurbol, 'FuturBol'), var(--font-sf-pro);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(42px, 8.5vw, 82px);
+  font-size: clamp(42px, 6.8vw, 66px);
   line-height: var(--dt-typography-lineHeight-tight);
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
   color: var(--dt-color-semantic-text-primary);

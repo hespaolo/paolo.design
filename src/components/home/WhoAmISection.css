@@ -3,7 +3,10 @@
    overflow must be `clip`, not `hidden` — hidden creates a scroll container
    and silently disables position: sticky on descendants. */
 .whoami-section {
-  margin-top: var(--dt-spacing-20);
+  /* the only block that needs both: the hero above it has no padding of its
+     own, so half the gap has to come from here. */
+  margin-top: var(--home-gap-half);
+  padding-block: var(--home-gap-half);
   min-height: 175vh;
   min-height: 175svh;
   overflow: clip;
@@ -46,7 +49,7 @@
   margin: 0 0 clamp(14px, 2vh, 28px);
   font-family: var(--font-futurbol, 'FuturBol'), var(--font-sf-pro);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(42px, 8.5vw, 82px);
+  font-size: clamp(42px, 6.8vw, 66px);
   line-height: var(--dt-typography-lineHeight-tight);
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
   color: var(--dt-color-semantic-text-primary, #121212);

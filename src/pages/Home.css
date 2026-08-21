@@ -2,6 +2,16 @@ body.home-page {
   background-color: var(--dt-color-home-cream-warm);
 }
 
+/* One rhythm for the whole page: every block after the hero carries half the
+   gap above and half below, so the distance between any two of them is exactly
+   --home-gap. Before this each section brought its own padding and stacked a
+   96px margin on top, and the gaps came out at 81, 64, 145, 145, 121 and 162px.
+   That unevenness is what made the page read as irregular, not the heights. */
+.home-page {
+  --home-gap: clamp(128px, 18vh, 200px);
+  --home-gap-half: calc(var(--home-gap) / 2);
+}
+
 body.match-page {
   background-color: var(--dt-color-home-cream-light);
 }
@@ -27,7 +37,7 @@ body.home-page canvas {
 .home-manifesto {
   max-width: 720px;
   margin: 0 auto;
-  padding: var(--dt-spacing-16) var(--dt-spacing-6);
+  padding: var(--home-gap-half) var(--dt-spacing-6);
   text-align: center;
 }
 
@@ -59,7 +69,7 @@ body.home-page canvas {
 .home-services {
   max-width: 900px;
   margin: 0 auto;
-  padding: var(--dt-spacing-16) var(--dt-spacing-6) var(--dt-spacing-12);
+  padding: var(--home-gap-half) var(--dt-spacing-6);
   text-align: center;
 }
 
