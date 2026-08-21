@@ -24,8 +24,8 @@
     "projects:check": "node scripts/build-projects-from-md.mjs --check",
     "projects:export": "node scripts/export-projects-to-md.mjs",
     "prepare": "husky",
-    "test": "vitest",
-    "test:run": "vitest run",
+    "test": "node scripts/run-tests.mjs",
+    "test:run": "node scripts/run-tests.mjs run",
     "test:e2e": "playwright test"
   },
   "dependencies": {

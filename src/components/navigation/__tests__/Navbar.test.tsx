@@ -9,13 +9,15 @@ import { ExpansionProvider } from '../../../contexts/ExpansionContext'
 
 function LocationDisplay() {
   const loc = useLocation()
-  return <div data-testid="location-display">{loc.pathname}{loc.search}</div>
+  return (
+    <div data-testid="location-display">
+      {loc.pathname}
+      {loc.search}
+    </div>
+  )
 }
 
-function renderNavbarWithLocation(
-  initialPath: string,
-  lang: 'en' | 'it' | 'dk' = 'en',
-) {
+function renderNavbarWithLocation(initialPath: string, lang: 'en' | 'it' | 'dk' = 'en') {
   return render(
     <I18nProvider defaultLang={lang}>
       <ExpansionProvider>
@@ -88,9 +90,11 @@ describe('Navbar', () => {
     expect(within(overlay).getByText('Home')).toBeInTheDocument()
     expect(within(overlay).getByText('About')).toBeInTheDocument()
     expect(within(overlay).getByText('Selected Work')).toBeInTheDocument()
-    expect(within(overlay).getByText('Contacts')).toBeInTheDocument()
+    expect(within(overlay).getByText('Contact')).toBeInTheDocument()
+    expect(within(overlay).getByText('Services')).toBeInTheDocument()
     expect(within(overlay).getByText('Discover my art')).toBeInTheDocument()
-    expect(within(overlay).getByText('Do we Match?')).toBeInTheDocument()
+    expect(within(overlay).getByText('Do We Match?')).toBeInTheDocument()
+    expect(within(overlay).getAllByRole('button')).toHaveLength(7)
   })
 
   it('parks focus on the dialog itself, not on the first menu entry', async () => {
@@ -157,15 +161,26 @@ describe('Desktop navbar – nav link clicks', () => {
     return within(container as HTMLElement)
   }
 
-  it('renders all six desktop nav links', () => {
+  it('renders all seven desktop nav links', () => {
     renderNavbarWithLocation('/en/home')
     const links = getDesktopLinks()
     expect(links.getByText('Home')).toBeInTheDocument()
     expect(links.getByText('About')).toBeInTheDocument()
     expect(links.getByText('Selected Work')).toBeInTheDocument()
-    expect(links.getByText('Contacts')).toBeInTheDocument()
+    expect(links.getByText('Contact')).toBeInTheDocument()
+    expect(links.getByText('Services')).toBeInTheDocument()
     expect(links.getByText('Discover my art')).toBeInTheDocument()
-    expect(links.getByText('Do we Match?')).toBeInTheDocument()
+    expect(links.getByText('Do We Match?')).toBeInTheDocument()
+    // Counted on purpose: adding an eighth entry has to break this test, since
+    // the desktop bar has no room to spare at 1024px.
+    expect(document.querySelectorAll('.desktop-nav-link')).toHaveLength(7)
+  })
+
+  it('routes the Services link to /:lang/services', async () => {
+    const user = userEvent.setup()
+    renderNavbarWithLocation('/it/home', 'it')
+    await user.click(getDesktopLinks().getByText('Servizi'))
+    expect(screen.getByTestId('location-display')).toHaveTextContent('/it/services')
   })
 
   it('marks Home as active on /en/home', () => {
@@ -180,9 +195,9 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(worldBtn).toHaveAttribute('aria-current', 'page')
   })
 
-  it('marks Do we Match? as active on /en/match', () => {
+  it('marks Do We Match? as active on /en/match', () => {
     renderNavbarWithLocation('/en/match')
-    const matchBtn = getDesktopLinks().getByText('Do we Match?')
+    const matchBtn = getDesktopLinks().getByText('Do We Match?')
     expect(matchBtn).toHaveAttribute('aria-current', 'page')
   })
 
@@ -218,11 +233,11 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/world')
   })
 
-  it('clicking Do we Match? navigates to /en/match', async () => {
+  it('clicking Do We Match? navigates to /en/match', async () => {
     const user = setupUser()
     renderNavbarWithLocation('/en/home')
 
-    await user.click(getDesktopLinks().getByText('Do we Match?'))
+    await user.click(getDesktopLinks().getByText('Do We Match?'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/match')
   })
@@ -251,12 +266,12 @@ describe('Desktop navbar – nav link clicks', () => {
     getElementSpy.mockRestore()
   })
 
-  it('clicking Contacts on /home scrolls to contacts-section (stays on /home)', async () => {
+  it('clicking Contact on /home scrolls to contacts-section (stays on /home)', async () => {
     const user = setupUser()
     const getElementSpy = vi.spyOn(document, 'getElementById')
     renderNavbarWithLocation('/en/home')
 
-    await user.click(getDesktopLinks().getByText('Contacts'))
+    await user.click(getDesktopLinks().getByText('Contact'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
     expect(getElementSpy).toHaveBeenCalledWith('contacts-section')
@@ -281,11 +296,11 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })
 
-  it('clicking Contacts from /world navigates to /en/home', async () => {
+  it('clicking Contact from /world navigates to /en/home', async () => {
     const user = setupUser()
     renderNavbarWithLocation('/en/world')
 
-    await user.click(getDesktopLinks().getByText('Contacts'))
+    await user.click(getDesktopLinks().getByText('Contact'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })

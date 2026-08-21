@@ -1,0 +1,361 @@
+import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useNavigationType } from 'react-router-dom'
+import Seo from '../components/seo/Seo'
+import Footer from '../components/home/Footer'
+import LangLink from '../components/common/LangLink'
+import Button from '../components/common/Button'
+import { useI18n } from '../i18n'
+import { renderRichText } from '../utils/renderRichText'
+import { getResponsiveImageProps } from '../utils/imageVariants'
+import { getMailtoUrl } from '../config/contact'
+import { SITE_ORIGIN } from '../utils/seo'
+import matchItemsData from '../data/matchItems.json'
+import './Services.css'
+
+const PACKAGES = [0, 1, 2] as const
+const PROCESS_STEPS = [0, 1, 2, 3] as const
+/** One accordion for the lot: terms first, then the glossary. */
+const TERMS = [0, 1, 2, 3, 4, 5] as const
+const GLOSSARY = [0, 1, 2, 3] as const
+
+/** Per-package copy shape. Kept as literal index lists so `t()` never probes a missing key. */
+const INCLUDES = { 0: [0, 1, 2, 3, 4], 1: [0, 1, 2, 3, 4, 5], 2: [0, 1, 2, 3, 4, 5] } as const
+const EXCLUDES = { 0: [0, 1, 2], 1: [0, 1, 2], 2: [0, 1] } as const
+/** The case study each package points at: Nike · Aurora · Corners.
+ *  The top tier sells a CMS, and Corners is the project that actually has one.
+ *  ⚠️ Branding points at the Nike campaign as the only brand-led piece left once
+ *  Aurora moved to the website tier — worth replacing with real branding work. */
+const PROOF_ID = { 0: 11, 1: 15, 2: 17 } as const
+/** Each tier carries one add-on, priced at +20% of the package. */
+const HAS_UPSELL = { 0: true, 1: true, 2: true } as const
+const FEATURED = 1
+/** Starting prices, for the Offer JSON-LD. The visible copy lives in i18n. */
+const MIN_PRICE = { 0: 1500, 1: 2500, 2: 5000 } as const
+
+const proofCover = (id: number): string =>
+  (matchItemsData as Array<{ id: number; imageUrls: string[] }>).find(p => p.id === id)
+    ?.imageUrls[0] ?? ''
+
+/**
+ * Packages and pricing.
+ *
+ * Deliberately thin on the surface: the decision is made on the price, the one
+ * line saying who it is for, and the proof it has been done before. Everything
+ * that only matters *after* that decision — the rest of the scope, the delivery
+ * facts, the commercial terms — is one tap away, in a single accordion
+ * instead of three sections with three type treatments.
+ *
+ * None of it is removed from the DOM: the prerender and the AI crawlers read the
+ * closed blocks too, and the commercial terms are the highest-value text here.
+ */
+const Services = memo(() => {
+  const { t } = useI18n()
+
+  // Top on entry, but not on browser back/forward, where ScrollMemory
+  // (App.tsx) restores the saved position instead.
+  const navType = useNavigationType()
+  useLayoutEffect(() => {
+    if (navType !== 'POP') window.scrollTo(0, 0)
+  }, [navType])
+
+  // Below 1024px one package shows at a time: three stacked cards ran 4.5
+  // screens of near-identical layout, so nothing was actually comparable.
+  const [activeTier, setActiveTier] = useState<number>(FEATURED)
+  // The upsell used to be a paragraph nobody read. As a switch that visibly
+  // moves the price, it becomes the small concrete decision it should be.
+  const [withUpsell, setWithUpsell] = useState<Record<number, boolean>>({})
+  const tablistRef = useRef<HTMLDivElement>(null)
+
+  // On desktop the card detail floats above its summary, so when the card sits
+  // high on screen the panel can open past the top edge. Pull it back in.
+  const handleDetailToggle = useCallback((e: React.SyntheticEvent<HTMLDetailsElement>) => {
+    if (!e.currentTarget.open) return
+    const panel = e.currentTarget.querySelector('.services-disclosure-body')
+    if (panel && panel.getBoundingClientRect().top < 0) {
+      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+  }, [])
+
+  const handleTabsKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
+      if (!keys.includes(e.key)) return
+      e.preventDefault()
+      const last = PACKAGES.length - 1
+      const next =
+        e.key === 'Home'
+          ? 0
+          : e.key === 'End'
+            ? last
+            : (activeTier + (e.key === 'ArrowRight' ? 1 : -1) + PACKAGES.length) % PACKAGES.length
+      setActiveTier(next)
+      tablistRef.current?.querySelector<HTMLButtonElement>(`[data-tier="${next}"]`)?.focus()
+    },
+    [activeTier],
+  )
+
+  const jsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        ...PACKAGES.map(i => ({
+          '@type': 'Service',
+          name: t(`services.packages.${i}.name`),
+          description: t(`services.packages.${i}.for_who`),
+          provider: { '@id': `${SITE_ORIGIN}/#paolo` },
+          areaServed: 'IT',
+          offers: {
+            '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: MIN_PRICE[i],
+              priceCurrency: 'EUR',
+              valueAddedTaxIncluded: false,
+            },
+          },
+        })),
+      ],
+    }),
+    [t],
+  )
+
+  return (
+    <div className="services-page">
+      <Seo routeKey="services" extraJsonLd={jsonLd} />
+      <main className="services-inner">
+        <header className="services-hero">
+          <h1>{t('services.hero.title')}</h1>
+          <p className="services-promise">
+            {t('services.hero.subtitle')}{' '}
+            <a
+              href={getMailtoUrl(t('services.custom.mail_subject'))}
+              className="services-promise-link"
+            >
+              {t('services.hero.subtitle_link')}
+            </a>
+          </p>
+        </header>
+
+        <section className="services-section" aria-labelledby="services-packages-title">
+          {/* The tabs carry the heading's job visually — the three names and
+              prices are right there — so it stays for screen readers only. */}
+          <h2 id="services-packages-title" className="sr-only">
+            {t('services.packages.title')}
+          </h2>
+
+          <div
+            ref={tablistRef}
+            className="services-tabs"
+            role="tablist"
+            aria-label={t('services.tabs.aria')}
+            onKeyDown={handleTabsKeyDown}
+          >
+            {PACKAGES.map(i => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                data-tier={i}
+                id={`services-tab-${i}`}
+                aria-selected={i === activeTier}
+                aria-controls={`services-panel-${i}`}
+                tabIndex={i === activeTier ? 0 : -1}
+                className={`services-tab${i === activeTier ? ' is-active' : ''}`}
+                onClick={() => setActiveTier(i)}
+              >
+                {t(`services.packages.${i}.name`)}
+                {i === FEATURED && (
+                  <span className="services-tab-badge">{t(`services.packages.${i}.badge`)}</span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <div className="services-packages">
+            {PACKAGES.map(i => {
+              const on = HAS_UPSELL[i] && Boolean(withUpsell[i])
+              return (
+                <article
+                  key={i}
+                  id={`services-panel-${i}`}
+                  role="tabpanel"
+                  aria-labelledby={`services-tab-${i}`}
+                  data-active={i === activeTier}
+                  className={`services-card${i === FEATURED ? ' services-card--featured' : ''}`}
+                >
+                  <h3 className="services-card-name">{t(`services.packages.${i}.name`)}</h3>
+
+                  <p className="services-card-price">
+                    {t(`services.packages.${i}.${on ? 'price_with_upsell' : 'price'}`)}
+                  </p>
+
+                  <p className="services-card-for">{t(`services.packages.${i}.for_who`)}</p>
+
+                  {/* Right after the copy that explains the tier, so the switch reads as
+                      an addition to it rather than an interruption of it. */}
+                  {HAS_UPSELL[i] && (
+                    <label className="services-upsell">
+                      <input
+                        type="checkbox"
+                        className="services-upsell-input"
+                        checked={on}
+                        onChange={e => setWithUpsell(prev => ({ ...prev, [i]: e.target.checked }))}
+                      />
+                      <span className="services-upsell-switch" aria-hidden="true" />
+                      <span className="services-upsell-text">
+                        {t(`services.packages.${i}.upsell.title`)}
+                      </span>
+                      <span className="services-upsell-price">
+                        {t(`services.packages.${i}.upsell.price`)}
+                      </span>
+                    </label>
+                  )}
+
+                  {/* Everything that is scope rather than decision: the full
+                      inclusions, the exclusions, the delivery facts and the
+                      case study that backs the price. */}
+                  <details
+                    className="services-disclosure services-disclosure--inline"
+                    onToggle={handleDetailToggle}
+                  >
+                    <summary className="services-disclosure-summary">
+                      <span className="services-disclosure-label">{t('services.card_more')}</span>
+                      <span className="services-disclosure-icon" aria-hidden="true" />
+                    </summary>
+                    <div className="services-disclosure-body">
+                      <ul className="services-card-list">
+                        {INCLUDES[i].map(n => (
+                          <li key={n}>
+                            {renderRichText(t(`services.packages.${i}.includes.${n}`))}
+                          </li>
+                        ))}
+                      </ul>
+                      <ul className="services-card-list services-card-list--minus">
+                        {EXCLUDES[i].map(n => (
+                          <li key={n}>{t(`services.packages.${i}.excludes.${n}`)}</li>
+                        ))}
+                      </ul>
+                      <dl className="services-card-facts">
+                        <div>
+                          <dt>{t(`services.packages.${i}.timeline_label`)}</dt>
+                          <dd>{t(`services.packages.${i}.timeline_value`)}</dd>
+                        </div>
+                        <div>
+                          <dt>{t(`services.packages.${i}.revisions_label`)}</dt>
+                          <dd>{t(`services.packages.${i}.revisions_value`)}</dd>
+                        </div>
+                        <div>
+                          <dt>{t(`services.packages.${i}.effort_label`)}</dt>
+                          <dd>{t(`services.packages.${i}.effort_value`)}</dd>
+                        </div>
+                        <div>
+                          <dt>{t(`services.packages.${i}.support_label`)}</dt>
+                          <dd>{t(`services.packages.${i}.support_value`)}</dd>
+                        </div>
+                      </dl>
+                      <LangLink to={`/project/${PROOF_ID[i]}`} className="services-proof">
+                        <img
+                          className="services-proof-img"
+                          {...getResponsiveImageProps(proofCover(PROOF_ID[i]), {
+                            sizes: '(max-width: 1023px) 90vw, 340px',
+                          })}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="services-proof-label">
+                          {t(`services.packages.${i}.proof_label`)}{' '}
+                          <strong>{t(`match.items.${PROOF_ID[i]}.title`)}</strong> →
+                        </span>
+                      </LangLink>
+                      {i === 2 && (
+                        <LangLink to="/world" className="services-inline-link">
+                          {t('services.packages.2.upsell.link')} →
+                        </LangLink>
+                      )}
+                    </div>
+                  </details>
+
+                  <a
+                    className="services-card-cta"
+                    href={getMailtoUrl(
+                      t(`services.packages.${i}.mail_subject`),
+                      t(`services.packages.${i}.mail_body`),
+                    )}
+                  >
+                    <Button
+                      variant={i === FEATURED ? 'match-light' : 'outline-light'}
+                      size="md"
+                      showHighlight={i === FEATURED}
+                      trackingLabel={`services-cta-${i}`}
+                    >
+                      {t(`services.packages.${i}.cta`)}
+                    </Button>
+                  </a>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="services-section" aria-labelledby="services-process-title">
+          <h2 id="services-process-title">{t('services.process.title')}</h2>
+          <ol className="services-process">
+            {PROCESS_STEPS.map(i => (
+              <li key={i}>
+                <span className="services-process-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="services-process-title">{t(`services.process.${i}.title`)}</p>
+                <p className="services-process-body">{t(`services.process.${i}.body`)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Terms and glossary were separate sections with their own headings
+            and type treatments. One section, one treatment, one rhythm. */}
+        <section className="services-section" aria-labelledby="services-details-title">
+          <h2 id="services-details-title">{t('services.details.title')}</h2>
+          <p className="services-terms-summary">{t('services.terms.summary')}</p>
+          <div className="services-accordion">
+            {TERMS.map(i => (
+              <details key={`t${i}`} className="services-disclosure">
+                <summary className="services-disclosure-summary">
+                  <span className="services-disclosure-label">{t(`services.terms.${i}.q`)}</span>
+                  <span className="services-disclosure-icon" aria-hidden="true" />
+                </summary>
+                <div className="services-disclosure-body">
+                  <p>{renderRichText(t(`services.terms.${i}.a`))}</p>
+                  {i === 4 && (
+                    <LangLink to="/privacy" className="services-inline-link">
+                      {t('footer.legal.privacy')} →
+                    </LangLink>
+                  )}
+                </div>
+              </details>
+            ))}
+            {GLOSSARY.map(i => (
+              <details key={`g${i}`} className="services-disclosure">
+                <summary className="services-disclosure-summary">
+                  <span className="services-disclosure-label">
+                    {t(`services.glossary.${i}.term`)}
+                  </span>
+                  <span className="services-disclosure-icon" aria-hidden="true" />
+                </summary>
+                <div className="services-disclosure-body">
+                  <p>{renderRichText(t(`services.glossary.${i}.body`))}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
+})
+
+Services.displayName = 'Services'
+
+export default Services

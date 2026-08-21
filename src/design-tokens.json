@@ -733,5 +733,12 @@
     "swipe": {
       "cardBottomPadding": "80px"
     }
+  },
+  "size": {
+    "button": {
+      "sm": "44px",
+      "md": "52px",
+      "lg": "64px"
+    }
   }
 }

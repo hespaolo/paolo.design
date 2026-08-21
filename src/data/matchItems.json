@@ -247,9 +247,7 @@
     "context": "academic",
     "client": null,
     "teamSize": 1,
-    "imageUrls": [
-      "/matchprojects/12mycontemporary/myContemporary.webp"
-    ]
+    "imageUrls": ["/matchprojects/12mycontemporary/myContemporary.webp"]
   },
   {
     "id": 13,
@@ -263,9 +261,7 @@
     "context": "academic",
     "client": null,
     "teamSize": 1,
-    "imageUrls": [
-      "/matchprojects/13chess-3d/chess-3d.webp"
-    ]
+    "imageUrls": ["/matchprojects/13chess-3d/chess-3d.webp"]
   },
   {
     "id": 14,
@@ -279,9 +275,7 @@
     "context": "client",
     "client": "Orologiaio e Orafa",
     "teamSize": 1,
-    "imageUrls": [
-      "/matchprojects/14-orologiaioeorafa/oeo-hero.webp"
-    ]
+    "imageUrls": ["/matchprojects/14-orologiaioeorafa/oeo-hero.webp"]
   },
   {
     "id": 15,
@@ -295,9 +289,7 @@
     "context": "hackathon",
     "client": null,
     "teamSize": 5,
-    "imageUrls": [
-      "/matchprojects/15aurora/aurora_thumbnail.webp"
-    ]
+    "imageUrls": ["/matchprojects/15aurora/aurora_thumbnail.webp"]
   },
   {
     "id": 16,
@@ -317,6 +309,45 @@
       "/matchprojects/16paolodesign/03-match.webp",
       "/matchprojects/16paolodesign/04-world.webp",
       "/matchprojects/16paolodesign/05-manifesto.webp"
+    ]
+  },
+  {
+    "id": 17,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "CORNERSTORINO.IT",
+    "companyLink": "https://www.cornerstorino.it",
+    "context": "client",
+    "client": "Corners Torino",
+    "teamSize": 1,
+    "imageUrls": [
+      "/matchprojects/17corners/01-home-hero.webp",
+      "/matchprojects/17corners/02-banqueting.webp",
+      "/matchprojects/17corners/03-processo.webp",
+      "/matchprojects/17corners/04-menu.webp",
+      "/matchprojects/17corners/05-contatti.webp"
+    ]
+  },
+  {
+    "id": 18,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "NANA.APP",
+    "companyLink": "https://def-nana-app-and-landing.onrender.com/",
+    "context": "academic",
+    "client": null,
+    "teamSize": 4,
+    "imageUrls": [
+      "/matchprojects/18nana/01-landing-hero.webp",
+      "/matchprojects/18nana/02-landing-passi.webp",
+      "/matchprojects/18nana/03-landing-riconosciti.webp",
+      "/matchprojects/18nana/04-app.webp"
     ]
   }
 ]

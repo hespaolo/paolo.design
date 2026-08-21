@@ -27,19 +27,19 @@ imageUrls:
 
 ## Title
 
-NOBS: 6 months as UI/UX Designer
+NOBS TATTOO CLUB
 
 ## Subtitle
 
-What happens when a tattoo club lets you touch all of its digital
+Six months of internship as a UI/UX designer: what happens when a tattoo club lets you touch all of its digital
 
 ## Description
 
-Six months of internship at **NOBS Tattoo Club** in Turin: a kiosk, a 3D thank-you page and 3D renders for the club One. One client, three disciplines, growing trust.
+Six months of internship at **NOBS Tattoo Club** in Turin: a kiosk, a 3D thank-you page and 3D renders for the One club. One client, three disciplines, growing trust.
 
 ## Role
 
-All development was mine, across the three deliverables: the kiosk built in Framer with a custom Chrome extension, the Three.js thank-you page, and the 3D renders for the club One. The kiosk's design was a co-design with Alice Bava, my counterpart at NOBS: the client's voice inside the process.
+All development was mine, across the three deliverables: the kiosk built in Framer with a custom Chrome extension, the Three.js thank-you page, and the 3D renders for the One club. The kiosk's design was a co-design with Alice Bava, my counterpart at NOBS: the client's voice inside the process.
 
 ## Duration
 
@@ -65,21 +65,21 @@ All development was mine, across the three deliverables: the kiosk built in Fram
 
 ### The context
 
-A six month internship as UI/UX designer at NOBS Tattoo Club, in central Turin. The brief kept growing: what started as a screen at the entrance became **the club's whole digital presence**.
+A six-month internship as a UI/UX designer at NOBS Tattoo Club, in central Turin. The brief kept growing: what started as a screen at the entrance became **the club's whole digital presence**.
 
 ### Chapter 1: the kiosk
 
-A shoulder height touch screen at the entrance. The hardware was *already installed*; the content was a handful of old pages nobody loved. Through a **co design process with Alice Bava**, my counterpart at NOBS, we decided what actually earned its place on that screen. Then paper sketches, Figma, and finally **Framer**, chosen so *non technical people* could edit content without calling me.
+A shoulder height touch screen at the entrance. The hardware was *already installed*; the content was a handful of old pages nobody loved. Through a **co-design process with Alice Bava**, my counterpart at NOBS, we decided what actually earned its place on that screen. Then paper sketches, Figma, and finally **Framer**, chosen so *non-technical people* could edit content without calling me.
 
-### Chapter 1: near zero cost engineering
+### Chapter 1: near-zero-cost engineering
 
 No custom domain: an optimized local setup, dedicated shortcuts opening the interface in fullscreen, and a **custom Chrome extension** handling refresh and return to home after inactivity. __Maximum impact, near zero cost.__
 
 ### Chapter 2: the 3D thank-you
 
-After every purchase on the NOBS store, customers get a tiny **3D thank-you built in Three.js**. Personalization without a CMS: add a name to the URL, **/?name=paolo**, and the thank you becomes yours.
+After every purchase on the NOBS store, customers get a tiny **3D thank-you built in Three.js**. Personalization without a CMS: add a name to the URL, **/?name=paolo**, and the thank-you becomes yours.
 
-### Chapter 3: NOBS inside club One
+### Chapter 3: NOBS inside the One club
 
 The third deliverable: **3D renders with custom type** visualizing the NOBS barber corner inside the One club. Modeled and rendered in Blender.
 
@@ -93,11 +93,11 @@ The kiosk gets used **about 10 times a day** by the crew of 7-10 artists and the
 
 ## Title
 
-NOBS: 6 mesi da UI/UX Designer
+NOBS TATTOO CLUB
 
 ## Subtitle
 
-Cosa succede quando un tattoo club ti lascia toccare tutto il suo digitale
+Sei mesi di stage come UI/UX designer: cosa succede quando un tattoo club ti lascia toccare tutto il suo digitale
 
 ## Description
 
@@ -135,7 +135,7 @@ Sei mesi di stage come UI/UX designer al NOBS Tattoo Club, in centro a Torino. I
 
 ### Capitolo 1: il kiosk
 
-Uno schermo touch ad altezza spalle all'ingresso. L'hardware era *già installato*; i contenuti erano poche vecchie pagine che non piacevano a nessuno. Con un **processo di co design con Alice Bava**, la mia referente in NOBS, abbiamo deciso cosa si meritasse davvero quello schermo. Poi sketch su carta, Figma e infine **Framer**, scelto perché *anche i non tecnici* potessero modificare i contenuti senza chiamarmi.
+Uno schermo touch ad altezza spalle all'ingresso. L'hardware era *già installato*; i contenuti erano poche vecchie pagine che non piacevano a nessuno. Con un **processo di co-design con Alice Bava**, la mia referente in NOBS, abbiamo deciso cosa si meritasse davvero quello schermo. Poi sketch su carta, Figma e infine **Framer**, scelto perché *anche i non tecnici* potessero modificare i contenuti senza chiamarmi.
 
 ### Capitolo 1: ingegneria a costo quasi zero
 
@@ -159,11 +159,11 @@ Il kiosk viene usato **circa 10 volte al giorno** dalla crew di 7-10 tatuatori e
 
 ## Title
 
-NOBS: 6 måneder som UI/UX Designer
+NOBS TATTOO CLUB
 
 ## Subtitle
 
-Hvad der sker, når en tattoo-klub lader dig røre ved hele deres digitale univers
+Seks måneders praktik som UI/UX-designer: hvad der sker, når en tattoo-klub lader dig røre ved hele deres digitale univers
 
 ## Description
 
@@ -197,15 +197,15 @@ Al udvikling er min, på tværs af de tre leverancer: kiosken bygget i Framer me
 
 ### Konteksten
 
-Seks måneders praktik som UI/UX designer hos NOBS Tattoo Club i det centrale Torino. Briefet blev ved med at vokse: det, der startede som en skærm ved indgangen, blev til **hele klubbens digitale tilstedeværelse**.
+Seks måneders praktik som UI/UX-designer hos NOBS Tattoo Club i det centrale Torino. Briefet blev ved med at vokse: det, der startede som en skærm ved indgangen, blev til **hele klubbens digitale tilstedeværelse**.
 
 ### Kapitel 1: kiosken
 
-En touchskærm i skulderhøjde ved indgangen. Hardwaren var *allerede installeret*; indholdet var en håndfuld gamle sider, ingen holdt af. Gennem en **co-design-proces med Alice Bava**, min kontaktperson hos NOBS, besluttede vi, hvad der virkelig fortjente en plads på skærmen. Derefter papirskitser, Figma og til sidst **Framer**, valgt så *ikke-tekniske personer* kunne redigere indholdet uden at ringe til mig.
+En touchskærm i skulderhøjde ved indgangen. Hardwaren var *allerede installeret*; indholdet var en håndfuld gamle sider, ingen holdt af. Gennem en **co-design-proces med Alice Bava**, min kontaktperson hos NOBS, besluttede vi, hvad der virkelig fortjente en plads på skærmen. Derefter papirskitser, Figma og til sidst **Framer**, valgt, så *ikke-tekniske personer* kunne redigere indholdet uden at ringe til mig.
 
 ### Kapitel 1: ingeniørarbejde til næsten nul omkostninger
 
-Intet brugerdefineret domæne: en optimeret lokal opsætning, dedikerede genveje der åbner grænsefladen i fuldskærm, og en **skræddersyet Chrome-udvidelse**, der håndterer refresh og retur til start efter inaktivitet. __Maksimal effekt, næsten nul omkostninger.__
+Intet brugerdefineret domæne: en optimeret lokal opsætning, dedikerede genveje, der åbner grænsefladen i fuldskærm, og en **skræddersyet Chrome-udvidelse**, der håndterer refresh og retur til start efter inaktivitet. __Maksimal effekt, næsten nul omkostninger.__
 
 ### Kapitel 2: 3D-takkesiden
 

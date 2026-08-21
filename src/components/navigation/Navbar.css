@@ -10,8 +10,9 @@
   transform: translateY(0);
   pointer-events: auto;
   /* Consolidated unified transition for all states */
-  transition: opacity 0.6s ease-out,
-              transform 0.6s ease-out;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
   padding: 0 var(--dt-spacing-8);
   padding-left: max(var(--dt-spacing-8), env(safe-area-inset-left, 0px));
   padding-right: max(var(--dt-spacing-8), env(safe-area-inset-right, 0px));
@@ -19,7 +20,45 @@
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   display: flex;
-    justify-content: center;
+  justify-content: center;
+}
+
+/* Backdrop strip behind the whole bar, on DARK pages only. The existing blur
+   only covered the logo container, so on a dark text page the menu label and
+   the language switcher were painted straight over the headline.
+   Scoped to content-page on purpose: the home sits on a cream background, and
+   a dark strip there reads as a black smear across the top of the page. */
+.navbar.content-page::before {
+  content: '';
+  position: absolute;
+  /* reach past the bar's own top offset, up to the very edge of the viewport */
+  inset: calc(-22px - env(safe-area-inset-top, 0px)) 0 -14px;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--dt-color-semantic-background-overlay) 55%,
+    transparent 100%
+  );
+  transition: opacity 0.35s ease-out;
+}
+
+.navbar.content-page.is-scrolled::before {
+  opacity: 1;
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .navbar.content-page.is-scrolled::before {
+    -webkit-backdrop-filter: blur(var(--dt-effect-blur-md, 12px));
+    backdrop-filter: blur(var(--dt-effect-blur-md, 12px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar.content-page::before {
+    transition: none;
+  }
 }
 
 /* Hide on scroll: fade-out and slide up */
@@ -59,8 +98,9 @@
   z-index: var(--dt-layout-zIndex-navigation);
   opacity: 1;
   pointer-events: auto;
-  transition: opacity 0.6s ease-out,
-              transform 0.6s ease-out;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
@@ -122,12 +162,14 @@ body.navbar-menu-open .navigation {
   border: none;
 }
 
-.nav-container.world-page {
+.nav-container.world-page,
+.nav-container.content-page {
   background: var(--dt-color-semantic-background-overlay);
 }
 
 @supports (backdrop-filter: blur(15px)) or (-webkit-backdrop-filter: blur(15px)) {
-  .nav-container.world-page {
+  .nav-container.world-page,
+  .nav-container.content-page {
     background: var(--dt-color-semantic-background-overlayLight);
     -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
     backdrop-filter: blur(var(--dt-effect-blur-lg));
@@ -174,10 +216,8 @@ body.navbar-menu-open .navigation {
   transition: all 0.2s ease;
   color: var(--dt-color-semantic-text-white);
   height: 22px;
-  width:100px
+  width: 100px;
 }
-
-
 
 .hamburger {
   display: flex;
@@ -202,25 +242,30 @@ body.navbar-menu-open .navigation {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   /* Removed will-change - not needed for small UI elements, causes iOS compositing overhead */
-  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), top 0.35s cubic-bezier(.2,.8,.2,1);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* closed positions: bar above and below text */
-.hamburger span:nth-child(1) { top: 3px; }
-.hamburger span:nth-child(3) { top: 19px; }
+.hamburger span:nth-child(1) {
+  top: 3px;
+}
+.hamburger span:nth-child(3) {
+  top: 19px;
+}
 
 .hamburger.open {
   padding-left: 26px; /* text shifts right smoothly */
 }
 /* open: move both bars to center and rotate into an X */
-.hamburger.open span { top: 50%; }
+.hamburger.open span {
+  top: 50%;
+}
 
 .hamburger.open span:nth-child(1) {
   transform: translateY(-50%) rotate(45deg);
 }
-
-
-
 
 .hamburger.open span:nth-child(3) {
   transform: translateY(-50%) rotate(-45deg);
@@ -228,13 +273,15 @@ body.navbar-menu-open .navigation {
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .hamburger { transition: none; }
-  .hamburger span { transition: none; }
+  .hamburger {
+    transition: none;
+  }
+  .hamburger span {
+    transition: none;
+  }
 }
 
-
-
-.menu-text{
+.menu-text {
   font-size: 1rem;
   text-transform: lowercase;
   position: relative;
@@ -242,7 +289,6 @@ body.navbar-menu-open .navigation {
   left: 0;
   align-self: flex-start;
 }
-
 
 /* Language Selector Styles */
 .language-selector {
@@ -296,7 +342,7 @@ body.navbar-menu-open .navigation {
   border-radius: 1px;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .language-option.active .underline {
@@ -314,9 +360,15 @@ body.navbar-menu-open .navigation {
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .language-option { transition: none; }
-  .language-option .underline { transition: none; }
-  .lang-text { transition: none; }
+  .language-option {
+    transition: none;
+  }
+  .language-option .underline {
+    transition: none;
+  }
+  .lang-text {
+    transition: none;
+  }
 }
 
 /* Page-specific color variations only */
@@ -353,9 +405,8 @@ body.navbar-menu-open .navigation {
   opacity: 0.7;
 }
 
-
-
-.navbar.world-page .language-option {
+.navbar.world-page .language-option,
+.navbar.content-page .language-option {
   color: var(--dt-color-semantic-text-world);
 }
 
@@ -373,8 +424,6 @@ body.navbar-menu-open .navigation {
   pointer-events: auto;
 }
 
-
-
 /* Desktop nav links: hidden by default (mobile) */
 .desktop-nav-links {
   display: none;
@@ -385,7 +434,6 @@ body.navbar-menu-open .navigation {
   .navbar {
     top: 0px;
     padding-top: 7px;
-    
   }
 
   .menu-toggle {
@@ -445,7 +493,7 @@ body.navbar-menu-open .navigation {
     border-radius: 1px;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .desktop-nav-link:hover::after,
@@ -467,7 +515,11 @@ body.navbar-menu-open .navigation {
   }
 
   .desktop-link-gradient-world {
-    background-image: linear-gradient(90deg, var(--dt-gradient-menu-start), var(--dt-gradient-menu-end));
+    background-image: linear-gradient(
+      90deg,
+      var(--dt-gradient-menu-start),
+      var(--dt-gradient-menu-end)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -480,7 +532,11 @@ body.navbar-menu-open .navigation {
   }
 
   .desktop-link-gradient-match {
-    background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+    background-image: linear-gradient(
+      90deg,
+      var(--dt-gradient-match-start),
+      var(--dt-gradient-match-end)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -505,7 +561,8 @@ body.navbar-menu-open .navigation {
     color: var(--dt-color-base-black);
   }
 
-  .navbar.world-page .desktop-nav-link {
+  .navbar.world-page .desktop-nav-link,
+  .navbar.content-page .desktop-nav-link {
     color: var(--dt-color-semantic-text-world);
   }
 
@@ -550,15 +607,15 @@ body.navbar-menu-open .navigation {
     max-width: none;
     padding: 0 16px; /* Keep 16px padding on mobile */
   }
-  
+
   .navbar-container {
     height: 40px;
   }
-  
+
   .lang-text {
     font-size: 14px;
   }
-  
+
   .language-option:not(:last-child) {
     margin-right: 6px;
   }
@@ -580,7 +637,9 @@ body.navbar-menu-open .navigation {
   /* visibility flips after the slide-up finishes so the closed menu is
      unreachable by Tab / screen readers without breaking the animation */
   visibility: hidden;
-  transition: transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 2.05s;
+  transition:
+    transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 2.05s;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
@@ -590,7 +649,9 @@ body.navbar-menu-open .navigation {
 .menu-overlay.open {
   transform: translateY(0);
   visibility: visible;
-  transition: transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  transition:
+    transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
   pointer-events: auto;
 }
 
@@ -607,7 +668,8 @@ body.navbar-menu-open .navigation {
   height: 100%;
   margin: 0 auto;
   /* Account for iOS safe areas */
-  padding: calc(96px + env(safe-area-inset-top, 0px)) 24px calc(48px + env(safe-area-inset-bottom, 0px));
+  padding: calc(96px + env(safe-area-inset-top, 0px)) 24px
+    calc(48px + env(safe-area-inset-bottom, 0px));
   padding-left: max(24px, env(safe-area-inset-left, 0px));
   padding-right: max(24px, env(safe-area-inset-right, 0px));
   display: flex;
@@ -624,8 +686,6 @@ body.navbar-menu-open .navigation {
   gap: 18px;
 }
 
-
-
 .menu-overlay-link {
   background: none;
   border: none;
@@ -638,7 +698,11 @@ body.navbar-menu-open .navigation {
 }
 
 .menu-overlay-link.gradient-text {
-  background-image: linear-gradient(90deg, var(--dt-gradient-menu-start), var(--dt-gradient-menu-end));
+  background-image: linear-gradient(
+    90deg,
+    var(--dt-gradient-menu-start),
+    var(--dt-gradient-menu-end)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -646,7 +710,11 @@ body.navbar-menu-open .navigation {
 }
 
 .menu-overlay-link.gradient-text-match {
-  background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  background-image: linear-gradient(
+    90deg,
+    var(--dt-gradient-match-start),
+    var(--dt-gradient-match-end)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -687,25 +755,21 @@ body.navbar-menu-open .navigation {
   transition: opacity 0.2s ease;
 }
 
-
-
 /* Vertical right-side title */
 .menu-overlay-vertical-title {
-    position: absolute;
-    right: -7px;
-    font-size: 5rem;
-    transform: rotate(180deg);
-    writing-mode: vertical-rl;
-    font-family: var(--font-futurbol);
-    font-weight: 800;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    user-select: none;
-    pointer-events: none;
-    opacity: 0.1;
+  position: absolute;
+  right: -7px;
+  font-size: 5rem;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-futurbol);
+  font-weight: 800;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.1;
 }
-
-
 
 /* Page-specific variants (colors mirror navbar items) */
 .navbar.home-page .menu-overlay {
@@ -719,9 +783,15 @@ body.navbar-menu-open .navigation {
 }
 
 /* Center button page-specific color (uses currentColor for border) */
-.navbar.home-page .center-home-btn { color: var(--dt-color-semantic-text-tertiary); }
-.navbar.match-page .center-home-btn { color: var(--dt-color-semantic-text-match); }
-.navbar.world-page .center-home-btn { color: var(--dt-color-semantic-text-world); }
+.navbar.home-page .center-home-btn {
+  color: var(--dt-color-semantic-text-tertiary);
+}
+.navbar.match-page .center-home-btn {
+  color: var(--dt-color-semantic-text-match);
+}
+.navbar.world-page .center-home-btn {
+  color: var(--dt-color-semantic-text-world);
+}
 
 .navbar.world-page .menu-overlay {
   background: var(--dt-color-semantic-background-world-overlay);

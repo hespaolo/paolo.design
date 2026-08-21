@@ -5,7 +5,6 @@ import Footer from '../components/home/Footer'
 import LangLink from '../components/common/LangLink'
 import { useI18n } from '../i18n'
 import { renderRichText } from '../utils/renderRichText'
-import { getMailtoUrl } from '../config/contact'
 import './Manifesto.css'
 
 const METHOD_STEPS = [0, 1, 2, 3] as const
@@ -44,7 +43,7 @@ const Manifesto = memo(() => {
         <section className="manifesto-block">
           <h2>{t('manifesto.method.title')}</h2>
           <ol className="manifesto-method">
-            {METHOD_STEPS.map((i) => (
+            {METHOD_STEPS.map(i => (
               <li key={i}>{renderRichText(t(`manifesto.method.${i}`))}</li>
             ))}
           </ol>
@@ -73,7 +72,7 @@ const Manifesto = memo(() => {
         <section className="manifesto-block">
           <h2>{t('manifesto.stars.title')}</h2>
           <div className="manifesto-stars">
-            {STARS.map((i) => (
+            {STARS.map(i => (
               <article key={i} className="manifesto-star">
                 <h3>{t(`manifesto.stars.${i}.name`)}</h3>
                 <p>{renderRichText(t(`manifesto.stars.${i}.take`))}</p>
@@ -85,9 +84,9 @@ const Manifesto = memo(() => {
         </section>
 
         <div className="manifesto-cta">
-          <a href={getMailtoUrl()} className="manifesto-cta-link">
+          <LangLink to="/services" className="manifesto-cta-link">
             {t('manifesto.cta.label')} →
-          </a>
+          </LangLink>
         </div>
       </main>
       <Footer />

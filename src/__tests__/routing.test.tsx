@@ -1,6 +1,14 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter, Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
+import {
+  MemoryRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+  useParams,
+  useLocation,
+} from 'react-router-dom'
 import { memo, useEffect } from 'react'
 import { I18nProvider, useI18n } from '../i18n'
 import { ExpansionProvider } from '../contexts/ExpansionContext'
@@ -56,7 +64,12 @@ const RootRedirect = memo(() => {
 // LocationDisplay helper to inspect current URL in tests
 function LocationDisplay() {
   const location = useLocation()
-  return <div data-testid="location-display">{location.pathname}{location.search}</div>
+  return (
+    <div data-testid="location-display">
+      {location.pathname}
+      {location.search}
+    </div>
+  )
 }
 
 function TestApp({ initialEntries }: { initialEntries: string[] }) {
@@ -75,6 +88,8 @@ function TestApp({ initialEntries }: { initialEntries: string[] }) {
               <Route path="contemporary" element={<StubContemporary />} />
               <Route path="queer" element={<StubQueer />} />
               <Route path="manifesto" element={<div data-testid="page-manifesto" />} />
+              <Route path="services" element={<div data-testid="page-services" />} />
+              <Route path="about" element={<div data-testid="page-about" />} />
               <Route path="*" element={<StubNotFound />} />
             </Route>
 
@@ -88,6 +103,8 @@ function TestApp({ initialEntries }: { initialEntries: string[] }) {
             <Route path="/contemporary" element={<LangRedirect />} />
             <Route path="/queer" element={<LangRedirect />} />
             <Route path="/manifesto" element={<LangRedirect />} />
+            <Route path="/services" element={<LangRedirect />} />
+            <Route path="/about" element={<LangRedirect />} />
             <Route path="*" element={<RootRedirect />} />
           </Routes>
           <LocationDisplay />
@@ -111,6 +128,16 @@ describe('Routing', () => {
     it('/en/match renders Match', () => {
       render(<TestApp initialEntries={['/en/match']} />)
       expect(screen.getByTestId('page-match')).toBeInTheDocument()
+    })
+
+    it('/en/about renders About', () => {
+      render(<TestApp initialEntries={['/en/about']} />)
+      expect(screen.getByTestId('page-about')).toBeInTheDocument()
+    })
+
+    it('/en/services renders Services', () => {
+      render(<TestApp initialEntries={['/en/services']} />)
+      expect(screen.getByTestId('page-services')).toBeInTheDocument()
     })
 
     it('/en/manifesto renders Manifesto', () => {
@@ -184,6 +211,21 @@ describe('Routing', () => {
       render(<TestApp initialEntries={['/world']} />)
       expect(screen.getByTestId('page-world')).toBeInTheDocument()
       expect(screen.getByTestId('location-display').textContent).toBe('/en/world')
+    })
+
+    // The legacy block sits ~20 lines below the real route tree and is easy to
+    // skip: without it /services falls through to path="*" and lands on home —
+    // no 404, no error, just lost traffic from every shared link.
+    it('/services redirects to /en/services', () => {
+      render(<TestApp initialEntries={['/services']} />)
+      expect(screen.getByTestId('page-services')).toBeInTheDocument()
+      expect(screen.getByTestId('location-display').textContent).toBe('/en/services')
+    })
+
+    it('/about redirects to /en/about', () => {
+      render(<TestApp initialEntries={['/about']} />)
+      expect(screen.getByTestId('page-about')).toBeInTheDocument()
+      expect(screen.getByTestId('location-display').textContent).toBe('/en/about')
     })
 
     it('/en (without subpath) redirects to /en/home', () => {

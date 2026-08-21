@@ -52,11 +52,11 @@ Everything is mine: concept, design, and the React, Three.js and TypeScript buil
 
 ### The problem
 
-It all starts from a common question: *why is contemporary art so hard to understand?* The art isn't the obstacle, the language around it is.
+It all starts with a common question: *why is contemporary art so hard to understand?* The art isn't the obstacle, the language around it is.
 
 ### The solution
 
-MyContemporary is your **infinite canvas** of contemporary art, with a search engine. For every work, the meaning, *without big words*.
+My Contemporary is your **infinite canvas** of contemporary art, with a search engine. For every work, the meaning, *without big words*.
 
 ### The build
 
@@ -108,7 +108,7 @@ Tutto nasce da una domanda comune: *perché l'arte contemporanea è così diffic
 
 ### La soluzione
 
-MyContemporary è il tuo **canvas infinito** di arte contemporanea, con motore di ricerca. Per ogni opera, il significato, *senza paroloni*.
+My Contemporary è il tuo **canvas infinito** di arte contemporanea, con motore di ricerca. Per ogni opera, il significato, *senza paroloni*.
 
 ### La costruzione
 
@@ -150,17 +150,17 @@ Alt er mit: koncept, design og bygget i React, Three.js og TypeScript. Stadig un
 
 - Et kreativt rum, der er helt mit
 - En eksperimentel tilgang til et kunstarkiv
-- Kunst forklaret uden vrøvlet
+- Kunst forklaret uden vrøvl
 
 ## Steps
 
 ### Problemet
 
-Det hele starter med et almindeligt spørgsmål: *hvorfor er samtidskunst så svær at forstå?* Kunsten er ikke forhindringen, det er sproget omkring den.
+Det hele starter med et almindeligt spørgsmål: *hvorfor er samtidskunst så svær at forstå?* Kunsten er ikke forhindringen; det er sproget omkring den.
 
 ### Løsningen
 
-MyContemporary er dit **uendelige lærred** af samtidskunst med en søgemaskine. For hvert værk: betydningen, *uden store ord*.
+My Contemporary er dit **uendelige lærred** af samtidskunst med en søgemaskine. For hvert værk: betydningen, *uden store ord*.
 
 ### Konstruktionen
 

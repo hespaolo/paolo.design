@@ -114,7 +114,7 @@ Non restare da solo: **chiedi aiuto** e circondati di persone che ti sostengono.
 
 ### La tecnica
 
-Storyboard in Figjam, montaggio in **Premiere Pro**, finiture in After Effects. Ogni stacco e ogni silenzio è calibrato per lasciar respirare il disagio invece di spiegarlo via.
+Storyboard in Figjam, montaggio in **Premiere Pro**, finiture in After Effects. Ogni stacco e ogni silenzio è calibrato per lasciar respirare il disagio invece di liquidarlo con una spiegazione.
 
 ### Il risultato
 

@@ -12,6 +12,8 @@ export type RouteKey =
   | 'contemporary'
   | 'queer'
   | 'manifesto'
+  | 'services'
+  | 'about'
   | 'project'
   | 'design-system'
   | 'privacy'
@@ -51,6 +53,9 @@ export const ROUTE_CONFIGS: Record<RouteKey, RouteConfig> = {
   contemporary: { path: 'contemporary', priority: 0.7, isCreativeWork: true, noindex: true },
   queer: { path: 'queer', priority: 0.7, isCreativeWork: true, noindex: true },
   manifesto: { path: 'manifesto', priority: 0.8 },
+  // The page that has to convert: same priority as /match, above /manifesto.
+  services: { path: 'services', priority: 0.9 },
+  about: { path: 'about', priority: 0.7 },
   // Per-project case-study pages live at /:lang/project/:id. The slug here is the
   // shared base — Seo receives per-project title/description overrides at runtime.
   project: { path: 'project', priority: 0.6, isCreativeWork: true },

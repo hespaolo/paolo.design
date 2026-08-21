@@ -99,11 +99,17 @@ describe('getPageType', () => {
     expect(getPageType('/en/world', '?standalone=true')).toBe('match-page')
   })
 
-  it('returns world-page for other paths', () => {
+  // Only /world may be world-page: that type also sets pointer-events: none on
+  // the bar so taps reach the 3D scene, which broke the navbar everywhere else.
+  it('returns world-page only for /world', () => {
     expect(getPageType('/en/world', '')).toBe('world-page')
-    expect(getPageType('/en/design-system', '')).toBe('world-page')
-    expect(getPageType('/en/allarme-regio', '')).toBe('world-page')
-    expect(getPageType('/en/queer', '')).toBe('world-page')
+    expect(getPageType('/en/design-system', '')).toBe('content-page')
+    expect(getPageType('/en/allarme-regio', '')).toBe('content-page')
+    expect(getPageType('/en/queer', '')).toBe('content-page')
+    expect(getPageType('/en/services', '')).toBe('content-page')
+    expect(getPageType('/en/about', '')).toBe('content-page')
+    expect(getPageType('/en/manifesto', '')).toBe('content-page')
+    expect(getPageType('/en/project/3', '')).toBe('content-page')
   })
 })
 

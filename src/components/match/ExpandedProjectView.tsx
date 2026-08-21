@@ -63,7 +63,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
     (e: KeyboardEvent) => {
       if (e.key === 'Escape' && project) onClose()
     },
-    [project, onClose]
+    [project, onClose],
   )
 
   useEffect(() => {
@@ -81,10 +81,26 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
   const stepsContent = project.projectDetails?.steps?.length ? (
     <div>
-      <h3 style={{ fontSize: 'var(--dt-typography-fontSize-lg)', fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)', marginBottom: 'var(--dt-spacing-6)' }}>
+      <h3
+        style={{
+          fontSize: 'var(--dt-typography-fontSize-lg)',
+          fontWeight: 600,
+          color: 'var(--dt-color-semantic-text-primary)',
+          marginBottom: 'var(--dt-spacing-6)',
+        }}
+      >
         {t('match.expanded.section.steps')}
       </h3>
-      <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-8)' }}>
+      <ol
+        style={{
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--dt-spacing-8)',
+        }}
+      >
         {project.projectDetails.steps.map((step, index) => (
           <li key={index} style={{ display: 'flex', gap: 'var(--dt-spacing-4)' }}>
             <span
@@ -105,8 +121,23 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               {index + 1}
             </span>
             <div>
-              <h4 style={{ margin: 0, fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)' }}>{step.title}</h4>
-              <p style={{ margin: 'var(--dt-spacing-1) 0 0', lineHeight: 1.6, color: 'var(--dt-color-semantic-text-secondary)', whiteSpace: 'pre-line' }}>
+              <h4
+                style={{
+                  margin: 0,
+                  fontWeight: 600,
+                  color: 'var(--dt-color-semantic-text-primary)',
+                }}
+              >
+                {step.title}
+              </h4>
+              <p
+                style={{
+                  margin: 'var(--dt-spacing-1) 0 0',
+                  lineHeight: 1.6,
+                  color: 'var(--dt-color-semantic-text-secondary)',
+                  whiteSpace: 'pre-line',
+                }}
+              >
                 {renderRichText(step.content)}
               </p>
               {step.link && (
@@ -140,12 +171,30 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
           <img src={images[0]} alt={project.title} decoding="async" />
           <div className="expanded-hero-gradient" aria-hidden />
           <div className="expanded-hero-title-overlay">
-            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--dt-spacing-4)', marginBottom: 'var(--dt-spacing-2)' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                justifyContent: 'space-between',
+                gap: 'var(--dt-spacing-4)',
+                marginBottom: 'var(--dt-spacing-2)',
+              }}
+            >
               <h1 id="expanded-project-title">{project.title}</h1>
               {project.year && <span className="expanded-hero-year">{project.year}</span>}
             </div>
             {project.context && project.id !== 1 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--dt-spacing-2)', marginBottom: 'var(--dt-spacing-2)', fontSize: 'var(--dt-typography-fontSize-sm)', opacity: 0.9 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: 'var(--dt-spacing-2)',
+                  marginBottom: 'var(--dt-spacing-2)',
+                  fontSize: 'var(--dt-typography-fontSize-sm)',
+                  opacity: 0.9,
+                }}
+              >
                 <span
                   style={{
                     padding: 'var(--dt-spacing-1) var(--dt-spacing-3)',
@@ -174,7 +223,11 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 </span>
               </div>
             )}
-            {project.company && !project.companyLink && <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>{project.company}</div>}
+            {project.company && !project.companyLink && (
+              <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>
+                {project.company}
+              </div>
+            )}
             {project.companyLink && (
               <a
                 href={project.companyLink}
@@ -184,8 +237,22 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 className="expanded-hero-visit-link"
               >
                 <span>{project.company || 'Visit Project'}</span>
-                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={2}
+                  stroke="currentColor"
+                  width={16}
+                  height={16}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                  />
                 </svg>
               </a>
             )}
@@ -200,59 +267,151 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
       {project.projectDetails && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
           {project.projectDetails.description && (
-            <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, fontSize: 'var(--dt-typography-fontSize-lg)', whiteSpace: 'pre-line', margin: 0 }}>
+            <p
+              style={{
+                color: 'var(--dt-color-semantic-text-secondary)',
+                lineHeight: 1.6,
+                fontSize: 'var(--dt-typography-fontSize-lg)',
+                whiteSpace: 'pre-line',
+                margin: 0,
+              }}
+            >
               {renderRichText(project.projectDetails.description)}
             </p>
           )}
           {project.projectDetails.role && (
-            <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
+            <p
+              style={{
+                color: 'var(--dt-color-semantic-text-secondary)',
+                lineHeight: 1.6,
+                whiteSpace: 'pre-line',
+                margin: 0,
+              }}
+            >
               {renderRichText(project.projectDetails.role)}
             </p>
           )}
           {stepsContent}
-          {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
-              {project.projectDetails.technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  style={{
-                    padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
-                    background: 'var(--dt-color-semantic-background-secondary)',
-                    borderRadius: 'var(--dt-border-radius-button)',
-                    fontSize: 'var(--dt-typography-fontSize-sm)',
-                    fontWeight: 500,
-                    color: 'var(--dt-color-semantic-text-secondary)',
-                  }}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          )}
-          {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
-              {project.projectDetails.achievements.map((achievement, index) => (
-                <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
-                  <svg style={{ width: 20, height: 20, color: 'var(--dt-color-semantic-text-accentGreen)', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{achievement}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          {project.projectDetails.technologies &&
+            project.projectDetails.technologies.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
+                {project.projectDetails.technologies.map((tech, index) => (
+                  <span
+                    key={index}
+                    style={{
+                      padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
+                      background: 'var(--dt-color-semantic-background-secondary)',
+                      borderRadius: 'var(--dt-border-radius-button)',
+                      fontSize: 'var(--dt-typography-fontSize-sm)',
+                      fontWeight: 500,
+                      color: 'var(--dt-color-semantic-text-secondary)',
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
+          {project.projectDetails.achievements &&
+            project.projectDetails.achievements.length > 0 && (
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--dt-spacing-4)',
+                }}
+              >
+                {project.projectDetails.achievements.map((achievement, index) => (
+                  <li
+                    key={index}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 'var(--dt-spacing-4)',
+                    }}
+                  >
+                    <svg
+                      style={{
+                        width: 20,
+                        height: 20,
+                        color: 'var(--dt-color-semantic-text-accentGreen)',
+                        flexShrink: 0,
+                        marginTop: 4,
+                      }}
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    <span
+                      style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}
+                    >
+                      {achievement}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
             <div>
-              <h3 style={{ fontSize: 'var(--dt-typography-fontSize-lg)', fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)', marginBottom: 'var(--dt-spacing-4)' }}>
+              <h3
+                style={{
+                  fontSize: 'var(--dt-typography-fontSize-lg)',
+                  fontWeight: 600,
+                  color: 'var(--dt-color-semantic-text-primary)',
+                  marginBottom: 'var(--dt-spacing-4)',
+                }}
+              >
                 {t('match.expanded.section.hobbies')}
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--dt-spacing-4)',
+                }}
+              >
                 {project.projectDetails.hobbies.map((hobby, index) => (
-                  <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
-                    <svg style={{ width: 20, height: 20, color: '#3b82f6', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                  <li
+                    key={index}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 'var(--dt-spacing-4)',
+                    }}
+                  >
+                    <svg
+                      style={{
+                        width: 20,
+                        height: 20,
+                        color: '#3b82f6',
+                        flexShrink: 0,
+                        marginTop: 4,
+                      }}
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                        clipRule="evenodd"
+                      />
                     </svg>
-                    <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{hobby}</span>
+                    <span
+                      style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}
+                    >
+                      {hobby}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -286,10 +445,29 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
       <h2 className="expanded-modal-cta-title">{t('match.expanded.cta.title')}</h2>
       <p className="expanded-modal-cta-description">{t('match.expanded.cta.description')}</p>
       <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
-        <Button variant="primary" trackingLabel="expanded-project-email">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
-            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M22 6L12 13L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <Button variant="primary" size="md" trackingLabel="expanded-project-email">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ marginRight: '8px' }}
+          >
+            <path
+              d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M22 6L12 13L2 6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           <span>{t('common.cta.email')}</span>
         </Button>
@@ -320,7 +498,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
           >
             <button
               type="button"
@@ -328,7 +506,17 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               className="expanded-modal-close"
               aria-label={t('aria.close')}
             >
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                width={24}
+                height={24}
+              >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -367,7 +555,7 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0, y: 50 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        onClick={(e) => e.stopPropagation()}
+        onClick={e => e.stopPropagation()}
       >
         <div id="expanded-project-view-content" className="expanded-sheet-inner">
           <button
@@ -376,20 +564,92 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
             className="expanded-sheet-close"
             aria-label={t('aria.close')}
           >
-            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={24} height={24}>
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              width={24}
+              height={24}
+            >
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
           {images.length > 0 && (
-            <div id="expanded-project-hero-section" style={{ position: 'relative', width: '100%', height: '60vh', minHeight: 500, overflow: 'hidden' }}>
-              <img src={images[0]} alt={project.title} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%)' }} />
-              <div id="expanded-project-title-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: 'var(--dt-spacing-8)', color: 'white' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--dt-spacing-4)', marginBottom: 'var(--dt-spacing-2)' }}>
-                  <h1 style={{ fontSize: 'var(--dt-typography-fontSize-4xl)', fontWeight: 700, margin: 0, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>{project.title}</h1>
-                  {project.year && <span style={{ fontSize: 'var(--dt-typography-fontSize-2xl)', fontWeight: 500, opacity: 0.9 }}>{project.year}</span>}
+            <div
+              id="expanded-project-hero-section"
+              style={{
+                position: 'relative',
+                width: '100%',
+                height: '60vh',
+                minHeight: 500,
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src={images[0]}
+                alt={project.title}
+                decoding="async"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%)',
+                }}
+              />
+              <div
+                id="expanded-project-title-overlay"
+                style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  padding: 'var(--dt-spacing-8)',
+                  color: 'white',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    justifyContent: 'space-between',
+                    gap: 'var(--dt-spacing-4)',
+                    marginBottom: 'var(--dt-spacing-2)',
+                  }}
+                >
+                  <h1
+                    style={{
+                      fontSize: 'var(--dt-typography-fontSize-4xl)',
+                      fontWeight: 700,
+                      margin: 0,
+                      textShadow: '0 2px 8px rgba(0,0,0,0.4)',
+                    }}
+                  >
+                    {project.title}
+                  </h1>
+                  {project.year && (
+                    <span
+                      style={{
+                        fontSize: 'var(--dt-typography-fontSize-2xl)',
+                        fontWeight: 500,
+                        opacity: 0.9,
+                      }}
+                    >
+                      {project.year}
+                    </span>
+                  )}
                 </div>
-                {project.company && !project.companyLink && <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>{project.company}</div>}
+                {project.company && !project.companyLink && (
+                  <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>
+                    {project.company}
+                  </div>
+                )}
                 {project.companyLink && (
                   <a
                     href={project.companyLink}
@@ -412,71 +672,191 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                     }}
                   >
                     {project.company || 'Visit Project'}
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" width={16} height={16}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={2}
+                      stroke="currentColor"
+                      width={16}
+                      height={16}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                      />
                     </svg>
                   </a>
                 )}
               </div>
             </div>
           )}
-          <div style={{ maxWidth: '56rem', margin: '0 auto', padding: 'var(--dt-spacing-6) var(--dt-spacing-6) var(--dt-spacing-12)' }}>
+          <div
+            style={{
+              maxWidth: '56rem',
+              margin: '0 auto',
+              padding: 'var(--dt-spacing-6) var(--dt-spacing-6) var(--dt-spacing-12)',
+            }}
+          >
             {project.projectDetails && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
+              <div
+                style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}
+              >
                 {project.projectDetails.description && (
-                  <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, fontSize: 'var(--dt-typography-fontSize-lg)', whiteSpace: 'pre-line', margin: 0 }}>
+                  <p
+                    style={{
+                      color: 'var(--dt-color-semantic-text-secondary)',
+                      lineHeight: 1.6,
+                      fontSize: 'var(--dt-typography-fontSize-lg)',
+                      whiteSpace: 'pre-line',
+                      margin: 0,
+                    }}
+                  >
                     {renderRichText(project.projectDetails.description)}
                   </p>
                 )}
                 {project.projectDetails.role && (
-                  <p style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
+                  <p
+                    style={{
+                      color: 'var(--dt-color-semantic-text-secondary)',
+                      lineHeight: 1.6,
+                      whiteSpace: 'pre-line',
+                      margin: 0,
+                    }}
+                  >
                     {renderRichText(project.projectDetails.role)}
                   </p>
                 )}
                 {stepsContent}
-                {project.projectDetails.technologies && project.projectDetails.technologies.length > 0 && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
-                    {project.projectDetails.technologies.map((tech, index) => (
-                      <span
-                        key={index}
-                        style={{
-                          padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
-                          background: 'var(--dt-color-semantic-background-secondary)',
-                          borderRadius: 'var(--dt-border-radius-button)',
-                          fontSize: 'var(--dt-typography-fontSize-sm)',
-                          fontWeight: 500,
-                          color: 'var(--dt-color-semantic-text-secondary)',
-                        }}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {project.projectDetails.achievements && project.projectDetails.achievements.length > 0 && (
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
-                    {project.projectDetails.achievements.map((achievement, index) => (
-                      <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
-                        <svg style={{ width: 20, height: 20, color: 'var(--dt-color-semantic-text-accentGreen)', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                        <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {project.projectDetails.technologies &&
+                  project.projectDetails.technologies.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
+                      {project.projectDetails.technologies.map((tech, index) => (
+                        <span
+                          key={index}
+                          style={{
+                            padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
+                            background: 'var(--dt-color-semantic-background-secondary)',
+                            borderRadius: 'var(--dt-border-radius-button)',
+                            fontSize: 'var(--dt-typography-fontSize-sm)',
+                            fontWeight: 500,
+                            color: 'var(--dt-color-semantic-text-secondary)',
+                          }}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                {project.projectDetails.achievements &&
+                  project.projectDetails.achievements.length > 0 && (
+                    <ul
+                      style={{
+                        listStyle: 'none',
+                        padding: 0,
+                        margin: 0,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 'var(--dt-spacing-4)',
+                      }}
+                    >
+                      {project.projectDetails.achievements.map((achievement, index) => (
+                        <li
+                          key={index}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: 'var(--dt-spacing-4)',
+                          }}
+                        >
+                          <svg
+                            style={{
+                              width: 20,
+                              height: 20,
+                              color: 'var(--dt-color-semantic-text-accentGreen)',
+                              flexShrink: 0,
+                              marginTop: 4,
+                            }}
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          <span
+                            style={{
+                              color: 'var(--dt-color-semantic-text-secondary)',
+                              lineHeight: 1.6,
+                            }}
+                          >
+                            {achievement}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
                   <div>
-                    <h3 style={{ fontSize: 'var(--dt-typography-fontSize-lg)', fontWeight: 600, color: 'var(--dt-color-semantic-text-primary)', marginBottom: 'var(--dt-spacing-4)' }}>
+                    <h3
+                      style={{
+                        fontSize: 'var(--dt-typography-fontSize-lg)',
+                        fontWeight: 600,
+                        color: 'var(--dt-color-semantic-text-primary)',
+                        marginBottom: 'var(--dt-spacing-4)',
+                      }}
+                    >
                       {t('match.expanded.section.hobbies')}
                     </h3>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-4)' }}>
+                    <ul
+                      style={{
+                        listStyle: 'none',
+                        padding: 0,
+                        margin: 0,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 'var(--dt-spacing-4)',
+                      }}
+                    >
                       {project.projectDetails.hobbies.map((hobby, index) => (
-                        <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--dt-spacing-4)' }}>
-                          <svg style={{ width: 20, height: 20, color: '#3b82f6', flexShrink: 0, marginTop: 4 }} fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                        <li
+                          key={index}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: 'var(--dt-spacing-4)',
+                          }}
+                        >
+                          <svg
+                            style={{
+                              width: 20,
+                              height: 20,
+                              color: '#3b82f6',
+                              flexShrink: 0,
+                              marginTop: 4,
+                            }}
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                              clipRule="evenodd"
+                            />
                           </svg>
-                          <span style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}>{hobby}</span>
+                          <span
+                            style={{
+                              color: 'var(--dt-color-semantic-text-secondary)',
+                              lineHeight: 1.6,
+                            }}
+                          >
+                            {hobby}
+                          </span>
                         </li>
                       ))}
                     </ul>

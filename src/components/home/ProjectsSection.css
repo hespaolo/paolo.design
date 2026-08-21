@@ -11,20 +11,36 @@
   z-index: 1;
 }
 
+/* Header typography is deliberately identical to the "Three sides, one Paolo"
+   section: same face, same clamp, same centred column. Two stacked sections on
+   the same page that set their titles differently just read as two templates. */
 .projects-header {
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(12px, 1.4vh, 18px);
   margin: 0 auto var(--dt-spacing-10);
   padding: 0 calc(var(--dt-spacing-5) + var(--dt-spacing-5));
   max-width: 900px;
 }
 
 .projects-title {
-  margin-bottom: var(--dt-spacing-2);
+  margin: 0;
+  font-family: var(--font-futurbol, 'FuturBol'), var(--font-sf-pro);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(42px, 8.5vw, 82px);
+  line-height: var(--dt-typography-lineHeight-tight);
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
   color: var(--dt-color-semantic-text-primary);
 }
 
+/* matches .whoami-hint */
 .projects-subtitle {
   max-width: 600px;
+  margin: 0;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
   color: var(--dt-color-semantic-text-secondary);
   white-space: pre-line;
 }
@@ -32,9 +48,9 @@
 /* ===== Segmented control (websites / everything else) ===== */
 .seg-control {
   display: inline-flex;
-  gap: 4px;
-  margin-top: var(--dt-spacing-8);
-  padding: 4px;
+  gap: 3px;
+  margin-top: var(--dt-spacing-5);
+  padding: 5px;
   border-radius: var(--dt-border-radius-button);
   background: var(--dt-color-semantic-background-ink08);
   border: var(--dt-border-width-thin) solid var(--dt-color-semantic-background-inkSubtle);
@@ -49,11 +65,13 @@
   display: inline-flex;
   align-items: center;
   gap: var(--dt-spacing-2);
-  min-height: 44px;
-  padding: 0 var(--dt-spacing-7);
+  /* 44px stays: it is the touch-target floor, and the control reads smaller
+     because it stopped being full-width, not because it got harder to hit. */
+  min-height: var(--dt-size-button-sm);
+  padding: 0 var(--dt-spacing-9);
   border-radius: var(--dt-border-radius-button);
   font-family: var(--font-sf-pro);
-  font-size: var(--dt-typography-fontSize-base);
+  font-size: var(--dt-typography-fontSize-sm);
   font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--dt-color-semantic-text-secondary);
   transition: color var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
@@ -81,10 +99,10 @@
 }
 
 .seg-count {
-  font-size: var(--dt-typography-fontSize-xs);
+  font-size: var(--dt-typography-fontSize-2xs);
   font-weight: var(--dt-typography-fontWeight-bold);
   line-height: 1;
-  padding: 4px 9px;
+  padding: 3px 7px;
   border-radius: var(--dt-border-radius-button);
   background: var(--dt-color-semantic-background-ink08);
   transition: background var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
@@ -101,14 +119,11 @@
 
 @media (min-width: 1024px) {
   .projects-header {
-    text-align: center;
     max-width: 1200px;
   }
 
   .projects-subtitle {
     max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .bento-card-title {
@@ -130,16 +145,11 @@
     max-width: 1200px;
   }
 
-  .projects-title {
-    font-size: clamp(64px, 5vw, 80px);
-  }
-
   .projects-subtitle {
     max-width: 800px;
   }
 
   .bento-grid {
-
     grid-auto-rows: minmax(220px, auto);
     gap: var(--dt-spacing-6);
   }
@@ -163,11 +173,6 @@
 
   .projects-header {
     margin-bottom: clamp(40px, 4vh, 80px);
-  }
-
-  .projects-title {
-    font-size: clamp(80px, 6vw, 100px);
-    margin-bottom: var(--dt-spacing-5);
   }
 
   .projects-subtitle {
@@ -256,7 +261,9 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
+  /* Screenshots read from the top: cropping from the centre cut headlines
+     mid-word and showed random page middles. */
+  background-position: center top;
   transition: transform var(--dt-transition-duration-slowest) var(--dt-transition-easing-cubic);
 }
 
@@ -301,8 +308,9 @@
   padding: var(--dt-spacing-7) var(--dt-spacing-7) var(--dt-spacing-8);
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic) 0.12s,
-              transform var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic) 0.12s;
+  transition:
+    opacity var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic) 0.12s,
+    transform var(--dt-transition-duration-slow) var(--dt-transition-easing-cubic) 0.12s;
 }
 
 .ws-panel.open .ws-panel-reveal {
@@ -557,7 +565,7 @@
     gap: var(--dt-spacing-4);
     grid-auto-rows: minmax(160px, auto);
   }
-  
+
   .bento-card {
     min-height: 160px;
   }
@@ -574,7 +582,7 @@
     grid-auto-rows: minmax(180px, auto);
     padding: 0 var(--dt-spacing-6);
   }
-  
+
   .bento-grid .bento-card:nth-child(1),
   .bento-grid .bento-card:nth-child(4),
   .bento-grid .bento-card:nth-child(5),
@@ -582,20 +590,20 @@
     grid-column: auto;
     grid-row: auto;
   }
-  
+
   .bento-grid .bento-card:nth-child(1) {
     grid-column: span 2;
     grid-row: span 1;
   }
-  
+
   .bento-grid .bento-card:nth-child(4) {
     grid-column: span 2;
   }
-  
+
   .bento-grid .bento-card:nth-child(6) {
     grid-column: span 2;
   }
-  
+
   .bento-card {
     min-height: 200px;
   }
@@ -606,27 +614,27 @@
     margin-top: var(--dt-spacing-14);
     padding: var(--dt-spacing-16) 0;
   }
-  
+
   .projects-header {
     padding: 0 var(--dt-spacing-5);
     margin-bottom: var(--dt-spacing-8);
   }
-  
+
   .projects-header-other {
     margin-top: 80px;
   }
 
-  /* Widen the control to fill the row but shrink the text so the longer
-     "everything else" label stays on a single line. */
+  /* Was `width: 100%`, which made the control the widest element on the
+     screen. Sized by its labels now, centred with the rest of the header. */
   .seg-control {
-    display: flex;
-    width: 100%;
+    display: inline-flex;
+    width: auto;
+    max-width: 100%;
   }
 
   .seg-option {
-    flex: 1;
     justify-content: center;
-    padding: 0 var(--dt-spacing-4);
+    padding: 0 var(--dt-spacing-7);
     font-size: var(--dt-typography-fontSize-sm);
   }
 
@@ -644,7 +652,7 @@
     gap: var(--dt-spacing-3);
     padding: 0 var(--dt-spacing-5);
   }
-  
+
   .bento-grid .bento-card:nth-child(1),
   .bento-grid .bento-card:nth-child(4),
   .bento-grid .bento-card:nth-child(5),
@@ -652,23 +660,23 @@
     grid-column: auto;
     grid-row: auto;
   }
-  
+
   .bento-grid .bento-card:nth-child(1) {
     grid-column: span 2;
   }
-  
+
   .bento-card {
     min-height: 160px;
   }
-  
+
   .bento-card-content {
     padding: var(--dt-spacing-4);
   }
-  
+
   .bento-card-title {
     font-size: var(--dt-typography-fontSize-base);
   }
-  
+
   .bento-card-subtitle {
     font-size: var(--dt-typography-fontSize-xs);
     -webkit-line-clamp: 1;
@@ -682,12 +690,10 @@
   }
 
   .projects-header {
-    /* Match the ws-panels / bento side padding so the header text shares the
-       same left line as the project cards on small phones. */
     padding: 0 var(--dt-spacing-4);
     margin-bottom: var(--dt-spacing-8);
   }
-  
+
   .projects-header-other {
     margin-top: 60px;
   }
@@ -710,7 +716,7 @@
     gap: var(--dt-spacing-3);
     padding: 0 var(--dt-spacing-4);
   }
-  
+
   .bento-grid .bento-card:nth-child(1),
   .bento-grid .bento-card:nth-child(4),
   .bento-grid .bento-card:nth-child(5),
@@ -718,11 +724,11 @@
     grid-column: auto;
     grid-row: auto;
   }
-  
+
   .bento-card {
     min-height: 200px;
   }
-  
+
   .bento-card-meta {
     gap: var(--dt-spacing-2);
   }
@@ -735,5 +741,73 @@
   .ws-panel-reveal,
   .ws-panel-indicator {
     transition: none;
+  }
+}
+
+/* ───────────────────────── Mobile: mosaic instead of accordion ─────────────────────────
+   The accordion showed one project at 400px and the other seven as 80px spines
+   with a random slice of a screenshot in them — a list you had to open one item
+   at a time to read. A mosaic shows all eight at once, and the alternating
+   wide/narrow rhythm keeps it from reading as a plain grid.
+   Tapping a tile opens the fullscreen overview, so there is no open state left. */
+
+@media (max-width: 1023px) {
+  .ws-panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--dt-spacing-3);
+    height: auto;
+  }
+
+  .ws-panel {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    transition: transform var(--dt-transition-duration-medium) var(--dt-transition-easing-cubic);
+  }
+
+  /* Every first and fourth tile runs full width: the pattern repeats every four
+     projects, so the grid never leaves a hole at the end. */
+  .ws-panel:nth-child(4n + 1),
+  .ws-panel:nth-child(4n) {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* the accordion's open state has no meaning here */
+  .ws-panel.open {
+    height: auto;
+  }
+
+  .ws-panel.open .ws-panel-image {
+    transform: none;
+  }
+
+  .ws-panel.open .ws-panel-spine {
+    opacity: 1;
+  }
+
+  .ws-panel-reveal {
+    display: none;
+  }
+
+  .ws-panel:active {
+    transform: scale(0.98);
+  }
+
+  .ws-panel-spine {
+    font-size: var(--dt-typography-fontSize-base);
+    padding: var(--dt-spacing-4);
+  }
+
+  .ws-panel:nth-child(4n + 1) .ws-panel-spine,
+  .ws-panel:nth-child(4n) .ws-panel-spine {
+    font-size: var(--dt-typography-fontSize-xl);
+    padding: var(--dt-spacing-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-panel:active {
+    transform: none;
   }
 }

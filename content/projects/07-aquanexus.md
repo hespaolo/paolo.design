@@ -66,7 +66,7 @@ Daily care is where aquariums die. An AR overlay guides you through it with targ
 
 ### For professionals
 
-An MR app for builders lets them **project and sell custom aquariums at real scale**, changing how technical design is approached and sold.
+An MR app for builders lets them **design and sell custom aquariums at real scale**, changing how technical design is approached and sold.
 
 ### The pitch
 
@@ -136,7 +136,7 @@ AquaNexus
 
 ## Subtitle
 
-AR applikationskoncept til akvarieentusiaster
+AR-applikationskoncept til akvarieentusiaster
 
 ## Description
 
@@ -158,7 +158,7 @@ Alt er mit: koncept, AR-flows, visuelt design og det afsluttende Keynote-pitch.
 
 ## Achievements
 
-- Et pitch, der fængslede rummet
+- Et pitch, der fangede hele lokalet
 - Min hobby forvandlet til designkatalysator
 - En klar køreplan for fremtidig udvikling
 
@@ -166,7 +166,7 @@ Alt er mit: koncept, AR-flows, visuelt design og det afsluttende Keynote-pitch.
 
 ### Gnisten
 
-Jeg er akvarist. År med forsøg, fejl og forum folklore overbeviste mig om, at hobbyen fortjente bedre værktøjer, så jeg brugte **mine egne akvarier** som designkatalysator.
+Jeg er akvarist. År med forsøg, fejl og forumfolklore overbeviste mig om, at hobbyen fortjente bedre værktøjer, så jeg brugte **mine egne akvarier** som designkatalysator.
 
 ### AR Builder Tool
 
@@ -174,12 +174,12 @@ Design dit ideelle akvarium og se det *i din egen stue* i augmented reality, med
 
 ### Assisteret vedligeholdelse
 
-Den daglige pleje er der, hvor akvarier dør. Et AR overlay guider dig igennem med målrettede råd, __skridt for skridt__, og forvandler angst til rutine.
+Den daglige pleje er der, hvor akvarier dør. Et AR-overlay guider dig igennem med målrettede råd, __skridt for skridt__, og forvandler angst til rutine.
 
 ### For professionelle
 
-En MR app for byggere lader dem **projektere og sælge skræddersyede akvarier i reel skala** og ændrer måden, teknisk design gribes an og sælges på.
+En MR-app til byggere lader dem **projektere og sælge skræddersyede akvarier i fuld skala** og ændrer måden, teknisk design gribes an og sælges på.
 
 ### Pitchet
 
-Konceptet blev leveret med en kort kommunikationsstrategi og fremtidige udviklinger, præsenteret i en **Keynote**, der fængslede rummet.
+Konceptet blev leveret med en kort kommunikationsstrategi og fremtidige udviklinger, præsenteret i en **Keynote**, der fangede hele lokalet.

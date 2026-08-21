@@ -10,19 +10,20 @@ export const CONTACT = {
 } as const
 
 /**
- * Get the full mailto URL with email and subject
+ * Get the full mailto URL. Callers can override the subject and add a prefilled
+ * body — the services page uses this so each package sends an already-qualified
+ * enquiry instead of a bare "how much does it cost?".
+ *
+ * Newlines in `body` must be real 
+: URLSearchParams encodes them to %0A on its
+ * own, so pre-encoding them here would double-encode to %250A.
  */
-export const getMailtoUrl = () => {
-  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.subject)}`
+export const getMailtoUrl = (subject: string = CONTACT.subject, body?: string) => {
+  // NOT URLSearchParams: it encodes spaces as "+", which is right for a form
+  // body but wrong for mailto: parameters — mail clients render the plus signs
+  // literally ("Richiesta+—+Sito+semplice"). Percent-encoding is what mailto
+  // expects, and encodeURIComponent also turns newlines into %0A.
+  const params = [`subject=${encodeURIComponent(subject)}`]
+  if (body) params.push(`body=${encodeURIComponent(body)}`)
+  return `mailto:${CONTACT.email}?${params.join('&')}`
 }
-
-
-
-
-
-
-
-
-
-
-

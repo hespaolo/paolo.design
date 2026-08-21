@@ -65,7 +65,7 @@ paolo.design instead of my legal name, on purpose: it keeps my personal reputati
 
 ### The Match page story
 
-I set out to bet everything on the **Tinder style swipe**. Letting the idea settle, I understood that one page of wow can't carry a portfolio, and that a **home doing its job** was needed too. The starting idea was graphic; the process took it apart.
+I set out to bet everything on the **Tinder-style swipe**. Letting the idea settle, I understood that one page of wow can't carry a portfolio, and that a **home doing its job** was needed too. The starting idea was graphic; the process took it apart.
 
 ### The 3D room
 
@@ -79,7 +79,7 @@ Italian because it's my mother tongue, English because I hold a **C1**, Danish b
 
 ### The invisible craft
 
-Generated design tokens, accessibility (skip links, route announcer, reduced motion), **Vitest and Playwright** suites, per route SEO with prerendering, GDPR compliant cookie consent. The part you only see if you open the DevTools, but it's there anyway.
+Generated design tokens, accessibility (skip links, route announcer, reduced motion), **Vitest and Playwright** suites, per-route SEO with prerendering, GDPR-compliant cookie consent. The part you only see if you open DevTools, but it's there anyway.
 
 # IT
 
@@ -115,7 +115,7 @@ In evoluzione dal 2024
 
 ## Achievements
 
-- Online in tre lingue, con ogni chiave allineata tra loro
+- Online in tre lingue, con tutte le chiavi allineate tra loro
 - Design system con token generati, documentato su /design-system
 - Accessibilità e performance trattate come feature, non come ripensamenti
 - Zero template: ogni pagina progettata e scritta da zero
@@ -180,7 +180,7 @@ Under udvikling siden 2024
 
 - Online på tre sprog, med hver nøgle på linje på tværs af dem
 - Designsystem med genererede tokens, dokumenteret på /design-system
-- Tilgængelighed og performance behandlet som features, ikke eftertanker
+- Tilgængelighed og performance behandlet som features, ikke som noget, der kommer bagefter
 - Nul templates: hver side designet og kodet fra bunden
 
 ## Steps
@@ -201,8 +201,8 @@ Link: [Gå ind i rummet](https://www.paolo.design/dk/world)
 
 ### Tre sprog, tre grunde
 
-Italiensk fordi det er mit modersmål, engelsk fordi jeg har et **C1**, dansk fordi jeg sigter mod **København**. Hver eneste streng på sitet findes på alle tre.
+Italiensk, fordi det er mit modersmål, engelsk, fordi jeg har **C1**, dansk, fordi jeg sigter mod **København**. Hver eneste streng på sitet findes på alle tre.
 
 ### Det usynlige håndværk
 
-Genererede design-tokens, tilgængelighed (skip-links, route-announcer, reduced motion), **Vitest- og Playwright**-suiter, SEO pr. rute med prerendering, GDPR-kompatibelt cookie-samtykke. Den del, du kun ser, hvis du åbner DevTools, men den er der alligevel.
+Genererede design-tokens, tilgængelighed (skip-links, route-announcer, reduced motion), **Vitest- og Playwright**-suiter, SEO pr. rute med prerendering, GDPR-kompatibelt cookie-samtykke. Det er den del, du kun ser, hvis du åbner DevTools, men den er der alligevel.

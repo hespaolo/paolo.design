@@ -29,11 +29,19 @@ const Seo = memo(({ routeKey, titleOverride, descriptionOverride, extraJsonLd }:
   const canonical = canonicalUrl(routeKey, lang)
   const alternates = hreflangAlternates(routeKey)
   const ogLocale = OG_LOCALE_FOR_LANG[lang]
-  const robots = cfg.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'
+  const robots = cfg.noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1'
 
-  const jsonLd = cfg.isCreativeWork
-    ? creativeWorkJsonLd(routeKey, lang, title, description)
-    : null
+  const jsonLd = cfg.isCreativeWork ? creativeWorkJsonLd(routeKey, lang, title, description) : null
+
+  // The tab title is a running marquee (see AnimatedTitle), so `document.title`
+  // cannot be used to find out which page we are on. Publish the real, human
+  // title here instead — RouteAnnouncer reads it to announce route changes.
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    document.documentElement.setAttribute('data-route-title', title)
+  }, [title])
 
   // Prerender readiness: after Helmet has flushed (next animation frame after
   // mount), mark the document so the prerender script can capture HTML with
@@ -81,12 +89,8 @@ const Seo = memo(({ routeKey, titleOverride, descriptionOverride, extraJsonLd }:
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
 
-      {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      )}
-      {extraJsonLd && (
-        <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>
-      )}
+      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
+      {extraJsonLd && <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>}
     </Helmet>
   )
 })

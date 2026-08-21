@@ -33,6 +33,8 @@ const ROUTES = [
   'contemporary',
   'queer',
   'manifesto',
+  'services',
+  'about',
   'design-system',
   'privacy',
   'cookie-policy',

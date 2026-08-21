@@ -220,7 +220,8 @@
   border-radius: var(--dt-border-radius-circle);
   background: var(--dt-color-semantic-border-glassChip);
   cursor: pointer;
-  transition: width var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+  transition:
+    width var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
     background var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
@@ -269,4 +270,23 @@
   .psc-dot {
     transition: none;
   }
+}
+
+/* External-site action: an anchor wrapping the Button atom, so it opens a new
+   tab natively instead of faking it with JS. */
+.psc-site-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.psc-site-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.psc-site-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }

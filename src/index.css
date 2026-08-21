@@ -100,26 +100,28 @@
   }
 }
 
-:root, :host {
-  --font-sf-pro: "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-futurbol: "FuturBol", var(--font-sf-pro);
-  --font-great-vibes: "Great Vibes", cursive;
+:root,
+:host {
+  --font-sf-pro:
+    'SF Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-futurbol: 'FuturBol', var(--font-sf-pro);
+  --font-great-vibes: 'Great Vibes', cursive;
 }
 
 /* Fonts are subset to latin + latin-ext (en/dk/it coverage verified);
    originals live in fonts-src/ — regenerate with fontTools.subset if new
    glyphs are ever needed. */
 @font-face {
-  font-family: "SF Pro";
-  src: url("/fonts/SF-Pro.woff2") format("woff2");
+  font-family: 'SF Pro';
+  src: url('/fonts/SF-Pro.woff2') format('woff2');
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "FuturBol";
-  src: url("/fonts/FuturBol.woff2") format("woff2");
+  font-family: 'FuturBol';
+  src: url('/fonts/FuturBol.woff2') format('woff2');
   font-weight: 700 900;
   font-style: normal;
   font-display: swap;
@@ -136,10 +138,10 @@
 
   /* Design Tokens - Colors */
   --dt-color-base-black: #000000;
-  --dt-color-base-white: #FFFFFF;
+  --dt-color-base-white: #ffffff;
   --dt-color-base-ink: #121212;
   --dt-color-base-transparent: transparent;
-  
+
   --dt-color-semantic-background-primary: #000000;
   --dt-color-semantic-background-secondary: hsl(48, 26%, 96%);
   --dt-color-semantic-background-tertiary: #ecece7;
@@ -152,7 +154,7 @@
   --dt-color-semantic-background-ink08: rgba(0, 0, 0, 0.08);
   --dt-color-semantic-background-card: rgba(255, 255, 255, 0.6);
   --dt-color-semantic-background-cardHover: rgba(255, 255, 255, 0.7);
-  
+
   --dt-color-semantic-background-button-primary: #121212;
   --dt-color-semantic-background-button-primaryHover: #1e1e1e;
   --dt-color-semantic-background-button-secondary: transparent;
@@ -162,21 +164,21 @@
   --dt-color-semantic-background-button-instagramHover: #f5f5f5;
   --dt-color-semantic-background-button-logo: rgba(248, 247, 243, 0.85);
   --dt-color-semantic-background-button-world: rgba(42, 42, 42, 0.8);
-  
-  --dt-color-semantic-background-match-page: #FFE6F5;
+
+  --dt-color-semantic-background-match-page: #ffe6f5;
   --dt-color-semantic-background-match-pageTranslucent: rgba(255, 230, 245, 0.7);
   --dt-color-semantic-background-match-overlay: #ecd4d0;
   --dt-color-semantic-background-world-overlay: #250e30;
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
   --dt-color-semantic-background-error: rgba(36, 36, 36, 0.9);
-  
+
   --dt-color-semantic-background-glass: rgba(255, 255, 255, 0.08);
   --dt-color-semantic-background-glassSubtle: rgba(255, 255, 255, 0.06);
   --dt-color-semantic-background-glassStrong: rgba(255, 255, 255, 0.12);
   --dt-color-semantic-background-glassHover: rgba(255, 255, 255, 0.22);
   --dt-color-semantic-background-glassPill: rgba(255, 255, 255, 0.1);
   --dt-color-semantic-background-glassPillStrong: rgba(255, 255, 255, 0.15);
-  
+
   --dt-color-semantic-background-whoami-design: rgba(109, 45, 142, 0.2);
   --dt-color-semantic-background-whoami-it: rgba(45, 68, 142, 0.2);
 
@@ -189,17 +191,17 @@
 
   /* Projects section aurora background */
   --dt-color-projects-aurora: rgba(100, 84, 180, 0.36);
-  
+
   --dt-color-semantic-background-queer-page: #121212;
   --dt-color-semantic-background-queer-seekBar: #535353;
   --dt-color-semantic-background-queer-explicitBadge: hsla(0, 0%, 100%, 0.6);
-  
+
   --dt-color-semantic-text-primary: #121212;
-  --dt-color-semantic-text-secondary: #4A4A4A;
+  --dt-color-semantic-text-secondary: #4a4a4a;
   --dt-color-semantic-text-tertiary: #2c2c2c;
   --dt-color-semantic-text-inverse: rgba(255, 255, 255, 0.87);
-  --dt-color-semantic-text-white: #FFFFFF;
-  --dt-color-semantic-text-match: #FC456D;
+  --dt-color-semantic-text-white: #ffffff;
+  --dt-color-semantic-text-match: #fc456d;
   --dt-color-semantic-text-world: #ffffff;
   --dt-color-semantic-text-onDark: rgba(255, 255, 255, 0.7);
   --dt-color-semantic-text-onDarkSubtle: rgba(255, 255, 255, 0.65);
@@ -209,24 +211,24 @@
   --dt-color-semantic-text-onLight: rgba(18, 18, 18, 0.7);
   --dt-color-accent-blue: #2d448e;
   --dt-color-highlight-primary-alpha50: rgba(132, 123, 213, 0.5);
-  
+
   /* Legal pages (forced light scheme) */
-  --dt-color-legal-page-bg: #FFFFFF;
+  --dt-color-legal-page-bg: #ffffff;
   --dt-color-legal-text-strong: #111111;
-  --dt-color-legal-text-body: #2A2A2A;
+  --dt-color-legal-text-body: #2a2a2a;
   --dt-color-legal-text-meta: #555555;
   --dt-color-legal-text-faded: #777777;
 
   /* Cookie banner (dark glass) */
   --dt-color-cookie-banner-bg: rgba(20, 20, 20, 0.96);
   --dt-color-cookie-banner-button-border: rgba(255, 255, 255, 0.3);
-  --dt-color-cookie-banner-button-accept-hover: #E8E8E8;
+  --dt-color-cookie-banner-button-accept-hover: #e8e8e8;
 
   /* Match page accents (LIKE / NOPE gradients & swipe label colors) */
-  --dt-color-match-like-from: #C4F040;
-  --dt-color-match-like-to: #6ED63E;
-  --dt-color-match-nope-from: #FF2D7A;
-  --dt-color-match-nope-to: #FF6B4A;
+  --dt-color-match-like-from: #c4f040;
+  --dt-color-match-like-to: #6ed63e;
+  --dt-color-match-nope-from: #ff2d7a;
+  --dt-color-match-nope-to: #ff6b4a;
 
   /* BuzzerButton (deep red 3D button) */
   --dt-color-buzzer-shadow-deep: rgba(60, 0, 0, 0.75);
@@ -234,15 +236,15 @@
   --dt-color-buzzer-face-dark: rgba(180, 35, 35, 1);
 
   /* Home page cream backgrounds */
-  --dt-color-home-cream-light: #FCF9F8;
-  --dt-color-home-cream-warm: #F8F7F2;
+  --dt-color-home-cream-light: #fcf9f8;
+  --dt-color-home-cream-warm: #f8f7f2;
 
-  --dt-color-semantic-border-default: #5B5A54;
+  --dt-color-semantic-border-default: #5b5a54;
   --dt-color-semantic-border-opacity: 0.7;
   --dt-color-semantic-border-width: 2px;
   --dt-color-semantic-border-instagram: rgba(91, 90, 84, 0.3);
   --dt-color-semantic-border-instagramHover: rgba(91, 90, 84, 0.5);
-  --dt-color-semantic-border-world: #F8F7F3;
+  --dt-color-semantic-border-world: #f8f7f3;
   --dt-color-semantic-border-stroke: rgba(91, 90, 84, 0.8);
   --dt-color-semantic-border-glass: rgba(255, 255, 255, 0.15);
   --dt-color-semantic-border-glassSubtle: rgba(255, 255, 255, 0.12);
@@ -260,9 +262,10 @@
   --color-text: var(--dt-color-semantic-text-secondary);
 
   /* Design Tokens - Typography */
-  --dt-typography-fontFamily-primary: "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --dt-typography-fontFamily-heading: "FuturBol", var(--font-sf-pro);
-  
+  --dt-typography-fontFamily-primary:
+    'SF Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dt-typography-fontFamily-heading: 'FuturBol', var(--font-sf-pro);
+
   --dt-typography-fontSize-2xs: 11px;
   --dt-typography-fontSize-xs: 12px;
   --dt-typography-fontSize-eyebrow: 13px;
@@ -282,7 +285,7 @@
   --dt-typography-fontSize-8xl: 70px;
   --dt-typography-fontSize-9xl: 85px;
   --dt-typography-fontSize-10xl: 96px;
-  
+
   --dt-typography-fontSize-responsive-title-clamp: clamp(48px, 8vw, 96px);
   --dt-typography-fontSize-responsive-subtitle-clamp: clamp(18px, 2.5vw, 28px);
   --dt-typography-fontSize-responsive-subtitleLarge-clamp: clamp(20px, 3vw, 32px);
@@ -298,19 +301,19 @@
   --dt-typography-fontSize-responsive-heroSubtitle-large-clamp: clamp(20px, 1.5vw, 28px);
   --dt-typography-fontSize-responsive-heroSubtitle-4k-clamp: clamp(24px, 1.5vw, 32px);
   --dt-typography-fontSize-responsive-buzzer-clamp: clamp(0.875rem, 2vw, 1.25rem);
-  
+
   --dt-typography-fontWeight-normal: 400;
   --dt-typography-fontWeight-medium: 500;
   --dt-typography-fontWeight-semibold: 600;
   --dt-typography-fontWeight-bold: 700;
   --dt-typography-fontWeight-extrabold: 800;
-  
+
   --dt-typography-lineHeight-tight: 0.95;
   --dt-typography-lineHeight-snug: 1.1;
   --dt-typography-lineHeight-normal: 1.5;
   --dt-typography-lineHeight-relaxed: 1.6;
   --dt-typography-lineHeight-loose: 1.15;
-  
+
   --dt-typography-letterSpacing-tight: 0.02em;
   --dt-typography-letterSpacing-normal: 0.03em;
   --dt-typography-letterSpacing-wide: 0.1em;
@@ -341,6 +344,15 @@
   --dt-spacing-20: 96px;
   --dt-spacing-24: 120px;
 
+  /* Design Tokens - Component sizing
+     Button heights. 44px is the touch-target floor, 52px the default for
+     section CTAs, 64px reserved for hero actions. Before these existed every
+     call site fell through to a 64px default, which is why secondary buttons
+     read as heavy. */
+  --dt-size-button-sm: 44px;
+  --dt-size-button-md: 52px;
+  --dt-size-button-lg: 64px;
+
   /* Design Tokens - Layout */
   --dt-layout-zIndex-base: 1;
   --dt-layout-zIndex-navigation: 3;
@@ -352,13 +364,13 @@
   --dt-layout-zIndex-expandedClose: 60;
   --dt-layout-zIndex-worldNav: 100;
   --dt-layout-zIndex-loading: 9999;
-  
+
   --dt-layout-breakpoint-mobile: 480px;
   --dt-layout-breakpoint-tablet: 768px;
   --dt-layout-breakpoint-desktop: 1024px;
   --dt-layout-breakpoint-large: 1440px;
   --dt-layout-breakpoint-4k: 2560px;
-  
+
   --dt-layout-container-maxWidth: 1400px;
   --dt-layout-container-maxWidthMenu: 1440px;
   --dt-layout-container-maxWidth-4k: 2000px;
@@ -378,7 +390,7 @@
   --dt-border-radius-button: 999px;
   --dt-border-radius-pill: 50px;
   --dt-border-radius-circle: 50%;
-  
+
   --dt-border-width-thin: 1px;
   --dt-border-width-default: 2px;
   --dt-border-width-thick: 3px;
@@ -413,10 +425,8 @@
   --dt-shadow-mediaHero: 0 40px 90px rgba(0, 0, 0, 0.6);
   /* white sticker outline (used as text-shadow on Match swipe labels) */
   --dt-shadow-stickerOutline:
-    1px 1px 0 rgba(255, 255, 255, 0.9),
-    -1px -1px 0 rgba(255, 255, 255, 0.9),
-    1px -1px 0 rgba(255, 255, 255, 0.9),
-    -1px 1px 0 rgba(255, 255, 255, 0.9),
+    1px 1px 0 rgba(255, 255, 255, 0.9), -1px -1px 0 rgba(255, 255, 255, 0.9),
+    1px -1px 0 rgba(255, 255, 255, 0.9), -1px 1px 0 rgba(255, 255, 255, 0.9),
     0 0 0 1px rgba(0, 0, 0, 0.12);
 
   /* Design Tokens - Effect */
@@ -425,7 +435,7 @@
   --dt-effect-blur-lg: 15px;
   --dt-effect-blur-xl: 20px;
   --dt-effect-blur-buttonHighlight: 16px;
-  
+
   --dt-effect-opacity-disabled: 0.3;
   --dt-effect-opacity-subtle: 0.4;
   --dt-effect-opacity-medium: 0.6;
@@ -442,15 +452,15 @@
   --dt-transition-duration-slowest: 0.6s;
   --dt-transition-duration-reveal: 0.7s;
   --dt-transition-duration-menu: 2.05s;
-  
+
   --dt-transition-easing-default: ease;
   --dt-transition-easing-easeOut: ease-out;
   --dt-transition-easing-easeIn: ease-in;
   --dt-transition-easing-easeInOut: ease-in-out;
   --dt-transition-easing-cubic: cubic-bezier(0.16, 1, 0.3, 1);
-  --dt-transition-easing-cubicFast: cubic-bezier(0.4, 0.0, 1, 1);
+  --dt-transition-easing-cubicFast: cubic-bezier(0.4, 0, 1, 1);
   --dt-transition-easing-cubicSmooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --dt-transition-easing-cubicBounce: cubic-bezier(.2,.8,.2,1);
+  --dt-transition-easing-cubicBounce: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dt-transition-easing-softSpring: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* iOS Safe Area Insets - for liquid glass and notch/dynamic island */
@@ -458,7 +468,7 @@
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
   --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-inset-left: env(safe-area-inset-left, 0px);
-  
+
   /* iOS Dynamic Viewport Height - accounts for address bar */
   --vh-full: 100vh;
   --vh-dynamic: 100dvh;
@@ -483,7 +493,7 @@ html {
   -webkit-text-size-adjust: 100%;
   /* Background color shows through iOS liquid glass */
   background-color: #000;
-  
+
   /* Hide scrollbar for IE, Edge and Firefox */
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -494,7 +504,8 @@ html {
   display: none;
 }
 
-html, body {
+html,
+body {
   /* Smooth touch interactions */
   touch-action: manipulation;
 }
@@ -512,14 +523,27 @@ body {
   /* transform and will-change removed - they create a containing block that breaks position: fixed */
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-futurbol);
 }
 
-h1 { font-size: var(--dt-typography-fontSize-10xl); }
-h2 { font-size: var(--dt-typography-fontSize-8xl); }
-h3 { font-size: var(--dt-typography-fontSize-7xl); }
-h4 { font-size: var(--dt-typography-fontSize-5xl); }
+h1 {
+  font-size: var(--dt-typography-fontSize-10xl);
+}
+h2 {
+  font-size: var(--dt-typography-fontSize-8xl);
+}
+h3 {
+  font-size: var(--dt-typography-fontSize-7xl);
+}
+h4 {
+  font-size: var(--dt-typography-fontSize-5xl);
+}
 
 /* ========================================
    MATCH PAGE - FORCE LIGHT MODE
@@ -530,8 +554,8 @@ body.match-page {
   color-scheme: light only !important;
 }
 
-html[data-darkreader-mode="disabled"],
-html[data-darkreader-mode="disabled"] body {
+html[data-darkreader-mode='disabled'],
+html[data-darkreader-mode='disabled'] body {
   color-scheme: light only !important;
 }
 

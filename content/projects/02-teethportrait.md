@@ -27,7 +27,7 @@ Teeth Portrait
 
 ## Subtitle
 
-Andy Warhol meets Paolo, a journey on our insecurities.
+Andy Warhol meets Paolo, a journey into our insecurities.
 
 ## Description
 
@@ -35,7 +35,7 @@ My most hated flaw, **crooked teeth**, becomes the center of the image.
 
 ## Role
 
-Art direction and creative direction in a team of two: the concept, the reference research and the final look were mine, from the first sketch to the silkscreen like finish.
+Art direction and creative direction in a team of two: the concept, the reference research and the final look were mine, from the first sketch to the silkscreen-like finish.
 
 ## Duration
 
@@ -53,7 +53,7 @@ Art direction and creative direction in a team of two: the concept, the referenc
 - A lifelong flaw turned into the image's centerpiece
 - Vulnerability folded into my visual language
 - Aesthetic standards questioned, Warhol style
-- A self portrait that anchors my personal narrative
+- A self-portrait that anchors my personal narrative
 
 ## Steps
 
@@ -67,11 +67,11 @@ It comes from wanting to confront the part of me that makes me most uneasy. Inst
 
 ### The reference
 
-Just as Andy Warhol turned his nose and hair into artistic identity, the flaw here isn't celebrated, it's __recognized and turned into visual language__. Pop's old lesson: exposure drains shame of its power.
+Just as Andy Warhol turned his nose and hair into an artistic identity, the flaw here isn't celebrated, it's __recognized and turned into visual language__. Pop's old lesson: exposure drains shame of its power.
 
 ### The craft
 
-A deliberately simple setup: my **Nikon D3200** and patience. Then Lightroom and Photoshop to pull the portrait toward the flat, *silkscreen like* finish the reference demanded.
+A deliberately simple setup: my **Nikon D3200** and patience. Then Lightroom and Photoshop to pull the portrait toward the flat, *silkscreen-like* finish the reference demanded.
 
 ### What it left me
 
@@ -151,7 +151,7 @@ Min mest hadede fejl, **skæve tænder**, bliver billedets centrum.
 
 ## Role
 
-Art direction og creative direction i et team på to: konceptet, referenceresearchen og det endelige udtryk var mine, fra første skitse til det serigrafi-lignende finish.
+Art direction og creative direction i et team på to: konceptet, referenceresearchen og det endelige udtryk var mine, fra første skitse til den serigrafilignende finish.
 
 ## Duration
 
@@ -183,11 +183,11 @@ Det kommer fra ønsket om at konfrontere den del af mig, der gør mig mest utilp
 
 ### Referencen
 
-Ligesom Andy Warhol forvandlede næse og hår til kunstnerisk identitet, fejres fejlen her ikke, den __anerkendes og omdannes til visuelt sprog__. Popkunstens gamle lektie: eksponering tager magten fra skammen.
+Ligesom Andy Warhol forvandlede næse og hår til kunstnerisk identitet, fejres fejlen her ikke; den __anerkendes og omdannes til visuelt sprog__. Popkunstens gamle lektie: eksponering tager magten fra skammen.
 
 ### Håndværket
 
-Et bevidst enkelt setup: mit **Nikon D3200** og tålmodighed. Derefter Lightroom og Photoshop for at trække portrættet mod den flade, *silketryk agtige* finish, referencen krævede.
+Et bevidst enkelt setup: mit **Nikon D3200** og tålmodighed. Derefter Lightroom og Photoshop for at trække portrættet mod den flade, *silketryksagtige* finish, referencen krævede.
 
 ### Hvad det efterlod mig
 

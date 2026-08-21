@@ -42,7 +42,7 @@ Art direction in a team of two: copy strategy first, then a visual system able t
 ## Technologies
 
 - Photoshop
-- Adobe Indesign
+- Adobe InDesign
 - Poincaré Method
 - Copy Strategy
 - Adobe Audition
@@ -57,7 +57,7 @@ Art direction in a team of two: copy strategy first, then a visual system able t
 
 ### The brief
 
-With a colleague, I imagined a *360 degree* advertising campaign for Nike, designed to live across **multiple touchpoints**, from print to street. (Not affiliated with Nike.)
+With a colleague, I imagined a *360-degree* advertising campaign for Nike, designed to live across **multiple touchpoints**, from print to street. (Not affiliated with Nike.)
 
 ### The strategy
 
@@ -79,11 +79,11 @@ The Space Race: Nike
 
 ## Subtitle
 
-Campagna adv a 360, non affiliata con Nike
+Campagna adv a 360°, non affiliata a Nike
 
 ## Description
 
-Una campagna adv **a 360°**, non affiliata con Nike.
+Una campagna adv **a 360°**, non affiliata a Nike.
 
 ## Role
 
@@ -96,7 +96,7 @@ Art direction in un team di due: prima la copy strategy, poi un sistema visivo c
 ## Technologies
 
 - Photoshop
-- Adobe Indesign
+- Adobe InDesign
 - Metodo Poincaré
 - Copy Strategy
 - Adobe Audition
@@ -111,7 +111,7 @@ Art direction in un team di due: prima la copy strategy, poi un sistema visivo c
 
 ### Il brief
 
-Con un collega ho immaginato una campagna pubblicitaria *a 360 gradi* per Nike, pensata per vivere su **più touchpoint**, dalla stampa alla strada. (Non affiliata con Nike.)
+Con un collega ho immaginato una campagna pubblicitaria *a 360 gradi* per Nike, pensata per vivere su **più touchpoint**, dalla stampa alla strada. (Non affiliata a Nike.)
 
 ### La strategia
 
@@ -150,8 +150,8 @@ Art direction i et team på to: først copy-strategien, derefter et visuelt syst
 ## Technologies
 
 - Photoshop
-- Adobe Indesign
-- Poincaré metoden
+- Adobe InDesign
+- Poincaré-metoden
 - Copy Strategy
 - Adobe Audition
 
@@ -169,11 +169,11 @@ Sammen med en kollega forestillede jeg mig en *360 graders* reklamekampagne for 
 
 ### Strategien
 
-Før det visuelle kom **copy strategien**: tone, løfte og bevis, struktureret med *Poincaré metoden*, så hvert artefakt trak i samme retning.
+Før det visuelle kom **copy-strategien**: tone, løfte og bevis, struktureret med *Poincaré-metoden*, så hvert artefakt trak i samme retning.
 
 ### Udførelsen
 
-Fra klassiske kanaler til **guerilla marketing** blev hvert format designet til at *overraske og engagere*, inklusive lydspots produceret i Adobe Audition.
+Fra klassiske kanaler til **guerillamarketing** blev hvert format designet til at *overraske og engagere*, inklusive lydspots produceret i Adobe Audition.
 
 ### Præsentationen
 

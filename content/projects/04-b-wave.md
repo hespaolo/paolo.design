@@ -47,7 +47,7 @@ UI and UX in a team of five, folding AI into my process: prototype explorations 
 
 ## Achievements
 
-- Design refined through structured critiques with peers and professor
+- Design refined through structured critiques with peers and our professor
 - A working, clickable prototype
 - A donation journey with zero dead ends
 
@@ -59,7 +59,7 @@ Donating blood saves lives, yet the path there is *bureaucracy and uncertainty*:
 
 ### Understanding donors
 
-Before a single screen was drawn, the **Design Diamond** shaped the work: brainstorming, mapping a first time donor's journey, finding the exact moments where good intentions give up.
+Before a single screen was drawn, the **Design Diamond** shaped the work: brainstorming, mapping a first-time donor's journey, finding the exact moments where good intentions give up.
 
 ### Emi, the guide
 
@@ -67,7 +67,7 @@ An intuitive interface and *Emi*, the mascot assistant, walk you through **every
 
 ### From discovery to booking
 
-From local awareness events to **instant booking** at the most convenient center: an important gesture becomes *a stress free habit*.
+From local awareness events to **instant booking** at the most convenient center: an important gesture becomes *a stress-free habit*.
 
 ### Sharpened by critique
 
@@ -104,7 +104,7 @@ UI e UX in un team di cinque, integrando l'AI nel mio processo: le esplorazioni 
 
 ## Achievements
 
-- Design affinato con critique strutturate con pari e docente
+- Design affinato con critique strutturate insieme a compagni di corso e docente
 - Un prototipo funzionante e cliccabile
 - Un percorso di donazione senza vicoli ciechi
 
@@ -120,7 +120,7 @@ Prima di disegnare una singola schermata, il **Design Diamond** ha guidato il la
 
 ### Emi, la guida
 
-Un'interfaccia intuitiva e *Emi*, la mascotte assistente, ti accompagnano in **ogni fase del percorso**, dal primo dubbio sull'idoneità al promemoria dell'appuntamento. Calda, mai infantile.
+Un'interfaccia intuitiva ed *Emi*, la mascotte assistente, ti accompagnano in **ogni fase del percorso**, dal primo dubbio sull'idoneità al promemoria dell'appuntamento. Calda, mai infantile.
 
 ### Dalla scoperta alla prenotazione
 
@@ -138,7 +138,7 @@ B-wave
 
 ## Subtitle
 
-Bloddonations app, gjort nemt
+Bloddonationsapp, gjort nem
 
 ## Description
 
@@ -177,7 +177,7 @@ Før en eneste skærm blev tegnet, formede **Design Diamond** arbejdet: brainsto
 
 ### Emi, guiden
 
-Et intuitivt interface og *Emi*, maskot assistenten, følger dig gennem **hver fase af rejsen**, fra den første tvivl om egnethed til påmindelsen om aftalen. Varm, aldrig barnlig.
+Et intuitivt interface og *Emi*, maskotassistenten, følger dig gennem **hver fase af rejsen**, fra den første tvivl om egnethed til påmindelsen om aftalen. Varm, aldrig barnlig.
 
 ### Fra opdagelse til booking
 

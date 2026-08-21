@@ -1,7 +1,8 @@
-import { forwardRef, memo, Fragment, useMemo } from 'react'
+import { forwardRef, memo, Fragment, useId, useMemo, useState, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import Eyebrow from '../ui/Eyebrow'
 import Chip from '../ui/Chip'
+import LangLink from '../common/LangLink'
+import { renderRichText } from '../../utils/renderRichText'
 
 export type TriptychVariant = 'designer' | 'nerd' | 'storyteller'
 
@@ -28,24 +29,41 @@ function renderHeadingSegments(line: string) {
 
 export type TriptychCardProps = {
   variant: TriptychVariant
-  eyebrow: string
-  sideLabel: string
   heading: string
   imageSrc: string
   imageAlt: string
   chips: string[]
-  /** Drop the resting tilt — used by the mobile pan gallery so cards sit square. */
-  flat?: boolean
+  /** Body copy shown on the back face. Supports the **bold** / \n markup. */
+  back: string
+  /** Accessible name for the flip control, already interpolated. */
+  openLabel: string
+  /** Label of the button that flips the card back to the front. */
+  backLabel: string
+  /** Label of the link to the full story on /about. */
+  moreLabel: string
 }
 
+/**
+ * One of the three sides. Tapping the front flips the card to a back face that
+ * carries the proof behind the label — that copy is what turns the section from
+ * decoration into something that says a thing.
+ *
+ * Both faces are always in the DOM (prerender and AI crawlers read the back
+ * too); the hidden one is marked `inert` so it stays out of the tab order and
+ * off screen readers.
+ */
 const TriptychCard = memo(
   forwardRef<HTMLElement, TriptychCardProps>(function TriptychCard(
-    { variant, eyebrow, sideLabel, heading, imageSrc, imageAlt, chips, flat = false },
+    { variant, heading, imageSrc, imageAlt, chips, back, openLabel, backLabel, moreLabel },
     ref,
   ) {
     const reduced = useReducedMotion()
-    const tilt = reduced || flat ? 0 : TILTS[variant]
+    const [flipped, setFlipped] = useState(false)
+    const backId = useId()
+    const tilt = reduced ? 0 : TILTS[variant]
     const headingLines = heading.split('\n')
+
+    const toggle = useCallback(() => setFlipped(v => !v), [])
 
     const variants = useMemo(
       () => ({
@@ -65,9 +83,10 @@ const TriptychCard = memo(
         ref={ref as React.Ref<HTMLElement>}
         className="triptych-card"
         data-variant={variant}
+        data-flipped={flipped}
         variants={variants}
         whileHover={
-          reduced
+          reduced || flipped
             ? undefined
             : {
                 rotate: 0,
@@ -76,34 +95,71 @@ const TriptychCard = memo(
               }
         }
       >
-        <Eyebrow as="div" variant="card" className="triptych-card-eyebrow">
-          <span>{eyebrow}</span>
-          <span>{sideLabel}</span>
-        </Eyebrow>
-        <h3 className="triptych-card-heading">
-          {headingLines.map((line, i) => (
-            <span key={i} className="triptych-card-heading-line">
-              {renderHeadingSegments(line)}
-            </span>
-          ))}
-        </h3>
-        <div className="triptych-card-image-frame">
-          <img
-            className="triptych-card-image"
-            src={imageSrc}
-            alt={imageAlt}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-          />
+        <div className="triptych-card-inner">
+          {/* The whole front is the control: a small "info" affordance would be
+              a 24px target on a 300px card people already want to touch. */}
+          <button
+            type="button"
+            className="triptych-card-face triptych-card-face--front"
+            aria-expanded={flipped}
+            aria-controls={backId}
+            aria-label={openLabel}
+            onClick={toggle}
+            inert={flipped || undefined}
+          >
+            <h3 className="triptych-card-heading">
+              {headingLines.map((line, i) => (
+                <span key={i} className="triptych-card-heading-line">
+                  {renderHeadingSegments(line)}
+                </span>
+              ))}
+            </h3>
+            <div className="triptych-card-image-frame">
+              <img
+                className="triptych-card-image"
+                src={imageSrc}
+                alt={imageAlt}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+              />
+            </div>
+            <div className="triptych-card-chips">
+              {chips.map((chip, i) => (
+                <Chip key={i} variant="card" className="triptych-card-chip">
+                  {chip}
+                </Chip>
+              ))}
+            </div>
+          </button>
+
+          {/* Tapping anywhere on the back flips it, the same way tapping
+              anywhere on the front opened it. No role/tabIndex here on purpose:
+              this is a redundant pointer shortcut, and the "back" button below
+              is the real keyboard-reachable control for the same action. */}
+          <div
+            className="triptych-card-face triptych-card-face--back"
+            id={backId}
+            inert={!flipped || undefined}
+            onClick={toggle}
+          >
+            {/* Flipped, the front label is gone: without this you can swipe to
+                another card and not know which side you're reading. */}
+            <p className="triptych-card-back-label">{headingLines.join(' ')}</p>
+            <p className="triptych-card-back-copy">{renderRichText(back)}</p>
+            {/* The link and the button do their own thing: stop the click here
+                so it doesn't also bubble up and flip the card underneath. */}
+            <div className="triptych-card-back-actions" onClick={e => e.stopPropagation()}>
+              <LangLink to="/about" className="triptych-card-back-link">
+                {moreLabel} →
+              </LangLink>
+              <button type="button" className="triptych-card-back-close" onClick={toggle}>
+                {backLabel}
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="triptych-card-chips">
-          {chips.map((chip, i) => (
-            <Chip key={i} variant="card" className="triptych-card-chip">
-              {chip}
-            </Chip>
-          ))}
-        </div>
+
         <div
           className="triptych-card-cover"
           style={{ backgroundImage: `url(${imageSrc})` }}

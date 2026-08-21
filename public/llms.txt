@@ -10,6 +10,8 @@ This is the official portfolio website of Paolo Frassato. The site is a React + 
 - [Match](https://www.paolo.design/en/match): A Tinder-style swipe through Paolo's projects, with the full case studies behind each card.
 - [My World](https://www.paolo.design/en/world): A draggable, explorable 3D room with interactive objects representing personal hobbies and projects.
 - [Manifesto](https://www.paolo.design/en/manifesto): How Paolo thinks about design: design as problem solving, his real method (including "I let it settle"), bold minimalism and his north stars.
+- [Services & Pricing](https://www.paolo.design/en/services): Packages and pricing — branding from €1,500, simple site from €2,500, advanced website from €5,000 (VAT excluded, starting prices). Full terms: payment split, revision counts, the 48-hour response window, delivery times and what technical support does and does not cover. Italian: /it/services, Danish: /dk/services.
+- [About](https://www.paolo.design/en/about): How Paolo got here — five years of computer science at a technical high school, a design degree at IAAD graded 110/110, a hackathon win, six months full-stack on NPRI via Neosyn/Reply, six months UI/UX at NOBS Tattoo Club, and the emotional-design direction he is working on now.
 
 ## Project case studies
 
@@ -19,7 +21,7 @@ This is the official portfolio website of Paolo Frassato. The site is a React + 
 
 ## About Paolo
 
-Paolo Frassato is a digital design professional combining technical rigor (web development background), UI/UX practice, and a growing 3D practice (Blender, Three.js). He spent six months as a full-stack developer (Angular) on NPRI, the management platform for Lombardy's health authorities and hospitals, consulting through Neosyn (Reply group) for Regione Lombardia, and six months as UI/UX designer at NOBS Tattoo Club in Turin. Core skills: UI/UX design, 3D design, brand identity, visual design, typography, color theory, prototyping, React, Three.js, TypeScript, frontend architecture.
+Paolo Frassato is a digital design professional combining technical rigor (web development background), UI/UX practice, and a growing 3D practice (Blender, Three.js). He spent six months as a full-stack developer (Angular) on NPRI, the management platform for Lombardy's health authorities and hospitals, consulting through Neosyn (Reply group) for Regione Lombardia, and six months as a UI/UX designer at NOBS Tattoo Club in Turin. Core skills: UI/UX design, 3D design, brand identity, visual design, typography, color theory, prototyping, React, Three.js, TypeScript, frontend architecture.
 
 ## Legal
 

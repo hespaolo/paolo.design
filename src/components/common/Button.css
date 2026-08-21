@@ -1,23 +1,46 @@
+/* ============================================================================
+   Button — one component, one system.
+
+   Every variant sets the same six custom properties and inherits every
+   interaction state from the base rule, so a new variant is a colour decision
+   and never a new block of behaviour:
+
+     --btn-bg            resting fill
+     --btn-fg            label colour
+     --btn-border        resting border (shorthand)
+     --btn-bg-hover      fill on hover
+     --btn-border-hover  border colour on hover
+     --btn-ring          focus-visible ring colour
+
+   States covered for all variants: default, hover, active, focus-visible,
+   disabled. Before this, hover/active were re-declared per variant, and
+   focus/disabled were not styled at all — focus fell through to a global
+   `button:focus-visible` in index.css and disabled looked identical to enabled.
+   ============================================================================ */
+
 .btn-wrap {
   position: relative;
   display: inline-block;
-  border-radius: var(--btn-radius);
-  /* Safari fix: allow blur to extend beyond button boundaries */
-  overflow: visible;
+  border-radius: var(--dt-border-radius-button);
+  isolation: isolate;
 }
 
 .btn {
+  /* ---- geometry ---- */
   --btn-radius: var(--dt-border-radius-button);
-  --btn-padding-y: var(--dt-spacing-3);
+  --btn-height: var(--dt-size-button-md);
   --btn-padding-x: var(--dt-spacing-7);
   --btn-font-size: var(--dt-typography-fontSize-base);
   --btn-weight: var(--dt-typography-fontWeight-bold);
+  --btn-icon-gap: var(--dt-spacing-2);
+
+  /* ---- colour (overridden per variant) ---- */
   --btn-bg: var(--dt-color-semantic-background-button-primary);
   --btn-fg: var(--dt-color-base-white);
   --btn-bg-hover: var(--dt-color-semantic-background-button-primaryHover);
   --btn-border: var(--stroke);
-  --btn-height: var(--dt-spacing-16);
-  --btn-icon-gap: var(--dt-spacing-2);
+  --btn-border-hover: transparent;
+  --btn-ring: currentColor;
 
   appearance: none;
   border: var(--btn-border);
@@ -29,7 +52,6 @@
   font-weight: var(--btn-weight);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
   cursor: pointer;
-  transition: background-color var(--dt-transition-duration-normal) var(--dt-transition-easing-default), transform var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
   line-height: 1;
   height: var(--btn-height);
   display: inline-flex;
@@ -37,83 +59,185 @@
   justify-content: center;
   position: relative;
   overflow: visible;
-  z-index: 1; /* above highlight layer */
+  z-index: 1; /* above the highlight layer */
   white-space: nowrap;
   gap: var(--btn-icon-gap);
+  transition:
+    background-color var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    border-color var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    transform var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
 }
 
-.btn:hover {
+/* ---------------------------------------------------------------- states -- */
+
+.btn:hover:not(:disabled) {
   background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  transform: scale(1.02);
 }
 
-.btn:active {
-  transform: translateY(1px);
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-/* Size variants */
+.btn:focus-visible {
+  outline: var(--dt-border-width-default) solid var(--btn-ring);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* the glow is decoration: it must not survive a disabled state */
+.btn-wrap:has(.btn:disabled) .btn-highlight-layer {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: background-color var(--dt-transition-duration-normal)
+      var(--dt-transition-easing-default);
+  }
+
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ----------------------------------------------------------------- sizes -- */
+/* sm is the 44px touch-target floor, md the default for section CTAs,
+   lg reserved for hero actions. */
+
 .btn-size-sm {
-  --btn-height: var(--dt-spacing-14);
-  --btn-padding-x: var(--dt-spacing-7);
+  --btn-height: var(--dt-size-button-sm);
+  --btn-padding-x: var(--dt-spacing-6);
   --btn-font-size: var(--dt-typography-fontSize-sm);
   --btn-icon-gap: var(--dt-spacing-2);
 }
 
 .btn-size-md {
-  --btn-height: var(--dt-spacing-16);
+  --btn-height: var(--dt-size-button-md);
   --btn-padding-x: var(--dt-spacing-7);
   --btn-font-size: var(--dt-typography-fontSize-base);
   --btn-icon-gap: var(--dt-spacing-2);
 }
 
+/* lg grows the pill, not the label: the hero button has always carried 16px
+   text in a 64px pill, and bumping the type made it look shouty. */
 .btn-size-lg {
-  --btn-height: var(--dt-spacing-18);
+  --btn-height: var(--dt-size-button-lg);
   --btn-padding-x: var(--dt-spacing-9);
-  --btn-font-size: var(--dt-typography-fontSize-lg);
+  --btn-font-size: var(--dt-typography-fontSize-base);
   --btn-icon-gap: var(--dt-spacing-3);
 }
 
-.btn-secondary {
-  --btn-bg: var(--dt-color-semantic-background-button-secondary);
-  --btn-fg: var(--dt-color-semantic-text-primary);
+/* -------------------------------------------------------------- variants -- */
+
+/* Ink fill on a light surface. The site default. */
+.btn-primary {
+  --btn-bg: var(--dt-color-semantic-background-button-primary);
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-primaryHover);
+  --btn-ring: var(--dt-color-semantic-text-primary);
 }
 
+/* Same fill as primary; the difference is the pink halo behind it
+   (see .btn-wrap-match below). Used by the "Do We Match?" calls to action. */
+.btn-match {
+  --btn-bg: var(--dt-color-semantic-background-button-primary);
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-primaryHover);
+  --btn-ring: var(--dt-color-semantic-text-match);
+}
+
+/* The same pink halo, but white — for the identical action sitting on a dark
+   surface, where an ink fill would be black on black. */
+.btn-match-light {
+  --btn-bg: var(--dt-color-base-white);
+  --btn-fg: var(--dt-color-semantic-text-primary);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-text-match);
+  --btn-border-hover: var(--dt-color-semantic-text-match);
+  --btn-ring: var(--dt-color-semantic-text-match);
+}
+
+/* Filled accent: the one action on a screen that must not be missed. */
+.btn-accent {
+  --btn-bg: var(--dt-color-semantic-text-match);
+  --btn-fg: var(--dt-color-base-black);
+  --btn-bg-hover: #ff6b8c;
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-text-match);
+  --btn-border-hover: #ff6b8c;
+  --btn-ring: var(--dt-color-base-white);
+}
+
+/* White fill, ink label. */
+.btn-light,
+.btn-outline-light {
+  --btn-bg: var(--dt-color-semantic-background-button-instagram);
+  --btn-fg: var(--dt-color-semantic-text-primary);
+  --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
+  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
+  --btn-border-hover: var(--dt-color-semantic-border-instagramHover);
+  --btn-ring: var(--dt-color-semantic-text-primary);
+  --btn-icon-gap: var(--dt-spacing-3);
+}
+
+.btn-outline-light.btn-size-sm,
+.btn-light.btn-size-sm {
+  --btn-icon-gap: var(--dt-spacing-2);
+}
+
+.btn-outline-light.btn-size-lg,
+.btn-light.btn-size-lg {
+  --btn-icon-gap: var(--dt-spacing-4);
+}
+
+/* Translucent dark fill for use over imagery and 3D scenes. */
 .btn-outline-dark {
   --btn-bg: var(--dt-color-semantic-background-button-outlineDark);
   --btn-fg: var(--dt-color-semantic-background-button-logo);
   --btn-bg-hover: var(--dt-color-semantic-background-button-outlineDarkHover);
   --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-background-button-logo);
-  white-space: nowrap;
+  --btn-border-hover: var(--dt-color-semantic-background-button-logo);
+  --btn-ring: var(--dt-color-base-white);
 }
 
-.btn-outline-dark:hover {
-  transform: scale(1.05);
+/* No fill, ink label — the quiet partner of primary on light surfaces. */
+.btn-secondary {
+  --btn-bg: var(--dt-color-semantic-background-button-secondary);
+  --btn-fg: var(--dt-color-semantic-text-primary);
+  --btn-bg-hover: var(--dt-color-semantic-background-inkSubtle);
+  --btn-ring: var(--dt-color-semantic-text-primary);
 }
 
-.btn-outline-dark:active {
-  transform: scale(0.95);
+/* No fill, no border: for tertiary actions on dark surfaces. */
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--dt-color-base-white);
+  --btn-bg-hover: var(--dt-color-semantic-background-glass);
+  --btn-border: var(--dt-border-width-default) solid transparent;
+  --btn-ring: var(--dt-color-base-white);
 }
 
-/* Circle button variant - icon only */
+/* Icon-only, square footprint. */
 .btn-circle {
   --btn-radius: 50%;
   --btn-bg: var(--dt-color-semantic-background-button-instagram);
   --btn-fg: var(--dt-color-semantic-text-primary);
   --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
   --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
+  --btn-border-hover: var(--dt-color-semantic-border-instagramHover);
+  --btn-ring: var(--dt-color-semantic-text-primary);
   width: var(--btn-height);
   height: var(--btn-height);
   min-width: var(--btn-height);
   padding: 0;
   flex-shrink: 0;
-}
-
-.btn-circle:hover {
-  transform: scale(1.05);
-  border-color: var(--dt-color-semantic-border-instagramHover);
-}
-
-.btn-circle:active {
-  transform: scale(0.95);
 }
 
 .btn-circle .btn-content {
@@ -130,46 +254,20 @@
   flex-shrink: 0;
 }
 
-/* Outline light button variant - white bg with border */
-.btn-outline-light {
-  --btn-bg: var(--dt-color-semantic-background-button-instagram);
-  --btn-fg: var(--dt-color-semantic-text-primary);
-  --btn-bg-hover: var(--dt-color-semantic-background-button-instagramHover);
-  --btn-border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-instagram);
-  --btn-icon-gap: var(--dt-spacing-3);
-  white-space: nowrap;
-}
+/* ------------------------------------------------------------- highlight -- */
+/* Two blurred layers behind the button. Kept as-is: the flattening into a
+   single gradient and the translateZ/backface rules are Safari fixes. */
 
-.btn-outline-light.btn-size-sm {
-  --btn-icon-gap: var(--dt-spacing-2);
-}
-
-.btn-outline-light.btn-size-lg {
-  --btn-icon-gap: var(--dt-spacing-4);
-}
-
-.btn-outline-light:hover {
-  transform: scale(1.02);
-  border-color: var(--dt-color-semantic-border-instagramHover);
-}
-
-.btn-outline-light:active {
-  transform: scale(0.98);
-}
-
-
-/* Highlight structure: two blurred layers behind the button */
 .btn-highlight-layer {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   z-index: 0;
   pointer-events: none;
-  /* Safari fix: create new stacking context and force hardware acceleration */
   isolation: isolate;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
-  /* Removed will-change - causes compositing overhead on iOS */
+  transition: opacity var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
 .btn-highlight-blur1,
@@ -180,11 +278,9 @@
   -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
   filter: blur(var(--dt-effect-blur-buttonHighlight));
   opacity: var(--dt-effect-opacity-high);
-  /* Safari fix: force hardware acceleration */
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   isolation: isolate;
-  /* Removed will-change and excessive transforms - simpler is better for iOS perf */
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
@@ -198,36 +294,35 @@
   mix-blend-mode: screen;
 }
 
-/* Default highlight (purple gradient) - Safari-friendly approach */
-/* Applies to all variants with showHighlight, match variant overrides below */
 .btn-wrap.has-highlight {
   position: relative;
 }
 
+/* One gradient instead of two blended layers — Safari renders it far better. */
 .btn-wrap.has-highlight .btn-highlight-layer {
   position: absolute;
   inset: 0;
-  /* Use gradient directly instead of two separate layers with blend mode for better Safari support */
-  background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
+  background: linear-gradient(
+    90deg,
+    var(--dt-gradient-highlight-secondary),
+    var(--dt-gradient-highlight-primary)
+  );
   filter: blur(var(--dt-effect-blur-buttonHighlight));
-  opacity: var(--dt-effect-opacity-high);
   -webkit-filter: blur(var(--dt-effect-blur-buttonHighlight));
-  /* Safari fix: force hardware acceleration and create stacking context */
+  opacity: var(--dt-effect-opacity-high);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   isolation: isolate;
-  /* Prevent blur artifacts in Safari */
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
 .btn-wrap.has-highlight .btn-highlight-layer .btn-highlight-blur1,
 .btn-wrap.has-highlight .btn-highlight-layer .btn-highlight-blur2 {
-  /* Hide individual layers, use parent gradient instead */
   display: none;
 }
 
-/* Match variant highlight (red gradient) - overrides default purple */
+/* Pink halo for the match family, replacing the default purple. */
 .btn-wrap-match.has-highlight .btn-highlight-layer {
   background: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
 }

@@ -1,4 +1,4 @@
-import { memo, lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { memo, lazy, Suspense, useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
@@ -10,7 +10,6 @@ import ArtSection from '../components/home/ArtSection'
 import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
-import { smoothScrollTo } from '../utils/smoothScroll'
 import { useDeferredMount } from '../hooks/useDeferredMount'
 import './Home.css'
 
@@ -19,6 +18,8 @@ import './Home.css'
 // Mounting is also deferred until the thread is idle (see useDeferredMount) so
 // the chunk fetch + WebGL init never compete with the initial paint.
 const SphereBackground = lazy(() => import('../components/home/SphereBackground'))
+
+const HOME_PACKAGES = [0, 1, 2] as const
 
 const Home = memo(() => {
   const { t } = useI18n()
@@ -50,14 +51,6 @@ const Home = memo(() => {
     return () => observer.disconnect()
   }, [])
 
-  const scrollToContacts = useCallback(() => {
-    const el = document.getElementById('contacts-section')
-    if (!el) return
-    const offset = 80 // navbar height
-    const target = el.getBoundingClientRect().top + window.pageYOffset - offset
-    smoothScrollTo(target, { duration: 1400 }) // long, slow glide
-  }, [])
-
   return (
     <div className="home-page">
       <Seo routeKey="home" />
@@ -72,7 +65,8 @@ const Home = memo(() => {
             visible without JS — it's the LCP element on mobile. */}
         <div className="home-overlay-inner">
           <h1 className="home-title">
-            PAOLO.<br className="home-title-br" />
+            PAOLO.
+            <br className="home-title-br" />
             DESIGN
           </h1>
           <p className="home-byline">BY PAOLO FRASSATO</p>
@@ -83,16 +77,28 @@ const Home = memo(() => {
             </strong>
           </p>
           <div className="hero-cta-group">
-            <LangLink to="/match" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <Button showHighlight variant="match">{t('home.cta_match')}</Button>
+            <LangLink
+              to="/match"
+              aria-label={t('home.cta_match')}
+              style={{ textDecoration: 'none', display: 'inline-block' }}
+            >
+              <Button showHighlight variant="match" size="lg">
+                {t('home.cta_match')}
+              </Button>
             </LangLink>
-            <Button variant="outline-light" aria-label={t('home.cta_contact')} onClick={scrollToContacts}>
-              {t('home.cta_contact')}
-            </Button>
+            <LangLink
+              to="/services"
+              aria-label={t('home.cta_services')}
+              style={{ textDecoration: 'none', display: 'inline-block' }}
+            >
+              <Button variant="outline-light" size="lg">
+                {t('home.cta_services')}
+              </Button>
+            </LangLink>
           </div>
         </div>
       </div>
-      <HomeBottomBar 
+      <HomeBottomBar
         leftText={t('home.scroll_hint')}
         buttonLabel={t('home.cta_match')}
         buttonTo="/match"
@@ -109,6 +115,23 @@ const Home = memo(() => {
         </LangLink>
       </section>
       <ProjectsSection />
+      <section className="home-services" aria-labelledby="home-services-title">
+        <h2 id="home-services-title" className="home-services-title">
+          {t('home.services.title')}
+        </h2>
+        <ul className="home-services-list">
+          {HOME_PACKAGES.map(i => (
+            <li key={i} className="home-services-item">
+              <span className="home-services-name">{t(`home.services.${i}.name`)}</span>
+              <span className="home-services-price">{t(`home.services.${i}.price`)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="home-services-note">{t('home.services.note')}</p>
+        <LangLink to="/services" className="home-services-link">
+          {t('home.services.link')} →
+        </LangLink>
+      </section>
       <ContactsSection />
       <ArtSection />
       <Footer />

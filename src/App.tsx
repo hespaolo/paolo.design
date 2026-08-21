@@ -1,4 +1,13 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation, useNavigationType } from 'react-router-dom'
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+  useParams,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom'
 import { memo, Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
@@ -17,8 +26,8 @@ import { trackPageview } from './utils/analytics'
 // Styled console log for PAOLO.DESIGN — DO NOT REMOVE
 // Source: https://stackoverflow.com/a — Posted by Jesus Africano — Retrieved 2026-01-16, License CC BY-SA 4.0
 console.log(
-  "%cPAOLO.DESIGN",
-  "font-family: 'Futura', 'Futura-Bold', sans-serif; font-weight: bold; font-size: 72px; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+  '%cPAOLO.DESIGN',
+  "font-family: 'Futura', 'Futura-Bold', sans-serif; font-weight: bold; font-size: 72px; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;",
 )
 
 // Home is the entry route: eager so first paint never waits on a chunk.
@@ -38,6 +47,8 @@ const DesignSystem = lazy(() => import('./pages/DesignSystem'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'))
 const Manifesto = lazy(() => import('./pages/Manifesto'))
+const Services = lazy(() => import('./pages/Services'))
+const About = lazy(() => import('./pages/About'))
 
 // import() shares the module registry with React.lazy, so routes prefetched
 // here mount with no LoadingFallback flash on navigation.
@@ -49,6 +60,8 @@ const prefetchRoutes = () => {
   import('./pages/Queer')
   import('./pages/AllarmeRegio')
   import('./pages/Manifesto')
+  import('./pages/Services')
+  import('./pages/About')
 }
 
 /** Keyboard users jump straight past the chrome to the page content. */
@@ -67,28 +80,35 @@ SkipLink.displayName = 'SkipLink'
 const LoadingFallback = memo(() => {
   const { t } = useI18n()
   return (
-    <div style={{ 
-      display: 'flex', 
-      justifyContent: 'center', 
-      alignItems: 'center', 
-      height: '100vh', 
-      color: tokens.color.base.white, 
-      fontSize: tokens.typography.fontSize.lg,
-      background: tokens.color.base.black
-    }}>
-      <div style={{
+    <div
+      style={{
         display: 'flex',
-        flexDirection: 'column',
+        justifyContent: 'center',
         alignItems: 'center',
-        gap: tokens.spacing.scale['5']
-      }}>
-        <div className="loading-spinner" style={{
-          width: tokens.spacing.scale['12'],
-          height: tokens.spacing.scale['12'],
-          border: 'var(--stroke)',
-          borderTop: `${tokens.border.width.thick} solid ${tokens.color.base.white}`,
-          borderRadius: tokens.border.radius.circle
-        }} />
+        height: '100vh',
+        color: tokens.color.base.white,
+        fontSize: tokens.typography.fontSize.lg,
+        background: tokens.color.base.black,
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: tokens.spacing.scale['5'],
+        }}
+      >
+        <div
+          className="loading-spinner"
+          style={{
+            width: tokens.spacing.scale['12'],
+            height: tokens.spacing.scale['12'],
+            border: 'var(--stroke)',
+            borderTop: `${tokens.border.width.thick} solid ${tokens.color.base.white}`,
+            borderRadius: tokens.border.radius.circle,
+          }}
+        />
         <span>{t('common.loading')}</span>
       </div>
     </div>
@@ -98,49 +118,55 @@ const LoadingFallback = memo(() => {
 LoadingFallback.displayName = 'LoadingFallback'
 
 // Animated wrapper component for routes
-const AnimatedRouteWrapper = memo(({ children, routeKey }: { children: ReactNode; routeKey: string }) => {
-  const { location } = useRoutePageState()
-  
-  const strippedPath = stripLangPrefix(location.pathname)
+const AnimatedRouteWrapper = memo(
+  ({ children, routeKey }: { children: ReactNode; routeKey: string }) => {
+    const { location } = useRoutePageState()
 
-  useLayoutEffect(() => {
-    if (routeKey === 'match' && strippedPath === '/match') {
-      window.scrollTo(0, 0)
-      document.documentElement.scrollTop = 0
-      document.body.scrollTop = 0
-    }
-  }, [routeKey, strippedPath])
-  
-  useEffect(() => {
-    if (routeKey === 'match' && strippedPath === '/match') {
-      const resetScroll = () => {
+    const strippedPath = stripLangPrefix(location.pathname)
+
+    useLayoutEffect(() => {
+      if (routeKey === 'match' && strippedPath === '/match') {
         window.scrollTo(0, 0)
         document.documentElement.scrollTop = 0
         document.body.scrollTop = 0
       }
-      
-      // Reset on next frame to catch late browser scroll restoration
-      requestAnimationFrame(() => {
-        resetScroll()
-        // Also reset after a short delay as fallback
-        setTimeout(() => resetScroll(), 0)
-      })
-    }
-  }, [routeKey, strippedPath])
-  
-  return (
-    <motion.div
-      key={routeKey}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      style={routeKey === 'home' ? { position: 'relative', zIndex: tokens.layout.zIndex.base } : undefined}
-    >
-      {children}
-    </motion.div>
-  )
-})
+    }, [routeKey, strippedPath])
+
+    useEffect(() => {
+      if (routeKey === 'match' && strippedPath === '/match') {
+        const resetScroll = () => {
+          window.scrollTo(0, 0)
+          document.documentElement.scrollTop = 0
+          document.body.scrollTop = 0
+        }
+
+        // Reset on next frame to catch late browser scroll restoration
+        requestAnimationFrame(() => {
+          resetScroll()
+          // Also reset after a short delay as fallback
+          setTimeout(() => resetScroll(), 0)
+        })
+      }
+    }, [routeKey, strippedPath])
+
+    return (
+      <motion.div
+        key={routeKey}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        style={
+          routeKey === 'home'
+            ? { position: 'relative', zIndex: tokens.layout.zIndex.base }
+            : undefined
+        }
+      >
+        {children}
+      </motion.div>
+    )
+  },
+)
 
 AnimatedRouteWrapper.displayName = 'AnimatedRouteWrapper'
 
@@ -311,18 +337,118 @@ const AnimatedRoutes = memo(() => {
         {/* Lang-prefixed routes */}
         <Route path="/:lang" element={<LangLayout />}>
           <Route index element={<Navigate to="home" replace />} />
-          <Route path="home" element={<AnimatedRouteWrapper routeKey="home"><Home /></AnimatedRouteWrapper>} />
-          <Route path="match" element={<AnimatedRouteWrapper routeKey="match"><Match /></AnimatedRouteWrapper>} />
-          <Route path="world" element={<AnimatedRouteWrapper routeKey="world"><World /></AnimatedRouteWrapper>} />
-          <Route path="design-system" element={<AnimatedRouteWrapper routeKey="design-system"><DesignSystem /></AnimatedRouteWrapper>} />
-          <Route path="allarme-regio" element={<AnimatedRouteWrapper routeKey="allarme-regio"><AllarmeRegio /></AnimatedRouteWrapper>} />
-          <Route path="contemporary" element={<AnimatedRouteWrapper routeKey="contemporary"><Contemporary /></AnimatedRouteWrapper>} />
-          <Route path="queer" element={<AnimatedRouteWrapper routeKey="queer"><Queer /></AnimatedRouteWrapper>} />
-          <Route path="manifesto" element={<AnimatedRouteWrapper routeKey="manifesto"><Manifesto /></AnimatedRouteWrapper>} />
-          <Route path="project/:id" element={<AnimatedRouteWrapper routeKey="project"><ProjectPage /></AnimatedRouteWrapper>} />
-          <Route path="privacy" element={<AnimatedRouteWrapper routeKey="privacy"><PrivacyPolicy /></AnimatedRouteWrapper>} />
-          <Route path="cookie-policy" element={<AnimatedRouteWrapper routeKey="cookie-policy"><CookiePolicy /></AnimatedRouteWrapper>} />
-          <Route path="*" element={<AnimatedRouteWrapper routeKey="not-found"><NotFound /></AnimatedRouteWrapper>} />
+          <Route
+            path="home"
+            element={
+              <AnimatedRouteWrapper routeKey="home">
+                <Home />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="match"
+            element={
+              <AnimatedRouteWrapper routeKey="match">
+                <Match />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="world"
+            element={
+              <AnimatedRouteWrapper routeKey="world">
+                <World />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="design-system"
+            element={
+              <AnimatedRouteWrapper routeKey="design-system">
+                <DesignSystem />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="allarme-regio"
+            element={
+              <AnimatedRouteWrapper routeKey="allarme-regio">
+                <AllarmeRegio />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="contemporary"
+            element={
+              <AnimatedRouteWrapper routeKey="contemporary">
+                <Contemporary />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="queer"
+            element={
+              <AnimatedRouteWrapper routeKey="queer">
+                <Queer />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="manifesto"
+            element={
+              <AnimatedRouteWrapper routeKey="manifesto">
+                <Manifesto />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="services"
+            element={
+              <AnimatedRouteWrapper routeKey="services">
+                <Services />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="about"
+            element={
+              <AnimatedRouteWrapper routeKey="about">
+                <About />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="project/:id"
+            element={
+              <AnimatedRouteWrapper routeKey="project">
+                <ProjectPage />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="privacy"
+            element={
+              <AnimatedRouteWrapper routeKey="privacy">
+                <PrivacyPolicy />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="cookie-policy"
+            element={
+              <AnimatedRouteWrapper routeKey="cookie-policy">
+                <CookiePolicy />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <AnimatedRouteWrapper routeKey="not-found">
+                <NotFound />
+              </AnimatedRouteWrapper>
+            }
+          />
         </Route>
 
         {/* Root redirect */}
@@ -337,6 +463,8 @@ const AnimatedRoutes = memo(() => {
         <Route path="/contemporary" element={<LangRedirect />} />
         <Route path="/queer" element={<LangRedirect />} />
         <Route path="/manifesto" element={<LangRedirect />} />
+        <Route path="/services" element={<LangRedirect />} />
+        <Route path="/about" element={<LangRedirect />} />
         <Route path="/project/:id" element={<LangRedirect />} />
         <Route path="/privacy" element={<LangRedirect />} />
         <Route path="/cookie-policy" element={<LangRedirect />} />
@@ -385,7 +513,7 @@ const App = memo(() => {
       window.history.scrollRestoration = 'manual'
     }
   }, [])
-  
+
   return (
     <ErrorBoundary>
       <ExpansionProvider>

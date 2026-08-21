@@ -48,7 +48,7 @@ Digital art direction in a team of two: I set the concept and the visual languag
 ## Achievements
 
 - A sharp concept born from a vague brief
-- Edit level attention to detail
+- Edit-level attention to detail
 - A feeling Gen Z knows too well, given a name
 
 ## Steps
@@ -59,11 +59,11 @@ In a world saturated with stimuli we face *hundreds of micro decisions* a day. T
 
 ### The comfort zone
 
-So we retreat into *'the usual'*: the same order, the same route, the same playlist. The comfort zone becomes a **cognitive refuge**, not laziness, but mental survival.
+So we retreat into *"the usual"*: the same order, the same route, the same playlist. The comfort zone becomes a **cognitive refuge**, not laziness, but mental survival.
 
 ### From a vague brief
 
-The brief was deliberately vague. I turned that into freedom: concept maps in **Figjam**, *Midjourney* boards to pre visualize the mood before shooting a single frame.
+The brief was deliberately vague. I turned that into freedom: concept maps in **Figjam**, *Midjourney* boards to pre-visualize the mood before shooting a single frame.
 
 ### The visual language
 
@@ -107,15 +107,15 @@ Digital art direction in un team di due: ho definito concept e linguaggio visivo
 
 ### Il paradosso
 
-In un mondo saturo di stimoli affrontiamo *centinaia di micro decisioni* al giorno. Più opzioni abbiamo, **meno siamo capaci di scegliere**.
+In un mondo saturo di stimoli affrontiamo *centinaia di microdecisioni* al giorno. Più opzioni abbiamo, **meno siamo capaci di scegliere**.
 
 ### La comfort zone
 
-Così ci rifugiamo nel *'solito'*: stesso ordine, stessa strada, stessa playlist. La comfort zone diventa un **rifugio cognitivo**, non pigrizia, ma sopravvivenza mentale.
+Così ci rifugiamo nel *"solito"*: stesso ordine, stessa strada, stessa playlist. La comfort zone diventa un **rifugio cognitivo**, non pigrizia, ma sopravvivenza mentale.
 
 ### Da un brief vago
 
-Il brief era volutamente vago. L'ho trasformato in libertà: mappe concettuali in **Figjam**, board su *Midjourney* per pre visualizzare l'atmosfera prima di girare un singolo frame.
+Il brief era volutamente vago. L'ho trasformato in libertà: mappe concettuali in **Figjam**, board su *Midjourney* per previsualizzare l'atmosfera prima di girare un singolo frame.
 
 ### Il linguaggio visivo
 
@@ -151,7 +151,7 @@ Digital art direction i et team på to: jeg satte konceptet og det visuelle spro
 
 ## Achievements
 
-- Et skarpt koncept født af en vag brief
+- Et skarpt koncept født af et vagt brief
 - Detaljefokus helt ned i klippet
 - En følelse, Gen Z kender alt for godt, har fået et navn
 
@@ -159,7 +159,7 @@ Digital art direction i et team på to: jeg satte konceptet og det visuelle spro
 
 ### Paradokset
 
-I en verden mættet med stimuli står vi over for *hundredvis af mikrobeslutninger* om dagen. Jo flere muligheder vi har, **desto mindre i stand er vi til at vælge**.
+I en verden mættet med stimuli står vi over for *hundredvis af mikrobeslutninger* om dagen. Jo flere muligheder vi har, **desto mindre er vi i stand til at vælge**.
 
 ### Komfortzonen
 
@@ -167,7 +167,7 @@ Så søger vi tilflugt i *'det sædvanlige'*: samme bestilling, samme rute, samm
 
 ### Fra en vag brief
 
-Briefen var bevidst vag. Jeg vendte det til frihed: konceptkort i **Figjam**, *Midjourney*-boards til at forvisualisere stemningen, før et eneste billede blev optaget.
+Briefet var bevidst vagt. Jeg vendte det til frihed: konceptkort i **Figjam**, *Midjourney*-boards til at visualisere stemningen på forhånd, før et eneste billede blev optaget.
 
 ### Det visuelle sprog
 

@@ -22,7 +22,7 @@ imageUrls:
 
 ## Title
 
-Nobs 3D THANKS
+NOBS 3D THANKS
 
 ## Subtitle
 
@@ -45,7 +45,7 @@ A tiny **3D thank you** for every Nobster after a purchase.
 
 ## Achievements
 
-- Effortless to customise, no code needed
+- Effortless to customize, no code needed
 - Client happy with the result
 - On brand down to the pixel
 
@@ -61,7 +61,7 @@ The site looks effortless and *hides its complexity well*: **Three.js** makes it
 
 ### A URL anyone can customize
 
-Personalization without a CMS: add a name to the URL, **/?name=paolo**, and the thank you becomes yours. *Even non technical people* can do it from a phone.
+Personalization without a CMS: add a name to the URL, **/?name=paolo**, and the thank-you becomes yours. *Even non-technical people* can do it from a phone.
 
 ### Shipped and loved
 
@@ -71,7 +71,7 @@ Deployed on Render, easy to maintain, and the client is **happy with the result*
 
 ## Title
 
-Nobs 3D THANKS
+NOBS 3D THANKS
 
 ## Subtitle
 
@@ -120,15 +120,15 @@ Deployato su Render, facile da mantenere, e il cliente è **soddisfatto del risu
 
 ## Title
 
-Nobs 3D THANKS
+NOBS 3D THANKS
 
 ## Subtitle
 
-Simpel 3D website til at takke kunder efter et køb
+Simpelt 3D-website til at takke kunder efter et køb
 
 ## Description
 
-Et lille **3D tak** til hver Nobster efter et køb.
+Et lille **3D-tak** til hver Nobster efter et køb.
 
 ## Role
 
@@ -151,7 +151,7 @@ Et lille **3D tak** til hver Nobster efter et køb.
 
 ### Behovet
 
-Efter hvert køb på nobscartel.bigcartel.com ville NOBS **takke hver Nobster** personligt. Ikke med en e mailskabelon, med et sted.
+Efter hvert køb på nobscartel.bigcartel.com ville NOBS **takke hver Nobster** personligt. Ikke med en e-mailskabelon, men med et sted.
 
 ### Enkelt, men ikke banalt
 
@@ -159,7 +159,7 @@ Sitet ser ubesværet ud og *skjuler sin kompleksitet godt*: **Three.js** gør de
 
 ### En URL alle kan tilpasse
 
-Personalisering uden CMS: tilføj et navn til URL'en, **/?name=paolo**, og takken bliver din. *Selv ikke tekniske personer* kan gøre det fra en telefon.
+Personalisering uden CMS: tilføj et navn til URL'en, **/?name=paolo**, og takken bliver din. *Selv ikke-tekniske personer* kan gøre det fra en telefon.
 
 ### Leveret og elsket
 

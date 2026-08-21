@@ -16,8 +16,12 @@ type MatchItem = MatchItemData
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Carousel order: 1 nobs (umbrella case study), 2 paolo.design, 3 aurora, 4 chess-3d, 5 my contemporary, 6 orologiaio e orafa
-const CAROUSEL_ORDER_IDS = [3, 16, 15, 13, 12, 14]
+// Carousel order: 1 corners (paid client work, CMS), 2 nana, 3 nobs (umbrella
+// case study), 4 paolo.design, 5 aurora, 6 chess-3d, 7 my contemporary,
+// 8 orologiaio e orafa.
+// Listed explicitly on purpose: an id missing from here gets indexOf === -1 and
+// silently sorts to the front.
+const CAROUSEL_ORDER_IDS = [17, 18, 3, 16, 15, 13, 12, 14]
 
 const websiteMatchProjects = matchItems
   .filter(item => item.showInHome && item.homeSection === 'websites')
@@ -50,8 +54,9 @@ const ProjectsSection = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
   // Hover-capable (desktop) devices open a panel on hover/focus and navigate on click.
   // Touch devices have no hover, so we keep nothing pre-opened and require a tap to expand.
-  const [hoverCapable] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches)
+  const [hoverCapable] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches,
+  )
   const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
   const [view, setView] = useState<ProjectView>('websites')
   // Touch only: the tapped project blown up to a fullscreen story card, plus the
@@ -93,7 +98,7 @@ const ProjectsSection = memo(() => {
       ([entry]) => {
         setIsVisible(entry.isIntersecting)
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     )
 
     if (sectionRef.current) {
@@ -114,74 +119,87 @@ const ProjectsSection = memo(() => {
     return () => setIsExpanded(false)
   }, [story, setIsExpanded])
 
-  const handleViewChange = useCallback((next: ProjectView) => {
-    setView(next)
-    setOpenPanel(hoverCapable ? 0 : -1)
-    trackClick('projects-view-toggle', { source: 'projects-section', view: next })
-  }, [hoverCapable])
+  const handleViewChange = useCallback(
+    (next: ProjectView) => {
+      setView(next)
+      setOpenPanel(hoverCapable ? 0 : -1)
+      trackClick('projects-view-toggle', { source: 'projects-section', view: next })
+    },
+    [hoverCapable],
+  )
 
   // Roving arrow keys on the segmented control (tablist pattern).
-  const handleTablistKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-    e.preventDefault()
-    const current = VIEWS.indexOf(view)
-    const next = VIEWS[(current + (e.key === 'ArrowRight' ? 1 : -1) + VIEWS.length) % VIEWS.length]
-    handleViewChange(next)
-    tablistRef.current?.querySelector<HTMLButtonElement>(`[data-view="${next}"]`)?.focus()
-  }, [view, handleViewChange])
+  const handleTablistKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      e.preventDefault()
+      const current = VIEWS.indexOf(view)
+      const next =
+        VIEWS[(current + (e.key === 'ArrowRight' ? 1 : -1) + VIEWS.length) % VIEWS.length]
+      handleViewChange(next)
+      tablistRef.current?.querySelector<HTMLButtonElement>(`[data-view="${next}"]`)?.focus()
+    },
+    [view, handleViewChange],
+  )
 
-  const handleProjectClick = useCallback((project: MatchItem, source: string) => {
-    trackClick('project-card', {
-      source,
-      project_id: project.id,
-      project_name: t(`match.items.${project.id}.title`),
-    })
-    navigate(`/${lang}/project/${project.id}`)
-  }, [t, lang, navigate])
+  const handleProjectClick = useCallback(
+    (project: MatchItem, source: string) => {
+      trackClick('project-card', {
+        source,
+        project_id: project.id,
+        project_name: t(`match.items.${project.id}.title`),
+      })
+      navigate(`/${lang}/project/${project.id}`)
+    },
+    [t, lang, navigate],
+  )
 
-  const openStory = useCallback((project: MatchItem, element: HTMLElement, source: string) => {
-    const rect = element.getBoundingClientRect()
-    trackClick('project-story-open', {
-      source,
-      project_id: project.id,
-      project_name: t(`match.items.${project.id}.title`),
-    })
-    setStory({
-      project,
-      origin: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
-    })
-  }, [t])
+  const openStory = useCallback(
+    (project: MatchItem, element: HTMLElement, source: string) => {
+      const rect = element.getBoundingClientRect()
+      trackClick('project-story-open', {
+        source,
+        project_id: project.id,
+        project_name: t(`match.items.${project.id}.title`),
+      })
+      setStory({
+        project,
+        origin: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+      })
+    },
+    [t],
+  )
 
   const closeStory = useCallback(() => setStory(null), [])
 
-  const openStoryProject = useCallback((project: { id: number }) => {
-    const full = matchItems.find(item => item.id === project.id)
-    if (!full) return
-    setStory(null)
-    handleProjectClick(full, 'project-story')
-  }, [handleProjectClick])
+  const openStoryProject = useCallback(
+    (project: { id: number }) => {
+      const full = matchItems.find(item => item.id === project.id)
+      if (!full) return
+      setStory(null)
+      handleProjectClick(full, 'project-story')
+    },
+    [handleProjectClick],
+  )
 
-  // Desktop: hover already opened the panel, so a click opens the project page.
-  // Touch: first tap expands the panel, a tap on the already-open panel blows it
-  // up into the fullscreen story card.
-  const handlePanelActivate = useCallback((project: MatchItem, index: number, element: HTMLElement) => {
-    if (hoverCapable) {
-      handleProjectClick(project, 'projects-panels')
-    } else if (index === openPanel) {
-      openStory(project, element, 'projects-panels')
-    } else {
+  // One click, one result, everywhere: the fullscreen overview. It used to
+  // depend on the input type — desktop jumped straight to the project page,
+  // touch needed a second tap on an already-open panel — so the same card
+  // behaved differently depending on the device.
+  const handlePanelActivate = useCallback(
+    (project: MatchItem, index: number, element: HTMLElement) => {
       setOpenPanel(index)
-    }
-  }, [hoverCapable, handleProjectClick, openPanel, openStory])
+      openStory(project, element, 'projects-panels')
+    },
+    [openStory],
+  )
 
-  // Bento cards have no accordion step: one tap is the story card on touch.
-  const handleBentoActivate = useCallback((project: MatchItem, element: HTMLElement) => {
-    if (hoverCapable) {
-      handleProjectClick(project, 'projects-bento')
-    } else {
+  const handleBentoActivate = useCallback(
+    (project: MatchItem, element: HTMLElement) => {
       openStory(project, element, 'projects-bento')
-    }
-  }, [hoverCapable, handleProjectClick, openStory])
+    },
+    [openStory],
+  )
 
   const viewTransition = reduce
     ? { duration: 0 }
@@ -209,7 +227,8 @@ const ProjectsSection = memo(() => {
               t('home.projects.subtitle.websites')
             ) : (
               <>
-                {t('home.projects.subtitle.other')} <strong>{t('home.projects.subtitle.other.https')}</strong>
+                {t('home.projects.subtitle.other')}{' '}
+                <strong>{t('home.projects.subtitle.other.https')}</strong>
               </>
             )}
           </p>
@@ -239,7 +258,9 @@ const ProjectsSection = memo(() => {
                   <motion.span
                     layoutId="projects-seg-thumb"
                     className="seg-thumb"
-                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={
+                      reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }
+                    }
                   />
                 )}
                 <span className="seg-label">{t(`home.projects.view.${v}`)}</span>
@@ -269,10 +290,12 @@ const ProjectsSection = memo(() => {
                       className={`ws-panel ${index === openPanel ? 'open' : ''}`}
                       onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
                       onFocus={hoverCapable ? () => setOpenPanel(index) : undefined}
-                      onClick={(e) => handlePanelActivate(project, index, e.currentTarget)}
+                      onClick={e => handlePanelActivate(project, index, e.currentTarget)}
                       role="button"
                       tabIndex={0}
-                      onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project, 'projects-panels')}
+                      onKeyDown={e =>
+                        e.key === 'Enter' && handlePanelActivate(project, index, e.currentTarget)
+                      }
                       aria-label={t(`match.items.${project.id}.title`)}
                     >
                       <div
@@ -280,25 +303,31 @@ const ProjectsSection = memo(() => {
                         style={{ backgroundImage: `url(${encodeImageUrl(project.imageUrls[0])})` }}
                       />
                       <div className="ws-panel-overlay" />
-                      <span className="ws-panel-spine">
-                        {t(`match.items.${project.id}.title`)}
-                      </span>
+                      <span className="ws-panel-spine">{t(`match.items.${project.id}.title`)}</span>
                       <div className="ws-panel-reveal">
                         <span className="ws-panel-year">{project.year}</span>
                         <span className="ws-panel-year ws-panel-context">
                           {t(`project.context.${project.context}`)}
                         </span>
-                        <h3 className="ws-panel-title">
-                          {t(`match.items.${project.id}.title`)}
-                        </h3>
+                        <h3 className="ws-panel-title">{t(`match.items.${project.id}.title`)}</h3>
                         <p className="ws-panel-subtitle">
                           {t(`match.items.${project.id}.subtitle`)}
                         </p>
                       </div>
                       <div className="ws-panel-indicator">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M7 17L17 7"/>
-                          <path d="M7 7h10v10"/>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 17L17 7" />
+                          <path d="M7 7h10v10" />
                         </svg>
                       </div>
                     </div>
@@ -323,11 +352,17 @@ const ProjectsSection = memo(() => {
                       className="bento-card"
                       initial={reduce ? false : { opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: reduce ? 0 : index * 0.06, ease: 'easeOut' }}
-                      onClick={(e) => handleBentoActivate(project, e.currentTarget)}
+                      transition={{
+                        duration: 0.5,
+                        delay: reduce ? 0 : index * 0.06,
+                        ease: 'easeOut',
+                      }}
+                      onClick={e => handleBentoActivate(project, e.currentTarget)}
                       role="button"
                       tabIndex={0}
-                      onKeyDown={(e) => e.key === 'Enter' && handleProjectClick(project, 'projects-bento')}
+                      onKeyDown={e =>
+                        e.key === 'Enter' && handleBentoActivate(project, e.currentTarget)
+                      }
                       aria-label={t(`match.items.${project.id}.title`)}
                     >
                       <div
@@ -348,17 +383,25 @@ const ProjectsSection = memo(() => {
                             {t(`project.context.${project.context}`)}
                           </Chip>
                         </div>
-                        <h3 className="bento-card-title">
-                          {t(`match.items.${project.id}.title`)}
-                        </h3>
+                        <h3 className="bento-card-title">{t(`match.items.${project.id}.title`)}</h3>
                         <p className="bento-card-subtitle">
                           {t(`match.items.${project.id}.subtitle`)}
                         </p>
                       </div>
                       <div className="bento-card-link-indicator">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M7 17L17 7"/>
-                          <path d="M7 7h10v10"/>
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 17L17 7" />
+                          <path d="M7 7h10v10" />
                         </svg>
                       </div>
                     </motion.article>

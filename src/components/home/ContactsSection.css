@@ -55,13 +55,21 @@
 /* translate3d keeps the two identical halves on a single GPU layer; -50% lands
    exactly one half over, so the reset from end→start is visually identical */
 @keyframes contacts-marquee-left {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @keyframes contacts-marquee-right {
-  from { transform: translate3d(-50%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .contacts-marquee-half,
@@ -177,7 +185,11 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--dt-gradient-highlight-secondary), var(--dt-gradient-highlight-primary));
+  background: linear-gradient(
+    90deg,
+    var(--dt-gradient-highlight-secondary),
+    var(--dt-gradient-highlight-primary)
+  );
   filter: blur(var(--dt-effect-blur-buttonHighlight));
   opacity: var(--dt-effect-opacity-high);
   z-index: 0;
@@ -230,7 +242,8 @@
   background: transparent;
   color: inherit;
   border-left: var(--dt-border-width-thin) solid rgba(0, 0, 0, 0.15);
-  transition: background var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+  transition:
+    background var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
     color var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
@@ -298,11 +311,6 @@
     max-width: 1200px;
     padding: 0 var(--dt-spacing-8);
   }
-
-  .contacts-tagline {
-    font-size: clamp(20px, 1.3vw, 26px);
-    max-width: 600px;
-  }
 }
 
 @media (min-width: 2560px) {
@@ -318,31 +326,27 @@
 
 @media (max-width: 768px) {
   .contacts-section {
-    margin-top: var(--dt-spacing-18);
-    /* tall black band (1.5x viewport) with its content vertically centered */
-    min-height: 150vh;
-    min-height: 150svh;
-    align-items: center;
-    padding: var(--dt-spacing-16) 0;
+    margin-top: var(--dt-spacing-16);
+    /* The band used to be 150svh tall with its content centered, which left
+       ~400px of empty black above the headline on a 390x844 phone. The band is
+       now sized by its content and spaced by padding alone. */
+    min-height: auto;
+    align-items: flex-start;
+    padding: var(--dt-spacing-15) 0;
   }
 
-  .contacts-container {
-    justify-content: center;
-  }
-
-  .contacts-header {
-    margin-bottom: var(--dt-spacing-15);
+  /* the headline sat 80px above the mail pill: second source of the gap */
+  .contacts-cycler {
+    margin-bottom: var(--dt-spacing-12);
   }
 }
 
 @media (max-width: 480px) {
   .contacts-section {
-    margin-top: var(--dt-spacing-16);
+    margin-top: var(--dt-spacing-15);
+    /* was inherited from the 768px block, where it was never reset */
+    min-height: auto;
     padding: var(--dt-spacing-14) 0;
-  }
-
-  .contacts-header {
-    margin-bottom: var(--dt-spacing-12);
   }
 }
 

@@ -126,11 +126,11 @@ CHESS-O
 
 ## Subtitle
 
-Interaktiv 3D skak med en fræk toilet mode
+Interaktiv 3D-skak med en fræk toilet mode
 
 ## Description
 
-3D skak hvor **CHESS-O** rimer på *cesso* (italiensk for toilet).
+3D-skak, hvor **CHESS-O** rimer på *cesso* (italiensk for toilet).
 
 ## Role
 
@@ -148,15 +148,15 @@ Alt er mit: Blender-modellerne, glTF-optimeringen og Three.js-scenen, alt sammen
 
 ## Achievements
 
-- En fordybende, spilbar 3D scene i browseren
-- Optimerede glTF modeller, der loader hurtigt
-- Projektet, der startede min 3D web vej
+- En fordybende, spilbar 3D-scene i browseren
+- Optimerede glTF-modeller, der loader hurtigt
+- Projektet, der startede min vej ind i 3D på nettet
 
 ## Steps
 
-### Starten på min 3D rejse
+### Starten på min 3D-rejse
 
-CHESS-O er der, hvor min karriere som **3D web designer** begynder: blandt mine første eksperimenter med *Blender*, *Three.js* og glTF optimering, alt sammen kørende i browseren.
+CHESS-O er der, hvor min karriere som **3D-webdesigner** begynder: blandt mine første eksperimenter med *Blender*, *Three.js* og glTF-optimering, alt sammen kørende i browseren.
 
 ### Ordspillet
 

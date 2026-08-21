@@ -1,7 +1,14 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-const PAGES = ['/en/home', '/en/queer', '/en/contemporary', '/en/project/3']
+const PAGES = [
+  '/en/home',
+  '/en/services',
+  '/en/about',
+  '/en/queer',
+  '/en/contemporary',
+  '/en/project/3',
+]
 
 for (const path of PAGES) {
   test(`axe: no serious/critical violations on ${path}`, async ({ page }) => {
@@ -11,7 +18,15 @@ for (const path of PAGES) {
       .disableRules(['color-contrast']) // gradient/glass backgrounds give false positives; key token verified manually
       .analyze()
     const severe = results.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
-    expect(severe.map(v => `${v.id}: ${v.nodes.map(n => n.target).slice(0, 3).join(' | ')}`)).toEqual([])
+    expect(
+      severe.map(
+        v =>
+          `${v.id}: ${v.nodes
+            .map(n => n.target)
+            .slice(0, 3)
+            .join(' | ')}`,
+      ),
+    ).toEqual([])
   })
 }
 
