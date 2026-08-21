@@ -15,7 +15,7 @@ import './About.css'
  * guess on a CV is worse than an honest span. Swap them for real dates in the
  * `about.timeline.N.when` keys when they're known.
  */
-const STEPS = [0, 1, 2, 3, 4, 5, 6, 7] as const
+const STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const
 
 /** The last step is the present one and reads differently from the history above it. */
 const CURRENT_STEP = STEPS[STEPS.length - 1]

@@ -8,8 +8,8 @@ import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
 import ArtSection from '../components/home/ArtSection'
 import Footer from '../components/home/Footer'
+import HeroTagline from '../components/home/HeroTagline'
 import Seo from '../components/seo/Seo'
-import tokens from '../utils/designTokens'
 import { useDeferredMount } from '../hooks/useDeferredMount'
 import './Home.css'
 
@@ -70,12 +70,7 @@ const Home = memo(() => {
             DESIGN
           </h1>
           <p className="home-byline">BY PAOLO FRASSATO</p>
-          <p className="home-subtitle">
-            {t('home.tagline.prefix')}
-            <strong style={{ fontWeight: tokens.typography.fontWeight.extrabold }}>
-              {t('home.tagline.bold')}
-            </strong>
-          </p>
+          <HeroTagline />
           <div className="hero-cta-group">
             <LangLink
               to="/match"

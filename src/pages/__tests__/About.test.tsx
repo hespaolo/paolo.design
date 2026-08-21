@@ -15,12 +15,15 @@ describe('About', () => {
     localStorage.clear()
   })
 
-  it('renders the eight timeline steps in order', () => {
+  it('renders the ten timeline steps in order', () => {
     const { container } = renderAbout()
     const steps = container.querySelectorAll('.about-step')
-    expect(steps).toHaveLength(8)
+    expect(steps).toHaveLength(10)
     expect(steps[0]).toHaveTextContent('Technical high school, IT')
-    expect(steps[1]).toHaveTextContent('Web developer, then UI/UX')
+    // The three employers used to be one summary entry; they are named now.
+    expect(steps[1]).toHaveTextContent('diErre Software')
+    expect(steps[2]).toHaveTextContent('Neosyn')
+    expect(steps[3]).toHaveTextContent('Corley')
     expect(steps[steps.length - 1]).toHaveTextContent('Storytelling and emotional design')
   })
 
@@ -28,7 +31,7 @@ describe('About', () => {
     const { container } = renderAbout()
     const current = container.querySelectorAll('.about-step[data-current="true"]')
     expect(current).toHaveLength(1)
-    expect(current[0]).toBe(container.querySelectorAll('.about-step')[7])
+    expect(current[0]).toBe(container.querySelectorAll('.about-step')[9])
   })
 
   // Every timeline key must resolve: t() falls back to the key itself, so a typo

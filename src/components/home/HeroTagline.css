@@ -1,0 +1,132 @@
+/* ============================================================================
+   Hero tagline: two words that behave.
+
+   Both effects are additive. Strip the CSS and you still have the sentence,
+   which matters because this block is the LCP element on mobile and ships in
+   the prerendered HTML.
+   ========================================================================== */
+
+/* Written as p.hero-tagline so it outranks the `white-space: normal` that
+   .home-subtitle sets from 1024px up: the break after "passione" is authored,
+   not a mobile accident, and it has to survive on desktop too. */
+p.hero-tagline {
+  white-space: pre-line;
+  /* the tilted word needs room to lean out of the line box */
+  overflow: visible;
+}
+
+/* ------------------------------- 3D word -------------------------------- */
+
+.hero-tagline-3d {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+
+  display: inline-block;
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  color: var(--dt-color-semantic-text-primary);
+  /* Stacked shadows read as extrusion; the last one is the shadow it casts.
+     In em, not px: this word sits in a subtitle that scales with the viewport,
+     and a fixed 5px depth that looked right at 28px turned the word into a
+     smudge at 18px. */
+  letter-spacing: 0.02em;
+  padding-inline: 0.1em;
+  text-shadow:
+    0.03em 0.03em 0 rgba(18, 18, 18, 0.38),
+    0.06em 0.06em 0 rgba(18, 18, 18, 0.29),
+    0.09em 0.09em 0 rgba(18, 18, 18, 0.2),
+    0.12em 0.12em 0 rgba(18, 18, 18, 0.12),
+    0.15em 0.15em 0.22em rgba(18, 18, 18, 0.2);
+  transform: perspective(420px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ----------------------------- glitch word ------------------------------ */
+
+.hero-tagline-glitch {
+  position: relative;
+  display: inline-block;
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+/* Two offset copies in cyan and magenta, each revealing a different horizontal
+   band at a different rate. The bands never line up, which is what sells it. */
+.hero-tagline-glitch::before,
+.hero-tagline-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* opaque so each copy hides the base glyphs inside its own band */
+  background: var(--dt-color-home-cream-warm);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-tagline-glitch::before {
+  left: 0.06em;
+  text-shadow: -0.06em 0 #ff00c1;
+  animation: hero-glitch-a 2.6s infinite linear alternate-reverse;
+}
+
+.hero-tagline-glitch::after {
+  left: -0.06em;
+  text-shadow: 0.06em 0 #00fff9;
+  animation: hero-glitch-b 3.4s infinite linear alternate-reverse;
+}
+
+@keyframes hero-glitch-a {
+  0% {
+    clip-path: inset(14% 0 72% 0);
+  }
+  20% {
+    clip-path: inset(58% 0 20% 0);
+  }
+  40% {
+    clip-path: inset(32% 0 54% 0);
+  }
+  60% {
+    clip-path: inset(78% 0 8% 0);
+  }
+  80% {
+    clip-path: inset(6% 0 86% 0);
+  }
+  100% {
+    clip-path: inset(46% 0 38% 0);
+  }
+}
+
+@keyframes hero-glitch-b {
+  0% {
+    clip-path: inset(64% 0 18% 0);
+  }
+  20% {
+    clip-path: inset(10% 0 78% 0);
+  }
+  40% {
+    clip-path: inset(84% 0 4% 0);
+  }
+  60% {
+    clip-path: inset(26% 0 60% 0);
+  }
+  80% {
+    clip-path: inset(52% 0 32% 0);
+  }
+  100% {
+    clip-path: inset(18% 0 68% 0);
+  }
+}
+
+/* Both effects are decoration. Off means off, not slower. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-tagline-3d {
+    transform: none;
+  }
+
+  .hero-tagline-glitch::before,
+  .hero-tagline-glitch::after {
+    display: none;
+  }
+}
