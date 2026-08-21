@@ -62,6 +62,10 @@ const TriptychCard = memo(
     const backId = useId()
     const tilt = reduced ? 0 : TILTS[variant]
     const headingLines = heading.split('\n')
+    // The << >> markers pick out the part the front sets in the script face.
+    // The back label is plain text, so they have to come off — otherwise it
+    // reads literally as "<<STORY>>TELLER".
+    const plainHeading = heading.replace(/<<|>>/g, '').split('\n').join(' ')
 
     const toggle = useCallback(() => setFlipped(v => !v), [])
 
@@ -145,7 +149,7 @@ const TriptychCard = memo(
           >
             {/* Flipped, the front label is gone: without this you can swipe to
                 another card and not know which side you're reading. */}
-            <p className="triptych-card-back-label">{headingLines.join(' ')}</p>
+            <p className="triptych-card-back-label">{plainHeading}</p>
             <p className="triptych-card-back-copy">{renderRichText(back)}</p>
             {/* The link and the button do their own thing: stop the click here
                 so it doesn't also bubble up and flip the card underneath. */}

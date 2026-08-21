@@ -1,0 +1,167 @@
+/* ============================================================================
+   FloatingActionBar — the project page's glass tray, made transversal.
+
+   Layout note: the tray sizes to its content (width: max-content) rather than
+   filling the dock. That is what lets the layout animation read as the glass
+   growing and shrinking around the buttons; a full-width tray would only ever
+   redistribute its children.
+   ========================================================================== */
+
+.fab-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  z-index: var(--fab-z, 120);
+  padding: 0 var(--dt-spacing-6) calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
+  pointer-events: none; /* only the tray itself is clickable */
+  transition:
+    opacity var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
+}
+
+.fab-dock.is-hidden {
+  opacity: 0;
+  transform: translateY(140%);
+  pointer-events: none;
+}
+
+.fab-tray {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dt-spacing-3);
+  width: max-content;
+  max-width: 100%;
+  padding: var(--dt-spacing-3);
+  border-radius: var(--dt-border-radius-button);
+  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-glass);
+  background: var(--dt-color-semantic-background-glassPillStrong);
+  backdrop-filter: blur(var(--dt-effect-blur-lg));
+  -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
+  box-shadow: var(--dt-shadow-lg);
+  transform-origin: bottom center;
+}
+
+.fab-slot {
+  min-width: 0;
+  transform-origin: center;
+}
+
+/* Text actions share the row; icon-only ones keep their square footprint. */
+.fab-slot:not(.fab-slot--icon) {
+  flex: 1 1 auto;
+}
+
+.fab-action {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--dt-size-button-sm); /* 44px touch floor */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dt-spacing-2);
+  padding: 0 var(--dt-spacing-5);
+  border-radius: var(--dt-border-radius-button);
+  font-family: inherit;
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    border-color var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    transform var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
+}
+
+.fab-action > span:not(.sr-only) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fab-action svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.fab-action:focus-visible {
+  outline: var(--dt-border-width-default) solid var(--dt-color-base-white);
+  outline-offset: 3px;
+}
+
+.fab-action:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.fab-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Both colour rules are written as `.fab-tray .fab-action--*` on purpose: pages
+   routinely carry an `a { color: inherit }` rule, which at 0-1-1 would outrank a
+   bare `.fab-action--primary` and repaint the label in the page's own text
+   colour — white on white, on a dark page. */
+.fab-tray .fab-action--secondary {
+  background: transparent;
+  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-glass);
+  color: var(--dt-color-base-white);
+}
+
+.fab-tray .fab-action--secondary:hover:not(:disabled) {
+  background: var(--dt-color-semantic-background-glassStrong);
+  border-color: var(--dt-color-semantic-border-glassChip);
+}
+
+/* the one action the page is actually asking for */
+.fab-tray .fab-action--primary {
+  background: var(--dt-color-base-white);
+  border: var(--dt-border-width-default) solid var(--dt-color-base-white);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+.fab-tray .fab-action--primary:hover:not(:disabled) {
+  background: var(--dt-color-semantic-background-button-instagramHover);
+}
+
+/* square, label read by assistive tech only */
+.fab-action--icon {
+  width: var(--dt-size-button-sm);
+  min-width: var(--dt-size-button-sm);
+  padding: 0;
+}
+
+.fab-action--icon svg,
+.fab-action--icon img {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 480px) {
+  .fab-dock {
+    padding-inline: var(--dt-spacing-4);
+  }
+
+  .fab-action:not(.fab-action--icon) {
+    padding: 0 var(--dt-spacing-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-dock,
+  .fab-action {
+    transition: none;
+  }
+
+  .fab-action:active:not(:disabled) {
+    transform: none;
+  }
+}

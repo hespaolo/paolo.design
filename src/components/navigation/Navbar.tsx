@@ -139,8 +139,14 @@ const Navbar = memo(() => {
           }
 
           const offset = 80 // Offset for navbar
+          // Skip most of the section's own top padding, keeping a small gap.
+          // Without this a section with 120px of internal padding puts its
+          // heading 200px below the navbar — a screenful of empty page.
+          const COMFORT_GAP = 24
+          const paddingTop = parseFloat(getComputedStyle(element).paddingTop) || 0
+          const absorbed = Math.max(0, paddingTop - COMFORT_GAP)
           const elementPosition = rect.top
-          const offsetPosition = elementPosition + window.pageYOffset - offset
+          const offsetPosition = elementPosition + window.pageYOffset - offset + absorbed
 
           smoothScrollTo(offsetPosition)
           return // Successfully scrolled, exit

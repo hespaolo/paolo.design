@@ -1,0 +1,476 @@
+/* ============================================================================
+   Design system reference.
+
+   Rebuilt as a real stylesheet. The previous version drew every rule as an
+   inline style object computed in JS, with a light/dark switch that hand-mapped
+   about fourteen colours one by one - so the page documented a copy of the
+   system rather than the system, and drifted from it the moment a token moved.
+
+   Here the surface is two sets of custom properties and everything else reads
+   the tokens directly.
+   ========================================================================== */
+
+.ds {
+  --ds-bg: var(--dt-color-semantic-background-primary);
+  --ds-fg: var(--dt-color-semantic-text-white);
+  --ds-muted: var(--dt-color-semantic-text-onDarkMuted);
+  --ds-faint: var(--dt-color-semantic-text-onDarkSubtle);
+  --ds-surface: var(--dt-color-semantic-background-glassSubtle);
+  --ds-border: var(--dt-color-semantic-border-glass);
+  --ds-divider: var(--dt-color-semantic-border-divider);
+
+  min-height: 100vh;
+  background: var(--ds-bg);
+  color: var(--ds-fg);
+  font-family: var(--dt-typography-fontFamily-primary);
+  transition: background 240ms var(--dt-transition-easing-default);
+}
+
+.ds[data-surface='light'] {
+  --ds-bg: var(--dt-color-semantic-background-secondary);
+  --ds-fg: var(--dt-color-semantic-text-primary);
+  --ds-muted: var(--dt-color-semantic-text-secondary);
+  --ds-faint: var(--dt-color-semantic-text-onLight);
+  --ds-surface: var(--dt-color-semantic-background-card);
+  --ds-border: var(--dt-color-semantic-border-instagram);
+  --ds-divider: var(--dt-color-semantic-background-glassSubtle);
+}
+
+.ds-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 140px var(--dt-spacing-8) var(--dt-spacing-16);
+}
+
+/* -------------------------------- header -------------------------------- */
+
+.ds-title {
+  margin: 0;
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 0.95;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+}
+
+.ds-lede {
+  max-width: 62ch;
+  margin: var(--dt-spacing-5) 0 0;
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--ds-muted);
+}
+
+.ds-lede code {
+  font-family: monospace;
+  font-size: 0.92em;
+}
+
+.ds-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dt-spacing-4);
+  margin-top: var(--dt-spacing-8);
+}
+
+.ds-surface-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.ds-surface-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ds-muted);
+  font: inherit;
+  font-size: var(--dt-typography-fontSize-sm);
+  min-height: 36px;
+  padding: 0 var(--dt-spacing-5);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.ds-surface-switch button[aria-pressed='true'] {
+  background: var(--ds-fg);
+  color: var(--ds-bg);
+}
+
+.ds-surface-switch button:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-match);
+  outline-offset: 2px;
+}
+
+.ds-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dt-spacing-3);
+  margin-top: var(--dt-spacing-8);
+  padding-bottom: var(--dt-spacing-8);
+  border-bottom: 1px solid var(--ds-divider);
+}
+
+.ds-nav a {
+  font-family: monospace;
+  font-size: var(--dt-typography-fontSize-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ds-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--ds-surface);
+}
+
+.ds-nav a:hover,
+.ds-nav a:focus-visible {
+  color: var(--ds-fg);
+}
+
+/* ------------------------------- sections ------------------------------- */
+
+.ds-section {
+  padding-top: var(--dt-spacing-16);
+  scroll-margin-top: 100px;
+}
+
+.ds-section + .ds-section {
+  margin-top: var(--dt-spacing-16);
+  border-top: 1px solid var(--ds-divider);
+}
+
+.ds-h2 {
+  margin: 0;
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-size: var(--dt-typography-fontSize-2xl);
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+}
+
+.ds-source {
+  margin: var(--dt-spacing-2) 0 var(--dt-spacing-8);
+  font-family: monospace;
+  font-size: var(--dt-typography-fontSize-xs);
+  color: var(--ds-faint);
+}
+
+.ds-h3 {
+  margin: var(--dt-spacing-10) 0 var(--dt-spacing-5);
+  font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.ds-note {
+  max-width: 68ch;
+  margin: 0 0 var(--dt-spacing-6);
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--ds-muted);
+}
+
+/* ------------------------------ specimens ------------------------------- */
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--dt-spacing-5);
+}
+
+.ds-swatch {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--dt-border-radius-chip, 12px);
+  overflow: hidden;
+  background: var(--ds-surface);
+}
+
+/* the checkerboard shows through anything with alpha, which most of these have */
+.ds-swatch-chip {
+  height: 68px;
+  background-image:
+    linear-gradient(45deg, rgba(128, 128, 128, 0.28) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(128, 128, 128, 0.28) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.28) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.28) 75%);
+  background-size: 12px 12px;
+  background-position:
+    0 0,
+    0 6px,
+    6px -6px,
+    -6px 0;
+}
+
+.ds-swatch-chip span {
+  display: block;
+  height: 100%;
+}
+
+.ds-swatch-meta {
+  padding: var(--dt-spacing-3) var(--dt-spacing-4);
+  border-top: 1px solid var(--ds-border);
+}
+
+.ds-key {
+  display: block;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  word-break: break-word;
+  color: var(--ds-fg);
+}
+
+.ds-val {
+  display: block;
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--ds-faint);
+  word-break: break-word;
+}
+
+/* rows of label + specimen: type, spacing, radius, shadow, motion */
+.ds-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  gap: var(--dt-spacing-5);
+  align-items: center;
+  padding: var(--dt-spacing-4) 0;
+  border-bottom: 1px solid var(--ds-divider);
+}
+
+.ds-row:last-child {
+  border-bottom: 0;
+}
+
+.ds-row-label {
+  min-width: 0;
+}
+
+.ds-sample {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ds-fg);
+}
+
+.ds-bar {
+  height: 14px;
+  border-radius: 3px;
+  background: var(--dt-color-semantic-text-match);
+}
+
+.ds-box {
+  width: 84px;
+  height: 84px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.ds-shadow-box {
+  width: 120px;
+  height: 68px;
+  border-radius: var(--dt-border-radius-chip, 12px);
+  background: var(--dt-color-base-white);
+}
+
+.ds-blur-box {
+  position: relative;
+  width: 120px;
+  height: 68px;
+  border-radius: var(--dt-border-radius-chip, 12px);
+  background: linear-gradient(
+    120deg,
+    var(--dt-color-semantic-text-match),
+    var(--dt-color-accent-blue)
+  );
+}
+
+/* --------------------------- the button matrix --------------------------- */
+
+.ds-matrix {
+  display: grid;
+  gap: var(--dt-spacing-5);
+  align-items: center;
+  padding: var(--dt-spacing-6);
+  border: 1px solid var(--dt-color-semantic-border-glass);
+  border-radius: var(--dt-border-radius-cardLarge, 18px);
+  /* every variant but the light family is drawn for a dark surface, so the
+     matrix stays on ink whichever page surface is selected */
+  background: var(--dt-color-semantic-background-primary);
+  color: var(--dt-color-base-white);
+  overflow-x: auto;
+}
+
+.ds-matrix--sizes {
+  grid-template-columns: minmax(110px, 160px) repeat(3, minmax(0, 1fr));
+}
+
+.ds-matrix--states {
+  grid-template-columns: minmax(110px, 160px) repeat(5, minmax(0, 1fr));
+}
+
+.ds-matrix--variants {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-items: start;
+}
+
+.ds-matrix-head {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dt-color-semantic-text-onDarkMuted);
+}
+
+.ds-matrix-label {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--dt-color-semantic-text-onDarkSubtle);
+}
+
+/* the variants grid has no shared background: each cell brings its own */
+.ds-matrix--plain {
+  background: transparent;
+  border-color: transparent;
+  padding: 0;
+}
+
+.ds-variant-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dt-spacing-4);
+  padding: var(--dt-spacing-5);
+  border-radius: var(--dt-border-radius-chip, 12px);
+  border: 1px solid var(--dt-color-semantic-border-glass);
+}
+
+.ds-variant-cell[data-on='dark'] {
+  background: var(--dt-color-semantic-background-primary);
+  color: var(--dt-color-base-white);
+}
+
+.ds-variant-cell[data-on='light'] {
+  background: var(--dt-color-semantic-background-secondary);
+  color: var(--dt-color-semantic-text-primary);
+  border-color: var(--dt-color-semantic-border-instagram);
+}
+
+.ds-variant-cell[data-on='light'] .ds-matrix-label {
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+/* Hover and active cannot be photographed, so they are replayed by reusing the
+   button's own custom properties. Change a variant's hover colour and this
+   changes with it - there is no second copy of the value anywhere. */
+.ds-state-hover .btn {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  transform: scale(1.02);
+}
+
+.ds-state-active .btn {
+  transform: scale(0.97);
+}
+
+.ds-state-focus .btn {
+  outline: var(--dt-border-width-default) solid var(--btn-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------- component demos ---------------------------- */
+
+.ds-demo {
+  position: relative;
+  padding: var(--dt-spacing-8);
+  border: 1px solid var(--dt-color-semantic-border-glass);
+  border-radius: var(--dt-border-radius-cardLarge, 18px);
+  background: var(--dt-color-semantic-background-primary);
+  color: var(--dt-color-base-white);
+}
+
+.ds-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dt-spacing-6);
+}
+
+/* the floating bar is fixed in real use; contained here so it doesn't sit over
+   the page while you read about it */
+.ds-demo-fab {
+  position: relative;
+  min-height: 150px;
+  overflow: hidden;
+}
+
+.ds-demo-fab .fab-dock {
+  position: absolute;
+  padding-bottom: var(--dt-spacing-6);
+}
+
+.ds-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dt-spacing-3);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.ds-chip-btn {
+  appearance: none;
+  min-height: 36px;
+  padding: 0 var(--dt-spacing-4);
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font: inherit;
+  font-size: var(--dt-typography-fontSize-sm);
+  cursor: pointer;
+}
+
+.ds-chip-btn[aria-pressed='true'] {
+  border-color: var(--dt-color-semantic-text-match);
+  color: var(--dt-color-semantic-text-match);
+}
+
+.ds-chip-btn:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-match);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .ds-inner {
+    padding: 110px var(--dt-spacing-5) var(--dt-spacing-12);
+  }
+
+  .ds-row {
+    grid-template-columns: 1fr;
+    gap: var(--dt-spacing-2);
+  }
+
+  .ds-matrix--sizes,
+  .ds-matrix--states {
+    grid-template-columns: minmax(90px, 120px) repeat(2, minmax(120px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds,
+  .ds-surface-switch button {
+    transition: none;
+  }
+}

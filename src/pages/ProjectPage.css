@@ -760,98 +760,26 @@
 /* ===================== ACTION BAR =========================
    The page's single CTA surface: the live site on the left, contact on the
    right, pinned above the fold for the whole read. Replaces the old hero
-   button + closing CTA band, which repeated the same link three times. */
-.project-page .pp-actionbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 120; /* above the page, below the lightbox (200) */
-  padding: 0 var(--pp-gutter) calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
-  pointer-events: none;
-  transition:
-    opacity var(--pp-dur-normal) var(--pp-ease-cubic),
-    transform var(--pp-dur-normal) var(--pp-ease-cubic);
+   button + closing CTA band, which repeated the same link three times.
+
+   The markup now comes from the shared <FloatingActionBar>; what stays here is
+   only what is specific to this page — the tray keeps the full-width 520px
+   proportion it has always had, rather than the content-width one the shared
+   component defaults to. */
+.project-page .pp-fab {
+  --fab-z: 120; /* above the page, below the lightbox (200) */
+  padding-inline: var(--pp-gutter);
 }
-.project-page .pp-actionbar.is-hidden {
-  opacity: 0;
-  transform: translateY(140%);
-}
-/* the glass tray keeps both buttons on one optical baseline */
-.project-page .pp-actionbar-inner {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: var(--dt-spacing-3);
+.project-page .pp-fab .fab-tray {
   width: 100%;
   max-width: 520px;
-  margin: 0 auto;
-  padding: var(--dt-spacing-3);
-  border-radius: var(--dt-border-radius-button);
-  border: 1px solid var(--pp-border-glass);
-  background: var(--pp-glass-pill-strong);
-  backdrop-filter: blur(var(--dt-effect-blur-lg));
-  -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
-  box-shadow: var(--dt-shadow-lg);
 }
-.project-page .pp-action {
+.project-page .pp-fab .fab-slot {
   flex: 1 1 0;
-  min-width: 0;
-  min-height: 48px; /* >= 44pt touch target */
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--dt-spacing-2);
-  padding: 0 var(--dt-spacing-5);
-  border-radius: var(--dt-border-radius-button);
+}
+.project-page .pp-fab .fab-action {
+  min-height: 48px;
   font-family: var(--pp-font-body);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: 0.02em;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background var(--pp-dur-normal) var(--pp-ease-cubic),
-    border-color var(--pp-dur-normal) var(--pp-ease-cubic),
-    transform var(--pp-dur-normal) var(--pp-ease-cubic);
-}
-.project-page .pp-action span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.project-page .pp-action svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-}
-.project-page .pp-action:focus-visible {
-  outline: 2px solid var(--dt-color-base-white);
-  outline-offset: 3px;
-}
-.project-page .pp-action:active {
-  transform: scale(0.98);
-}
-
-/* left — quiet, outlined: leaving the case study is the secondary path */
-.project-page .pp-action-secondary {
-  background: transparent;
-  border: 1px solid var(--pp-border-glass);
-  color: var(--pp-fg-inverse);
-}
-.project-page .pp-action-secondary:hover {
-  background: var(--pp-glass-strong);
-  border-color: var(--dt-color-semantic-border-glassChip);
-}
-/* right — the one primary action on the page */
-.project-page .pp-action-primary {
-  background: var(--dt-color-base-white);
-  border: 1px solid var(--dt-color-base-white);
-  color: var(--dt-color-semantic-text-primary);
-}
-.project-page .pp-action-primary:hover {
-  background: var(--dt-color-semantic-background-button-instagramHover);
 }
 
 /* Reserve room so the last section never sits under the bar. */
@@ -861,18 +789,8 @@
 }
 
 @media (max-width: 480px) {
-  .project-page .pp-action {
-    padding: 0 var(--dt-spacing-4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-page .pp-actionbar,
-  .project-page .pp-action {
-    transition: none;
-  }
-  .project-page .pp-action:active {
-    transform: none;
+  .project-page .pp-fab {
+    padding-inline: var(--dt-spacing-4);
   }
 }
 

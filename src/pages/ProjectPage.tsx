@@ -16,6 +16,8 @@ import ProjectHero from '../components/project/ProjectHero'
 import ProjectChapter from '../components/project/ProjectChapter'
 import ProjectGallery from '../components/project/ProjectGallery'
 import NextProjectLink from '../components/project/NextProjectLink'
+import FloatingActionBar from '../components/common/FloatingActionBar'
+import type { FloatingAction } from '../components/common/FloatingActionBar'
 import './ProjectPage.css'
 
 const matchItems = matchItemsData as MatchItemData[]
@@ -159,6 +161,59 @@ const ProjectPageContent = memo(
       })
     }, [item.id, data.title, data.companyLink])
 
+    /* The live-site action only exists for projects that shipped one, so the
+       tray genuinely goes from two buttons to one and back — that transition is
+       the reason FloatingActionBar animates its own width. */
+    const actionBarItems = useMemo<FloatingAction[]>(() => {
+      const items: FloatingAction[] = []
+      if (data.companyLink) {
+        items.push({
+          id: 'open-site',
+          label: t('project.cta.open_site'),
+          ariaLabel: `${t('project.cta.open_site')}: ${data.company}`,
+          href: data.companyLink,
+          external: true,
+          onClick: handleCtaClick,
+          icon: (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          ),
+        })
+      }
+      items.push({
+        id: 'contact',
+        label: t('project.cta.contact'),
+        tone: 'primary',
+        href: getMailtoUrl(),
+        onClick: handleContactClick,
+        icon: (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+            <path d="m3.5 6.5 8.5 6 8.5-6" />
+          </svg>
+        ),
+      })
+      return items
+    }, [data.companyLink, data.company, t, handleCtaClick, handleContactClick])
+
     const { description, role, duration, technologies, achievements } = data.projectDetails ?? {}
 
     return (
@@ -260,7 +315,7 @@ const ProjectPageContent = memo(
         )}
 
         {/* ---- SERVICES CTA ---- */}
-        {/* Deliberately not a third button in .pp-actionbar: the fixed bar
+        {/* Deliberately not a third action in the FloatingActionBar: the fixed tray
             already carries two, and a third wraps on mobile. */}
         <section className="pp-services-cta">
           <div className="pp-cta-card">
@@ -363,54 +418,12 @@ const ProjectPageContent = memo(
         <Footer />
 
         {/* ---- PERSISTENT ACTION BAR — the page's only CTA surface ---- */}
-        <div className={`pp-actionbar${lightbox !== null ? ' is-hidden' : ''}`}>
-          <div className="pp-actionbar-inner">
-            {data.companyLink && (
-              <a
-                className="pp-action pp-action-secondary"
-                href={data.companyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleCtaClick}
-                aria-label={`${t('project.cta.open_site')}: ${data.company}`}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-                <span>{t('project.cta.open_site')}</span>
-              </a>
-            )}
-            <a
-              className="pp-action pp-action-primary"
-              href={getMailtoUrl()}
-              onClick={handleContactClick}
-              aria-label={t('project.cta.contact')}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
-                <path d="m3.5 6.5 8.5 6 8.5-6" />
-              </svg>
-              <span>{t('project.cta.contact')}</span>
-            </a>
-          </div>
-        </div>
+        <FloatingActionBar
+          actions={actionBarItems}
+          hidden={lightbox !== null}
+          className="pp-fab"
+          ariaLabel={t('project.cta.contact')}
+        />
       </div>
     )
   },

@@ -64,6 +64,8 @@ const Services = memo(() => {
   // The upsell used to be a paragraph nobody read. As a switch that visibly
   // moves the price, it becomes the small concrete decision it should be.
   const [withUpsell, setWithUpsell] = useState<Record<number, boolean>>({})
+  // Only one add-on explanation open at a time — they are one line apart.
+  const [openInfo, setOpenInfo] = useState<number | null>(null)
   const tablistRef = useRef<HTMLDivElement>(null)
 
   // On desktop the card detail floats above its summary, so when the card sits
@@ -194,21 +196,59 @@ const Services = memo(() => {
                   {/* Right after the copy that explains the tier, so the switch reads as
                       an addition to it rather than an interruption of it. */}
                   {HAS_UPSELL[i] && (
-                    <label className="services-upsell">
-                      <input
-                        type="checkbox"
-                        className="services-upsell-input"
-                        checked={on}
-                        onChange={e => setWithUpsell(prev => ({ ...prev, [i]: e.target.checked }))}
-                      />
-                      <span className="services-upsell-switch" aria-hidden="true" />
-                      <span className="services-upsell-text">
-                        {t(`services.packages.${i}.upsell.title`)}
-                      </span>
+                    <div className="services-upsell" data-on={on || undefined}>
+                      {/* The switch and the info button are siblings, not nested:
+                          a <button> inside the <label> would toggle the price
+                          every time you asked what the add-on actually is. */}
+                      <label className="services-upsell-toggle">
+                        <input
+                          type="checkbox"
+                          className="services-upsell-input"
+                          checked={on}
+                          onChange={e =>
+                            setWithUpsell(prev => ({ ...prev, [i]: e.target.checked }))
+                          }
+                        />
+                        <span className="services-upsell-switch" aria-hidden="true" />
+                        <span className="services-upsell-text">
+                          {t(`services.packages.${i}.upsell.title`)}
+                        </span>
+                      </label>
                       <span className="services-upsell-price">
                         {t(`services.packages.${i}.upsell.price`)}
                       </span>
-                    </label>
+                      <button
+                        type="button"
+                        className="services-upsell-info"
+                        aria-expanded={openInfo === i}
+                        aria-controls={`upsell-note-${i}`}
+                        onClick={() => setOpenInfo(prev => (prev === i ? null : i))}
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                          />
+                          <path
+                            d="M12 11v5"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                          />
+                          <circle cx="12" cy="7.9" r="1.05" fill="currentColor" />
+                        </svg>
+                        <span className="sr-only">{t('services.upsell_info')}</span>
+                      </button>
+                      {openInfo === i && (
+                        <p id={`upsell-note-${i}`} className="services-upsell-note">
+                          {renderRichText(t(`services.packages.${i}.upsell.body`))}
+                        </p>
+                      )}
+                    </div>
                   )}
 
                   {/* Everything that is scope rather than decision: the full
@@ -223,18 +263,29 @@ const Services = memo(() => {
                       <span className="services-disclosure-icon" aria-hidden="true" />
                     </summary>
                     <div className="services-disclosure-body">
-                      <ul className="services-card-list">
-                        {INCLUDES[i].map(n => (
-                          <li key={n}>
-                            {renderRichText(t(`services.packages.${i}.includes.${n}`))}
-                          </li>
-                        ))}
-                      </ul>
-                      <ul className="services-card-list services-card-list--minus">
-                        {EXCLUDES[i].map(n => (
-                          <li key={n}>{t(`services.packages.${i}.excludes.${n}`)}</li>
-                        ))}
-                      </ul>
+                      {/* Side by side, because the two lists only mean something
+                          against each other: read alone, "cosa non include"
+                          sounds like a warning instead of a boundary. */}
+                      <div className="services-scope">
+                        <div className="services-scope-col">
+                          <p className="services-scope-title">{t('services.scope_included')}</p>
+                          <ul className="services-card-list">
+                            {INCLUDES[i].map(n => (
+                              <li key={n}>
+                                {renderRichText(t(`services.packages.${i}.includes.${n}`))}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="services-scope-col services-scope-col--out">
+                          <p className="services-scope-title">{t('services.scope_excluded')}</p>
+                          <ul className="services-card-list services-card-list--minus">
+                            {EXCLUDES[i].map(n => (
+                              <li key={n}>{t(`services.packages.${i}.excludes.${n}`)}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
                       <dl className="services-card-facts">
                         <div>
                           <dt>{t(`services.packages.${i}.timeline_label`)}</dt>

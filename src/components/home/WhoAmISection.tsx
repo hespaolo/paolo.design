@@ -79,7 +79,10 @@ const WhoAmISection = memo(() => {
         scrollTrigger: {
           trigger: section,
           start: 'top bottom',
-          end: 'bottom bottom',
+          // Ends where the navbar anchor drops you: with 'bottom bottom' the
+          // reveal was only ~58% done at that point, so jumping here from the
+          // menu left the whole section washed out at opacity 0.18.
+          end: 'top top+=80',
           scrub: 0.4,
           onUpdate: st => setIsVisible(st.progress > 0.62),
         },
