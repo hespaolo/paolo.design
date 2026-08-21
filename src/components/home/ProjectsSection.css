@@ -318,6 +318,13 @@
   transform: none;
 }
 
+/* No backdrop-filter on these two, deliberately.
+
+   There are 16 year chips and 8 indicators on screen at once, and each blurred
+   backdrop makes the compositor re-snapshot and re-blur what is behind it every
+   frame the strip moves. On iOS Safari that is the single most expensive thing
+   on this page. They sit on project covers that are already dark, so a slightly
+   more opaque fill reads the same and costs nothing. */
 .ws-panel-year {
   display: inline-block;
   font-size: var(--dt-typography-fontSize-xs);
@@ -326,10 +333,9 @@
   text-transform: uppercase;
   color: var(--dt-color-base-white);
   padding: var(--dt-spacing-1) var(--dt-spacing-3);
-  background: var(--dt-color-semantic-background-glassPill);
+  background: rgba(18, 18, 18, 0.55);
   border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
   border-radius: var(--dt-border-radius-button);
-  backdrop-filter: blur(var(--dt-effect-blur-sm));
 }
 
 .ws-panel-context {
@@ -364,11 +370,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--dt-color-semantic-background-glassPillStrong);
+  background: rgba(18, 18, 18, 0.6);
   border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
   border-radius: var(--dt-border-radius-circle);
   color: var(--dt-color-base-white);
-  backdrop-filter: blur(var(--dt-effect-blur-sm));
   opacity: 0;
   transition: opacity 0.3s ease;
 }

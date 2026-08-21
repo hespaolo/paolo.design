@@ -151,11 +151,13 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
         const { innerWidth: w, innerHeight: h } = window
         targetY = ((e.clientX - w / 2) / (w / 2)) * MAX_TILT
         targetX = -((e.clientY - h / 2) / (h / 2)) * MAX_TILT
+        run()
       }
       const onOrientation = (e: DeviceOrientationEvent) => {
         if (e.gamma === null && e.beta === null) return
         targetY = Math.max(-MAX_TILT, Math.min(MAX_TILT, e.gamma ?? 0))
         targetX = Math.max(-MAX_TILT, Math.min(MAX_TILT, (e.beta ?? 45) - 45))
+        run()
       }
       window.addEventListener('pointermove', onPointer, { passive: true })
       window.addEventListener('deviceorientation', onOrientation, true)
@@ -165,12 +167,22 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
       let visible = true
       const deg = Math.PI / 180
 
+      // Below this the word has settled and further frames are identical.
+      const EPSILON = 0.02
+
       const tick = () => {
         currentX += (targetX - currentX) * SMOOTHING
         currentY += (targetY - currentY) * SMOOTHING
         group.rotation.x = currentX * deg
         group.rotation.y = currentY * deg
         renderer.render(scene, camera)
+        // Stop once it stops moving. Without this the word held a 60fps WebGL
+        // loop for the life of the page while drawing the same pixels, next to
+        // the hero scene doing its own: two idle render loops on a phone.
+        if (Math.abs(targetX - currentX) < EPSILON && Math.abs(targetY - currentY) < EPSILON) {
+          frame = 0
+          return
+        }
         frame = requestAnimationFrame(tick)
       }
       const run = () => {

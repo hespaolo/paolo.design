@@ -50,6 +50,12 @@
   flex: none; /* don't let flex shrink it off the cap-height */
 }
 
+/* Scoped to this header rather than touching the shared .section-title: the
+   lockup is the largest thing on the page and needs a real break under it. */
+.art-header .section-title {
+  margin-bottom: clamp(40px, 6vh, 72px);
+}
+
 .art-subtitle {
   margin: 0 0 var(--dt-spacing-6) 0;
   text-align: center;
@@ -140,20 +146,16 @@
 
 @media (max-width: 768px) {
   .art-section {
-    margin-top: var(--dt-spacing-18);
     /* Tight side gutters so the long title can grow as large as possible;
-       body copy gets its margins back via padding on the subtitle/disclaimer. */
-    padding: calc(var(--dt-spacing-18) + 80px) var(--dt-spacing-2) var(--dt-spacing-18);
+       body copy gets its margins back via padding on the subtitle/disclaimer.
+       The vertical rhythm stays on --home-gap like every other block. */
+    margin-top: 0;
+    padding: var(--home-gap-half) var(--dt-spacing-2);
   }
 
   .art-subtitle,
   .art-disclaimer {
     padding-inline: var(--dt-spacing-3);
-  }
-
-  /* mobile gets the blank-line spacing between the three sentences */
-  .art-subtitle {
-    white-space: pre-line;
   }
 
   .art-header {
@@ -163,8 +165,8 @@
 
 @media (max-width: 480px) {
   .art-section {
-    margin-top: var(--dt-spacing-16);
-    padding: calc(var(--dt-spacing-15) + 80px) var(--dt-spacing-2) var(--dt-spacing-15);
+    margin-top: 0;
+    padding: var(--home-gap-half) var(--dt-spacing-2);
   }
 
   .art-header {
