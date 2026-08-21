@@ -60,7 +60,7 @@ My Contemporary is your **infinite canvas** of contemporary art, with a search e
 
 ### The build
 
-I built it myself in **React, Three.js and TypeScript**: the canvas pans and zooms like a map, so wandering, the way you'd drift through a museum, becomes the interface.
+I built it myself in **React, Three.js and TypeScript**. The canvas pans and zooms like a map, so wandering, the way you'd drift through a museum, becomes the interface.
 
 ### The manifesto
 
@@ -112,7 +112,7 @@ My Contemporary è il tuo **canvas infinito** di arte contemporanea, con motore 
 
 ### La costruzione
 
-L'ho costruito da solo in **React, Three.js e TypeScript**: il canvas si muove e zooma come una mappa, così vagare, come si farebbe in un museo, diventa l'interfaccia.
+L'ho costruito da solo in **React, Three.js e TypeScript**. Il canvas si muove e zooma come una mappa, così vagare, come si farebbe in un museo, diventa l'interfaccia.
 
 ### Il manifesto
 
@@ -164,7 +164,7 @@ My Contemporary er dit **uendelige lærred** af samtidskunst med en søgemaskine
 
 ### Konstruktionen
 
-Jeg byggede det selv i **React, Three.js og TypeScript**: lærredet panorerer og zoomer som et kort, så det at vandre, som man ville drive gennem et museum, bliver selve interfacet.
+Jeg byggede det selv i **React, Three.js og TypeScript**. Lærredet panorerer og zoomer som et kort, så det at vandre, som man ville drive gennem et museum, bliver selve interfacet.
 
 ### Manifestet
 

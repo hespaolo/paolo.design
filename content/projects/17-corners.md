@@ -57,7 +57,7 @@ Twenty years of corporate catering in Turin: coffee breaks, lunches and gala din
 
 ### The visual system
 
-The logo is a pair of brackets around the word — *frame your event*. That framing became the whole layout: content sits inside rounded, gradient-filled cards on a near-black ground. A **display serif** for the headlines, a grotesque for everything else, and two accents — magenta and acid green — that separate **catering** from **banqueting** without a single extra word.
+The logo is a pair of brackets around the word, *frame your event*. That framing became the whole layout. Content sits inside rounded, gradient-filled cards on a near-black ground. A **display serif** for the headlines, a grotesque for everything else, and two accents, magenta and acid green, that separate **catering** from **banqueting** without a single extra word.
 
 ### The CMS is the point
 
@@ -67,7 +67,7 @@ Link: [See the live menu](https://www.cornerstorino.it/menu)
 
 ### The process, and one way out
 
-*Strategy, production, setup, direction*: the four steps of the service, as a card each, so a prospect can see how the job actually runs. Everything then funnels into a single form, with the promise printed next to it — **an answer within 24 working hours**.
+*Strategy, production, setup, direction*: the four steps of the service, as a card each, so a prospect can see how the job actually runs. Everything then funnels into a single form, with the promise of **an answer within 24 working hours** printed next to it.
 
 # IT
 
@@ -108,7 +108,7 @@ Vent'anni di catering aziendale a Torino: coffee break, pranzi e gala dinner per
 
 ### Il sistema visivo
 
-Il logo è una coppia di parentesi attorno alla parola: *frame your event*. Quell'inquadratura è diventata tutto il layout: i contenuti stanno dentro card arrotondate a gradiente su fondo quasi nero. Un **serif display** per i titoli, un grottesco per il resto, e due accenti — magenta e verde acido — che separano **catering** e **banqueting** senza una parola in più.
+Il logo è una coppia di parentesi attorno alla parola: *frame your event*. Quell'inquadratura è diventata tutto il layout. I contenuti stanno dentro card arrotondate a gradiente su fondo quasi nero. Un **serif display** per i titoli, un grottesco per il resto, e due accenti, magenta e verde acido, che separano **catering** e **banqueting** senza una parola in più.
 
 ### Il CMS è il punto
 
@@ -118,7 +118,7 @@ Link: [Guarda il menu online](https://www.cornerstorino.it/menu)
 
 ### Il processo, e una sola via d'uscita
 
-*Strategia, produzione, allestimento, regia*: i quattro passi del servizio, una card ciascuno, così chi valuta capisce come funziona davvero il lavoro. Tutto converge poi su un unico form, con la promessa scritta accanto — **risposta entro 24 ore lavorative**.
+*Strategia, produzione, allestimento, regia*: i quattro passi del servizio, una card ciascuno, così chi valuta capisce come funziona davvero il lavoro. Tutto converge poi su un unico form, con accanto la promessa di una **risposta entro 24 ore lavorative**.
 
 # DK
 
@@ -132,7 +132,7 @@ Firmacatering, med menuer kunden selv opdaterer i et CMS.
 
 ## Description
 
-Et website for **Corners**, et catering- og banqueting-firma i Torino, der arbejder med erhvervskunder. Tyve års forretning, der havde brug for et site lige så pålideligt som servicen — og __menuer, der ændrer sig uden at røre koden__.
+Et website for **Corners**, et catering- og banqueting-firma i Torino, der arbejder med erhvervskunder. Tyve års forretning, der havde brug for et site lige så pålideligt som servicen, og __menuer, der ændrer sig uden at røre koden__.
 
 ## Role
 
@@ -155,11 +155,11 @@ Webdesign og udvikling af sitet, med indhold og menuer styret gennem et CMS.
 
 ### Kunden
 
-Tyve års firmacatering i Torino: coffee breaks, frokoster og galamiddage for virksomheder, business schools og museer. Servicen var allerede solid. Sitet skulle se sådan ud — og bære et bånd af kunder og partnere, der taler for sig selv.
+Tyve års firmacatering i Torino: coffee breaks, frokoster og galamiddage for virksomheder, business schools og museer. Servicen var allerede solid. Sitet skulle se sådan ud og bære et bånd af kunder og partnere, der taler for sig selv.
 
 ### Det visuelle system
 
-Logoet er et par parenteser om ordet: *frame your event*. Den indramning blev hele layoutet: indholdet ligger i afrundede kort med gradienter på næsten sort bund. En **display-serif** til overskrifterne, en grotesk til resten, og to accentfarver — magenta og syregrøn — der adskiller **catering** fra **banqueting** uden et eneste ekstra ord.
+Logoet er et par parenteser om ordet: *frame your event*. Den indramning blev hele layoutet. Indholdet ligger i afrundede kort med gradienter på næsten sort bund. En **display-serif** til overskrifterne, en grotesk til resten, og to accentfarver, magenta og syregrøn, der adskiller **catering** fra **banqueting** uden et eneste ekstra ord.
 
 ### CMS'et er hele pointen
 
@@ -169,4 +169,4 @@ Link: [Se menuen online](https://www.cornerstorino.it/menu)
 
 ### Processen, og én vej ud
 
-*Strategi, produktion, opsætning, regi*: servicens fire trin, ét kort hver, så den, der overvejer, kan se, hvordan arbejdet rent faktisk kører. Alt samles til sidst i én formular, med løftet skrevet ved siden af — **svar inden for 24 arbejdstimer**.
+*Strategi, produktion, opsætning, regi*: servicens fire trin, ét kort hver, så den, der overvejer, kan se, hvordan arbejdet rent faktisk kører. Alt samles til sidst i én formular, med løftet om **svar inden for 24 arbejdstimer** skrevet ved siden af.

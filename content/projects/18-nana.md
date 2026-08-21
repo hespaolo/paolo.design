@@ -29,7 +29,7 @@ Grandparents for rent, grandchildren for rent.
 
 ## Description
 
-**NANA** — *Nonni in Affitto, Nipoti in Affitto* — is a service design project connecting two generations that both have something the other is missing: __time on one side, someone to learn from on the other__.
+**NANA** (*Nonni in Affitto, Nipoti in Affitto*) is a service design project connecting two generations that both have something the other is missing: __time on one side, someone to learn from on the other__.
 
 ## Role
 
@@ -60,7 +60,7 @@ Moodboards first, then a style tile: colour, type, tone and components fixed bef
 
 ### Built, not mocked up
 
-The app is not a clickable mockup — it is a real interface running online, so the service can be tried instead of explained.
+The app is not a clickable mockup. It is a real interface running online, so the service can be tried instead of explained.
 
 Link: [Open the app](https://def-nana-app-and-landing.onrender.com/app/)
 
@@ -82,7 +82,7 @@ Nonni in affitto, nipoti in affitto.
 
 ## Description
 
-**NANA** — *Nonni in Affitto, Nipoti in Affitto* — è un progetto di service design che mette in contatto due generazioni che hanno ciascuna quello che manca all'altra: __tempo da una parte, qualcuno da cui imparare dall'altra__.
+**NANA** (*Nonni in Affitto, Nipoti in Affitto*) è un progetto di service design che mette in contatto due generazioni che hanno ciascuna quello che manca all'altra: __tempo da una parte, qualcuno da cui imparare dall'altra__.
 
 ## Role
 
@@ -113,7 +113,7 @@ Prima le moodboard, poi la style tile: colore, tipografia, tono e componenti fis
 
 ### Costruita, non simulata
 
-L'app non è un mockup cliccabile: è un'interfaccia vera che gira online, così il servizio si può provare invece che spiegare.
+L'app non è un mockup cliccabile. È un'interfaccia vera che gira online, così il servizio si può provare invece che spiegare.
 
 Link: [Apri l'app](https://def-nana-app-and-landing.onrender.com/app/)
 
@@ -135,7 +135,7 @@ Bedsteforældre til leje, børnebørn til leje.
 
 ## Description
 
-**NANA** — *Nonni in Affitto, Nipoti in Affitto*, bedsteforældre og børnebørn til leje — er et service design-projekt, der forbinder to generationer, som hver har det, den anden mangler: __tid på den ene side, nogen at lære af på den anden__.
+**NANA** (*Nonni in Affitto, Nipoti in Affitto*, bedsteforældre og børnebørn til leje) er et service design-projekt, der forbinder to generationer, som hver har det, den anden mangler: __tid på den ene side, nogen at lære af på den anden__.
 
 ## Role
 
@@ -162,11 +162,11 @@ To grupper og et hul imellem dem. På den ene side dem, der har mere tid end nog
 
 ### Den visuelle retning
 
-Først moodboards, så en style tile: farve, typografi, tone og komponenter låst fast, før en eneste skærm blev tegnet. Det er det skridt, der gør alt det efterfølgende hurtigt — og det, folk springer over.
+Først moodboards, så en style tile: farve, typografi, tone og komponenter låst fast, før en eneste skærm blev tegnet. Det er det skridt, der gør alt det efterfølgende hurtigt, og det, folk springer over.
 
 ### Bygget, ikke mocket op
 
-Appen er ikke et klikbart mockup: det er en rigtig grænseflade, der kører online, så servicen kan prøves i stedet for forklares.
+Appen er ikke et klikbart mockup. Det er en rigtig grænseflade, der kører online, så servicen kan prøves i stedet for forklares.
 
 Link: [Åbn appen](https://def-nana-app-and-landing.onrender.com/app/)
 

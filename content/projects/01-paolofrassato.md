@@ -37,7 +37,7 @@ I spent six months as a full-stack developer (Angular) on NPRI, the management p
 
 ## Role
 
-Alongside design, I keep building: this site is React, TypeScript and Three.js, written by me. Over the last year I have been growing a 3D practice with Blender, integrating scenography, mockups and three-dimensional dynamics into interfaces and digital projects. I position myself at the intersection of design, technology, and communication, with a style that values order, precision, and mature use of form.
+Alongside design, I keep building. This site is React, TypeScript and Three.js, written by me. Over the last year I have been growing a 3D practice with Blender, integrating scenography, mockups and three-dimensional dynamics into interfaces and digital projects. I position myself at the intersection of design, technology, and communication, with a style that values order, precision, and mature use of form.
 
 ## Technologies
 
@@ -80,7 +80,7 @@ Ho lavorato sei mesi come sviluppatore full-stack (Angular) su NPRI, la piattafo
 
 ## Role
 
-Accanto al design continuo a costruire: questo sito è React, TypeScript e Three.js, scritto da me. Nell'ultimo anno sto facendo crescere una pratica 3D con Blender, integrando scenografie, mockup e dinamiche tridimensionali dentro interfacce e progetti digitali. Mi colloco nel punto d'incontro tra design, tecnologia e comunicazione, con uno stile che valorizza ordine, precisione e un uso maturo della forma.
+Accanto al design continuo a costruire. Questo sito è React, TypeScript e Three.js, scritto da me. Nell'ultimo anno sto facendo crescere una pratica 3D con Blender, integrando scenografie, mockup e dinamiche tridimensionali dentro interfacce e progetti digitali. Mi colloco nel punto d'incontro tra design, tecnologia e comunicazione, con uno stile che valorizza ordine, precisione e un uso maturo della forma.
 
 ## Technologies
 
@@ -123,7 +123,7 @@ Jeg arbejdede seks måneder som full-stack-udvikler (Angular) på NPRI, forvaltn
 
 ## Role
 
-Ved siden af design bliver jeg ved med at bygge: dette site er React, TypeScript og Three.js, skrevet af mig selv. Det seneste år har jeg opbygget en voksende 3D-praksis i Blender, hvor jeg integrerer scenografi, mockups og tredimensionel dynamik i grænseflader og digitale projekter. Jeg placerer mig i krydsfeltet mellem design, teknologi og kommunikation, med en stil, der værdsætter orden, præcision og moden brug af form.
+Ved siden af design bliver jeg ved med at bygge. Dette site er React, TypeScript og Three.js, skrevet af mig selv. Det seneste år har jeg opbygget en voksende 3D-praksis i Blender, hvor jeg integrerer scenografi, mockups og tredimensionel dynamik i grænseflader og digitale projekter. Jeg placerer mig i krydsfeltet mellem design, teknologi og kommunikation, med en stil, der værdsætter orden, præcision og moden brug af form.
 
 ## Technologies
 

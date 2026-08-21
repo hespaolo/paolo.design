@@ -67,11 +67,11 @@ An intuitive interface and *Emi*, the mascot assistant, walk you through **every
 
 ### From discovery to booking
 
-From local awareness events to **instant booking** at the most convenient center: an important gesture becomes *a stress-free habit*.
+From local awareness events to **instant booking** at the most convenient center. An important gesture becomes *a stress-free habit*.
 
 ### Sharpened by critique
 
-The flow was sharpened through **structured design critiques** with classmates and our professor: each round reshaped it. In parallel I explored early prototype directions with **ChatGPT Images**, folding AI into my UI/UX process. What's left is a working prototype where giving blood feels as simple as ordering a coffee.
+The flow was sharpened through **structured design critiques** with classmates and our professor. Each round reshaped it. In parallel I explored early prototype directions with **ChatGPT Images**, folding AI into my UI/UX process. What's left is a working prototype where giving blood feels as simple as ordering a coffee.
 
 # IT
 
@@ -124,11 +124,11 @@ Un'interfaccia intuitiva ed *Emi*, la mascotte assistente, ti accompagnano in **
 
 ### Dalla scoperta alla prenotazione
 
-Dagli eventi di sensibilizzazione sul territorio alla **prenotazione istantanea** nel centro più comodo: un gesto importante diventa *un'abitudine senza stress*.
+Dagli eventi di sensibilizzazione sul territorio alla **prenotazione istantanea** nel centro più comodo. Un gesto importante diventa *un'abitudine senza stress*.
 
 ### Affinato dalla critique
 
-Il flusso è stato affinato con **design critique strutturate** insieme a compagni di corso e docente: ogni giro lo ha rimodellato. In parallelo ho esplorato le prime direzioni del prototipo con **ChatGPT Images**, integrando l'AI nel mio processo di UI/UX. Il risultato è un prototipo funzionante in cui donare il sangue è semplice come ordinare un caffè.
+Il flusso è stato affinato con **design critique strutturate** insieme a compagni di corso e docente. Ogni giro lo ha rimodellato. In parallelo ho esplorato le prime direzioni del prototipo con **ChatGPT Images**, integrando l'AI nel mio processo di UI/UX. Il risultato è un prototipo funzionante in cui donare il sangue è semplice come ordinare un caffè.
 
 # DK
 
@@ -181,8 +181,8 @@ Et intuitivt interface og *Emi*, maskotassistenten, følger dig gennem **hver fa
 
 ### Fra opdagelse til booking
 
-Fra lokale oplysningsbegivenheder til **øjeblikkelig booking** på det mest belejlige center: en vigtig gestus bliver *en stressfri vane*.
+Fra lokale oplysningsbegivenheder til **øjeblikkelig booking** på det mest belejlige center. En vigtig gestus bliver *en stressfri vane*.
 
 ### Skærpet gennem critique
 
-Flowet blev skærpet gennem **strukturerede design critiques** med medstuderende og underviser: hver runde omformede det. Parallelt udforskede jeg tidlige prototyperetninger med **ChatGPT Images** og integrerede AI i min UI/UX-proces. Tilbage står en fungerende prototype, hvor det at give blod føles lige så enkelt som at bestille en kaffe.
+Flowet blev skærpet gennem **strukturerede design critiques** med medstuderende og underviser. Hver runde omformede det. Parallelt udforskede jeg tidlige prototyperetninger med **ChatGPT Images** og integrerede AI i min UI/UX-proces. Tilbage står en fungerende prototype, hvor det at give blod føles lige så enkelt som at bestille en kaffe.

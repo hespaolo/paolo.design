@@ -21,8 +21,8 @@ describe('ProjectPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NOBS TATTOO CLUB')
     // Authored step titles from i18n — not the old derived "The project / The outcome" trio.
     expect(screen.getByText('The context')).toBeInTheDocument()
-    expect(screen.getByText('Chapter 1: the kiosk')).toBeInTheDocument()
-    expect(screen.getByText('Chapter 3: NOBS inside the One club')).toBeInTheDocument()
+    expect(screen.getByText('The kiosk')).toBeInTheDocument()
+    expect(screen.getByText('NOBS inside the One club')).toBeInTheDocument()
   })
 
   it('renders rich-text markers as elements, not literal asterisks', () => {

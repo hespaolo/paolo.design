@@ -67,7 +67,7 @@ The brief was deliberately vague. I turned that into freedom: concept maps in **
 
 ### The visual language
 
-Cut in Premiere Pro and finished in After Effects: a *hypnotic, fragmented* rhythm that reproduces the overload pushing us toward __the safest choice__.
+Cut in Premiere Pro and finished in After Effects, for a *hypnotic, fragmented* rhythm that reproduces the overload pushing us toward __the safest choice__.
 
 # IT
 
@@ -119,7 +119,7 @@ Il brief era volutamente vago. L'ho trasformato in libertà: mappe concettuali i
 
 ### Il linguaggio visivo
 
-Montato in Premiere Pro e rifinito in After Effects: un ritmo *ipnotico e frammentato* che riproduce il sovraccarico che ci spinge verso __la scelta più sicura__.
+Montato in Premiere Pro e rifinito in After Effects, per un ritmo *ipnotico e frammentato* che riproduce il sovraccarico che ci spinge verso __la scelta più sicura__.
 
 # DK
 
@@ -171,4 +171,4 @@ Briefet var bevidst vagt. Jeg vendte det til frihed: konceptkort i **Figjam**, *
 
 ### Det visuelle sprog
 
-Klippet i Premiere Pro og færdiggjort i After Effects: en *hypnotisk, fragmenteret* rytme, der genskaber den overbelastning, der skubber os mod __det sikreste valg__.
+Klippet i Premiere Pro og færdiggjort i After Effects, med en *hypnotisk, fragmenteret* rytme, der genskaber den overbelastning, der skubber os mod __det sikreste valg__.

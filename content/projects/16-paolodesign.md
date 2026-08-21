@@ -61,7 +61,7 @@ Evolving since 2024
 
 ### Choosing the name
 
-paolo.design instead of my legal name, on purpose: it keeps my personal reputation and my brand on **separate tracks**. Brand strategy applied to myself, before any client.
+paolo.design instead of my legal name, on purpose. It keeps my personal reputation and my brand on **separate tracks**. Brand strategy applied to myself, before any client.
 
 ### The Match page story
 
@@ -69,7 +69,7 @@ I set out to bet everything on the **Tinder-style swipe**. Letting the idea sett
 
 ### The 3D room
 
-The technically hardest thing I've solved: an explorable room in **Three.js**, with interactions, movements and objects telling my hobbies. It's the piece I'm proudest of.
+The technically hardest thing I've solved is an explorable room in **Three.js**, with interactions, movements and objects telling my hobbies. It's the piece I'm proudest of.
 
 Link: [Enter the room](https://www.paolo.design/en/world)
 
@@ -124,7 +124,7 @@ In evoluzione dal 2024
 
 ### La scelta del nome
 
-paolo.design invece del nome anagrafico, di proposito: tiene la reputazione personale e il brand su **binari separati**. Brand strategy applicata a me stesso, prima che a un cliente.
+paolo.design invece del nome anagrafico, di proposito. Tiene la reputazione personale e il brand su **binari separati**. Brand strategy applicata a me stesso, prima che a un cliente.
 
 ### La storia della Match page
 
@@ -132,7 +132,7 @@ Ero partito per puntare tutto sullo **swipe alla Tinder**. Lasciando sedimentare
 
 ### La stanza 3D
 
-La cosa tecnicamente più difficile che ho risolto: una stanza esplorabile in **Three.js**, con interazioni, movimenti e oggetti che raccontano i miei hobby. È il pezzo di cui vado più fiero.
+La cosa tecnicamente più difficile che ho risolto è una stanza esplorabile in **Three.js**, con interazioni, movimenti e oggetti che raccontano i miei hobby. È il pezzo di cui vado più fiero.
 
 Link: [Entra nella stanza](https://www.paolo.design/it/world)
 
@@ -187,7 +187,7 @@ Under udvikling siden 2024
 
 ### Valget af navnet
 
-paolo.design i stedet for mit borgerlige navn, med vilje: det holder mit personlige omdømme og mit brand på **hver sit spor**. Brand-strategi anvendt på mig selv, før nogen kunde.
+paolo.design i stedet for mit borgerlige navn, med vilje. Det holder mit personlige omdømme og mit brand på **hver sit spor**. Brand-strategi anvendt på mig selv, før nogen kunde.
 
 ### Historien om Match-siden
 
@@ -195,7 +195,7 @@ Jeg gik i gang for at satse alt på **Tinder-swipet**. Ved at lade idéen bundf�
 
 ### 3D-rummet
 
-Det teknisk sværeste, jeg har løst: et udforskeligt rum i **Three.js**, med interaktioner, bevægelser og objekter, der fortæller om mine hobbyer. Det er det stykke, jeg er mest stolt af.
+Det teknisk sværeste, jeg har løst, er et udforskeligt rum i **Three.js**, med interaktioner, bevægelser og objekter, der fortæller om mine hobbyer. Det er det stykke, jeg er mest stolt af.
 
 Link: [Gå ind i rummet](https://www.paolo.design/dk/world)
 

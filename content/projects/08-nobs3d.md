@@ -57,11 +57,11 @@ After every purchase on nobscartel.bigcartel.com, NOBS wanted to **thank every N
 
 ### Simple, but not trivial
 
-The site looks effortless and *hides its complexity well*: **Three.js** makes it interactive, while text and graphics follow NOBS's unmistakable style.
+The site looks effortless and *hides its complexity well*. **Three.js** makes it interactive, while text and graphics follow NOBS's unmistakable style.
 
 ### A URL anyone can customize
 
-Personalization without a CMS: add a name to the URL, **/?name=paolo**, and the thank-you becomes yours. *Even non-technical people* can do it from a phone.
+Personalization without a CMS. Add a name to the URL, **/?name=paolo**, and the thank-you becomes yours. *Even non-technical people* can do it from a phone.
 
 ### Shipped and loved
 
@@ -106,11 +106,11 @@ Dopo ogni acquisto su nobscartel.bigcartel.com, NOBS voleva **ringraziare ogni N
 
 ### Semplice, ma non banale
 
-Il sito sembra semplicissimo e *nasconde bene la sua complessità*: **Three.js** lo rende interattivo, mentre testi e grafica seguono lo stile inconfondibile di NOBS.
+Il sito sembra semplicissimo e *nasconde bene la sua complessità*. **Three.js** lo rende interattivo, mentre testi e grafica seguono lo stile inconfondibile di NOBS.
 
 ### URL personalizzabile da tutti
 
-Personalizzazione senza CMS: basta aggiungere un nome all'URL, **/?name=paolo**, e il grazie diventa tuo. *Anche i non tecnici* possono farlo dal telefono.
+Personalizzazione senza CMS. Basta aggiungere un nome all'URL, **/?name=paolo**, e il grazie diventa tuo. *Anche i non tecnici* possono farlo dal telefono.
 
 ### Online e apprezzato
 
@@ -155,11 +155,11 @@ Efter hvert køb på nobscartel.bigcartel.com ville NOBS **takke hver Nobster** 
 
 ### Enkelt, men ikke banalt
 
-Sitet ser ubesværet ud og *skjuler sin kompleksitet godt*: **Three.js** gør det interaktivt, mens tekst og grafik følger NOBS' umiskendelige stil.
+Sitet ser ubesværet ud og *skjuler sin kompleksitet godt*. **Three.js** gør det interaktivt, mens tekst og grafik følger NOBS' umiskendelige stil.
 
 ### En URL alle kan tilpasse
 
-Personalisering uden CMS: tilføj et navn til URL'en, **/?name=paolo**, og takken bliver din. *Selv ikke-tekniske personer* kan gøre det fra en telefon.
+Personalisering uden CMS. Tilføj et navn til URL'en, **/?name=paolo**, og takken bliver din. *Selv ikke-tekniske personer* kan gøre det fra en telefon.
 
 ### Leveret og elsket
 

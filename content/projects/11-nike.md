@@ -69,7 +69,7 @@ From classic channels to **guerrilla marketing**, every format was designed to *
 
 ### The presentation
 
-We packaged it all as an **interactive presentation** that let the audience explore the campaign instead of just watching it: one idea, traceable across every touchpoint.
+We packaged it all as an **interactive presentation** that let the audience explore the campaign instead of just watching it. One idea, traceable across every touchpoint.
 
 # IT
 
@@ -123,7 +123,7 @@ Dai canali classici al **guerrilla marketing**, ogni formato è stato pensato pe
 
 ### La presentazione
 
-Abbiamo impacchettato tutto in una **presentazione interattiva** che permetteva di esplorare la campagna invece di guardarla e basta: un'idea sola, rintracciabile su ogni touchpoint.
+Abbiamo impacchettato tutto in una **presentazione interattiva** che permetteva di esplorare la campagna invece di guardarla e basta. Un'idea sola, rintracciabile su ogni touchpoint.
 
 # DK
 
@@ -177,4 +177,4 @@ Fra klassiske kanaler til **guerillamarketing** blev hvert format designet til a
 
 ### Præsentationen
 
-Vi pakkede det hele som en **interaktiv præsentation**, der lod publikum udforske kampagnen i stedet for bare at se den: én idé, genkendelig på tværs af hvert touchpoint.
+Vi pakkede det hele som en **interaktiv præsentation**, der lod publikum udforske kampagnen i stedet for bare at se den. Én idé, genkendelig på tværs af hvert touchpoint.

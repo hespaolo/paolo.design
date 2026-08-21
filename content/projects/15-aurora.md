@@ -51,7 +51,7 @@ Website and branding in a team of five: communication, videos with a hybrid AI w
 
 ### More than a project
 
-Aurora isn't just any project: it's **the one that launched me** into the world of startups. The device hasn't seen the light of day yet, but it remains one of my *best works* anyway.
+Aurora isn't just any project. It's **the one that launched me** into the world of startups. The device hasn't seen the light of day yet, but it remains one of my *best works* anyway.
 
 ### Born at a hackathon
 
@@ -108,7 +108,7 @@ Sito web e branding in un team di cinque: comunicazione, video con un workflow i
 
 ### Più di un progetto
 
-Aurora non è un progetto qualunque: è **quello che mi ha lanciato** nel mondo delle startup. Il device non ha ancora visto la luce, resta comunque uno dei miei *lavori migliori*.
+Aurora non è un progetto qualunque. È **quello che mi ha lanciato** nel mondo delle startup. Il device non ha ancora visto la luce, resta comunque uno dei miei *lavori migliori*.
 
 ### Nato da un hackathon
 
@@ -165,7 +165,7 @@ Website og branding i et team på fem: kommunikation, videoer med et hybridt AI-
 
 ### Mere end et projekt
 
-Aurora er ikke et hvilket som helst projekt: det er **det, der lancerede mig** ind i startup-verdenen. Enheden har endnu ikke set dagens lys, men det er stadig et af mine *bedste arbejder*.
+Aurora er ikke et hvilket som helst projekt. Det er **det, der lancerede mig** ind i startup-verdenen. Enheden har endnu ikke set dagens lys, men det er stadig et af mine *bedste arbejder*.
 
 ### Født på et hackathon
 
