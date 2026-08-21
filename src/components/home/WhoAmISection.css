@@ -18,7 +18,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(56px, 8vh, 120px) 0;
+  /* The navbar anchor drops you 80px down, so this padding is added to a gap
+     that already exists. At 8vh it put the headline 152px below the bar with
+     the cards cut off at the other end. */
+  padding: clamp(24px, 3vh, 56px) 0;
 }
 
 .whoami-container {
@@ -32,7 +35,7 @@
 
 .whoami-header {
   text-align: center;
-  margin-bottom: clamp(40px, 6vh, 72px);
+  margin-bottom: clamp(24px, 3.5vh, 48px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,7 +43,7 @@
 }
 
 .whoami-headline {
-  margin: 0 0 clamp(20px, 3vh, 40px);
+  margin: 0 0 clamp(14px, 2vh, 28px);
   font-family: var(--font-futurbol, 'FuturBol'), var(--font-sf-pro);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: clamp(42px, 8.5vw, 82px);
@@ -201,6 +204,10 @@
   position: absolute;
   inset: 0;
   z-index: 3;
+  /* Opaque on purpose: the face used to be transparent, so anything still
+     painted on the front showed straight through the copy. */
+  background: var(--card-bg);
+  border-radius: inherit;
   justify-content: space-between;
   /* the whole face is a flip-back target */
   cursor: pointer;
@@ -356,13 +363,19 @@
     clip-path var(--dt-transition-duration-reveal) var(--dt-transition-easing-softSpring);
 }
 
+/* Deliberately not scoped to :not([data-flipped]): with a pointer, the flip
+   starts from whatever you are looking at, and what you are looking at is the
+   hovered card. Retracting the cover at the same moment the face rotates away
+   made the front change twice in one gesture. The face carries the cover with
+   it and fades out, so nothing has to be undone. */
 @media (hover: hover) {
-  .triptych-card:not([data-flipped='true']):hover .triptych-card-cover {
+  .triptych-card:hover .triptych-card-cover {
     opacity: 1;
     clip-path: inset(0 round var(--dt-border-radius-cardLarge));
   }
-  .triptych-card:not([data-flipped='true']):hover .triptych-card-heading,
-  .triptych-card:not([data-flipped='true']):hover .triptych-card-chip {
+
+  .triptych-card:hover .triptych-card-heading,
+  .triptych-card:hover .triptych-card-chip {
     color: var(--card-fg-hover);
   }
 }

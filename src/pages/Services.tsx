@@ -6,10 +6,8 @@ import LangLink from '../components/common/LangLink'
 import Button from '../components/common/Button'
 import { useI18n } from '../i18n'
 import { renderRichText } from '../utils/renderRichText'
-import { getResponsiveImageProps } from '../utils/imageVariants'
 import { getMailtoUrl } from '../config/contact'
 import { SITE_ORIGIN } from '../utils/seo'
-import matchItemsData from '../data/matchItems.json'
 import './Services.css'
 
 const PACKAGES = [0, 1, 2] as const
@@ -21,20 +19,11 @@ const GLOSSARY = [0, 1, 2, 3] as const
 /** Per-package copy shape. Kept as literal index lists so `t()` never probes a missing key. */
 const INCLUDES = { 0: [0, 1, 2, 3, 4], 1: [0, 1, 2, 3, 4, 5], 2: [0, 1, 2, 3, 4, 5] } as const
 const EXCLUDES = { 0: [0, 1, 2], 1: [0, 1, 2], 2: [0, 1] } as const
-/** The case study each package points at: Nike · Aurora · Corners.
- *  The top tier sells a CMS, and Corners is the project that actually has one.
- *  ⚠️ Branding points at the Nike campaign as the only brand-led piece left once
- *  Aurora moved to the website tier — worth replacing with real branding work. */
-const PROOF_ID = { 0: 11, 1: 15, 2: 17 } as const
 /** Each tier carries one add-on, priced at +20% of the package. */
 const HAS_UPSELL = { 0: true, 1: true, 2: true } as const
 const FEATURED = 1
 /** Starting prices, for the Offer JSON-LD. The visible copy lives in i18n. */
 const MIN_PRICE = { 0: 1500, 1: 2500, 2: 5000 } as const
-
-const proofCover = (id: number): string =>
-  (matchItemsData as Array<{ id: number; imageUrls: string[] }>).find(p => p.id === id)
-    ?.imageUrls[0] ?? ''
 
 /**
  * Packages and pricing.
@@ -286,6 +275,28 @@ const Services = memo(() => {
                           </ul>
                         </div>
                       </div>
+                      {i === 2 && (
+                        <LangLink to="/world" className="services-inline-link">
+                          {t('services.packages.2.upsell.link')} →
+                        </LangLink>
+                      )}
+                    </div>
+                  </details>
+
+                  {/* Delivery, revisions, effort and support sat at the bottom of
+                      the scope panel, where a question about *when* had to be
+                      answered by scrolling past what. Their own summary. */}
+                  <details
+                    className="services-disclosure services-disclosure--inline"
+                    onToggle={handleDetailToggle}
+                  >
+                    <summary className="services-disclosure-summary">
+                      <span className="services-disclosure-label">
+                        {t('services.card_timings')}
+                      </span>
+                      <span className="services-disclosure-icon" aria-hidden="true" />
+                    </summary>
+                    <div className="services-disclosure-body">
                       <dl className="services-card-facts">
                         <div>
                           <dt>{t(`services.packages.${i}.timeline_label`)}</dt>
@@ -304,26 +315,6 @@ const Services = memo(() => {
                           <dd>{t(`services.packages.${i}.support_value`)}</dd>
                         </div>
                       </dl>
-                      <LangLink to={`/project/${PROOF_ID[i]}`} className="services-proof">
-                        <img
-                          className="services-proof-img"
-                          {...getResponsiveImageProps(proofCover(PROOF_ID[i]), {
-                            sizes: '(max-width: 1023px) 90vw, 340px',
-                          })}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span className="services-proof-label">
-                          {t(`services.packages.${i}.proof_label`)}{' '}
-                          <strong>{t(`match.items.${PROOF_ID[i]}.title`)}</strong> →
-                        </span>
-                      </LangLink>
-                      {i === 2 && (
-                        <LangLink to="/world" className="services-inline-link">
-                          {t('services.packages.2.upsell.link')} →
-                        </LangLink>
-                      )}
                     </div>
                   </details>
 

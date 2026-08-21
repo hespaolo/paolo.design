@@ -182,23 +182,32 @@ const ProjectsSection = memo(() => {
     [handleProjectClick],
   )
 
-  // One click, one result, everywhere: the fullscreen overview. It used to
-  // depend on the input type — desktop jumped straight to the project page,
-  // touch needed a second tap on an already-open panel — so the same card
-  // behaved differently depending on the device.
+  // With a pointer, a click goes straight to the case study: the panel is
+  // already open under the cursor and shows the cover, the title and the year,
+  // so a fullscreen overview in between is a screen that says what you just
+  // looked at. On touch there is no hover, nothing is pre-opened, and the
+  // overview is what gives the tap somewhere to land.
   const handlePanelActivate = useCallback(
     (project: MatchItem, index: number, element: HTMLElement) => {
       setOpenPanel(index)
+      if (hoverCapable) {
+        handleProjectClick(project, 'projects-panels')
+        return
+      }
       openStory(project, element, 'projects-panels')
     },
-    [openStory],
+    [openStory, hoverCapable, handleProjectClick],
   )
 
   const handleBentoActivate = useCallback(
     (project: MatchItem, element: HTMLElement) => {
+      if (hoverCapable) {
+        handleProjectClick(project, 'projects-bento')
+        return
+      }
       openStory(project, element, 'projects-bento')
     },
-    [openStory],
+    [openStory, hoverCapable, handleProjectClick],
   )
 
   const viewTransition = reduce

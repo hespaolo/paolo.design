@@ -51,8 +51,8 @@ describe('Services', () => {
   it('renders every disclosure closed by default', () => {
     const { container } = renderServices()
     const details = container.querySelectorAll('details')
-    // 3 per-card + 6 terms + 4 glossary
-    expect(details).toHaveLength(13)
+    // 3 cards x (scope + timings) + 6 terms + 4 glossary
+    expect(details).toHaveLength(16)
     expect([...details].every(d => !(d as HTMLDetailsElement).open)).toBe(true)
   })
 
@@ -97,14 +97,26 @@ describe('Services', () => {
     expect(branding).toHaveTextContent('from €1,500')
   })
 
-  it('links each package to the case study that proves it', () => {
+  // The proof case study was removed from the scope panel: it sent people out of
+  // the page at the exact moment they were reading what they would get for the
+  // money. This guards the removal rather than the feature.
+  it('does not send the reader off to a case study from inside a package card', () => {
     const { container } = renderServices()
-    const hrefs = [...container.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
-    expect(hrefs).toEqual(
-      expect.arrayContaining(['/en/project/11', '/en/project/15', '/en/project/17']),
+    const cardLinks = [...container.querySelectorAll('.services-card a[href]')].map(a =>
+      a.getAttribute('href'),
     )
-    // and each one shows the project's cover, not just a text link
-    expect(container.querySelectorAll('.services-proof-img')).toHaveLength(3)
+    expect(cardLinks.some(href => href?.includes('/project/'))).toBe(false)
+    expect(container.querySelectorAll('.services-proof-img')).toHaveLength(0)
+  })
+
+  it('gives every package a second disclosure for the delivery facts', () => {
+    const { container } = renderServices()
+    const cards = [...container.querySelectorAll('.services-card')]
+    expect(cards).toHaveLength(3)
+    for (const card of cards) {
+      expect(card.querySelectorAll('details')).toHaveLength(2)
+      expect(card.querySelectorAll('.services-card-facts')).toHaveLength(1)
+    }
   })
 
   it('gives every package a mailto CTA prefilled with its own subject', () => {

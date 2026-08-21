@@ -39,6 +39,17 @@
   margin: 0;
 }
 
+/* One line from 1024px up. The 46ch cap is what broke it: the sentence is 74
+   characters, so it wrapped the last two words onto a line of their own and the
+   underlined mailto ended up orphaned there. */
+@media (min-width: 1024px) {
+  .services-promise {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(17px, 1.75vw, 24px);
+  }
+}
+
 .services-promise-link {
   color: var(--dt-color-base-white);
   text-decoration: underline;
@@ -176,15 +187,19 @@
   gap: var(--dt-spacing-8);
 }
 
+/* No uniform gap. A single spacing between every child gave the name, the price
+   and the subtitle the same distance as the price and the add-on, so nothing
+   read as belonging to anything: the card was six items in a list. The blocks
+   below set their own margins, tight inside a group and wide between groups. */
 .services-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--dt-spacing-5);
+  gap: 0;
   background: var(--dt-color-semantic-background-glassSubtle);
   border: 1px solid var(--dt-color-semantic-border-glass);
   border-radius: var(--dt-border-radius-cardLarge, 18px);
-  padding: var(--dt-spacing-8);
+  padding: var(--dt-spacing-9) var(--dt-spacing-8) var(--dt-spacing-8);
 }
 
 /* The one package that should be picked. Border + badge only: a filled pink
@@ -196,6 +211,7 @@
 }
 
 .services-card-name {
+  margin-bottom: var(--dt-spacing-1);
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: var(--dt-typography-fontSize-2xl);
@@ -204,7 +220,7 @@
 }
 
 .services-card-price {
-  margin: 0;
+  margin: 0 0 var(--dt-spacing-4);
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: clamp(30px, 3.1vw, 44px);
@@ -221,7 +237,7 @@
   font-size: var(--dt-typography-fontSize-base);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: rgba(255, 255, 255, 0.72);
-  margin: 0;
+  margin: 0 0 var(--dt-spacing-9);
 }
 
 /* ───────────────────────── Upsell switch ─────────────────────────
@@ -234,9 +250,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  column-gap: var(--dt-spacing-3);
+  /* Tight on purpose: the label has to hold one line next to the switch, the
+     price and the info button inside a 290px card. */
+  column-gap: var(--dt-spacing-2);
   min-height: 44px;
-  padding: var(--dt-spacing-3) var(--dt-spacing-4);
+  margin-bottom: var(--dt-spacing-9);
+  padding: var(--dt-spacing-2) var(--dt-spacing-3);
   border: 1px dashed var(--dt-color-semantic-border-glassChip);
   border-radius: var(--dt-border-radius-chip, 12px);
   font-family: var(--dt-typography-fontFamily-primary);
@@ -248,7 +267,7 @@
 .services-upsell-toggle {
   display: flex;
   align-items: center;
-  gap: var(--dt-spacing-3);
+  gap: var(--dt-spacing-2);
   flex: 1 1 auto;
   min-width: 0;
   min-height: 44px;
@@ -307,10 +326,17 @@
 .services-upsell-text {
   flex: 1;
   min-width: 0;
+  /* One line, always. Two lines made the row taller than the switch and pushed
+     the three cards out of alignment. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--dt-typography-fontSize-xs);
 }
 
 .services-upsell-price {
   flex-shrink: 0;
+  font-size: var(--dt-typography-fontSize-sm);
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-variant-numeric: tabular-nums;
@@ -459,61 +485,6 @@
   padding-left: var(--dt-spacing-6);
 }
 
-/* ───────────────────────── Proof ─────────────────────────
-   The case study the price is backed by. An image, not an icon: it is the only
-   thing on the card that turns a number into something already built. */
-
-.services-proof {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  border-radius: var(--dt-border-radius-chip, 12px);
-  overflow: hidden;
-  background: var(--dt-color-semantic-background-glassSubtle);
-}
-
-.services-proof-img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  /* the covers come from different projects: one filter makes them one family */
-  filter: grayscale(1) contrast(1.05);
-  transition:
-    filter 300ms ease,
-    transform 300ms ease;
-}
-
-.services-proof-label {
-  display: block;
-  padding: var(--dt-spacing-3) var(--dt-spacing-4);
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-sm);
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.services-proof-label strong {
-  color: var(--dt-color-base-white);
-}
-
-@media (hover: hover) {
-  .services-proof:hover .services-proof-img {
-    filter: none;
-    transform: scale(1.03);
-  }
-}
-
-.services-proof:focus-visible {
-  outline: 2px solid var(--dt-color-base-white);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .services-proof-img {
-    transition: none;
-  }
-}
-
 .services-card-list {
   list-style: none;
   padding: 0;
@@ -567,13 +538,14 @@
   display: none;
 }
 
+/* No rule on top any more: the facts used to sit under the scope lists in the
+   same panel and needed separating from them. They have their own disclosure
+   now, so the line was just a line. */
 .services-card-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--dt-spacing-5);
   margin: 0;
-  padding-top: var(--dt-spacing-5);
-  border-top: 1px solid var(--dt-color-semantic-border-divider);
 }
 
 .services-card-facts dt {
@@ -602,7 +574,7 @@
    full width: a bar closing the card, and a bigger thumb target. */
 .services-card-cta {
   margin-top: auto;
-  padding-top: var(--dt-spacing-3);
+  padding-top: var(--dt-spacing-9);
   text-decoration: none;
   display: block;
   width: 100%;
@@ -770,9 +742,20 @@
 }
 
 /* inside a package card the disclosure is tighter and has no bottom rule */
+/* The two card disclosures are one list. Left to the card's spacing they had a
+   gap above each rule and only the summary's padding below it, so the same line
+   sat closer to the row under it than to the row over it. */
 .services-disclosure--inline {
   border-bottom: none;
   border-top: 1px solid var(--dt-color-semantic-border-divider);
+}
+
+.services-disclosure--inline + .services-disclosure--inline {
+  margin-top: 0;
+}
+
+.services-disclosure--inline .services-disclosure-summary {
+  padding: var(--dt-spacing-5) 0;
 }
 
 .services-disclosure--inline .services-disclosure-summary {
@@ -827,13 +810,15 @@
 
   .services-disclosure--inline[open] > .services-disclosure-body {
     position: absolute;
-    /* Wider than the card it belongs to: the two scope columns need the room,
-       and a popover is free to overhang since it costs the grid nothing. */
+    /* Same floating panel as the add-on tooltip, and it drops from its summary
+       the same way: one gesture, one shape, wherever you open it on the card.
+       Wider than the card because the two scope columns need the room — a
+       popover is free to overhang, it costs the grid nothing. */
     left: 50%;
     right: auto;
     width: min(480px, 86vw);
     transform: translateX(-50%);
-    bottom: calc(100% + var(--dt-spacing-3));
+    top: calc(100% + var(--dt-spacing-3));
     z-index: 5;
     /* bounded so the panel stays roughly within the card it belongs to; the
        handler below nudges it into view if the summary sits high on screen */

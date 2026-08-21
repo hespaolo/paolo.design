@@ -111,6 +111,15 @@ const TriptychCard = memo(
             onClick={toggle}
             inert={flipped || undefined}
           >
+            {/* Inside the front face, not beside it: on hover this photo fills the
+                card, and the flip has to carry it away with the rest of the
+                front. Left as a sibling it stayed put while the face rotated,
+                so mid-flip you saw it through the back copy. */}
+            <div
+              className="triptych-card-cover"
+              style={{ backgroundImage: `url(${imageSrc})` }}
+              aria-hidden="true"
+            />
             <h3 className="triptych-card-heading">
               {headingLines.map((line, i) => (
                 <span key={i} className="triptych-card-heading-line">
@@ -163,12 +172,6 @@ const TriptychCard = memo(
             </div>
           </div>
         </div>
-
-        <div
-          className="triptych-card-cover"
-          style={{ backgroundImage: `url(${imageSrc})` }}
-          aria-hidden="true"
-        />
       </motion.article>
     )
   }),
