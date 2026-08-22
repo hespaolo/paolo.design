@@ -4,7 +4,7 @@
 .tv-controls {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--dt-spacing-4) + 60px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--dt-spacing-4) + 84px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: calc(var(--dt-layout-zIndex-loading) - 1);
   display: flex;
@@ -163,7 +163,7 @@
 
 @media (max-width: 768px) {
   .tv-controls {
-    bottom: calc(var(--dt-spacing-4) + 56px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--dt-spacing-4) + 80px + env(safe-area-inset-bottom, 0px));
     padding: 8px 12px;
   }
 
