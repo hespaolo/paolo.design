@@ -12,8 +12,8 @@ interface MatchTutorialProps {
 }
 
 // Hand tutorial image paths
-const LEFT_HAND_TUTORIAL = '/icons-world/left hand tutorial.svg'
-const RIGHT_HAND_TUTORIAL = '/icons-world/right hand tutorial.svg'
+const LEFT_HAND_TUTORIAL = '/icons-art/left hand tutorial.svg'
+const RIGHT_HAND_TUTORIAL = '/icons-art/right hand tutorial.svg'
 
 const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
   const { t } = useI18n()
@@ -28,7 +28,7 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
   // Auto-dismiss after delay (disabled in debug mode)
   useEffect(() => {
     if (!isVisible || DEBUG_MODE) return
-    
+
     const timer = setTimeout(() => {
       handleDismiss()
     }, AUTO_DISMISS_DELAY)
@@ -53,7 +53,7 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
           <div className="match-tutorial-card-area">
             {/* Vertical dashed line dividing left/right */}
             <div className="match-tutorial-divider-vertical" />
-            
+
             {/* Horizontal dashed line at top */}
             <div className="match-tutorial-divider-horizontal" />
 
@@ -88,21 +88,20 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
             <div className="match-tutorial-indicator match-tutorial-like-project">
               <img src={RIGHT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
               <span className="match-tutorial-label">
-                {t('match.tutorial.like_project').split(' ').map((word, index, array) => (
-                  <Fragment key={index}>
-                    {word}
-                    {index < array.length - 1 && <br />}
-                  </Fragment>
-                ))}
+                {t('match.tutorial.like_project')
+                  .split(' ')
+                  .map((word, index, array) => (
+                    <Fragment key={index}>
+                      {word}
+                      {index < array.length - 1 && <br />}
+                    </Fragment>
+                  ))}
               </span>
-  
             </div>
           </div>
 
           {/* Tap to dismiss hint */}
-          <div className="match-tutorial-dismiss-hint">
-            {t('match.tutorial.tap_to_dismiss')}
-          </div>
+          <div className="match-tutorial-dismiss-hint">{t('match.tutorial.tap_to_dismiss')}</div>
         </motion.div>
       )}
     </AnimatePresence>

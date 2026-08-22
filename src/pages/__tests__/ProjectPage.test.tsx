@@ -18,11 +18,11 @@ const renderProject = (path: string) =>
 describe('ProjectPage', () => {
   it('renders the authored narrative steps as chapters (id 3)', () => {
     renderProject('/en/project/3')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NOBS: 6 months as UI/UX Designer')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NOBS TATTOO CLUB')
     // Authored step titles from i18n — not the old derived "The project / The outcome" trio.
     expect(screen.getByText('The context')).toBeInTheDocument()
-    expect(screen.getByText('Chapter 1: the kiosk')).toBeInTheDocument()
-    expect(screen.getByText('Chapter 3: NOBS inside club One')).toBeInTheDocument()
+    expect(screen.getByText('The kiosk')).toBeInTheDocument()
+    expect(screen.getByText('NOBS inside the One club')).toBeInTheDocument()
   })
 
   it('renders rich-text markers as elements, not literal asterisks', () => {
@@ -36,7 +36,7 @@ describe('ProjectPage', () => {
   it('shows the full gallery set and a next-project link', () => {
     renderProject('/en/project/3')
     // 10 images for id 3 (kiosk + absorbed 3D thanks) → all in the gallery strip.
-    expect(screen.getAllByRole('button', { name: /NOBS: 6 months as UI\/UX Designer \d/ })).toHaveLength(10)
+    expect(screen.getAllByRole('button', { name: /NOBS TATTOO CLUB \d/ })).toHaveLength(10)
     // Next after 3 in the case-study order is 16 (paolo.design).
     expect(screen.getByText('Next project')).toBeInTheDocument()
     expect(screen.getByText('paolo.design')).toBeInTheDocument()

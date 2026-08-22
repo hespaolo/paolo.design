@@ -28,7 +28,10 @@ const ProjectGallery = ({ images, projectTitle, onSelect, t }: ProjectGalleryPro
                 type="button"
                 className="pp-shot"
                 onClick={() => onSelect(i)}
-                aria-label={`${projectTitle} ${i + 1}`}
+                /* The visible label on the button is the two-digit tag below.
+                   WCAG 2.5.3 wants the accessible name to contain it verbatim,
+                   and "NOBS TATTOO CLUB 1" does not contain "01". */
+                aria-label={`${projectTitle} ${String(i + 1).padStart(2, '0')}`}
               >
                 <span className="tag">{String(i + 1).padStart(2, '0')}</span>
                 <img

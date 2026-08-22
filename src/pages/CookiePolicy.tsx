@@ -12,7 +12,7 @@ const CookiePolicy = memo(() => {
   return (
     <LegalPageLayout title={t('legal.cookie.title')} lastUpdated={t('legal.cookie.updated_date')}>
       <Seo routeKey="cookie-policy" />
-      {SECTIONS.map((key) => (
+      {SECTIONS.map(key => (
         <LegalSection
           key={key}
           title={t(`legal.cookie.${key}.title`)}

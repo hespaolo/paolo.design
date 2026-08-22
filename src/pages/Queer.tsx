@@ -11,14 +11,28 @@ function formatTime(seconds: number): string {
 }
 
 const ShuffleIcon = () => (
-  <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
     <path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.06-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z" />
     <path d="M5.6 13.4C7.45 15.01 9.85 16 12.5 16c4.65 0 8.58-3.03 9.96-7.22L20.1 8c-1.05 3.19-4.06 5.5-7.6 5.5-1.95 0-3.73-.72-5.12-1.88L11 8H2v9l3.6-3.6z" />
   </svg>
 )
 
 const PrevIcon = () => (
-  <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
     <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
   </svg>
 )
@@ -36,19 +50,40 @@ const PauseIcon = () => (
 )
 
 const NextIcon = () => (
-  <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
     <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
   </svg>
 )
 
 const QueueIcon = () => (
-  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
     <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z" />
   </svg>
 )
 
 const CheckIcon = () => (
-  <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
   </svg>
 )
@@ -88,17 +123,23 @@ const Queer = memo(() => {
       audio.pause()
       setIsPlaying(false)
     } else {
-      audio.play().then(() => setIsPlaying(true)).catch(() => {})
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {})
     }
   }, [isPlaying])
 
-  const handleSeek = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const audio = audioRef.current
-    if (!audio || !duration) return
-    const newTime = (parseFloat(e.target.value) / 100) * duration
-    audio.currentTime = newTime
-    setCurrentTime(newTime)
-  }, [duration])
+  const handleSeek = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const audio = audioRef.current
+      if (!audio || !duration) return
+      const newTime = (parseFloat(e.target.value) / 100) * duration
+      audio.currentTime = newTime
+      setCurrentTime(newTime)
+    },
+    [duration],
+  )
 
   const seekPercent = duration > 0 ? (currentTime / duration) * 100 : 0
   const remaining = duration > 0 ? -(duration - currentTime) : 0
@@ -106,6 +147,9 @@ const Queer = memo(() => {
   return (
     <div className="queer-page">
       <Seo routeKey="queer" />
+      {/* Same as /world: a player UI whose first heading was an <h3>, with no
+          <h1> above it. */}
+      <h1 className="sr-only">{t('queer.heading')}</h1>
       <audio ref={audioRef} src="/contemporary/MI PIACE.mp3" preload="metadata" />
 
       <div className="queer-player">
@@ -137,7 +181,7 @@ const Queer = memo(() => {
             value={seekPercent}
             onChange={handleSeek}
             style={{
-              background: `linear-gradient(to right, #fff ${seekPercent}%, #535353 ${seekPercent}%)`
+              background: `linear-gradient(to right, #fff ${seekPercent}%, #535353 ${seekPercent}%)`,
             }}
           />
           <div className="queer-time-row">
@@ -153,7 +197,12 @@ const Queer = memo(() => {
           <button className="queer-ctrl-btn" aria-label={t('queer.ctrl.previous')} type="button">
             <PrevIcon />
           </button>
-          <button className="queer-ctrl-btn queer-ctrl-btn--play" aria-label={isPlaying ? t('queer.ctrl.pause') : t('queer.ctrl.play')} type="button" onClick={togglePlay}>
+          <button
+            className="queer-ctrl-btn queer-ctrl-btn--play"
+            aria-label={isPlaying ? t('queer.ctrl.pause') : t('queer.ctrl.play')}
+            type="button"
+            onClick={togglePlay}
+          >
             {isPlaying ? <PauseIcon /> : <PlayIcon />}
           </button>
           <button className="queer-ctrl-btn" aria-label={t('queer.ctrl.next')} type="button">

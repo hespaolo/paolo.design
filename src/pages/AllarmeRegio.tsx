@@ -33,7 +33,7 @@ const AllarmeRegio = memo(() => {
   const [sirenShowerKey, setSirenShowerKey] = useState(0)
   const sirenPositions = useMemo(
     () => (sirenShowerKey > 0 ? createSirenPositions(SIREN_COUNT) : []),
-    [sirenShowerKey]
+    [sirenShowerKey],
   )
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const AllarmeRegio = memo(() => {
     audioRef.current.play().catch(() => {})
 
     triggerTelegramBot()
-    setSirenShowerKey((k) => k + 1)
+    setSirenShowerKey(k => k + 1)
   }, [])
 
   return (
@@ -104,8 +104,8 @@ const AllarmeRegio = memo(() => {
           >
             canale Allarme Regio
           </a>{' '}
-          su Telegram per ricevere gli avvisi, poi clicca qui sotto per attivare
-          l'allarme. Evita stragi di ritardi su hyperplanning con un semplice tap
+          su Telegram per ricevere gli avvisi, poi clicca qui sotto per attivare l'allarme. Evita
+          stragi di ritardi su hyperplanning con un semplice tap
         </p>
       </div>
 
@@ -133,22 +133,17 @@ const AllarmeRegio = memo(() => {
             color: 'rgba(255,255,255,0.6)',
           }}
         >
-          IAAD ha due sedi: Via Pisa e Regio Parco. Ogni volta che la lezione era
-          a Regio Parco, qualcuno finiva per sbaglio a Via Pisa. Così ho coniato
-          "allarme regio" 🚨 sul gruppo WhatsApp della classe, e il termine è
-          stato adottato spontaneamente da tutti. Al terzo anno, con le skill
-          maturate, il meme è diventato uno strumento vero: un canale Telegram e
-          questo bottone, che chiunque della classe può premere per avvisare
-          tutti gli altri. Da problema ricorrente a strumento con utenti reali.
+          IAAD ha due sedi: Via Pisa e Regio Parco. Ogni volta che la lezione era a Regio Parco,
+          qualcuno finiva per sbaglio a Via Pisa. Così ho coniato "allarme regio" 🚨 sul gruppo
+          WhatsApp della classe, e il termine è stato adottato spontaneamente da tutti. Al terzo
+          anno, con le skill maturate, il meme è diventato uno strumento vero: un canale Telegram e
+          questo bottone, che chiunque della classe può premere per avvisare tutti gli altri. Da
+          problema ricorrente a strumento con utenti reali.
         </p>
       </div>
 
       {sirenShowerKey > 0 && (
-        <div
-          className="siren-shower"
-          key={sirenShowerKey}
-          aria-hidden
-        >
+        <div className="siren-shower" key={sirenShowerKey} aria-hidden>
           {sirenPositions.map((pos, i) => (
             <span
               key={i}

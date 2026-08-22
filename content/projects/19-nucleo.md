@@ -1,5 +1,5 @@
 ---
-id: 17
+id: 19
 year: 2026
 showInMatch: true
 showInHome: true
@@ -11,14 +11,14 @@ context: "client"
 client: "Club Silencio"
 teamSize: 1
 imageUrls:
-  - "/matchprojects/17nucleo/01-light-arc.webp"
-  - "/matchprojects/17nucleo/02-visual-camera.webp"
-  - "/matchprojects/17nucleo/03-visual-mrsn.webp"
-  - "/matchprojects/17nucleo/04-gobo-beam.webp"
-  - "/matchprojects/17nucleo/05-volumetric-beam.webp"
-  - "/matchprojects/17nucleo/06-workshop-beam.webp"
-  - "/matchprojects/17nucleo/07-crowd-haze.webp"
-  - "/matchprojects/17nucleo/08-dmx-node.webp"
+  - "/matchprojects/19nucleo/01-light-arc.webp"
+  - "/matchprojects/19nucleo/02-visual-camera.webp"
+  - "/matchprojects/19nucleo/03-visual-mrsn.webp"
+  - "/matchprojects/19nucleo/04-gobo-beam.webp"
+  - "/matchprojects/19nucleo/05-volumetric-beam.webp"
+  - "/matchprojects/19nucleo/06-workshop-beam.webp"
+  - "/matchprojects/19nucleo/07-crowd-haze.webp"
+  - "/matchprojects/19nucleo/08-dmx-node.webp"
 ---
 
 # EN
@@ -80,7 +80,7 @@ I made both pieces on my own, but the programme was a collective: people testing
 
 Bold minimalism and emotional design also work when the medium is a beam of light. Realtime taught me something the browser had not: **the audience is in the room, and reacts while you are still building**.
 
-Link: [See the two videos on the TV of my room](https://www.paolo.design/en/world)
+Link: [See the two videos on the TV of my room](https://www.paolo.design/en/art)
 
 # IT
 
@@ -141,7 +141,7 @@ I due pezzi li ho fatti da solo, ma il percorso era collettivo: persone che acca
 
 Il bold minimalism e l'emotional design funzionano anche quando il mezzo è un fascio di luce. Il realtime mi ha insegnato una cosa che il browser non mi aveva insegnato: **il pubblico è nella stanza e reagisce mentre stai ancora costruendo**.
 
-Link: [Guarda i due video sulla TV della mia stanza](https://www.paolo.design/it/world)
+Link: [Guarda i due video sulla TV della mia stanza](https://www.paolo.design/it/art)
 
 # DK
 
@@ -202,4 +202,4 @@ Begge værker lavede jeg alene, men forløbet var kollektivt: folk, der ved side
 
 Bold minimalism og emotional design virker også, når mediet er en lysstråle. Realtime lærte mig noget, browseren ikke havde lært mig: **publikum er i rummet og reagerer, mens du stadig bygger**.
 
-Link: [Se de to videoer på TV'et i mit rum](https://www.paolo.design/dk/world)
+Link: [Se de to videoer på TV'et i mit rum](https://www.paolo.design/dk/art)

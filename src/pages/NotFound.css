@@ -57,9 +57,6 @@
   --btn-bg-hover: var(--dt-color-semantic-background-glassHover);
 }
 
-
-
-
 @media (max-width: 768px) {
   .not-found-title {
     font-size: clamp(40px, 12vw, 70px);

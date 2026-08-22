@@ -9,7 +9,12 @@ import sharp from 'sharp'
 // already exist on disk (delete them first if you want to regenerate).
 
 const ROOT_DIR = process.cwd()
-const TARGET_DIR = path.join(ROOT_DIR, 'public', 'matchprojects')
+const TARGET_DIRS = [
+  path.join(ROOT_DIR, 'public', 'matchprojects'),
+  // The three about-page portraits behind the home triptych: 249KB and 68KB
+  // served whole to a 390px phone before they were added here.
+  path.join(ROOT_DIR, 'public', 'about'),
+]
 const MOBILE_SUFFIX = '-mobile'
 const MAX_WIDTH = 600
 const WEBP_QUALITY = 75
@@ -57,8 +62,9 @@ async function generateOne(filePath) {
 }
 
 async function main() {
-  if (!fs.existsSync(TARGET_DIR)) {
-    console.error(`Target directory does not exist: ${TARGET_DIR}`)
+  const missing = TARGET_DIRS.filter(d => !fs.existsSync(d))
+  if (missing.length) {
+    console.error(`Target directory does not exist: ${missing.join(', ')}`)
     process.exitCode = 1
     return
   }
@@ -67,22 +73,24 @@ async function main() {
   let skipped = 0
   let copied = 0
 
-  for await (const file of walk(TARGET_DIR)) {
-    if (!isSourceWebp(file)) continue
-    try {
-      const result = await generateOne(file)
-      const rel = path.relative(ROOT_DIR, file)
-      if (result.status === 'generated') {
-        generated += 1
-        console.log(`mobile: ${rel}`)
-      } else if (result.status === 'copied') {
-        copied += 1
-        console.log(`copied (small source): ${rel}`)
-      } else {
-        skipped += 1
+  for (const dir of TARGET_DIRS) {
+    for await (const file of walk(dir)) {
+      if (!isSourceWebp(file)) continue
+      try {
+        const result = await generateOne(file)
+        const rel = path.relative(ROOT_DIR, file)
+        if (result.status === 'generated') {
+          generated += 1
+          console.log(`mobile: ${rel}`)
+        } else if (result.status === 'copied') {
+          copied += 1
+          console.log(`copied (small source): ${rel}`)
+        } else {
+          skipped += 1
+        }
+      } catch (error) {
+        console.error(`Failed for ${file}:`, error)
       }
-    } catch (error) {
-      console.error(`Failed for ${file}:`, error)
     }
   }
 

@@ -1,4 +1,5 @@
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import {
   getVideoState,
   nextVideo,
@@ -8,26 +9,30 @@ import {
   togglePlayVideo,
   TV_PLAYLIST,
   type VideoState,
-} from '../../utils/video';
-import { useI18n } from '../../i18n';
-import './TvControls.css';
+} from '../../utils/video'
+import { useI18n } from '../../i18n'
+import './TvControls.css'
 
 const formatTime = (seconds: number) => {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-  const total = Math.floor(seconds);
-  const mins = Math.floor(total / 60);
-  const secs = total % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
-};
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+  const total = Math.floor(seconds)
+  const mins = Math.floor(total / 60)
+  const secs = total % 60
+  return `${mins}:${secs.toString().padStart(2, '0')}`
+}
 
-/** Playback bar for the TV of the room: play/pause, seek and clip switching. */
+/**
+ * Playback bar for the TV of the room: play/pause, seek and clip switching.
+ * It rides above the FloatingActionBar and borrows its glass, so the two read
+ * as one tray rather than two competing bars.
+ */
 const TvControls = memo(() => {
-  const { t } = useI18n();
-  const [state, setState] = useState<VideoState>(() => getVideoState());
+  const { t } = useI18n()
+  const [state, setState] = useState<VideoState>(() => getVideoState())
 
-  useEffect(() => subscribeVideo(setState), []);
+  useEffect(() => subscribeVideo(setState), [])
 
-  const { index, label, isPlaying, currentTime, duration } = state;
+  const { index, label, isPlaying, currentTime, duration } = state
 
   return (
     <div className="tv-controls" id="tv-controls">
@@ -82,11 +87,15 @@ const TvControls = memo(() => {
           max={duration || 0}
           step={0.1}
           value={Math.min(currentTime, duration || 0)}
-          onChange={(event) => seekVideo(Number(event.target.value))}
+          onChange={event => seekVideo(Number(event.target.value))}
           aria-label={t('aria.video_seek')}
           aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
           disabled={!duration}
-          style={{ '--tv-progress': `${duration ? (currentTime / duration) * 100 : 0}%` } as React.CSSProperties}
+          style={
+            {
+              '--tv-progress': `${duration ? (currentTime / duration) * 100 : 0}%`,
+            } as CSSProperties
+          }
         />
       </div>
 
@@ -97,9 +106,9 @@ const TvControls = memo(() => {
         </span>
       </div>
     </div>
-  );
-});
+  )
+})
 
-TvControls.displayName = 'TvControls';
+TvControls.displayName = 'TvControls'
 
-export default TvControls;
+export default TvControls

@@ -117,7 +117,7 @@ export function serializeLocale(lang, locale) {
   }
   for (const field of LIST_FIELDS) {
     if (locale[field]?.length) {
-      parts.push(`## ${capitalize(field)}`, locale[field].map((item) => `- ${item}`).join('\n'))
+      parts.push(`## ${capitalize(field)}`, locale[field].map(item => `- ${item}`).join('\n'))
     }
   }
   if (locale.steps?.length) {
@@ -134,7 +134,7 @@ export function serializeLocale(lang, locale) {
 }
 
 export function serializeProject(project) {
-  const body = LANGS.map((lang) => serializeLocale(lang, project.locales[lang] ?? {})).join('\n\n')
+  const body = LANGS.map(lang => serializeLocale(lang, project.locales[lang] ?? {})).join('\n\n')
   return `${serializeFrontmatter(project.meta)}\n\n${body}\n`
 }
 
@@ -210,8 +210,8 @@ export function parseProject(source, file) {
       locale.steps = parseSteps(buffers, file)
     } else if (LIST_FIELDS.includes(currentField)) {
       locale[currentField] = buffers
-        .filter((line) => line.trim().startsWith('- '))
-        .map((line) => line.trim().slice(2).trim())
+        .filter(line => line.trim().startsWith('- '))
+        .map(line => line.trim().slice(2).trim())
     } else {
       const value = joinText(buffers)
       if (value !== '') locale[currentField] = value

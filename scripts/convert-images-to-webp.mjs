@@ -90,4 +90,3 @@ main().catch(error => {
   console.error('Unexpected error during WebP conversion:', error)
   process.exitCode = 1
 })
-

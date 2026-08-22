@@ -9,7 +9,9 @@ const outDir = `${curDir}-diff`
 mkdirSync(outDir, { recursive: true })
 
 const results = []
-for (const file of readdirSync(baseDir).filter((f) => f.endsWith('.png')).sort()) {
+for (const file of readdirSync(baseDir)
+  .filter(f => f.endsWith('.png'))
+  .sort()) {
   let a, b
   try {
     a = PNG.sync.read(readFileSync(`${baseDir}/${file}`))

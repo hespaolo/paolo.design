@@ -24,6 +24,11 @@ const Navbar = memo(() => {
   const [selectedLanguage, setSelectedLanguage] = useState('en')
   const [isDesktop, setIsDesktop] = useState(false)
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
+  // Content scrolls underneath a fixed, fully transparent bar: on a text page
+  // the labels ended up sitting on top of the headline. A backdrop appears as
+  // soon as anything is behind it, and stays off at the top so the hero keeps
+  // its clean look.
+  const [scrolled, setScrolled] = useState(false)
   const menuOverlayRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
 
@@ -71,21 +76,31 @@ const Navbar = memo(() => {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const handleLanguageChange = useCallback((languageCode: string) => {
-    const code = languageCode.toLowerCase()
-    if (!isValidLang(code)) return
-    trackClick(`lang-${code}`, { source: 'navbar', language: code })
-    setSelectedLanguage(code)
-    setLang(code)
-    const rest = stripLangPrefix(location.pathname)
-    navigate(`/${code}${rest}${location.search}`, { replace: true })
-  }, [setLang, navigate, location.pathname, location.search])
+  const handleLanguageChange = useCallback(
+    (languageCode: string) => {
+      const code = languageCode.toLowerCase()
+      if (!isValidLang(code)) return
+      trackClick(`lang-${code}`, { source: 'navbar', language: code })
+      setSelectedLanguage(code)
+      setLang(code)
+      const rest = stripLangPrefix(location.pathname)
+      navigate(`/${code}${rest}${location.search}`, { replace: true })
+    },
+    [setLang, navigate, location.pathname, location.search],
+  )
 
-  const languages = available.map((l) => ({ code: l, name: t(`lang.${l}`) }))
+  const languages = available.map(l => ({ code: l, name: t(`lang.${l}`) }))
 
   useEffect(() => {
     setSelectedLanguage(lang)
   }, [lang])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const mql = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`)
@@ -101,17 +116,17 @@ const Navbar = memo(() => {
       clearTimeout(scrollTimeoutRef.current)
       scrollTimeoutRef.current = null
     }
-    
+
     // Update the current scroll target to prevent race conditions
     currentScrollTargetRef.current = sectionId
-    
+
     const attemptScroll = (retries = 3, targetId: string): void => {
       // Check if this scroll request is still the current target
       // If a new scroll was requested, abort this attempt
       if (currentScrollTargetRef.current !== targetId) {
         return
       }
-      
+
       const element = document.getElementById(targetId)
       if (element) {
         const rect = element.getBoundingClientRect()
@@ -122,16 +137,22 @@ const Navbar = memo(() => {
           if (currentScrollTargetRef.current !== targetId) {
             return
           }
-          
+
           const offset = 80 // Offset for navbar
+          // Skip most of the section's own top padding, keeping a small gap.
+          // Without this a section with 120px of internal padding puts its
+          // heading 200px below the navbar — a screenful of empty page.
+          const COMFORT_GAP = 24
+          const paddingTop = parseFloat(getComputedStyle(element).paddingTop) || 0
+          const absorbed = Math.max(0, paddingTop - COMFORT_GAP)
           const elementPosition = rect.top
-          const offsetPosition = elementPosition + window.pageYOffset - offset
+          const offsetPosition = elementPosition + window.pageYOffset - offset + absorbed
 
           smoothScrollTo(offsetPosition)
           return // Successfully scrolled, exit
         }
       }
-      
+
       // Retry if element not ready and we have retries left
       if (retries > 0) {
         requestAnimationFrame(() => {
@@ -143,7 +164,7 @@ const Navbar = memo(() => {
       }
       // If no retries left and element still not found, silently fail
     }
-    
+
     // Try scrolling immediately
     attemptScroll(3, sectionId)
   }, [])
@@ -156,15 +177,15 @@ const Navbar = memo(() => {
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current)
       }
-      
+
       // First, ensure we're at the top of the page
       window.scrollTo(0, 0)
-      
+
       // Wait for DOM to update, then scroll
       scrollTimeoutRef.current = setTimeout(() => {
         const sectionId = pendingSectionRef.current
         pendingSectionRef.current = null
-        
+
         if (sectionId) {
           // Use requestAnimationFrame to ensure DOM is ready
           requestAnimationFrame(() => {
@@ -177,7 +198,7 @@ const Navbar = memo(() => {
           scrollTimeoutRef.current = null
         }
       }, 50)
-      
+
       return () => {
         if (scrollTimeoutRef.current) {
           clearTimeout(scrollTimeoutRef.current)
@@ -236,56 +257,71 @@ const Navbar = memo(() => {
     }
   }, [strippedPath])
 
-  const menuItems: { key: string; path: string | null; sectionId?: string; gradient?: 'world' | 'match' }[] = [
+  const menuItems: {
+    key: string
+    path: string | null
+    sectionId?: string
+    gradient?: 'art' | 'match'
+  }[] = [
     { key: 'nav.home', path: '/home' },
-    { key: 'nav.about', path: null, sectionId: 'about-section' },
+    // The full page, not the home teaser: /about is prerendered, indexed and in
+    // the sitemap, and until now nothing in the navbar pointed at it — its only
+    // internal link was on the back of a card. The home section stays as the
+    // teaser it is, with its own link through to the same page.
+    { key: 'nav.about', path: '/about' },
     { key: 'nav.websites', path: null, sectionId: 'websites-section' },
     { key: 'nav.contacts_cv', path: null, sectionId: 'contacts-section' },
-    { key: 'nav.manifesto', path: '/manifesto' },
-    { key: 'nav.world', path: '/world', gradient: 'world' },
-    { key: 'nav.do_we_match', path: '/match', gradient: 'match' }
+    // Services took the manifesto's slot: the navbar is the most expensive space
+    // on the site, and a page that converts earns it over one that explains.
+    // The manifesto stays reachable from the home teaser and the footer.
+    { key: 'nav.services', path: '/services' },
+    { key: 'nav.art', path: '/art', gradient: 'art' },
+    { key: 'nav.do_we_match', path: '/match', gradient: 'match' },
   ]
 
-  const handleMenuItemClick = useCallback((item: { key: string; path: string | null; sectionId?: string }) => {
-    trackClick(`nav-${item.key}`, {
-      source: 'navbar',
-      destination: item.path ?? item.sectionId ?? '',
-    })
-    if (item.sectionId) {
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current)
-        scrollTimeoutRef.current = null
-      }
-      
-      if (strippedPath === '/home') {
-        pendingSectionRef.current = null
-        scrollToSection(item.sectionId)
-        setIsMenuOpen(false)
-      } else {
-        pendingSectionRef.current = item.sectionId
-        navigate(`/${lang}/home`)
-        setIsMenuOpen(false)
-      }
-    } else if (item.path) {
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current)
-        scrollTimeoutRef.current = null
-      }
-      pendingSectionRef.current = null
-      currentScrollTargetRef.current = null
-      if (item.path === '/home' && strippedPath === '/home') {
-        smoothScrollTo(0)
-      } else {
-        navigate(`/${lang}${item.path}`)
-        if (item.path === '/home') {
-          setTimeout(() => smoothScrollTo(0), 100)
+  const handleMenuItemClick = useCallback(
+    (item: { key: string; path: string | null; sectionId?: string }) => {
+      trackClick(`nav-${item.key}`, {
+        source: 'navbar',
+        destination: item.path ?? item.sectionId ?? '',
+      })
+      if (item.sectionId) {
+        if (scrollTimeoutRef.current) {
+          clearTimeout(scrollTimeoutRef.current)
+          scrollTimeoutRef.current = null
         }
+
+        if (strippedPath === '/home') {
+          pendingSectionRef.current = null
+          scrollToSection(item.sectionId)
+          setIsMenuOpen(false)
+        } else {
+          pendingSectionRef.current = item.sectionId
+          navigate(`/${lang}/home`)
+          setIsMenuOpen(false)
+        }
+      } else if (item.path) {
+        if (scrollTimeoutRef.current) {
+          clearTimeout(scrollTimeoutRef.current)
+          scrollTimeoutRef.current = null
+        }
+        pendingSectionRef.current = null
+        currentScrollTargetRef.current = null
+        if (item.path === '/home' && strippedPath === '/home') {
+          smoothScrollTo(0)
+        } else {
+          navigate(`/${lang}${item.path}`)
+          if (item.path === '/home') {
+            setTimeout(() => smoothScrollTo(0), 100)
+          }
+        }
+        setIsMenuOpen(false)
+      } else {
+        setIsMenuOpen(false)
       }
-      setIsMenuOpen(false)
-    } else {
-      setIsMenuOpen(false)
-    }
-  }, [strippedPath, navigate, scrollToSection, lang])
+    },
+    [strippedPath, navigate, scrollToSection, lang],
+  )
 
   // Single source of truth for active desktop nav link: at most one underlined at a time
   const getIsActive = useCallback(
@@ -297,11 +333,26 @@ const Navbar = memo(() => {
       }
       return item.path != null && strippedPath === item.path
     },
-    [strippedPath, activeSectionId]
+    [strippedPath, activeSectionId],
   )
 
   return (
-    <nav className={`navbar ${pageType} ${hidden || isExpanded ? 'hide-nav' : ''}`} aria-label={t('aria.secondary_nav')}>
+    <nav
+      className={`navbar ${pageType} ${scrolled ? 'is-scrolled' : ''} ${hidden || isExpanded ? 'hide-nav' : ''}`}
+      aria-label={t('aria.secondary_nav')}
+    >
+      {/* Progressive-blur scrim. Three stacked layers, each blurring what the
+          one below it already blurred and masked to a shorter band, so the blur
+          is strongest against the top edge and gone by the bottom — a hard cut
+          would read as a bar sitting on the page. Colour and geometry come from
+          the --nav-scrim-* variables in Navbar.css, which is also where the
+          light and dark page variants live. */}
+      <div className="navbar-scrim" aria-hidden="true">
+        <span className="navbar-scrim-layer" />
+        <span className="navbar-scrim-layer" />
+        <span className="navbar-scrim-layer" />
+        <span className="navbar-scrim-tint" />
+      </div>
       <div className="navbar-container">
         <nav
           className={`navigation ${hidden || isExpanded ? 'hide-nav' : ''}`}
@@ -312,8 +363,8 @@ const Navbar = memo(() => {
           </div>
         </nav>
         {/* Menu Toggle on the left */}
-        <button 
-          className="menu-toggle"
+        <button
+          className="menu-toggle tap-44"
           onClick={handleMenuToggle}
           aria-label={t('aria.menu_toggle')}
           aria-expanded={isMenuOpen}
@@ -327,9 +378,14 @@ const Navbar = memo(() => {
 
         {/* Desktop inline nav links (visible >= 1024px, hidden on mobile via CSS) */}
         <div className="desktop-nav-links">
-          {menuItems.map((item) => {
+          {menuItems.map(item => {
             const isActive = getIsActive(item)
-            const gradientClass = item.gradient === 'world' ? 'desktop-link-gradient-world' : item.gradient === 'match' ? 'desktop-link-gradient-match' : ''
+            const gradientClass =
+              item.gradient === 'art'
+                ? 'desktop-link-gradient-art'
+                : item.gradient === 'match'
+                  ? 'desktop-link-gradient-match'
+                  : ''
             return (
               <button
                 key={item.key}
@@ -371,10 +427,10 @@ const Navbar = memo(() => {
         {/* Language Selector on the right */}
         <div className="language-selector" role="group" aria-label={t('aria.language_selector')}>
           <div className="language-options">
-            {languages.map((lang) => (
+            {languages.map(lang => (
               <button
                 key={lang.code}
-                className={`language-option ${selectedLanguage === lang.code ? 'active' : ''}`}
+                className={`language-option tap-44 ${selectedLanguage === lang.code ? 'active' : ''}`}
                 onClick={() => handleLanguageChange(lang.code)}
                 // Include the visible code ("dk") so the accessible name matches
                 // the label text (WCAG 2.5.3 label-content-name-mismatch).
@@ -401,13 +457,18 @@ const Navbar = memo(() => {
       >
         <div className="menu-overlay-inner">
           <ul className="menu-overlay-list">
-            {menuItems.map((item) => {
+            {menuItems.map(item => {
               const isActive = getIsActive(item)
-              const gradientClass = item.gradient === 'world' ? 'gradient-text' : item.gradient === 'match' ? 'gradient-text-match' : ''
+              const gradientClass =
+                item.gradient === 'art'
+                  ? 'gradient-text'
+                  : item.gradient === 'match'
+                    ? 'gradient-text-match'
+                    : ''
               return (
                 <li key={item.key} className="menu-overlay-item">
                   <button
-                    className={`menu-overlay-link ${gradientClass} ${isActive ? 'active' : ''}`}
+                    className={`menu-overlay-link tap-44 ${gradientClass} ${isActive ? 'active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => handleMenuItemClick(item)}
                   >

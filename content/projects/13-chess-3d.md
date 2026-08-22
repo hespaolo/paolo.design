@@ -52,7 +52,7 @@ Everything is mine: the Blender models, the glTF optimization and the Three.js s
 
 ### The start of my 3D journey
 
-CHESS-O is where my career as a **3D web designer** begins: among my first experiments with *Blender*, *Three.js* and glTF optimization, all running in the browser.
+CHESS-O is where my career as a **3D web designer** begins, among my first experiments with *Blender*, *Three.js* and glTF optimization, all running in the browser.
 
 ### The wordplay
 
@@ -104,7 +104,7 @@ Tutto mio: i modelli in Blender, l'ottimizzazione glTF e la scena Three.js, tutt
 
 ### L'inizio del mio percorso 3D
 
-CHESS-O è il punto in cui inizia la mia carriera da **3D web designer**: tra i miei primi esperimenti con *Blender*, *Three.js* e le ottimizzazioni glTF, tutto dentro il browser.
+CHESS-O è il punto in cui inizia la mia carriera da **3D web designer**, tra i miei primi esperimenti con *Blender*, *Three.js* e le ottimizzazioni glTF, tutto dentro il browser.
 
 ### Il gioco di parole
 
@@ -126,11 +126,11 @@ CHESS-O
 
 ## Subtitle
 
-Interaktiv 3D skak med en fræk toilet mode
+Interaktiv 3D-skak med en fræk toilet mode
 
 ## Description
 
-3D skak hvor **CHESS-O** rimer på *cesso* (italiensk for toilet).
+3D-skak, hvor **CHESS-O** rimer på *cesso* (italiensk for toilet).
 
 ## Role
 
@@ -148,15 +148,15 @@ Alt er mit: Blender-modellerne, glTF-optimeringen og Three.js-scenen, alt sammen
 
 ## Achievements
 
-- En fordybende, spilbar 3D scene i browseren
-- Optimerede glTF modeller, der loader hurtigt
-- Projektet, der startede min 3D web vej
+- En fordybende, spilbar 3D-scene i browseren
+- Optimerede glTF-modeller, der loader hurtigt
+- Projektet, der startede min vej ind i 3D på nettet
 
 ## Steps
 
-### Starten på min 3D rejse
+### Starten på min 3D-rejse
 
-CHESS-O er der, hvor min karriere som **3D web designer** begynder: blandt mine første eksperimenter med *Blender*, *Three.js* og glTF optimering, alt sammen kørende i browseren.
+CHESS-O er der, hvor min karriere som **3D-webdesigner** begynder, blandt mine første eksperimenter med *Blender*, *Three.js* og glTF-optimering, alt sammen kørende i browseren.
 
 ### Ordspillet
 

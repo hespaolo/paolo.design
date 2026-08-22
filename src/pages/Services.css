@@ -1,0 +1,1000 @@
+/* Services — the page that has to convert. Same sober base as the manifesto:
+   the only accent is the match pink, used once, on the package people should
+   pick. Everything else stays quiet so that one signal lands. */
+
+.services-page {
+  min-height: 100vh;
+  background: var(--dt-color-base-black);
+  color: var(--dt-color-base-white);
+  /* Enables the <details> open/close height animation below. Scoped here on
+     purpose: :root in index.css is the generated design-token source of truth
+     and must hold nothing but --dt-* declarations. */
+  interpolate-size: allow-keywords;
+}
+
+.services-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(var(--dt-spacing-20, 80px) + 40px) var(--dt-spacing-6) var(--dt-spacing-16);
+}
+
+/* ===== Hero ===== */
+
+.services-hero h1 {
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(48px, 8vw, 96px);
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
+  line-height: var(--dt-typography-lineHeight-snug);
+  margin: 0 0 var(--dt-spacing-8);
+}
+
+.services-promise {
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-weight: var(--dt-typography-fontWeight-normal);
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* One line from 1024px up. The 46ch cap is what broke it: the sentence is 74
+   characters, so it wrapped the last two words onto a line of their own and the
+   underlined mailto ended up orphaned there. */
+@media (min-width: 1024px) {
+  .services-promise {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(17px, 1.75vw, 24px);
+  }
+}
+
+.services-promise-link {
+  color: var(--dt-color-base-white);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.services-promise-link:hover {
+  opacity: 0.75;
+}
+
+/* ===== Section rhythm ===== */
+
+/* One fluid gap instead of a flat 96px with a 64px mobile override. The three
+   blocks on this page are dense — three cards, a numbered process, a seven-row
+   accordion — and at the old values they read as one continuous column with
+   headings in it rather than as three separate things.
+
+   Scaled on width, not height: a phone and a laptop are about as tall as each
+   other (844 vs 900), so a vh clamp gives them nearly the same gap, which is
+   exactly the distinction this rhythm needs to make. Lands at 96px on a phone
+   (was 64) and around 130px on a 1440 desktop (was 96). */
+.services-section {
+  margin-top: clamp(96px, 9vw, 152px);
+}
+
+.services-section > h2 {
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: var(--dt-typography-lineHeight-snug);
+  margin: 0 0 var(--dt-spacing-8);
+}
+
+.services-inline-link {
+  display: inline-block;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  font-size: var(--dt-typography-fontSize-base);
+  color: var(--dt-color-base-white);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  /* comfortable tap target without shifting the text baseline */
+  padding: var(--dt-spacing-2) 0;
+}
+
+.services-inline-link:hover {
+  opacity: 0.75;
+}
+
+.services-inline-link + .services-inline-link {
+  margin-left: var(--dt-spacing-5);
+}
+
+/* ===== Packages ===== */
+
+/* ───────────────────────── Tier switcher (below 1024px) ─────────────────────────
+   Three stacked cards ran 4.5 screens of near-identical layout on a phone, so
+   nothing was comparable: by the third you no longer remembered the first. One
+   package at a time, switched here. Hidden on desktop, where the three columns
+   sit side by side and comparison is already free. */
+
+.services-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  /* the featured pill sits on the rim of the row, so leave it headroom */
+  margin: var(--dt-spacing-8) 0 var(--dt-spacing-8);
+  border-radius: var(--dt-border-radius-button, 999px);
+  background: var(--dt-color-semantic-background-glassSubtle);
+  border: 1px solid var(--dt-color-semantic-border-glass);
+}
+
+.services-tab {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* touch-target floor */
+  min-height: 44px;
+  padding: var(--dt-spacing-3) var(--dt-spacing-3);
+  border-radius: var(--dt-border-radius-button, 999px);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  line-height: 1.15;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  transition:
+    background var(--dt-transition-duration-medium, 240ms) ease,
+    color var(--dt-transition-duration-medium, 240ms) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* "Most chosen" pill. One look, two homes: on the tier tab below 1024px, above
+   the featured card above it — whichever of the two you are actually looking at.
+   The gradient is the site's own match pair, so the pill belongs to the same
+   family as the CTA underneath it instead of introducing a fourth pink. */
+.services-tab-badge,
+.services-card-badge {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  border-radius: var(--dt-border-radius-button, 999px);
+  background: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  color: var(--dt-color-base-white);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: var(--dt-typography-letterSpacing-meta);
+  text-transform: uppercase;
+  line-height: 1.6;
+  box-shadow: 0 6px 18px rgba(252, 69, 109, 0.32);
+  /* the tilt lives in the keyframes: a static transform here would be
+     overwritten by the animation the moment it starts */
+  animation: services-badge-idle 4.5s ease-in-out infinite;
+}
+
+.services-tab-badge {
+  top: -10px;
+  padding: 2px var(--dt-spacing-3);
+  font-size: 10px;
+}
+
+/* Desktop only: the tabs it would otherwise sit on are hidden from 1024px up. */
+.services-card-badge {
+  display: none;
+  top: -13px;
+  padding: 3px var(--dt-spacing-5);
+  font-size: 11px;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .services-card-badge {
+    display: block;
+  }
+}
+
+@keyframes services-badge-idle {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) rotate(-1.5deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-tab-badge,
+  .services-card-badge {
+    animation: none;
+    transform: translateX(-50%) rotate(-4deg);
+  }
+}
+
+.services-tab.is-active {
+  background: var(--dt-color-semantic-background-glassStrong);
+  color: var(--dt-color-base-white);
+}
+
+/* the middle tier keeps its accent even when it isn't the one on screen */
+.services-tab[data-tier='1'].is-active {
+  box-shadow: inset 0 0 0 1px var(--dt-color-semantic-text-match);
+}
+
+.services-tab:focus-visible {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 2px;
+}
+
+/* Only the selected package is rendered below the desktop breakpoint.
+   display:none keeps it out of the tab order and off screen readers, while the
+   markup — and therefore the prerendered HTML — still carries all three. */
+.services-card[data-active='false'] {
+  display: none;
+}
+
+.services-packages {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dt-spacing-8);
+}
+
+/* No uniform gap. A single spacing between every child gave the name, the price
+   and the subtitle the same distance as the price and the add-on, so nothing
+   read as belonging to anything: the card was six items in a list. The blocks
+   below set their own margins, tight inside a group and wide between groups. */
+.services-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--dt-color-semantic-background-glassSubtle);
+  border: 1px solid var(--dt-color-semantic-border-glass);
+  border-radius: var(--dt-border-radius-cardLarge, 18px);
+  padding: var(--dt-spacing-9) var(--dt-spacing-8) var(--dt-spacing-8);
+}
+
+/* The one package that should be picked. Border + badge only: a filled pink
+   card on black would out-shout the hero. */
+.services-card--featured {
+  background: var(--dt-color-semantic-background-glass);
+  border-color: var(--dt-color-semantic-text-match);
+  box-shadow: 0 0 0 1px rgba(252, 69, 109, 0.25);
+}
+
+.services-card-name {
+  margin-bottom: var(--dt-spacing-1);
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: var(--dt-typography-fontSize-2xl);
+  line-height: var(--dt-typography-lineHeight-snug);
+  margin: 0;
+}
+
+.services-card-price {
+  margin: 0 0 var(--dt-spacing-4);
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: var(--dt-typography-lineHeight-tight);
+  font-variant-numeric: tabular-nums;
+  /* "da 2.500 €" must never break: the euro sign was landing alone on line 2 */
+  white-space: nowrap;
+  /* the number moves when the upsell switch flips: make that readable */
+  transition: color 200ms ease;
+}
+
+.services-card-for {
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 var(--dt-spacing-9);
+}
+
+/* ───────────────────────── Upsell switch ─────────────────────────
+   Was a paragraph inside the card that nobody read. As a switch that visibly
+   moves the price above it, the add-on becomes a small, concrete decision. */
+
+/* Grid, not flex-wrap: the switch, the price and the info button must stay on
+   one line whatever the label's length, with the explanation dropping below. */
+.services-upsell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  /* Tight on purpose: the label has to hold one line next to the switch, the
+     price and the info button inside a 290px card. */
+  column-gap: var(--dt-spacing-2);
+  min-height: 44px;
+  margin-bottom: var(--dt-spacing-9);
+  padding: var(--dt-spacing-2) var(--dt-spacing-3);
+  border: 1px dashed var(--dt-color-semantic-border-glassChip);
+  border-radius: var(--dt-border-radius-chip, 12px);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
+  color: rgba(255, 255, 255, 0.7);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.services-upsell-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--dt-spacing-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.services-upsell[data-on] {
+  border-style: solid;
+  border-color: var(--dt-color-semantic-text-match);
+  color: var(--dt-color-base-white);
+}
+
+/* the native control stays as the accessible target, just not painted */
+.services-upsell-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.services-upsell-switch {
+  flex-shrink: 0;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 200ms ease;
+}
+
+.services-upsell-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dt-color-base-white);
+  transition: transform 200ms ease;
+}
+
+.services-upsell-input:checked + .services-upsell-switch {
+  background: var(--dt-color-semantic-text-match);
+}
+
+.services-upsell-input:checked + .services-upsell-switch::after {
+  transform: translateX(14px);
+}
+
+.services-upsell-input:focus-visible + .services-upsell-switch {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 3px;
+}
+
+.services-upsell-text {
+  flex: 1;
+  min-width: 0;
+  /* One line, always. Two lines made the row taller than the switch and pushed
+     the three cards out of alignment. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--dt-typography-fontSize-xs);
+}
+
+.services-upsell-price {
+  flex-shrink: 0;
+  font-size: var(--dt-typography-fontSize-sm);
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-variant-numeric: tabular-nums;
+  color: var(--dt-color-semantic-text-match);
+}
+
+/* Same 44px target as the switch it sits next to, but visually quiet: it is a
+   second thought, not a second decision. */
+.services-upsell-info {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -8px -4px -8px 0; /* keeps the row at its original height */
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  transition:
+    opacity 180ms ease,
+    background 180ms ease;
+}
+
+.services-upsell-info svg {
+  width: 18px;
+  height: 18px;
+}
+
+.services-upsell-info:hover,
+.services-upsell-info[aria-expanded='true'] {
+  opacity: 1;
+  background: var(--dt-color-semantic-background-glass);
+}
+
+.services-upsell-info:focus-visible {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.services-upsell-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: var(--dt-spacing-3);
+  border-top: 1px solid var(--dt-color-semantic-border-glassSubtle);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.72);
+  white-space: pre-line;
+}
+
+/* ─────────────── Switching the add-on on: the "ca-ching" ───────────────
+
+   The number itself is an odometer (see PriceRoll): each digit column rolls to
+   its new value, all of them turning the same way. The only punctuation around
+   it is the +price chip popping — the total used to bounce as well, and a
+   number that both rolls and jumps is one effect too many.
+
+   Both are plain CSS animations keyed on the [data-upsell] / [data-on]
+   attribute appearing, so they fire on the way in and stay quiet on the way
+   out, which is where a reward belongs. No state, no timers, no rAF: it is a
+   compositor-only transform, which is what the iOS smoothness pass asked for. */
+
+@keyframes services-upsell-pop {
+  0% {
+    transform: none;
+  }
+  26% {
+    transform: scale(1.2) rotate(-2.5deg);
+  }
+  62% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.services-upsell[data-on] .services-upsell-price {
+  display: inline-block; /* transform needs a box */
+  animation: services-upsell-pop 460ms cubic-bezier(0.34, 1.5, 0.42, 1) both;
+}
+
+/* On a phone the row is already 44px of touch target on its own — the extra
+   padding only made the dashed box look half empty. */
+@media (max-width: 1023px) {
+  .services-upsell {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* ...but only while it is one closed row. With the explanation open, zero
+     bottom padding left the last line of text sitting on the dashed border,
+     and the divider glued to the 44px row above it. The note gets the room
+     back at both ends, and only when it is actually there. */
+  .services-upsell:has(.services-upsell-note) {
+    padding-bottom: var(--dt-spacing-4);
+  }
+
+  .services-upsell-note {
+    margin-top: var(--dt-spacing-2);
+    padding-top: var(--dt-spacing-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-upsell-switch,
+  .services-upsell-switch::after,
+  .services-upsell-info {
+    transition: none;
+  }
+
+  .services-upsell[data-on] .services-upsell-price {
+    animation: none;
+  }
+}
+
+/* On desktop the three cards share a row height, so an inline note would push
+   all of them and leave two of them half empty — the same reason the scope
+   detail opens as a popover. Below 1024px only one card is on screen, so it can
+   simply expand. */
+@media (min-width: 1024px) {
+  .services-upsell {
+    position: relative;
+  }
+
+  .services-upsell-note {
+    position: absolute;
+    top: calc(100% + var(--dt-spacing-3));
+    left: calc(var(--dt-spacing-4) * -1);
+    right: calc(var(--dt-spacing-4) * -1);
+    z-index: 6;
+    padding: var(--dt-spacing-5);
+    border: 1px solid var(--dt-color-semantic-border-glass);
+    border-radius: var(--dt-border-radius-cardLarge, 18px);
+    background: var(--dt-color-semantic-background-mediaCard);
+    box-shadow: var(--dt-shadow-cardHover);
+  }
+}
+
+/* ─────────────────────── Scope: two columns ───────────────────────
+   Included on the left, excluded on the right, one rule between them. */
+
+.services-scope {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dt-spacing-6);
+}
+
+@media (min-width: 420px) {
+  .services-scope {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--dt-spacing-7);
+  }
+
+  .services-scope-col--out {
+    padding-left: var(--dt-spacing-7);
+    border-left: 1px solid var(--dt-color-semantic-border-divider);
+  }
+}
+
+.services-scope-title {
+  margin: 0 0 var(--dt-spacing-4);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.services-scope-col--out .services-scope-title {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Narrower columns want a tighter rhythm than the single-column version. */
+.services-scope .services-card-list {
+  gap: var(--dt-spacing-2);
+}
+
+.services-scope .services-card-list li {
+  font-size: var(--dt-typography-fontSize-sm);
+  padding-left: var(--dt-spacing-6);
+}
+
+.services-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-3);
+}
+
+.services-card-list li {
+  position: relative;
+  padding-left: var(--dt-spacing-7);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* CSS shapes, not emoji or an icon font: they inherit colour and never depend
+   on a font that may not have loaded yet. */
+.services-card-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 2px;
+  background: var(--dt-color-semantic-text-match);
+}
+
+.services-card-list li::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.44em;
+  width: 2px;
+  height: 10px;
+  background: var(--dt-color-semantic-text-match);
+}
+
+/* the "what's not included" list: same rhythm, minus sign, muted */
+.services-card-list--minus li {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.services-card-list--minus li::before {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.services-card-list--minus li::after {
+  display: none;
+}
+
+/* No rule on top any more: the facts used to sit under the scope lists in the
+   same panel and needed separating from them. They have their own disclosure
+   now, so the line was just a line. */
+.services-card-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dt-spacing-5);
+  margin: 0;
+}
+
+.services-card-facts dt {
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-2xs);
+  letter-spacing: var(--dt-typography-letterSpacing-meta);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: var(--dt-spacing-1);
+}
+
+.services-card-facts dd {
+  margin: 0;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-base-white);
+}
+
+/* ===== Upsell block inside a card ===== */
+
+/* Always an increment on an accepted price, never a second total. */
+
+/* Pushed to the bottom so the three CTAs line up even with unequal copy, and
+   full width: a bar closing the card, and a bigger thumb target. */
+.services-card-cta {
+  margin-top: auto;
+  padding-top: var(--dt-spacing-9);
+  text-decoration: none;
+  display: block;
+  width: 100%;
+}
+
+.services-card-cta .btn-wrap,
+.services-card-cta .btn {
+  display: flex;
+  width: 100%;
+}
+
+/* ===== Custom quote ===== */
+
+.services-custom p strong {
+  color: var(--dt-color-base-white);
+}
+
+.services-price-note {
+  max-width: 68ch;
+  margin: var(--dt-spacing-8) 0 0;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Process ===== */
+
+.services-process {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dt-spacing-10);
+}
+
+.services-process li {
+  padding-top: var(--dt-spacing-5);
+  border-top: 1px solid var(--dt-color-semantic-border-divider);
+}
+
+.services-process-num {
+  display: block;
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(44px, 9vw, 72px);
+  line-height: 0.9;
+  letter-spacing: var(--dt-typography-letterSpacing-tightest);
+  /* the number is the visual, so it gets the accent and the copy stays quiet */
+  color: var(--dt-color-semantic-text-match);
+  opacity: 0.85;
+  margin-bottom: var(--dt-spacing-4);
+}
+
+.services-process-title {
+  margin: 0 0 var(--dt-spacing-2);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  font-size: var(--dt-typography-fontSize-lg);
+  color: var(--dt-color-base-white);
+}
+
+.services-process-body {
+  margin: 0;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ===== Glossary / terms / FAQ ===== */
+
+.services-glossary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.services-accordion,
+.services-glossary {
+  max-width: 820px;
+}
+
+/* Native <details>: zero JS, the text is always in the DOM (prerender + AI
+   crawlers), and the browser already exposes the expanded state — which is why
+   there is deliberately no hand-written aria-expanded on the summary. */
+.services-disclosure {
+  border-bottom: 1px solid var(--dt-color-semantic-border-divider);
+}
+
+.services-disclosure-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dt-spacing-5);
+  min-height: 44px;
+  padding: var(--dt-spacing-4) 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  font-size: var(--dt-typography-fontSize-lg);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-base-white);
+}
+
+.services-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.services-disclosure-summary:hover {
+  opacity: 0.8;
+}
+
+.services-disclosure-summary:focus-visible {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 4px;
+  border-radius: var(--dt-border-radius-sm, 8px);
+}
+
+/* chevron drawn in CSS so it inherits colour and needs no icon font */
+.services-disclosure-icon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s ease;
+}
+
+.services-disclosure[open] .services-disclosure-icon {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.services-disclosure-body {
+  padding-bottom: var(--dt-spacing-6);
+  max-width: 68ch;
+}
+
+.services-disclosure-body p {
+  margin: 0;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: rgba(255, 255, 255, 0.72);
+  /* the \n in the i18n strings become real line breaks */
+  white-space: pre-line;
+}
+
+.services-disclosure-body p strong {
+  color: var(--dt-color-base-white);
+}
+
+/* inside a package card the disclosure is tighter and has no bottom rule */
+/* The two card disclosures are one list. Left to the card's spacing they had a
+   gap above each rule and only the summary's padding below it, so the same line
+   sat closer to the row under it than to the row over it. */
+.services-disclosure--inline {
+  border-bottom: none;
+  border-top: 1px solid var(--dt-color-semantic-border-divider);
+}
+
+.services-disclosure--inline + .services-disclosure--inline {
+  margin-top: 0;
+}
+
+.services-disclosure--inline .services-disclosure-summary {
+  padding: var(--dt-spacing-5) 0;
+}
+
+.services-disclosure--inline .services-disclosure-summary {
+  font-size: var(--dt-typography-fontSize-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.services-disclosure--inline .services-disclosure-body {
+  padding-bottom: var(--dt-spacing-4);
+}
+
+/* Height animation as pure enhancement: where ::details-content is not
+   supported the toggle is simply instant, with no loss of function. */
+@media (prefers-reduced-motion: no-preference) {
+  .services-disclosure::details-content {
+    block-size: 0;
+    overflow: hidden;
+    content-visibility: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  .services-disclosure[open]::details-content {
+    block-size: auto;
+    content-visibility: visible;
+  }
+}
+
+/* ─────────────── Card detail opens over the card, not inside it ───────────────
+   Desktop only. The three cards are stretched to a common height, so an inline
+   expansion pushed the whole row taller and left the other two showing a large
+   void. Anchored to its own summary and floated above, the panel changes
+   nothing about the layout — and the card face stays down to price, subtitle,
+   switch and CTA.
+   On mobile only one package is on screen at a time, so there is no void to
+   fix and the panel stays inline, where it cannot run off the top edge. */
+
+@media (min-width: 1024px) {
+  .services-disclosure--inline {
+    position: relative;
+  }
+
+  /* Only while open: unscoped, this also un-hid the collapsed content and the
+     cards ballooned from ~400px to over 1100. */
+  .services-disclosure--inline[open]::details-content {
+    block-size: auto;
+    overflow: visible;
+    content-visibility: visible;
+    transition: none;
+  }
+
+  .services-disclosure--inline[open] > .services-disclosure-body {
+    position: absolute;
+    /* Same floating panel as the add-on tooltip, and it drops from its summary
+       the same way: one gesture, one shape, wherever you open it on the card.
+       Wider than the card because the two scope columns need the room — a
+       popover is free to overhang, it costs the grid nothing. */
+    left: 50%;
+    right: auto;
+    width: min(480px, 86vw);
+    transform: translateX(-50%);
+    top: calc(100% + var(--dt-spacing-3));
+    z-index: 5;
+    /* bounded so the panel stays roughly within the card it belongs to; the
+       handler below nudges it into view if the summary sits high on screen */
+    max-height: min(56vh, 400px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--dt-spacing-6);
+    border-radius: var(--dt-border-radius-cardLarge, 18px);
+    border: 1px solid var(--dt-color-semantic-border-glass);
+    /* solid on purpose: it has to hide the card content behind it */
+    background: var(--dt-color-semantic-background-mediaCard);
+    box-shadow: var(--dt-shadow-cardHover);
+  }
+}
+
+/* ===== Breakpoints ===== */
+
+@media (min-width: 1024px) {
+  .services-tabs {
+    display: none;
+  }
+
+  .services-card[data-active='false'] {
+    display: flex;
+  }
+
+  .services-packages {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--dt-spacing-6);
+    /* stretch, so the three cards end on the same baseline instead of each
+       stopping wherever its own copy happens to end */
+    align-items: stretch;
+  }
+
+  /* The recommended tier grows past the row on both sides rather than being
+     nudged upwards: that keeps the other two exactly equal to each other. */
+  .services-card--featured {
+    margin-block: calc(var(--dt-spacing-5) * -1);
+  }
+
+  .services-process {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .services-glossary {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--dt-spacing-10);
+    max-width: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .services-packages {
+    gap: var(--dt-spacing-8);
+  }
+}
+
+/* Between 768 and 1024 the grid stays a single column on purpose: three cards
+   in two columns leave an orphan, and the featured one lands in the wrong row. */
+
+@media (max-width: 768px) {
+  .services-inner {
+    padding-top: calc(var(--dt-spacing-18) + 24px);
+  }
+
+  /* (no .services-section override here any more: the clamp above already
+     lands around 90px on a phone, which is what this used to cut to 64) */
+
+  .services-card {
+    padding: var(--dt-spacing-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .services-card {
+    padding: var(--dt-spacing-5);
+  }
+
+  /* Stays two columns: with one card on screen at a time there is room, and a
+     single column turned four short facts into ~370px of card. */
+  .services-card-facts {
+    gap: var(--dt-spacing-4) var(--dt-spacing-5);
+  }
+
+  .services-inline-link + .services-inline-link {
+    margin-left: 0;
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-disclosure-icon {
+    transition: none;
+  }
+}

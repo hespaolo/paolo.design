@@ -15,7 +15,8 @@ export function renderRichText(text?: string): ReactNode {
   return text.split(TOKEN).map((part, i) => {
     if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>
     if (/^__[^_]+__$/.test(part)) return <u key={i}>{part.slice(2, -2)}</u>
-    if (/^\*[^*]+\*$/.test(part) || /^_[^_]+_$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>
+    if (/^\*[^*]+\*$/.test(part) || /^_[^_]+_$/.test(part))
+      return <em key={i}>{part.slice(1, -1)}</em>
     return <Fragment key={i}>{part}</Fragment>
   })
 }

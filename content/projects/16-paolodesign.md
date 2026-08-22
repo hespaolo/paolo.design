@@ -69,7 +69,7 @@ Link: [See the v1](https://paolofrassato.onrender.com)
 
 ### Choosing the name
 
-paolo.design instead of my legal name, on purpose: it keeps my personal reputation and my brand on **separate tracks**. Brand strategy applied to myself, before any client. The .design extension was free, and I wanted to be the only Paolo in the world with paolo.design, and build the whole branding on top of it.
+paolo.design instead of my legal name, on purpose. It keeps my personal reputation and my brand on **separate tracks**. Brand strategy applied to myself, before any client. The .design extension was free, and I wanted to be the only Paolo in the world with paolo.design, and build the whole branding on top of it.
 
 ### Three pages, three ways to look at me
 
@@ -77,13 +77,13 @@ The v2 split into three. The **home** does the standard job and goes straight to
 
 ### The Match page story
 
-I set out to bet everything on the **Tinder style swipe**. Letting the idea settle, I understood that one page of wow can't carry a portfolio, and that a **home doing its job** was needed too. The starting idea was graphic; the process took it apart.
+I set out to bet everything on the **Tinder-style swipe**. Letting the idea settle, I understood that one page of wow can't carry a portfolio, and that a **home doing its job** was needed too. The starting idea was graphic; the process took it apart.
 
 ### The 3D room
 
-The technically hardest thing I've solved: an explorable room in **Three.js**, with interactions, movements and objects telling my hobbies. It's the piece I'm proudest of.
+The technically hardest thing I've solved is an explorable room in **Three.js**, with interactions, movements and objects telling my hobbies. It's the piece I'm proudest of.
 
-Link: [Enter the room](https://www.paolo.design/en/world)
+Link: [Enter the room](https://www.paolo.design/en/art)
 
 ### Three languages, three reasons
 
@@ -91,7 +91,7 @@ Italian because it's my mother tongue, English because I hold a **C1**, Danish b
 
 ### The invisible craft
 
-Generated design tokens, accessibility (skip links, route announcer, reduced motion), **Vitest and Playwright** suites, per route SEO with prerendering, GDPR compliant cookie consent. The part you only see if you open the DevTools, but it's there anyway.
+Generated design tokens, accessibility (skip links, route announcer, reduced motion), **Vitest and Playwright** suites, per-route SEO with prerendering, GDPR-compliant cookie consent. The part you only see if you open DevTools, but it's there anyway.
 
 # IT
 
@@ -127,7 +127,7 @@ In evoluzione dal 2024
 
 ## Achievements
 
-- Online in tre lingue, con ogni chiave allineata tra loro
+- Online in tre lingue, con tutte le chiavi allineate tra loro
 - Design system con token generati, documentato su /design-system
 - Accessibilità e performance trattate come feature, non come ripensamenti
 - Zero template: ogni pagina progettata e scritta da zero
@@ -142,7 +142,7 @@ Link: [Guarda la v1](https://paolofrassato.onrender.com)
 
 ### La scelta del nome
 
-paolo.design invece del nome anagrafico, di proposito: tiene la reputazione personale e il brand su **binari separati**. Brand strategy applicata a me stesso, prima che a un cliente. Il .design era libero, e volevo essere l'unico Paolo al mondo con paolo.design, e costruirci sopra tutto il branding.
+paolo.design invece del nome anagrafico, di proposito. Tiene la reputazione personale e il brand su **binari separati**. Brand strategy applicata a me stesso, prima che a un cliente. Il .design era libero, e volevo essere l'unico Paolo al mondo con paolo.design, e costruirci sopra tutto il branding.
 
 ### Tre pagine, tre modi di guardarmi
 
@@ -154,9 +154,9 @@ Ero partito per puntare tutto sullo **swipe alla Tinder**. Lasciando sedimentare
 
 ### La stanza 3D
 
-La cosa tecnicamente più difficile che ho risolto: una stanza esplorabile in **Three.js**, con interazioni, movimenti e oggetti che raccontano i miei hobby. È il pezzo di cui vado più fiero.
+La cosa tecnicamente più difficile che ho risolto è una stanza esplorabile in **Three.js**, con interazioni, movimenti e oggetti che raccontano i miei hobby. È il pezzo di cui vado più fiero.
 
-Link: [Entra nella stanza](https://www.paolo.design/it/world)
+Link: [Entra nella stanza](https://www.paolo.design/it/art)
 
 ### Tre lingue, tre ragioni
 
@@ -202,7 +202,7 @@ Under udvikling siden 2024
 
 - Online på tre sprog, med hver nøgle på linje på tværs af dem
 - Designsystem med genererede tokens, dokumenteret på /design-system
-- Tilgængelighed og performance behandlet som features, ikke eftertanker
+- Tilgængelighed og performance behandlet som features, ikke som noget, der kommer bagefter
 - Nul templates: hver side designet og kodet fra bunden
 
 ## Steps
@@ -215,7 +215,7 @@ Link: [Se v1](https://paolofrassato.onrender.com)
 
 ### Valget af navnet
 
-paolo.design i stedet for mit borgerlige navn, med vilje: det holder mit personlige omdømme og mit brand på **hver sit spor**. Brand-strategi anvendt på mig selv, før nogen kunde. Domænet .design var ledigt, og jeg ville være den eneste Paolo i verden med paolo.design og bygge hele mit branding oven på det.
+paolo.design i stedet for mit borgerlige navn, med vilje. Det holder mit personlige omdømme og mit brand på **hver sit spor**. Brand-strategi anvendt på mig selv, før nogen kunde. Domænet .design var ledigt, og jeg ville være den eneste Paolo i verden med paolo.design og bygge hele mit branding oven på det.
 
 ### Tre sider, tre måder at se mig på
 
@@ -227,14 +227,14 @@ Jeg gik i gang for at satse alt på **Tinder-swipet**. Ved at lade idéen bundf�
 
 ### 3D-rummet
 
-Det teknisk sværeste, jeg har løst: et udforskeligt rum i **Three.js**, med interaktioner, bevægelser og objekter, der fortæller om mine hobbyer. Det er det stykke, jeg er mest stolt af.
+Det teknisk sværeste, jeg har løst, er et udforskeligt rum i **Three.js**, med interaktioner, bevægelser og objekter, der fortæller om mine hobbyer. Det er det stykke, jeg er mest stolt af.
 
-Link: [Gå ind i rummet](https://www.paolo.design/dk/world)
+Link: [Gå ind i rummet](https://www.paolo.design/dk/art)
 
 ### Tre sprog, tre grunde
 
-Italiensk fordi det er mit modersmål, engelsk fordi jeg har et **C1**, dansk fordi jeg sigter mod **København**. Hver eneste streng på sitet findes på alle tre.
+Italiensk, fordi det er mit modersmål, engelsk, fordi jeg har **C1**, dansk, fordi jeg sigter mod **København**. Hver eneste streng på sitet findes på alle tre.
 
 ### Det usynlige håndværk
 
-Genererede design-tokens, tilgængelighed (skip-links, route-announcer, reduced motion), **Vitest- og Playwright**-suiter, SEO pr. rute med prerendering, GDPR-kompatibelt cookie-samtykke. Den del, du kun ser, hvis du åbner DevTools, men den er der alligevel.
+Genererede design-tokens, tilgængelighed (skip-links, route-announcer, reduced motion), **Vitest- og Playwright**-suiter, SEO pr. rute med prerendering, GDPR-kompatibelt cookie-samtykke. Det er den del, du kun ser, hvis du åbner DevTools, men den er der alligevel.

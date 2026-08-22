@@ -188,13 +188,57 @@
     padding: var(--dt-spacing-15) var(--dt-spacing-7) var(--dt-spacing-10);
   }
 
+  /* Three columns, not one stacked list. The three groups are short and
+     unrelated to each other, so stacking them made the footer four screens of
+     scrolling for nine links. */
   .footer-container {
-    grid-template-columns: 1fr;
-    gap: var(--dt-spacing-14);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--dt-spacing-5);
+    align-items: start;
+  }
+
+  .footer-column {
+    gap: var(--dt-spacing-5);
+  }
+
+  .footer-links {
+    gap: var(--dt-spacing-4);
   }
 
   .footer-heading {
-    font-size: var(--dt-typography-fontSize-lg);
+    font-size: var(--dt-typography-fontSize-sm);
+  }
+
+  /* The address under each contact label is what forced a 200px column:
+     "paolo.frassato@gmail.com" is 24 characters and a third of a 390px screen
+     is 120. On a phone you tap the link, you don't read the address off it — so
+     it leaves the screen and stays in the accessible name, where a screen
+     reader still announces "Email paolo.frassato@gmail.com". */
+  .footer-link-value {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* With the value gone the label *is* the link, so it stops reading as the
+     caption above one. */
+  .footer-link-label {
+    opacity: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: var(--dt-typography-fontSize-base);
+  }
+
+  .footer-link {
+    /* Long single words ("Contattami") get to break rather than push the
+       column past its third of the screen. */
+    overflow-wrap: anywhere;
   }
 
   .footer-bottom {
@@ -207,20 +251,24 @@
     padding: var(--dt-spacing-14) var(--dt-spacing-5) var(--dt-spacing-8);
   }
 
+  /* Three columns on a 390px screen: 40px of gutter each would leave the
+     columns at 90px. The gap shrinks with the screen, it does not grow. */
   .footer-container {
-    gap: var(--dt-spacing-12);
+    gap: var(--dt-spacing-4);
   }
 
   .footer-links {
-    gap: var(--dt-spacing-5);
+    gap: var(--dt-spacing-4);
   }
 
   .footer-link {
     font-size: var(--dt-typography-fontSize-sm);
   }
 
+  /* The label is the visible link here, so it follows .footer-link down rather
+     than shrinking a step further. */
   .footer-link-label {
-    font-size: var(--dt-typography-fontSize-xs);
+    font-size: var(--dt-typography-fontSize-sm);
   }
 
   .footer-bottom {
@@ -228,4 +276,3 @@
     padding-top: var(--dt-spacing-7);
   }
 }
-

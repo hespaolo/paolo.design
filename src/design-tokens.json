@@ -2,7 +2,7 @@
   "color": {
     "base": {
       "black": "#000000",
-      "white": "#FFFFFF",
+      "white": "#ffffff",
       "ink": "#121212",
       "transparent": "transparent"
     },
@@ -29,14 +29,14 @@
           "instagram": "white",
           "instagramHover": "#f5f5f5",
           "logo": "rgba(248, 247, 243, 0.85)",
-          "world": "rgba(42, 42, 42, 0.8)"
+          "art": "rgba(42, 42, 42, 0.8)"
         },
         "match": {
-          "page": "#FFE6F5",
+          "page": "#ffe6f5",
           "pageTranslucent": "rgba(255, 230, 245, 0.7)",
           "overlay": "#ecd4d0"
         },
-        "world": {
+        "art": {
           "overlay": "#250e30"
         },
         "loading": "rgba(0, 0, 0, 0.8)",
@@ -47,6 +47,7 @@
         "glassHover": "rgba(255, 255, 255, 0.22)",
         "glassPill": "rgba(255, 255, 255, 0.1)",
         "glassPillStrong": "rgba(255, 255, 255, 0.15)",
+        "glassPillOnLight": "rgba(250, 249, 245, 0.88)",
         "whoami": {
           "design": "rgba(109, 45, 142, 0.2)",
           "it": "rgba(45, 68, 142, 0.2)"
@@ -59,12 +60,12 @@
       },
       "text": {
         "primary": "#121212",
-        "secondary": "#4A4A4A",
+        "secondary": "#4a4a4a",
         "tertiary": "#2c2c2c",
         "inverse": "rgba(255, 255, 255, 0.87)",
-        "white": "#FFFFFF",
-        "match": "#FC456D",
-        "world": "#ffffff",
+        "white": "#ffffff",
+        "match": "#fc456d",
+        "art": "#ffffff",
         "onDark": "rgba(255, 255, 255, 0.7)",
         "onDarkSubtle": "rgba(255, 255, 255, 0.65)",
         "onDarkMuted": "rgba(255, 255, 255, 0.62)",
@@ -73,17 +74,18 @@
         "onLight": "rgba(18, 18, 18, 0.7)"
       },
       "border": {
-        "default": "#5B5A54",
+        "default": "#5b5a54",
         "opacity": 0.7,
         "width": "2px",
         "instagram": "rgba(91, 90, 84, 0.3)",
         "instagramHover": "rgba(91, 90, 84, 0.5)",
-        "world": "#F8F7F3",
+        "art": "#f8f7f3",
         "stroke": "rgba(91, 90, 84, 0.8)",
         "glass": "rgba(255, 255, 255, 0.15)",
         "glassSubtle": "rgba(255, 255, 255, 0.12)",
         "glassChip": "rgba(255, 255, 255, 0.22)",
         "divider": "rgba(255, 255, 255, 0.1)",
+        "inkSubtle": "rgba(0, 0, 0, 0.06)",
         "ink": "rgba(0, 0, 0, 0.12)",
         "inkStrong": "rgba(0, 0, 0, 0.16)"
       },
@@ -137,13 +139,13 @@
     },
     "legal": {
       "page": {
-        "bg": "#FFFFFF"
+        "bg": "#ffffff"
       },
       "text": {
         "strong": "#111111",
-        "body": "#2A2A2A",
+        "body": "#2a2a2a",
         "meta": "#555555",
-        "faded": "#777777"
+        "faded": "#666666"
       }
     },
     "cookie": {
@@ -152,19 +154,19 @@
         "button": {
           "border": "rgba(255, 255, 255, 0.3)",
           "accept": {
-            "hover": "#E8E8E8"
+            "hover": "#e8e8e8"
           }
         }
       }
     },
     "match": {
       "like": {
-        "from": "#C4F040",
-        "to": "#6ED63E"
+        "from": "#c4f040",
+        "to": "#6ed63e"
       },
       "nope": {
-        "from": "#FF2D7A",
-        "to": "#FF6B4A"
+        "from": "#ff2d7a",
+        "to": "#ff6b4a"
       }
     },
     "buzzer": {
@@ -178,15 +180,15 @@
     },
     "home": {
       "cream": {
-        "light": "#FCF9F8",
-        "warm": "#F8F7F2"
+        "light": "#fcf9f8",
+        "warm": "#f8f7f2"
       }
     }
   },
   "typography": {
     "fontFamily": {
-      "primary": "\"SF Pro\", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      "heading": "\"FuturBol\", var(--font-sf-pro)"
+      "primary": "'SF Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "heading": "'FuturBol', var(--font-sf-pro)"
     },
     "fontSize": {
       "2xs": "11px",
@@ -236,18 +238,18 @@
         },
         "verticalTitle": "5rem",
         "hero": {
-          "clamp": "clamp(96px, 8vw, 140px)",
-          "min": "96px",
-          "max": "140px",
+          "clamp": "clamp(77px, 6.4vw, 112px)",
+          "min": "77px",
+          "max": "112px",
           "large": {
-            "clamp": "clamp(110px, 7vw, 160px)",
-            "min": "110px",
-            "max": "160px"
+            "clamp": "clamp(88px, 5.6vw, 128px)",
+            "min": "88px",
+            "max": "128px"
           },
           "4k": {
-            "clamp": "clamp(140px, 8vw, 180px)",
-            "min": "140px",
-            "max": "180px"
+            "clamp": "clamp(112px, 6.4vw, 144px)",
+            "min": "112px",
+            "max": "144px"
           }
         },
         "heroSubtitle": {
@@ -581,7 +583,7 @@
       "menuOverlay": -1,
       "expanded": 50,
       "expandedClose": 60,
-      "worldNav": 100,
+      "artNav": 100,
       "loading": 9999
     },
     "breakpoint": {
@@ -627,6 +629,7 @@
     "xl": "0 8px 30px rgba(0, 0, 0, 0.12)",
     "button": "0 4px 12px rgba(0, 0, 0, 0.15)",
     "buttonHover": "0 6px 16px rgba(0, 0, 0, 0.2)",
+    "glowMatch": "0 0 22px 2px rgba(254, 114, 86, 0.55), 0 0 8px rgba(251, 43, 122, 0.4)",
     "projectNode": "0 4px 16px rgba(0, 0, 0, 0.1)",
     "projectNodeHover": "0 8px 24px rgba(0, 0, 0, 0.12)",
     "cookieBanner": "0 8px 32px rgba(0, 0, 0, 0.4)",
@@ -677,9 +680,9 @@
       "easeIn": "ease-in",
       "easeInOut": "ease-in-out",
       "cubic": "cubic-bezier(0.16, 1, 0.3, 1)",
-      "cubicFast": "cubic-bezier(0.4, 0.0, 1, 1)",
+      "cubicFast": "cubic-bezier(0.4, 0, 1, 1)",
       "cubicSmooth": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-      "cubicBounce": "cubic-bezier(.2,.8,.2,1)",
+      "cubicBounce": "cubic-bezier(0.2, 0.8, 0.2, 1)",
       "softSpring": "cubic-bezier(0.2, 0.7, 0.2, 1)",
       "spring": {
         "damping": 25,
@@ -732,6 +735,13 @@
     },
     "swipe": {
       "cardBottomPadding": "80px"
+    }
+  },
+  "size": {
+    "button": {
+      "sm": "44px",
+      "md": "52px",
+      "lg": "64px"
     }
   }
 }

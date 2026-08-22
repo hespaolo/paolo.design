@@ -56,7 +56,7 @@ export const LegalSection = memo(({ title, body }: SectionProps) => (
       if (trimmed.startsWith('- ')) {
         const items = trimmed
           .split('\n')
-          .map((line) => line.replace(/^- /, '').trim())
+          .map(line => line.replace(/^- /, '').trim())
           .filter(Boolean)
         return (
           <ul className="legal-section__list" key={idx}>

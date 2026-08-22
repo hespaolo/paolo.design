@@ -72,4 +72,3 @@ main().catch(error => {
   console.error('Unexpected error during original image cleanup:', error)
   process.exitCode = 1
 })
-

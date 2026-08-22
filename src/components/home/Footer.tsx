@@ -9,7 +9,7 @@ import './Footer.css'
 const Footer = memo(() => {
   const { t } = useI18n()
   const { openBanner } = useCookieConsent()
-  
+
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -52,7 +52,7 @@ const Footer = memo(() => {
             </li>
           </ul>
         </div>
-        
+
         <div className="footer-column">
           <h3 className="footer-heading">{t('footer.misc.title')}</h3>
           <ul className="footer-links">
@@ -67,18 +67,12 @@ const Footer = memo(() => {
               </a>
             </li>
             <li>
-              <LangLink
-                to="/world"
-                className="footer-link"
-              >
+              <LangLink to="/art" className="footer-link">
                 {t('footer.misc.art')}
               </LangLink>
             </li>
             <li>
-              <LangLink
-                to="/manifesto"
-                className="footer-link"
-              >
+              <LangLink to="/manifesto" className="footer-link">
                 {t('footer.misc.manifesto')}
               </LangLink>
             </li>
@@ -105,7 +99,7 @@ const Footer = memo(() => {
                   trackClick('manage-cookies', { source: 'footer' })
                   openBanner()
                 }}
-                className="footer-link footer-link-button"
+                className="footer-link footer-link-button tap-44"
               >
                 {t('footer.legal.manage_cookies')}
               </button>
@@ -115,9 +109,7 @@ const Footer = memo(() => {
       </div>
 
       <div className="footer-bottom">
-        <p className="footer-copyright">
-          © {new Date().getFullYear()} Paolo Frassato
-        </p>
+        <p className="footer-copyright">© {new Date().getFullYear()} Paolo Frassato</p>
       </div>
     </footer>
   )
@@ -126,4 +118,3 @@ const Footer = memo(() => {
 Footer.displayName = 'Footer'
 
 export default Footer
-

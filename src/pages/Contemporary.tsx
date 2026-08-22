@@ -42,27 +42,47 @@ const Contemporary = memo(() => {
           />
 
           <p className="home-subtitle" style={{ paddingRight: 0 }}>
-            {t('contemporary.tagline.line1')}<br className="tagline-br" />
-            {t('contemporary.tagline.line2')}<br className="tagline-br" />
+            {t('contemporary.tagline.line1')}
+            <br className="tagline-br" />
+            {t('contemporary.tagline.line2')}
+            <br className="tagline-br" />
             {t('contemporary.tagline.line3')}
           </p>
           <p
             className="home-byline"
-            style={{ padding: 'revert', letterSpacing: 'normal', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)' }}
+            style={{
+              padding: 'revert',
+              letterSpacing: 'normal',
+              fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
+            }}
           >
             NO!
           </p>
 
           <p className="home-subtitle">
-            {t('contemporary.facet_explainer')}<br /><br />
+            {t('contemporary.facet_explainer')}
+            <br />
+            <br />
             {t('contemporary.facet_below')}
           </p>
           <div className="hero-cta-group">
-            <LangLink to="/match?standalone=true" aria-label={t('home.cta_match')} style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <Button showHighlight variant="match">{t('home.cta_match')}</Button>
+            <LangLink
+              to="/match?standalone=true"
+              aria-label={t('home.cta_match')}
+              style={{ textDecoration: 'none', display: 'inline-block' }}
+            >
+              <Button showHighlight variant="match" size="lg">
+                {t('home.cta_match')}
+              </Button>
             </LangLink>
-            <LangLink to="/queer" aria-label="Queer?" style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <Button variant="outline-light">Queer?</Button>
+            <LangLink
+              to="/queer"
+              aria-label="Queer?"
+              style={{ textDecoration: 'none', display: 'inline-block' }}
+            >
+              <Button variant="outline-light" size="lg">
+                Queer?
+              </Button>
             </LangLink>
           </div>
         </div>

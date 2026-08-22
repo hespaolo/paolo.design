@@ -7,8 +7,7 @@ type SmoothScrollOptions = {
 }
 
 // easeInOutCubic: gentle acceleration in, gentle deceleration out.
-const easeInOutCubic = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 /**
  * Smoothly scroll the window to an absolute Y position.
@@ -33,7 +32,9 @@ export function smoothScrollTo(targetTop: number, { duration }: SmoothScrollOpti
 
   let startTime: number | null = null
   let cancelled = false
-  const cancel = () => { cancelled = true }
+  const cancel = () => {
+    cancelled = true
+  }
   window.addEventListener('wheel', cancel, { passive: true, once: true })
   window.addEventListener('touchstart', cancel, { passive: true, once: true })
 
@@ -43,7 +44,10 @@ export function smoothScrollTo(targetTop: number, { duration }: SmoothScrollOpti
   }
 
   const step = (now: number) => {
-    if (cancelled) { cleanup(); return }
+    if (cancelled) {
+      cleanup()
+      return
+    }
     if (startTime === null) startTime = now
     const progress = Math.min((now - startTime) / dur, 1)
     window.scrollTo({ top: start + distance * easeInOutCubic(progress) })

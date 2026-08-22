@@ -160,26 +160,6 @@
     ]
   },
   {
-    "id": 8,
-    "year": 2025,
-    "showInMatch": false,
-    "showInHome": false,
-    "homeSection": "websites",
-    "category": null,
-    "company": "NOBS TATTOO 3D",
-    "companyLink": "https://thankyou-5jcj.onrender.com",
-    "context": "internship",
-    "client": "NOBS Tattoo Club",
-    "teamSize": 1,
-    "imageUrls": [
-      "/matchprojects/8nobs3d/0 thx.webp",
-      "/matchprojects/8nobs3d/1 thx.webp",
-      "/matchprojects/8nobs3d/2 thx.webp",
-      "/matchprojects/8nobs3d/3 thx.webp",
-      "/matchprojects/8nobs3d/4 thx.webp"
-    ]
-  },
-  {
     "id": 9,
     "year": 2025,
     "showInMatch": true,
@@ -326,6 +306,45 @@
     "year": 2026,
     "showInMatch": true,
     "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "CORNERSTORINO.IT",
+    "companyLink": "https://www.cornerstorino.it",
+    "context": "client",
+    "client": "Corners Torino",
+    "teamSize": 1,
+    "imageUrls": [
+      "/matchprojects/17corners/01-home-hero.webp",
+      "/matchprojects/17corners/02-banqueting.webp",
+      "/matchprojects/17corners/03-processo.webp",
+      "/matchprojects/17corners/04-menu.webp",
+      "/matchprojects/17corners/05-contatti.webp"
+    ]
+  },
+  {
+    "id": 18,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "NANA.APP",
+    "companyLink": "https://def-nana-app-and-landing.onrender.com/",
+    "context": "academic",
+    "client": null,
+    "teamSize": 4,
+    "imageUrls": [
+      "/matchprojects/18nana/01-landing-hero.webp",
+      "/matchprojects/18nana/02-landing-passi.webp",
+      "/matchprojects/18nana/03-landing-riconosciti.webp",
+      "/matchprojects/18nana/04-app.webp"
+    ]
+  },
+  {
+    "id": 19,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
     "homeSection": "other",
     "category": "New Media Art",
     "company": "CLUB SILENCIO",
@@ -334,14 +353,14 @@
     "client": "Club Silencio",
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/17nucleo/01-light-arc.webp",
-      "/matchprojects/17nucleo/02-visual-camera.webp",
-      "/matchprojects/17nucleo/03-visual-mrsn.webp",
-      "/matchprojects/17nucleo/04-gobo-beam.webp",
-      "/matchprojects/17nucleo/05-volumetric-beam.webp",
-      "/matchprojects/17nucleo/06-workshop-beam.webp",
-      "/matchprojects/17nucleo/07-crowd-haze.webp",
-      "/matchprojects/17nucleo/08-dmx-node.webp"
+      "/matchprojects/19nucleo/01-light-arc.webp",
+      "/matchprojects/19nucleo/02-visual-camera.webp",
+      "/matchprojects/19nucleo/03-visual-mrsn.webp",
+      "/matchprojects/19nucleo/04-gobo-beam.webp",
+      "/matchprojects/19nucleo/05-volumetric-beam.webp",
+      "/matchprojects/19nucleo/06-workshop-beam.webp",
+      "/matchprojects/19nucleo/07-crowd-haze.webp",
+      "/matchprojects/19nucleo/08-dmx-node.webp"
     ]
   }
 ]

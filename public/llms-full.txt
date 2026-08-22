@@ -12,9 +12,9 @@ Paolo describes himself as "half nerd, half designer. 100% into creating stories
 
 ### Background
 
-Paolo's career began as a web developer, which gave him a deep understanding of structural logic and information architecture. Over the years that foundation naturally expanded into UI/UX design and visual design, fields he now operates in with a maturity rare for his professional age.
+Paolo trained for five years in computer science at IIS Europa Unita in Chivasso, qualifying as a *perito informatico*, then worked three years in IT — first as a web developer, then moving into UI/UX design. That foundation gave him a deep understanding of structural logic and information architecture, and expanded into UI/UX and visual design, fields he now operates in with a maturity rare for his professional age.
 
-He spent six months as a full-stack developer (Angular) on **NPRI**, the management platform for Lombardy's local health authorities and hospitals, consulting through **Neosyn** (Reply group) for **Regione Lombardia**. Working on a production system at regional scale taught him to navigate technical constraints and institutional requirements, to document on Confluence and manage work through Jira, and to onboard two new colleagues along the way. He also spent six months as UI/UX designer at **NOBS Tattoo Club** in Turin.
+He spent six months as a full-stack developer (Angular) on **NPRI**, the management platform for Lombardy's local health authorities and hospitals, consulting through **Neosyn** (Reply group) for **Regione Lombardia**. Working on a production system at regional scale taught him to navigate technical constraints and institutional requirements, to document on Confluence and manage work through Jira, and to onboard two new colleagues along the way. He also spent six months as a UI/UX designer at **NOBS Tattoo Club** in Turin.
 
 Over the last year he has been growing a 3D practice with **Blender**, used to integrate scenography, mockups, and three-dimensional dynamics within interfaces and digital projects.
 
@@ -56,8 +56,10 @@ The site is available in three languages: English (en), Italian (it), and Danish
 - `/home`: landing page with 3D hero, about, projects, contacts, hobbies
 - `/match`: Tinder-style project gallery
 - `/manifesto`: how Paolo thinks about design (design as problem solving, his method, bold minimalism, his north stars)
+- `/services`: packages, pricing and full commercial terms
+- `/about`: the full path, as a vertical timeline
 - `/world`: interactive 3D room exploration
-- `/allarme-regio`: a class meme turned into a real tool, one button alerts the whole IAAD class when the lesson is at the Regio Parco campus
+- `/allarme-regio`: a class meme turned into a real tool — one button alerts the whole IAAD class when the lesson is at the Regio Parco campus
 - `/contemporary`: visual essay on identity
 - `/queer`: personal visual project
 - `/privacy`: privacy policy
@@ -69,9 +71,9 @@ The site is available in three languages: English (en), Italian (it), and Danish
 
 **Subtitle**: Andy Warhol meets Paolo, a journey on our insecurities.
 
-The portrait replaces the eyes with a series of teeth, transforming Paolo's most hated flaw, crooked teeth, into the focal point of the image. What he has always tried to hide becomes impossible to ignore, exposed in the place where one normally directs their gaze.
+The portrait replaces the eyes with a series of teeth, transforming Paolo's most hated flaw, crooked teeth, into the focal point of the image. What he has always tried to hide becomes impossible to ignore, exposed in the place where people normally direct their gaze.
 
-The work stems from the desire to directly confront a part of himself that has always caused discomfort, hoping one day to be able to correct it but choosing, in the present, to give it a central role.
+The work stems from the desire to directly confront a part of himself that has always caused discomfort: he hopes one day to be able to correct it but chooses, in the present, to give it a central role.
 
 The reference to Andy Warhol is intentional: just as Warhol transformed his physical insecurities, his nose and hair, into part of his artistic identity, this portrait attempts to do the same. The flaw is not celebrated, but recognized, looked at, and transformed into visual language.
 
@@ -79,11 +81,11 @@ The reference to Andy Warhol is intentional: just as Warhol transformed his phys
 
 ---
 
-## Project: NOBS: 6 months as UI/UX Designer
+## Project: NOBS Tattoo Club
 
 **Subtitle**: What happens when a tattoo club lets you touch all of its digital.
 
-A six-month internship as UI/UX designer at NOBS Tattoo Club in central Turin: one client, three deliverables, three disciplines.
+A six-month internship as a UI/UX designer at NOBS Tattoo Club in central Turin: one client, three deliverables, three disciplines.
 
 **Chapter 1: the kiosk.** An interactive "touch-first" digital display installed on a 17-inch vertical monitor at the entrance of the club. Designed through a co-design process with Alice Bava, Paolo's counterpart at NOBS; built with paper sketches, Figma and finally Framer, chosen so non-technical people could edit content autonomously. Extremely efficient engineering at near-zero cost: no custom domain, an optimized local architecture, dedicated shortcuts launching the interface in fullscreen, and a custom-built Chrome extension handling automatic refresh and return to home after inactivity.
 
@@ -177,23 +179,33 @@ A 360-degree advertising campaign designed with a colleague, spanning various to
 
 ---
 
-## Project: MyContemporary
+## Project: My Contemporary
 
-**Subtitle**: Personal portfolio & experiments.
+**Subtitle**: Your infinite canvas of contemporary art, explained simply.
 
-An experimental portfolio showcasing creative work and personal projects: a space for artistic expression and design exploration.
+My Contemporary is an infinite, pannable canvas of contemporary art with a search engine: for every work, the meaning, without the big words. It starts from a common question — why is contemporary art so hard to understand? The art isn't the obstacle, the language around it is.
 
 **Tools**: React, Three.js, TypeScript.
 
 ---
 
-## Project: Chess 3D
+## Project: CHESS-O
 
-**Subtitle**: Interactive 3D chess experience.
+**Subtitle**: Interactive 3D chess with a cheeky toilet mode.
 
-An immersive 3D chess game built with modern web technologies. The classic game of chess in a stunning three-dimensional environment.
+An immersive, playable 3D chess scene running in the browser, built with Blender, glTF optimization and Three.js. The name plays on the assonance between CHESS-O and *cesso*, Italian slang for toilet: in toilet mode every piece becomes a bathroom object. It is where Paolo's 3D practice on the web started.
 
-**Tools**: Three.js, React, TypeScript.
+**Tools**: Blender, Three.js, React, TypeScript.
+
+---
+
+## Project: Corners Torino
+
+**Subtitle**: Corporate catering, with menus the client updates from a CMS.
+
+A website for Corners, a catering and banqueting company in Turin working with corporate clients — twenty years of coffee breaks, lunches and gala dinners for companies, business schools and museums. The visual system is built out of the logo's own brackets (*frame your event*): content sits in rounded, gradient-filled cards on a near-black ground, with magenta and acid green separating catering from banqueting. The distinguishing feature is the CMS: menus change per event, per season and per client, so dishes, descriptions, prices and dietary variants are edited by the client rather than hardcoded. Live at https://www.cornerstorino.it
+
+**Tools**: Web design, art direction, CMS.
 
 ---
 
@@ -220,6 +232,45 @@ Aurora is a concept device that transforms emotions into sound. An emotion-to-so
 If a client could see only one of Paolo's projects, it would be this site: strategy, design and code, all his, in three languages (en/it/dk). Highlights: the deliberate choice of "paolo.design" over his legal name (keeping personal reputation and brand on separate tracks); the Match page story (started as an all-in Tinder-style swipe, reshaped by the process into swipe + a working home); the explorable 3D room at /world (the technically hardest piece); generated design tokens, accessibility, Vitest + Playwright suites, per-route SEO with prerendering, GDPR-compliant consent. His method with AI, in his own words: "I have an idea and I expand it with AI; I try to never delegate the reasoning to AI."
 
 **Tools**: React, TypeScript, Three.js, Vite, GSAP, Framer Motion, Vitest + Playwright.
+
+---
+
+## Services and pricing
+
+Paolo works on three packages. All prices are starting prices and exclude VAT; the list is calibrated for the Italian market, and international projects get a dedicated quote.
+
+### Branding — from EUR 1,500
+
+For people starting from scratch, or with an identity that no longer represents them. Includes an initial moodboard approved together, logo and mark system, color palette and type selection, core applications of the identity, and final files ready to use. Does not include the website, copywriting, or print production. Delivery 2-3 weeks, 1 revision, roughly 2 hours of the client's time, no technical support included.
+Optional add-on: a basic design system for EUR 300 — the agreed components (buttons, cards, essential atomic design), each with its states, delivered as a library and a documentation page.
+
+### Simple site — from EUR 2,500
+
+The most chosen package. For people who need a website that works and looks like nobody else's. Includes custom web design (not a template), development and launch, legal pages and GDPR compliance, responsive layout, baseline performance and accessibility, and 3 months of technical support and bugfixing. Does not include SEO, Google Business Profile, copy, photos, content, domain, hosting or GDPR services. Delivery 4-6 weeks, 1 revision, roughly 3 hours of the client's time.
+Optional add-on: technical and local SEO plus a configured Google Business Profile for EUR 500.
+
+### Advanced website — from EUR 5,000
+
+For people who want to be found, measured, and to manage the content themselves. Includes everything in the previous package plus a full design system, advanced SEO, GEO (Generative Engine Optimization — being cited by AI assistants, not only found on Google), Google Business Profile, Google Analytics, and 6 months of technical support and bugfixing. Delivery 8-12 weeks, 2 revisions, roughly 5 hours of the client's time.
+
+Projects that do not fit any of the three — branding and website together, e-commerce, anything larger — get a custom quote.
+
+### Commercial terms
+
+- Payment: 45% on signature of the quote, 55% on completion before going live. No work starts before the first payment.
+- Revisions: the client has 48 hours to respond to each delivery. After 48 hours the revision counts as used. Exception on branding: if the client does not respond to the initial moodboard, the revision is not lost, but the project slips and the delay is the client's, since work cannot start without an approved moodboard.
+- Delivery times hold as long as revisions stay inside the 48-hour window.
+- Technical support covers fixing malfunctions in the delivered work, measured against the quote. It does not cover new features, pages or sections; content, copy or image changes; failures caused by hosting, domain, CMS, plugins or third-party services; problems caused by changes made by others; adjustments required by new regulations or external service updates; training, ongoing consulting, editorial management or campaigns; or restoring data not lost through a defect in the delivered work. Anything not covered remains possible with a new quote.
+- GDPR: Paolo implements the cookie banner, the policies and the consent configuration. Any subscription to an external service (Iubenda, Cookiebot and similar) is the client's cost.
+- The client provides domain, hosting, any GDPR services and the CMS; they stay in the client's name.
+- Further work is always possible with a new quote.
+
+### Process
+
+1. Intro call, thirty minutes, free.
+2. Signed proposal and 45% up front.
+3. Design and the revisions the package includes.
+4. Balance, launch, file handoff, and the support period begins.
 
 ---
 

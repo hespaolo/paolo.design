@@ -69,15 +69,15 @@ An **archive of the absurd**: the cabinet of wonders in editorial form.
 
 ### The inspiration
 
-I transpose the charm of medieval and 20th century *Wunderkammer* into a contemporary editorial format, where unrelated objects generate **new dreamlike meanings**.
+I transpose the charm of medieval and 20th-century *Wunderkammer* into a contemporary editorial format, where unrelated objects generate **new dreamlike meanings**.
 
 ### The method
 
-**Digital collage** in Photoshop, iconographic research in *open access* archives, and layout crafted in InDesign.
+**Digital collage** in Photoshop, iconographic research in *open-access* archives, and layout crafted in InDesign.
 
 ### What I learned
 
-I refined my *analog digital* visual language and discovered how the **ready made** turns chaos into a coherent identity.
+I refined my *analog-digital* visual language and discovered how the **ready-made** turns chaos into a coherent identity.
 
 # IT
 
@@ -107,7 +107,7 @@ Un **archivio dell'assurdo**: la stanza delle meraviglie in formato editoriale.
 
 - Introspezione nel mio linguaggio visivo
 - Trovate nuove ispirazioni
-- Migliorato il mio artigianato
+- Affinato il mio mestiere
 
 ## Steps
 
@@ -121,7 +121,7 @@ Traspongo il fascino delle *Wunderkammer* medievali e novecentesche in un format
 
 ### Cosa ho imparato
 
-Ho affinato il linguaggio visivo *analogico digitale* e scoperto come il **ready made** trasformi il caos in un'identità coerente.
+Ho affinato il linguaggio visivo *analogico-digitale* e scoperto come il **ready-made** trasformi il caos in un'identità coerente.
 
 # DK
 
@@ -145,7 +145,7 @@ Et **absurditetens arkiv**: vidunderkammeret i redaktionel form.
 
 - Adobe Photoshop
 - Adobe InDesign
-- Open Access Arkiver
+- Open access-arkiver
 
 ## Achievements
 
@@ -165,4 +165,4 @@ Jeg overfører charmen fra middelalderens og det 20. århundredes *Wunderkammer*
 
 ### Hvad jeg lærte
 
-Jeg forfinede mit *analog digitale* visuelle sprog og opdagede, hvordan **ready made** forvandler kaos til en sammenhængende identitet.
+Jeg forfinede mit *analog-digitale* visuelle sprog og opdagede, hvordan **ready-made** forvandler kaos til en sammenhængende identitet.

@@ -30,13 +30,16 @@ const warnings = []
 // ---------------------------------------------------------------------------
 
 const files = readdirSync(contentDir)
-  .filter((name) => name.endsWith('.md') && !name.startsWith('_'))
+  .filter(name => name.endsWith('.md') && !name.startsWith('_'))
   .sort()
 
 const projects = []
 for (const name of files) {
   try {
-    projects.push({ file: name, ...parseProject(readFileSync(join(contentDir, name), 'utf8'), name) })
+    projects.push({
+      file: name,
+      ...parseProject(readFileSync(join(contentDir, name), 'utf8'), name),
+    })
   } catch (error) {
     errors.push(error.message)
   }
@@ -57,7 +60,9 @@ for (const { file, meta, locales } of projects) {
   if (!CONTEXTS.includes(meta.context))
     errors.push(`${file}: invalid context "${meta.context}" (allowed: ${CONTEXTS.join(', ')})`)
   if (!HOME_SECTIONS.includes(meta.homeSection))
-    errors.push(`${file}: invalid homeSection "${meta.homeSection}" (allowed: websites, other, null)`)
+    errors.push(
+      `${file}: invalid homeSection "${meta.homeSection}" (allowed: websites, other, null)`,
+    )
   if (!Array.isArray(meta.imageUrls) || meta.imageUrls.length === 0)
     errors.push(`${file}: imageUrls must be a non-empty list`)
 
@@ -88,24 +93,28 @@ for (const { file, meta, locales } of projects) {
     const locale = locales[lang] ?? {}
     for (const field of ['technologies', 'achievements', 'hobbies']) {
       if ((locale[field]?.length ?? 0) > MAX_LIST_ITEMS)
-        errors.push(`${file} [${lang}]: more than ${MAX_LIST_ITEMS} ${field} (the app ignores the rest)`)
+        errors.push(
+          `${file} [${lang}]: more than ${MAX_LIST_ITEMS} ${field} (the app ignores the rest)`,
+        )
     }
     if ((locale.steps?.length ?? 0) > MAX_STEPS)
       errors.push(`${file} [${lang}]: more than ${MAX_STEPS} steps (the app ignores the rest)`)
     if (!locale.title)
-      errors.push(`${file} [${lang}]: missing Title (every project needs one, ProjectPage can render any id)`)
+      errors.push(
+        `${file} [${lang}]: missing Title (every project needs one, ProjectPage can render any id)`,
+      )
   }
 }
 
 function structureOf(locale) {
   return JSON.stringify({
     fields: ['title', 'subtitle', 'description', 'role', 'duration'].filter(
-      (field) => locale[field] !== undefined,
+      field => locale[field] !== undefined,
     ),
     lists: Object.fromEntries(
-      ['technologies', 'achievements', 'hobbies'].map((field) => [field, locale[field]?.length ?? 0]),
+      ['technologies', 'achievements', 'hobbies'].map(field => [field, locale[field]?.length ?? 0]),
     ),
-    steps: (locale.steps ?? []).map((step) => ({
+    steps: (locale.steps ?? []).map(step => ({
       link: step.link !== undefined,
       linkLabel: step.linkLabel !== undefined,
     })),
@@ -125,7 +134,7 @@ projects.sort((a, b) => a.meta.id - b.meta.id)
 // ---------------------------------------------------------------------------
 
 const matchItems = projects.map(({ meta }) =>
-  Object.fromEntries(META_FIELDS.map((field) => [field, meta[field]])),
+  Object.fromEntries(META_FIELDS.map(field => [field, meta[field]])),
 )
 const matchItemsPath = join(root, 'src', 'data', 'matchItems.json')
 const matchItemsOut = JSON.stringify(matchItems, null, 2) + '\n'
@@ -137,12 +146,21 @@ const matchItemsOut = JSON.stringify(matchItems, null, 2) + '\n'
 
 let changed = false
 
+// The repo is checked out with core.autocrlf=true, so anything prettier or an editor
+// rewrites comes back CRLF while this script writes LF. Comparing raw bytes made
+// --check call the targets stale after every commit hook, over a difference git itself
+// normalises away: a guard that is always red guards nothing. Same reason as the
+// identical normalisation in scripts/build-sitemap.mjs.
+const sameText = (a, b) => a.replace(/\r\n/g, '\n') === b.replace(/\r\n/g, '\n')
+
 function writeTarget(path, output, label) {
   const current = readFileSync(path, 'utf8')
-  if (current === output) return
+  if (sameText(current, output)) return
   changed = true
   if (checkOnly) {
-    console.error(`STALE ${label} is out of date with content/projects/ (run: npm run projects:build)`)
+    console.error(
+      `STALE ${label} is out of date with content/projects/ (run: npm run projects:build)`,
+    )
   } else {
     writeFileSync(path, output, 'utf8')
     console.log(`wrote ${label}`)

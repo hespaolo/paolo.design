@@ -51,7 +51,7 @@ Website and branding in a team of five: communication, videos with a hybrid AI w
 
 ### More than a project
 
-Aurora isn't just any project: it's **the one that launched me** into the world of startups. The device hasn't seen the light yet, it remains one of my *best works* anyway.
+Aurora isn't just any project. It's **the one that launched me** into the world of startups. The device hasn't seen the light of day yet, but it remains one of my *best works* anyway.
 
 ### Born at a hackathon
 
@@ -69,7 +69,7 @@ We stayed in touch with one of the judges, who became our **mentor** and opened 
 
 ### The communication hit the mark
 
-The most common feedback was *'Where can I buy it?'*, for a product that doesn't exist yet. That's how you know the communication **hit the mark**.
+The most common feedback was *"Where can I buy it?"*, for a product that doesn't exist yet. That's how you know the communication **hit the mark**.
 
 # IT
 
@@ -101,14 +101,14 @@ Sito web e branding in un team di cinque: comunicazione, video con un workflow i
 ## Achievements
 
 - Primo premio all'hackathon IAAD
-- Un mentor, e un primo assaggio di venture capital
+- Un mentor e un primo assaggio di venture capital
 - Branding, video e web costruiti da zero
 
 ## Steps
 
 ### Più di un progetto
 
-Aurora non è un progetto qualunque: è **quello che mi ha lanciato** nel mondo delle startup. Il device non ha ancora visto la luce, resta comunque uno dei miei *lavori migliori*.
+Aurora non è un progetto qualunque. È **quello che mi ha lanciato** nel mondo delle startup. Il device non ha ancora visto la luce, resta comunque uno dei miei *lavori migliori*.
 
 ### Nato da un hackathon
 
@@ -126,7 +126,7 @@ Restiamo in contatto con uno dei giudici, che diventa il nostro **mentor** e ci 
 
 ### La comunicazione ha fatto centro
 
-Il feedback più frequente è stato *'Dove posso comprarlo?'*, per un prodotto che ancora non esiste. È così che capisci che la comunicazione ha **colpito nel segno**.
+Il feedback più frequente è stato *"Dove posso comprarlo?"*, per un prodotto che ancora non esiste. È così che capisci che la comunicazione ha **colpito nel segno**.
 
 # DK
 
@@ -157,19 +157,19 @@ Website og branding i et team på fem: kommunikation, videoer med et hybridt AI-
 
 ## Achievements
 
-- Førstepræmie ved IAAD hackathonnet
-- En mentor, og en første smag af venture capital
+- Førstepræmie ved IAAD-hackathonnet
+- En mentor og en første forsmag på venture capital
 - Branding, video og web bygget fra bunden
 
 ## Steps
 
 ### Mere end et projekt
 
-Aurora er ikke et hvilket som helst projekt: det er **det, der lancerede mig** ind i startup verdenen. Enheden har endnu ikke set dagens lys, det er stadig et af mine *bedste arbejder*.
+Aurora er ikke et hvilket som helst projekt. Det er **det, der lancerede mig** ind i startup-verdenen. Enheden har endnu ikke set dagens lys, men det er stadig et af mine *bedste arbejder*.
 
 ### Født på et hackathon
 
-Det hele startede på et **IAAD hackathon** i oktober 2025: én uge, masser af sved, et hold på fem sultne efter at vinde… som tog **førstepræmien**.
+Det hele startede på et **IAAD-hackathon** i oktober 2025: én uge, masser af sved, et hold på fem sultne efter at vinde… som tog **førstepræmien**.
 
 ### Fra præmie til mentor
 
@@ -179,7 +179,7 @@ Vi holdt kontakten med en af dommerne, som blev vores **mentor** og åbnede dør
 
 **Ruben & Alessandro**: produkt og render.
 **Simone & Paolo T.**: målgruppe-, form- og stofundersøgelse.
-**Paolo Frassato**: kommunikation, videoer med et hybrid AI workflow, branding fra bunden og websiden.
+**Paolo Frassato**: kommunikation, videoer med et hybridt AI-workflow, branding fra bunden og websiden.
 
 ### Kommunikationen ramte plet
 

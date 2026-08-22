@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { useParams, Navigate, useNavigationType } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import Seo from '../components/seo/Seo'
+import LangLink from '../components/common/LangLink'
 import Footer from '../components/home/Footer'
 import { useI18n } from '../i18n'
 import matchItemsData from '../data/matchItems.json'
@@ -15,9 +16,15 @@ import ProjectHero from '../components/project/ProjectHero'
 import ProjectChapter from '../components/project/ProjectChapter'
 import ProjectGallery from '../components/project/ProjectGallery'
 import NextProjectLink from '../components/project/NextProjectLink'
+import FloatingActionBar from '../components/common/FloatingActionBar'
+import type { FloatingAction } from '../components/common/FloatingActionBar'
+import { ExternalArrowIcon, MailIcon } from '../components/ui/icons'
 import './ProjectPage.css'
 
 const matchItems = matchItemsData as MatchItemData[]
+
+/** The three packages, echoed under every case study. */
+const SERVICE_TIERS = [0, 1, 2] as const
 
 // Case-study reading order: websites carousel order, then the bento grid.
 const PROJECT_ORDER = [3, 16, 15, 13, 12, 14, 2, 4, 6, 7, 9, 10, 11]
@@ -26,10 +33,7 @@ const ProjectPage = memo(() => {
   const { id } = useParams<{ id: string }>()
   const { t } = useI18n()
 
-  const item = useMemo(
-    () => matchItems.find(p => p.id.toString() === id) ?? null,
-    [id]
-  )
+  const item = useMemo(() => matchItems.find(p => p.id.toString() === id) ?? null, [id])
 
   // Reset scroll on entry / id change — but not on browser back/forward,
   // where ScrollMemory (App.tsx) restores the saved position instead.
@@ -61,7 +65,12 @@ const ProjectPageContent = memo(
       const authored = data.projectDetails?.steps
       if (authored?.length) return authored
       // Fallback for projects with no authored narrative.
-      return [{ title: t('project.step.overview'), content: data.projectDetails?.description || data.subtitle || '' }]
+      return [
+        {
+          title: t('project.step.overview'),
+          content: data.projectDetails?.description || data.subtitle || '',
+        },
+      ]
     }, [data, t])
 
     // Hero consumes images[0]; chapters draw from the rest, one each while
@@ -70,7 +79,7 @@ const ProjectPageContent = memo(
       const pool = images.slice(1)
       let mediaCount = 0
       return chapters.map((_, i) =>
-        pool[i] ? { src: pool[i], lightboxIndex: i + 1, flip: mediaCount++ % 2 === 1 } : null
+        pool[i] ? { src: pool[i], lightboxIndex: i + 1, flip: mediaCount++ % 2 === 1 } : null,
       )
     }, [chapters, images])
 
@@ -98,13 +107,14 @@ const ProjectPageContent = memo(
         revealEls.forEach(el => el.classList.add('in'))
       } else {
         revealIO = new IntersectionObserver(
-          ents => ents.forEach(en => {
-            if (en.isIntersecting) {
-              en.target.classList.add('in')
-              revealIO?.unobserve(en.target)
-            }
-          }),
-          { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
+          ents =>
+            ents.forEach(en => {
+              if (en.isIntersecting) {
+                en.target.classList.add('in')
+                revealIO?.unobserve(en.target)
+              }
+            }),
+          { threshold: 0.14, rootMargin: '0px 0px -8% 0px' },
         )
         revealEls.forEach(el => revealIO!.observe(el))
       }
@@ -116,9 +126,9 @@ const ProjectPageContent = memo(
     const stepLightbox = useCallback(
       (delta: number) =>
         setLightbox(prev =>
-          prev === null ? prev : (prev + delta + images.length) % images.length
+          prev === null ? prev : (prev + delta + images.length) % images.length,
         ),
-      [images.length]
+      [images.length],
     )
     useEffect(() => {
       if (lightbox === null) return
@@ -152,6 +162,33 @@ const ProjectPageContent = memo(
       })
     }, [item.id, data.title, data.companyLink])
 
+    /* The live-site action only exists for projects that shipped one, so the
+       tray genuinely goes from two buttons to one and back — that transition is
+       the reason FloatingActionBar animates its own width. */
+    const actionBarItems = useMemo<FloatingAction[]>(() => {
+      const items: FloatingAction[] = []
+      if (data.companyLink) {
+        items.push({
+          id: 'open-site',
+          label: t('project.cta.open_site'),
+          ariaLabel: `${t('project.cta.open_site')}: ${data.company}`,
+          href: data.companyLink,
+          external: true,
+          onClick: handleCtaClick,
+          icon: <ExternalArrowIcon />,
+        })
+      }
+      items.push({
+        id: 'contact',
+        label: t('project.cta.contact'),
+        tone: 'primary',
+        href: getMailtoUrl(),
+        onClick: handleContactClick,
+        icon: <MailIcon />,
+      })
+      return items
+    }, [data.companyLink, data.company, t, handleCtaClick, handleContactClick])
+
     const { description, role, duration, technologies, achievements } = data.projectDetails ?? {}
 
     return (
@@ -160,6 +197,9 @@ const ProjectPageContent = memo(
           routeKey="project"
           titleOverride={`${data.title} | PAOLO.DESIGN`}
           descriptionOverride={data.subtitle}
+          /* Without this every case study claimed /:lang/project as its
+             canonical — one URL, which does not exist, for eighteen pages. */
+          pathOverride={`project/${item.id}`}
         />
 
         <motion.div
@@ -216,7 +256,11 @@ const ProjectPageContent = memo(
             {role && <p>{renderRichText(role)}</p>}
             {technologies && technologies.length > 0 && (
               <div className="l3-chips" aria-label={t('match.expanded.section.technologies')}>
-                {technologies.map((c, n) => <Chip key={n} variant="tech" className="l3-chip">{c}</Chip>)}
+                {technologies.map((c, n) => (
+                  <Chip key={n} variant="tech" className="l3-chip">
+                    {c}
+                  </Chip>
+                ))}
               </div>
             )}
           </section>
@@ -227,19 +271,16 @@ const ProjectPageContent = memo(
           <section className="pp-outcome reveal">
             <h2>{t('project.step.outcome')}</h2>
             <ul className={`l3-list${achievements.length >= 4 ? ' is-cols' : ''}`}>
-              {achievements.map((li, n) => <li key={n}>{renderRichText(li)}</li>)}
+              {achievements.map((li, n) => (
+                <li key={n}>{renderRichText(li)}</li>
+              ))}
             </ul>
           </section>
         )}
 
         {/* ---- GALLERY — the full set, scroll-snap strip ---- */}
         {images.length > 1 && (
-          <ProjectGallery
-            images={images}
-            projectTitle={data.title}
-            onSelect={setLightbox}
-            t={t}
-          />
+          <ProjectGallery images={images} projectTitle={data.title} onSelect={setLightbox} t={t} />
         )}
 
         {/* ---- NEXT PROJECT ---- */}
@@ -250,6 +291,32 @@ const ProjectPageContent = memo(
             label={t('project.next')}
           />
         )}
+
+        {/* ---- SERVICES CTA ---- */}
+        {/* Deliberately not a third action in the FloatingActionBar: the fixed tray
+            already carries two, and a third wraps on mobile. */}
+        <section className="pp-services-cta">
+          <div className="pp-cta-card">
+            {/* Same accent the services page uses on the recommended tier, so
+                the two surfaces read as one offer. Breathes instead of sitting
+                still — it is the last thing on the page and has to be noticed. */}
+            <span className="pp-cta-halo" aria-hidden="true" />
+            <div className="pp-cta-content">
+              <p className="pp-cta-title">{t('project.services_cta')}</p>
+              <ul className="pp-cta-prices">
+                {SERVICE_TIERS.map(i => (
+                  <li key={i}>
+                    <span className="pp-cta-tier">{t(`home.services.${i}.name`)}</span>
+                    <span className="pp-cta-price">{t(`home.services.${i}.price`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <LangLink to="/services" className="pp-cta-link">
+                {t('project.services_cta_link')} →
+              </LangLink>
+            </div>
+          </div>
+        </section>
 
         {/* ---- LIGHTBOX ---- */}
         <AnimatePresence>
@@ -266,14 +333,50 @@ const ProjectPageContent = memo(
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
             >
-              <button className="lb-btn lb-x" aria-label="Close" onClick={closeLightbox}>&times;</button>
+              <button className="lb-btn lb-x" aria-label="Close" onClick={closeLightbox}>
+                &times;
+              </button>
               {images.length > 1 && (
                 <>
-                  <button className="lb-btn lb-nav lb-prev" aria-label="Previous" onClick={e => { e.stopPropagation(); stepLightbox(-1) }}>
-                    <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M11 3 5 9l6 6" /></svg>
+                  <button
+                    className="lb-btn lb-nav lb-prev"
+                    aria-label="Previous"
+                    onClick={e => {
+                      e.stopPropagation()
+                      stepLightbox(-1)
+                    }}
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M11 3 5 9l6 6" />
+                    </svg>
                   </button>
-                  <button className="lb-btn lb-nav lb-next" aria-label="Next" onClick={e => { e.stopPropagation(); stepLightbox(1) }}>
-                    <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M7 3l6 6-6 6" /></svg>
+                  <button
+                    className="lb-btn lb-nav lb-next"
+                    aria-label="Next"
+                    onClick={e => {
+                      e.stopPropagation()
+                      stepLightbox(1)
+                    }}
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M7 3l6 6-6 6" />
+                    </svg>
                   </button>
                 </>
               )}
@@ -293,41 +396,15 @@ const ProjectPageContent = memo(
         <Footer />
 
         {/* ---- PERSISTENT ACTION BAR — the page's only CTA surface ---- */}
-        <div className={`pp-actionbar${lightbox !== null ? ' is-hidden' : ''}`}>
-          <div className="pp-actionbar-inner">
-            {data.companyLink && (
-              <a
-                className="pp-action pp-action-secondary"
-                href={data.companyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleCtaClick}
-                aria-label={`${t('project.cta.open_site')}: ${data.company}`}
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-                <span>{t('project.cta.open_site')}</span>
-              </a>
-            )}
-            <a
-              className="pp-action pp-action-primary"
-              href={getMailtoUrl()}
-              onClick={handleContactClick}
-              aria-label={t('project.cta.contact')}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
-                <path d="m3.5 6.5 8.5 6 8.5-6" />
-              </svg>
-              <span>{t('project.cta.contact')}</span>
-            </a>
-          </div>
-        </div>
+        <FloatingActionBar
+          actions={actionBarItems}
+          hidden={lightbox !== null}
+          className="pp-fab"
+          ariaLabel={t('project.cta.contact')}
+        />
       </div>
     )
-  }
+  },
 )
 
 ProjectPageContent.displayName = 'ProjectPageContent'

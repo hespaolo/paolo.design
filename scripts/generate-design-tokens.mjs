@@ -19,8 +19,8 @@ const OUT_PATH = join(root, 'src/design-tokens.json')
 // ---------- parse --dt-* declarations out of the :root block ----------
 const css = readFileSync(CSS_PATH, 'utf8')
 const rootBlock = [...css.matchAll(/:root \{([\s\S]*?)\n\}/g)]
-  .map((m) => m[1])
-  .find((block) => block.includes('--dt-color-base-black'))
+  .map(m => m[1])
+  .find(block => block.includes('--dt-color-base-black'))
 if (!rootBlock) throw new Error('Could not locate the :root token block in src/index.css')
 
 const decls = []
@@ -93,7 +93,7 @@ for (const [name, raw] of decls) {
 
 // derived: effect.backdropBlur mirrors effect.blur as blur() functions
 tokens.effect.backdropBlur = Object.fromEntries(
-  ['sm', 'md', 'lg', 'xl'].map((k) => [k, `blur(${tokens.effect.blur[k]})`])
+  ['sm', 'md', 'lg', 'xl'].map(k => [k, `blur(${tokens.effect.blur[k]})`]),
 )
 
 // ---------- merge JSON-only extras ----------
@@ -110,17 +110,34 @@ function deepMerge(target, source) {
 deepMerge(tokens, JSON.parse(readFileSync(EXTRAS_PATH, 'utf8')))
 
 // stable top-level section order (matches the historical file)
-const ORDER = ['color', 'typography', 'spacing', 'layout', 'border', 'shadow', 'effect', 'transition', 'animation', 'component']
+const ORDER = [
+  'color',
+  'typography',
+  'spacing',
+  'layout',
+  'border',
+  'shadow',
+  'effect',
+  'transition',
+  'animation',
+  'component',
+]
 const ordered = Object.fromEntries(
-  [...ORDER.filter((k) => k in tokens), ...Object.keys(tokens).filter((k) => !ORDER.includes(k))].map((k) => [k, tokens[k]])
+  [...ORDER.filter(k => k in tokens), ...Object.keys(tokens).filter(k => !ORDER.includes(k))].map(
+    k => [k, tokens[k]],
+  ),
 )
 
 const json = JSON.stringify(ordered, null, 2) + '\n'
 
 if (process.argv.includes('--check')) {
+  // Line endings normalised before comparing: the checkout is CRLF (core.autocrlf)
+  // and this script writes LF, so raw bytes would report a drift git does not see.
   const current = readFileSync(OUT_PATH, 'utf8')
-  if (current !== json) {
-    console.error('design-tokens.json is out of sync with src/index.css — run: npm run tokens:generate')
+  if (current.replace(/\r\n/g, '\n') !== json) {
+    console.error(
+      'design-tokens.json is out of sync with src/index.css — run: npm run tokens:generate',
+    )
     process.exit(1)
   }
   console.log('design-tokens.json is in sync')

@@ -1,557 +1,541 @@
-import { memo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Button from '../components/common/Button'
+import type { ButtonSize, ButtonVariant } from '../components/common/Button'
 import BuzzerButton from '../components/common/BuzzerButton'
-
-import HomeBottomBar from '../components/home/HomeBottomBar'
+import FloatingActionBar from '../components/common/FloatingActionBar'
+import type { FloatingAction } from '../components/common/FloatingActionBar'
 import LogoButton from '../components/navigation/LogoButton'
 import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
+import './DesignSystem.css'
 
-const VARIANTS = ['primary', 'secondary', 'outline-dark', 'outline-light', 'circle', 'match'] as const
-const SIZES = ['sm', 'md', 'lg'] as const
+/**
+ * The reference for everything the site is built from.
+ *
+ * Rewritten from scratch. The old page hard-coded its own colours as inline
+ * style objects and listed six button variants by hand, so it had already
+ * fallen out of step with the component it was supposed to document. This one
+ * derives every specimen from `src/design-tokens.json` — which
+ * `npm run tokens:generate` produces from the `:root` block in `index.css` —
+ * so a token that changes there changes here, and `npm run tokens:check` fails
+ * the build if the two ever disagree.
+ */
 
-const FONT_SIZES_STATIC = [
-  { token: 'xs', value: tokens.typography.fontSize.xs },
-  { token: 'sm', value: tokens.typography.fontSize.sm },
-  { token: 'smLarge', value: tokens.typography.fontSize.smLarge },
-  { token: 'base', value: tokens.typography.fontSize.base },
-  { token: 'lg', value: tokens.typography.fontSize.lg },
-  { token: 'xl', value: tokens.typography.fontSize.xl },
-  { token: 'subtitle', value: tokens.typography.fontSize.subtitle },
-  { token: '2xl', value: tokens.typography.fontSize['2xl'] },
-  { token: '3xl', value: tokens.typography.fontSize['3xl'] },
-  { token: '4xl', value: tokens.typography.fontSize['4xl'] },
-  { token: '5xl', value: tokens.typography.fontSize['5xl'] },
-  { token: '6xl', value: tokens.typography.fontSize['6xl'] },
-  { token: 'sectionTitle', value: tokens.typography.fontSize.sectionTitle },
-  { token: '7xl', value: tokens.typography.fontSize['7xl'] },
-  { token: '8xl', value: tokens.typography.fontSize['8xl'] },
-  { token: '9xl', value: tokens.typography.fontSize['9xl'] },
-  { token: '10xl', value: tokens.typography.fontSize['10xl'] },
+/** Flattens a nested token group into ordered `path -> value` leaves. */
+type Leaf = { path: string; value: string }
+
+function leaves(node: unknown, prefix = ''): Leaf[] {
+  if (node === null || node === undefined) return []
+  if (typeof node !== 'object') {
+    return [{ path: prefix, value: String(node) }]
+  }
+  return Object.entries(node as Record<string, unknown>).flatMap(([k, v]) =>
+    leaves(v, prefix ? `${prefix}.${k}` : k),
+  )
+}
+
+/* Which surface each variant was drawn for. Shown on the wrong one they read as
+   broken — `secondary` is ink-on-nothing and simply disappears on black — so
+   each swatch carries its own tile rather than sharing one background. */
+const VARIANTS: { name: ButtonVariant; on: 'light' | 'dark' }[] = [
+  { name: 'primary', on: 'light' },
+  { name: 'secondary', on: 'light' },
+  { name: 'match', on: 'light' },
+  { name: 'accent', on: 'dark' },
+  { name: 'match-light', on: 'dark' },
+  { name: 'light', on: 'dark' },
+  { name: 'outline-light', on: 'dark' },
+  { name: 'outline-dark', on: 'dark' },
+  { name: 'ghost', on: 'dark' },
 ]
 
-const FONT_WEIGHTS = [
-  { token: 'normal', value: tokens.typography.fontWeight.normal },
-  { token: 'medium', value: tokens.typography.fontWeight.medium },
-  { token: 'semibold', value: tokens.typography.fontWeight.semibold },
-  { token: 'bold', value: tokens.typography.fontWeight.bold },
-  { token: 'extrabold', value: tokens.typography.fontWeight.extrabold },
-]
+const SIZES: ButtonSize[] = ['sm', 'md', 'lg']
 
-const LINE_HEIGHTS = [
-  { token: 'tight', value: tokens.typography.lineHeight.tight },
-  { token: 'snug', value: tokens.typography.lineHeight.snug },
-  { token: 'loose', value: tokens.typography.lineHeight.loose },
-  { token: 'normal', value: tokens.typography.lineHeight.normal },
-  { token: 'relaxed', value: tokens.typography.lineHeight.relaxed },
-]
+const STATES = [
+  { key: 'default', className: '' },
+  { key: 'hover', className: 'ds-state-hover' },
+  { key: 'active', className: 'ds-state-active' },
+  { key: 'focus', className: 'ds-state-focus' },
+  { key: 'disabled', className: '' },
+] as const
 
-const LETTER_SPACINGS = [
-  { token: 'tight', value: tokens.typography.letterSpacing.tight },
-  { token: 'normal', value: tokens.typography.letterSpacing.normal },
-  { token: 'wide', value: tokens.typography.letterSpacing.wide },
-  { token: 'extraWide', value: tokens.typography.letterSpacing.extraWide },
-]
+const SECTIONS = [
+  { id: 'buttons', label: 'Button' },
+  { id: 'tap', label: 'Tap target' },
+  { id: 'floating-bar', label: 'Floating bar' },
+  { id: 'colour', label: 'Colour' },
+  { id: 'type', label: 'Typography' },
+  { id: 'space', label: 'Spacing' },
+  { id: 'shape', label: 'Radius & border' },
+  { id: 'depth', label: 'Shadow & blur' },
+  { id: 'motion', label: 'Motion' },
+  { id: 'components', label: 'Components' },
+] as const
+
+const COLOUR_GROUPS = [
+  { key: 'base', title: 'Base', node: tokens.color.base },
+  { key: 'text', title: 'Text', node: tokens.color.semantic.text },
+  { key: 'background', title: 'Background', node: tokens.color.semantic.background },
+  { key: 'border', title: 'Border', node: tokens.color.semantic.border },
+] as const
+
+const Section = ({
+  id,
+  title,
+  source,
+  children,
+}: {
+  id: string
+  title: string
+  source: string
+  children: ReactNode
+}) => (
+  <section className="ds-section" id={id}>
+    <h2 className="ds-h2">{title}</h2>
+    <p className="ds-source">{source}</p>
+    {children}
+  </section>
+)
+
+const Row = ({ path, value, children }: { path: string; value: string; children: ReactNode }) => (
+  <div className="ds-row">
+    <div className="ds-row-label">
+      <span className="ds-key">{path}</span>
+      <span className="ds-val">{value}</span>
+    </div>
+    {children}
+  </div>
+)
 
 const DesignSystem = memo(() => {
-  const [isDark, setIsDark] = useState(true)
+  const [surface, setSurface] = useState<'dark' | 'light'>('dark')
+  const [fabExtra, setFabExtra] = useState(false)
 
-  const bg = isDark ? tokens.color.semantic.background.primary : tokens.color.semantic.background.secondary
-  const fg = isDark ? tokens.color.semantic.text.white : tokens.color.semantic.text.primary
-  const muted = isDark ? tokens.color.semantic.text.onDarkMuted : tokens.color.semantic.text.secondary
-  const mutedStrong = isDark ? tokens.color.semantic.text.onDarkSubtle : tokens.color.semantic.text.primary
-  const mutedWeak = isDark ? tokens.color.semantic.text.onDarkMuted : tokens.color.semantic.text.muted
-  const border = isDark ? tokens.color.semantic.background.glass : tokens.color.semantic.border.instagram
-  const borderStrong = isDark ? tokens.color.semantic.border.glass : tokens.color.semantic.border.instagramHover
-  const divider = isDark ? tokens.color.semantic.border.divider : tokens.color.semantic.background.glassSubtle
-  const surfaceBg = isDark ? tokens.color.semantic.background.glassSubtle : tokens.color.semantic.background.card
-  const tagBg = isDark ? tokens.color.semantic.background.glassPill : tokens.color.semantic.background.glassSubtle
-  const tagFg = isDark ? tokens.color.semantic.text.onDarkMuted : tokens.color.semantic.text.secondary
+  const fontSizes = useMemo(() => leaves(tokens.typography.fontSize), [])
+  const fontWeights = useMemo(() => leaves(tokens.typography.fontWeight), [])
+  const lineHeights = useMemo(() => leaves(tokens.typography.lineHeight), [])
+  const letterSpacings = useMemo(() => leaves(tokens.typography.letterSpacing), [])
+  const fontFamilies = useMemo(() => leaves(tokens.typography.fontFamily), [])
+  const spacing = useMemo(
+    () => leaves(tokens.spacing.scale).sort((a, b) => parseFloat(a.value) - parseFloat(b.value)),
+    [],
+  )
+  const radii = useMemo(() => leaves(tokens.border.radius), [])
+  const widths = useMemo(() => leaves(tokens.border.width), [])
+  const shadows = useMemo(() => leaves(tokens.shadow), [])
+  const blurs = useMemo(() => leaves(tokens.effect.blur), [])
+  const durations = useMemo(() => leaves(tokens.transition.duration), [])
+  const easings = useMemo(() => leaves(tokens.transition.easing), [])
+  const buttonSizes = useMemo(() => leaves(tokens.size), [])
 
-  // Shared styles
-  const section: React.CSSProperties = { marginBottom: '96px' }
-
-  const sectionTitle: React.CSSProperties = {
-    fontSize: '24px',
-    fontWeight: 700,
-    color: fg,
-    marginBottom: '4px',
-    letterSpacing: '-0.01em',
-  }
-
-  const sectionPath: React.CSSProperties = {
-    fontSize: '12px',
-    color: muted,
-    marginBottom: '40px',
-    fontFamily: 'monospace',
-    letterSpacing: '0.02em',
-  }
-
-  const subheading: React.CSSProperties = {
-    fontSize: '13px',
-    fontWeight: 600,
-    color: mutedStrong,
-    marginBottom: '20px',
-    marginTop: '48px',
-    textTransform: 'uppercase',
-    letterSpacing: '0.08em',
-  }
-
-  const grid: React.CSSProperties = {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '32px',
-    alignItems: 'flex-end',
-  }
-
-  const item: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '12px',
-    minWidth: '80px',
-  }
-
-  const label: React.CSSProperties = {
-    fontSize: '10px',
-    color: mutedWeak,
-    fontFamily: 'monospace',
-    textAlign: 'center',
-    lineHeight: 1.4,
-    letterSpacing: '0.03em',
-  }
-
-  const variantRow: React.CSSProperties = {
-    marginBottom: '36px',
-  }
-
-  const variantLabel: React.CSSProperties = {
-    fontSize: '12px',
-    fontFamily: 'monospace',
-    color: muted,
-    marginBottom: '14px',
-    padding: '3px 10px',
-    background: tagBg,
-    borderRadius: '4px',
-    display: 'inline-block',
-  }
-
-  const hr: React.CSSProperties = {
-    border: 'none',
-    borderTop: `1px solid ${divider}`,
-    margin: '48px 0',
-  }
-
-  const previewBox: React.CSSProperties = {
-    borderRadius: '12px',
-    overflow: 'hidden',
-    border: `1px solid ${border}`,
-    background: surfaceBg,
-  }
-
-  const tokenTag = (_text: string): React.CSSProperties => ({
-    fontSize: '10px',
-    fontFamily: 'monospace',
-    color: tagFg,
-    background: tagBg,
-    padding: '2px 8px',
-    borderRadius: '3px',
-    whiteSpace: 'nowrap',
-    display: 'inline-block',
-  })
-
-  // Reusable: table-like row for typography specimens
-  const specimenRow: React.CSSProperties = {
-    display: 'grid',
-    gridTemplateColumns: '120px 80px 1fr',
-    gap: '16px',
-    alignItems: 'baseline',
-    padding: '12px 0',
-    borderBottom: `1px solid ${divider}`,
-  }
-
-  const specimenMeta: React.CSSProperties = {
-    fontSize: '11px',
-    fontFamily: 'monospace',
-    color: muted,
-    flexShrink: 0,
-  }
+  // Two actions or three, on demand: the tray animates its own width, so the
+  // add/remove transition is the thing worth showing rather than describing.
+  const fabActions = useMemo<FloatingAction[]>(() => {
+    const items: FloatingAction[] = [
+      { id: 'secondary', label: 'Secondary', onClick: () => {} },
+      { id: 'primary', label: 'Primary', tone: 'primary', onClick: () => {} },
+    ]
+    if (fabExtra) {
+      items.unshift({ id: 'extra', label: 'Third', onClick: () => {} })
+    }
+    return items
+  }, [fabExtra])
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: bg,
-      color: fg,
-      padding: '48px 48px 120px',
-      maxWidth: '1200px',
-      margin: '0 auto',
-      transition: 'background 0.3s, color 0.3s',
-    }}>
+    <div className="ds" data-surface={surface}>
       <Seo routeKey="design-system" />
-      {/* ============================================ */}
-      {/* HEADER */}
-      {/* ============================================ */}
-      <header style={{
-        marginBottom: '96px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        gap: '24px',
-      }}>
-        <div>
-          <h1 style={{
-            fontSize: '40px',
-            fontWeight: 800,
-            letterSpacing: '-0.025em',
-            marginBottom: '8px',
-            lineHeight: 1,
-          }}>
-            Design System
-          </h1>
-          <p style={{ fontSize: '15px', color: muted, lineHeight: 1.5 }}>
-            Live component catalog &middot; paolo.design
+
+      <div className="ds-inner">
+        <header>
+          <h1 className="ds-title">DESIGN SYSTEM</h1>
+          <p className="ds-lede">
+            Every value below is read from <code>src/design-tokens.json</code>, generated from the{' '}
+            <code>:root</code> block in <code>src/index.css</code>. That file is the single source
+            of truth — nothing on this page holds its own copy of a colour or a size.
           </p>
-        </div>
 
-        <button
-          onClick={() => setIsDark(d => !d)}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '8px 18px',
-            borderRadius: '999px',
-            border: `1px solid ${borderStrong}`,
-            background: surfaceBg,
-            color: fg,
-            cursor: 'pointer',
-            fontSize: '13px',
-            fontWeight: 600,
-            transition: 'all 0.3s',
-            flexShrink: 0,
-          }}
-        >
-          <span style={{ fontSize: '16px', lineHeight: 1 }}>{isDark ? '\u263E' : '\u2600'}</span>
-          {isDark ? 'Dark' : 'Light'}
-        </button>
-      </header>
-
-      {/* ============================================ */}
-      {/* TYPOGRAPHY */}
-      {/* ============================================ */}
-      <section style={section}>
-        <h2 style={sectionTitle}>Typography</h2>
-        <p style={sectionPath}>design-tokens.json &rarr; typography</p>
-
-        {/* Font Families */}
-        <h3 style={subheading}>Font Families</h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginBottom: '16px' }}>
-          <div style={{ ...previewBox, padding: '24px 28px' }}>
-            <span style={{ ...specimenMeta, display: 'block', marginBottom: '8px' }}>
-              <span style={tokenTag('primary')}>primary</span> &mdash; SF Pro
-            </span>
-            <p style={{ fontFamily: tokens.typography.fontFamily.primary, fontSize: '28px', fontWeight: 400, lineHeight: 1.2 }}>
-              The quick brown fox jumps over the lazy dog
-            </p>
-          </div>
-          <div style={{ ...previewBox, padding: '24px 28px' }}>
-            <span style={{ ...specimenMeta, display: 'block', marginBottom: '8px' }}>
-              <span style={tokenTag('heading')}>heading</span> &mdash; FuturBol
-            </span>
-            <p style={{ fontFamily: tokens.typography.fontFamily.heading, fontSize: '28px', fontWeight: 700, lineHeight: 1.2 }}>
-              The quick brown fox jumps over the lazy dog
-            </p>
-          </div>
-        </div>
-
-        {/* Font Sizes */}
-        <h3 style={subheading}>Font Sizes</h3>
-        <div style={{ ...previewBox, padding: '20px 28px' }}>
-          {FONT_SIZES_STATIC.map(({ token, value }, i) => (
-            <div key={token} style={{
-              ...specimenRow,
-              borderBottom: i === FONT_SIZES_STATIC.length - 1 ? 'none' : specimenRow.borderBottom,
-            }}>
-              <span style={specimenMeta}>{token}</span>
-              <span style={specimenMeta}>{value}</span>
-              <span style={{
-                fontSize: value,
-                lineHeight: 1.1,
-                fontFamily: tokens.typography.fontFamily.primary,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}>
-                Aa
-              </span>
+          <div className="ds-toolbar">
+            <div className="ds-surface-switch" role="group" aria-label="Page surface">
+              <button
+                type="button"
+                aria-pressed={surface === 'dark'}
+                onClick={() => setSurface('dark')}
+              >
+                Dark
+              </button>
+              <button
+                type="button"
+                aria-pressed={surface === 'light'}
+                onClick={() => setSurface('light')}
+              >
+                Light
+              </button>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Font Weights */}
-        <h3 style={subheading}>Font Weights</h3>
-        <div style={{ ...previewBox, padding: '20px 28px' }}>
-          {FONT_WEIGHTS.map(({ token, value }, i) => (
-            <div key={token} style={{
-              ...specimenRow,
-              borderBottom: i === FONT_WEIGHTS.length - 1 ? 'none' : specimenRow.borderBottom,
-            }}>
-              <span style={specimenMeta}>{token}</span>
-              <span style={specimenMeta}>{value}</span>
-              <span style={{
-                fontSize: '24px',
-                fontWeight: value,
-                fontFamily: tokens.typography.fontFamily.primary,
-                lineHeight: 1.2,
-              }}>
-                Design System
-              </span>
-            </div>
-          ))}
-        </div>
+          <nav className="ds-nav" aria-label="Sections">
+            {SECTIONS.map(s => (
+              <a key={s.id} href={`#${s.id}`}>
+                {s.label}
+              </a>
+            ))}
+          </nav>
+        </header>
 
-        {/* Line Heights */}
-        <h3 style={subheading}>Line Heights</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
-          {LINE_HEIGHTS.map(({ token, value }) => (
-            <div key={token} style={{ ...previewBox, padding: '20px 24px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span style={tokenTag(token)}>{token}</span>
-                <span style={specimenMeta}>{value}</span>
+        {/* ------------------------------- Button ------------------------------- */}
+        <Section id="buttons" title="Button" source="src/components/common/Button.tsx · Button.css">
+          <p className="ds-note">
+            One component. Each variant sets six custom properties — <code>--btn-bg</code>,{' '}
+            <code>--btn-fg</code>, <code>--btn-border</code>, <code>--btn-bg-hover</code>,{' '}
+            <code>--btn-border-hover</code>, <code>--btn-ring</code> — and inherits every state from
+            the base rule, so adding a variant is a colour decision and never a new block of
+            behaviour.
+          </p>
+
+          <h3 className="ds-h3">Variants</h3>
+          <div className="ds-matrix ds-matrix--variants ds-matrix--plain">
+            {VARIANTS.map(v => (
+              <div className="ds-variant-cell" key={v.name} data-on={v.on}>
+                <span className="ds-matrix-label">{v.name}</span>
+                <Button variant={v.name} size="md">
+                  Button
+                </Button>
               </div>
-              <p style={{
-                fontSize: '14px',
-                lineHeight: value,
-                fontFamily: tokens.typography.fontFamily.primary,
-                color: mutedStrong,
-              }}>
-                Line height affects readability. This sample text demonstrates how the value {value} looks across multiple lines of content.
-              </p>
+            ))}
+            <div className="ds-variant-cell" data-on="dark">
+              <span className="ds-matrix-label">circle</span>
+              <Button variant="circle" size="md" aria-label="Circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </Button>
             </div>
-          ))}
-        </div>
+            <div className="ds-variant-cell" data-on="light">
+              <span className="ds-matrix-label">match + highlight</span>
+              <Button variant="match" size="md" showHighlight>
+                Button
+              </Button>
+            </div>
+          </div>
 
-        {/* Letter Spacing */}
-        <h3 style={subheading}>Letter Spacing</h3>
-        <div style={{ ...previewBox, padding: '20px 28px' }}>
-          {LETTER_SPACINGS.map(({ token, value }, i) => (
-            <div key={token} style={{
-              ...specimenRow,
-              borderBottom: i === LETTER_SPACINGS.length - 1 ? 'none' : specimenRow.borderBottom,
-            }}>
-              <span style={specimenMeta}>{token}</span>
-              <span style={specimenMeta}>{value}</span>
-              <span style={{
-                fontSize: '18px',
-                letterSpacing: value,
-                fontFamily: tokens.typography.fontFamily.primary,
-                fontWeight: 600,
-              }}>
-                PAOLO.DESIGN
+          <h3 className="ds-h3">Sizes</h3>
+          <div className="ds-matrix ds-matrix--sizes">
+            <span className="ds-matrix-head">variant</span>
+            {SIZES.map(s => (
+              <span className="ds-matrix-head" key={s}>
+                {s} · {tokens.size.button[s]}
               </span>
-            </div>
-          ))}
-        </div>
+            ))}
+            {(['primary', 'outline-light', 'accent'] as ButtonVariant[]).map(v => (
+              <SizeRow key={v} variant={v} />
+            ))}
+          </div>
 
-        {/* Heading Hierarchy (global h1-h4 styles from index.css) */}
-        <h3 style={subheading}>Heading Hierarchy (FuturBol)</h3>
-        <div style={{ ...previewBox, padding: '28px 28px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {[
-            { tag: 'h1', size: tokens.typography.fontSize['10xl'] },
-            { tag: 'h2', size: tokens.typography.fontSize['8xl'] },
-            { tag: 'h3', size: tokens.typography.fontSize['7xl'] },
-            { tag: 'h4', size: tokens.typography.fontSize['5xl'] },
-          ].map(({ tag, size }) => (
-            <div key={tag} style={{ display: 'flex', alignItems: 'baseline', gap: '16px' }}>
-              <span style={{ ...specimenMeta, width: '28px', flexShrink: 0, textAlign: 'right' }}>{tag}</span>
-              <span style={{
-                fontFamily: tokens.typography.fontFamily.heading,
-                fontSize: size,
-                fontWeight: 700,
-                lineHeight: 1,
-              }}>
-                Heading
+          <h3 className="ds-h3">States</h3>
+          <p className="ds-note">
+            Hover and active are replayed here with a class that reuses the variant&apos;s own
+            custom properties, because a screenshot of a pseudo-class is a value waiting to go
+            stale. Disabled is the real attribute.
+          </p>
+          <div className="ds-matrix ds-matrix--states">
+            <span className="ds-matrix-head">variant</span>
+            {STATES.map(s => (
+              <span className="ds-matrix-head" key={s.key}>
+                {s.key}
               </span>
-              <span style={{ ...specimenMeta, flexShrink: 0 }}>{size}</span>
+            ))}
+            {(['primary', 'match-light', 'outline-light'] as ButtonVariant[]).map(v => (
+              <StateRow key={v} variant={v} />
+            ))}
+          </div>
+        </Section>
+
+        {/* ------------------------------ Tap target ------------------------------ */}
+        <Section id="tap" title="Tap target" source="src/index.css · .tap-44">
+          <p className="ds-note">
+            The floor is <code>--dt-size-button-sm</code>, 44px — the same token the small button
+            size uses, so a control and a button agree on what &ldquo;small enough to still be
+            pressable&rdquo; means. Anything drawn smaller carries <code>.tap-44</code>, which grows
+            the tappable area with a centred pseudo-element and leaves the layout untouched. Padding
+            would have pushed the design around; this doesn&apos;t move a pixel.
+          </p>
+          <p className="ds-note">
+            Where neighbours sit close together, <code>--tap-min</code> caps the width to the
+            spacing between them: the three language chips are 28px apart, and at a full 44 their
+            areas overlapped by 16px, so a thumb aiming at one could land on the next. Inline links
+            inside running text are left alone — WCAG 2.5.8 exempts them, and padding them out
+            breaks the sentence they live in.
+          </p>
+          <div className="ds-demo ds-demo-row">
+            <span className="ds-tap-demo">
+              <span className="ds-tap-visual">menu</span>
+            </span>
+            <span className="ds-tap-demo" data-capped>
+              <span className="ds-tap-visual">it</span>
+            </span>
+            <span className="ds-matrix-label">dashed = the area a finger can hit</span>
+          </div>
+          <p className="ds-note" style={{ marginTop: 'var(--dt-spacing-5)' }}>
+            <code>e2e/a11y.spec.ts</code> fails the build if any control on the home, services or
+            about page drops below it. That guard exists because the menu button shipped at
+            100&times;22 and nobody noticed until it was hard to press on a real phone.
+          </p>
+        </Section>
+
+        {/* ---------------------------- FloatingActionBar ---------------------------- */}
+        <Section
+          id="floating-bar"
+          title="Floating action bar"
+          source="src/components/common/FloatingActionBar.tsx"
+        >
+          <p className="ds-note">
+            The glass tray from the project page, made transversal. The tray is layout-animated and
+            each action enters and leaves through AnimatePresence, so adding or removing a button
+            makes the glass grow or shrink around it instead of snapping to a new width. Used on the
+            project pages and in the 3D room, where it morphs between the tilt arrows and the
+            selected object&apos;s actions.
+          </p>
+          <div className="ds-demo-controls">
+            <button
+              type="button"
+              className="ds-chip-btn"
+              aria-pressed={fabExtra}
+              onClick={() => setFabExtra(v => !v)}
+            >
+              {fabExtra ? 'Remove the third action' : 'Add a third action'}
+            </button>
+          </div>
+          <div className="ds-demo ds-demo-fab">
+            <FloatingActionBar actions={fabActions} ariaLabel="Demo actions" />
+          </div>
+        </Section>
+
+        {/* ------------------------------- Colour ------------------------------- */}
+        <Section id="colour" title="Colour" source="tokens.color · --dt-color-*">
+          {COLOUR_GROUPS.map(group => (
+            <div key={group.key}>
+              <h3 className="ds-h3">{group.title}</h3>
+              <div className="ds-grid">
+                {leaves(group.node).map(({ path, value }) => (
+                  <div className="ds-swatch" key={`${group.key}.${path}`}>
+                    <div className="ds-swatch-chip">
+                      <span style={{ background: value }} />
+                    </div>
+                    <div className="ds-swatch-meta">
+                      <span className="ds-key">{path}</span>
+                      <span className="ds-val">{value}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
-        </div>
-      </section>
+        </Section>
 
-      {/* ============================================ */}
-      {/* BUTTON */}
-      {/* ============================================ */}
-      <section style={section}>
-        <h2 style={sectionTitle}>Button</h2>
-        <p style={sectionPath}>src/components/common/Button.tsx</p>
+        {/* ----------------------------- Typography ----------------------------- */}
+        <Section id="type" title="Typography" source="tokens.typography · --dt-typography-*">
+          <h3 className="ds-h3">Families</h3>
+          <div className="ds-rows">
+            {fontFamilies.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <p className="ds-sample" style={{ fontFamily: value, fontSize: '26px', margin: 0 }}>
+                  Tre lati, un solo Paolo
+                </p>
+              </Row>
+            ))}
+          </div>
 
-        <h3 style={subheading}>Variants &times; Sizes</h3>
-        {VARIANTS.map(variant => (
-          <div key={variant} style={variantRow}>
-            <div style={variantLabel}>{variant}</div>
-            <div style={grid}>
-              {SIZES.map(size => (
-                <div key={`${variant}-${size}`} style={item}>
-                  <Button variant={variant} size={size}>
-                    {variant === 'circle' ? (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14"/></svg>
-                    ) : (
-                      'Label'
-                    )}
-                  </Button>
-                  <span style={label}>{size}</span>
-                </div>
-              ))}
+          <h3 className="ds-h3">Sizes</h3>
+          <div className="ds-rows">
+            {fontSizes.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <p className="ds-sample" style={{ fontSize: value, margin: 0, lineHeight: 1.1 }}>
+                  Ag
+                </p>
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Weights</h3>
+          <div className="ds-rows">
+            {fontWeights.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <p
+                  className="ds-sample"
+                  style={{
+                    fontWeight: value as CSSProperties['fontWeight'],
+                    fontSize: '22px',
+                    margin: 0,
+                  }}
+                >
+                  The quick brown fox
+                </p>
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Line height</h3>
+          <div className="ds-rows">
+            {lineHeights.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <p style={{ lineHeight: value, margin: 0, maxWidth: '46ch' }}>
+                  Due righe servono per vedere la differenza: questa è la seconda.
+                </p>
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Letter spacing</h3>
+          <div className="ds-rows">
+            {letterSpacings.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <p className="ds-sample" style={{ letterSpacing: value, margin: 0 }}>
+                  PAOLO DESIGN
+                </p>
+              </Row>
+            ))}
+          </div>
+        </Section>
+
+        {/* ------------------------------ Spacing ------------------------------ */}
+        <Section id="space" title="Spacing" source="tokens.spacing.scale · --dt-spacing-*">
+          <div className="ds-rows">
+            {spacing.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div className="ds-bar" style={{ width: value }} />
+              </Row>
+            ))}
+          </div>
+        </Section>
+
+        {/* --------------------------- Radius & border --------------------------- */}
+        <Section id="shape" title="Radius & border" source="tokens.border · --dt-border-*">
+          <h3 className="ds-h3">Radius</h3>
+          <div className="ds-rows">
+            {radii.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div className="ds-box" style={{ borderRadius: value }} />
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Width</h3>
+          <div className="ds-rows">
+            {widths.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div
+                  className="ds-box"
+                  style={{ borderWidth: value, borderStyle: 'solid', height: '48px' }}
+                />
+              </Row>
+            ))}
+          </div>
+        </Section>
+
+        {/* ---------------------------- Shadow & blur ---------------------------- */}
+        <Section id="depth" title="Shadow & blur" source="tokens.shadow · tokens.effect.blur">
+          <h3 className="ds-h3">Shadow</h3>
+          <div className="ds-rows">
+            {shadows.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div className="ds-shadow-box" style={{ boxShadow: value }} />
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Blur</h3>
+          <div className="ds-rows">
+            {blurs.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div className="ds-blur-box" style={{ filter: `blur(${value})` }} />
+              </Row>
+            ))}
+          </div>
+        </Section>
+
+        {/* ------------------------------- Motion ------------------------------- */}
+        <Section id="motion" title="Motion" source="tokens.transition · --dt-transition-*">
+          <p className="ds-note">
+            Hover a swatch to see the pair in use: the box moves with the duration on the left and
+            the easing named beside it.
+          </p>
+          <h3 className="ds-h3">Duration</h3>
+          <div className="ds-rows">
+            {durations.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div className="ds-bar" style={{ width: `${parseFloat(value) * 120 + 40}px` }} />
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Easing</h3>
+          <div className="ds-rows">
+            {easings.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <span className="ds-sample">{value}</span>
+              </Row>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Control heights</h3>
+          <div className="ds-rows">
+            {buttonSizes.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <div className="ds-bar" style={{ width: '120px', height: value }} />
+              </Row>
+            ))}
+          </div>
+        </Section>
+
+        {/* ----------------------------- Components ----------------------------- */}
+        <Section id="components" title="Other components" source="src/components/**">
+          <h3 className="ds-h3">LogoButton</h3>
+          <div className="ds-demo">
+            <LogoButton />
+          </div>
+
+          <h3 className="ds-h3">BuzzerButton</h3>
+          <div className="ds-demo">
+            <div className="ds-demo-row">
+              <BuzzerButton />
             </div>
           </div>
-        ))}
+        </Section>
+      </div>
 
-        <hr style={hr} />
-
-        <h3 style={subheading}>Glow Highlight</h3>
-        <div style={grid}>
-          <div style={item}>
-            <Button variant="primary" showHighlight>Highlighted</Button>
-            <span style={label}>primary + highlight</span>
-          </div>
-          <div style={item}>
-            <Button variant="match" showHighlight>Match Me</Button>
-            <span style={label}>match + highlight</span>
-          </div>
-          <div style={item}>
-            <Button variant="primary">No Highlight</Button>
-            <span style={label}>primary default</span>
-          </div>
-        </div>
-
-        <hr style={hr} />
-
-        <h3 style={subheading}>Disabled</h3>
-        <div style={grid}>
-          {VARIANTS.filter(v => v !== 'circle').map(variant => (
-            <div key={`disabled-${variant}`} style={item}>
-              <Button variant={variant} disabled>Disabled</Button>
-              <span style={label}>{variant}</span>
-            </div>
-          ))}
-          <div style={item}>
-            <Button variant="circle" disabled>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14"/></svg>
-            </Button>
-            <span style={label}>circle</span>
-          </div>
-        </div>
-
-        <hr style={hr} />
-
-        <h3 style={subheading}>Icon + Text</h3>
-        <div style={grid}>
-          <div style={item}>
-            <Button variant="primary" size="sm">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"/>
-                <path d="M22 6L12 13L2 6"/>
-              </svg>
-              <span>Email Me</span>
-            </Button>
-            <span style={label}>primary sm</span>
-          </div>
-          <div style={item}>
-            <Button variant="outline-light" size="sm">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15V19C21 19.53 20.79 20.04 20.41 20.41C20.04 20.79 19.53 21 19 21H5C4.47 21 3.96 20.79 3.59 20.41C3.21 20.04 3 19.53 3 19V15"/>
-                <path d="M7 10L12 15L17 10"/>
-                <path d="M12 15V3"/>
-              </svg>
-              <span>Download CV</span>
-            </Button>
-            <span style={label}>outline-light sm</span>
-          </div>
-          <div style={item}>
-            <Button variant="circle" size="sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
-              </svg>
-            </Button>
-            <span style={label}>circle sm</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================ */}
-      {/* HOME BOTTOM BAR */}
-      {/* ============================================ */}
-      <section style={section}>
-        <h2 style={sectionTitle}>HomeBottomBar</h2>
-        <p style={sectionPath}>src/components/home/HomeBottomBar.tsx &mdash; position:fixed contained via transform</p>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div>
-            <div style={variantLabel}>default + left text</div>
-            <div style={{ position: 'relative', height: '80px', transform: 'translateZ(0)', ...previewBox }}>
-              <HomeBottomBar leftText="Scroll to explore" buttonLabel="Enter World" onButtonClick={() => {}} />
-            </div>
-          </div>
-          <div>
-            <div style={variantLabel}>match + highlight</div>
-            <div style={{ position: 'relative', height: '80px', transform: 'translateZ(0)', ...previewBox }}>
-              <HomeBottomBar leftText="Do we match?" buttonLabel="Match" buttonVariant="match" buttonHighlight onButtonClick={() => {}} />
-            </div>
-          </div>
-          <div>
-            <div style={variantLabel}>no left text</div>
-            <div style={{ position: 'relative', height: '80px', transform: 'translateZ(0)', ...previewBox }}>
-              <HomeBottomBar leftText="" buttonLabel="Explore" showLeftText={false} onButtonClick={() => {}} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================ */}
-      {/* LOGO BUTTON */}
-      {/* ============================================ */}
-      <section style={section}>
-        <h2 style={sectionTitle}>LogoButton</h2>
-        <p style={sectionPath}>src/components/navigation/LogoButton.tsx</p>
-        <div style={{ display: 'inline-flex', padding: '20px 24px', borderRadius: '12px', border: `1px solid ${border}`, background: surfaceBg }}>
-          <LogoButton />
-        </div>
-      </section>
-
-      {/* ============================================ */}
-      {/* FOOTER */}
-      {/* ============================================ */}
-      <section style={section}>
-        <h2 style={sectionTitle}>Footer</h2>
-        <p style={sectionPath}>src/components/home/Footer.tsx</p>
-        <div style={previewBox}>
-          <Footer />
-        </div>
-      </section>
-
-      {/* ============================================ */}
-      {/* BUZZER BUTTON */}
-      {/* ============================================ */}
-      <section style={{ ...section, marginBottom: 0 }}>
-        <h2 style={sectionTitle}>BuzzerButton</h2>
-        <p style={sectionPath}>src/components/common/BuzzerButton.tsx</p>
-
-        <h3 style={subheading}>Default</h3>
-        <div style={{ ...previewBox, padding: '48px', display: 'flex', justifyContent: 'center' }}>
-          <BuzzerButton onPress={() => {}} />
-        </div>
-
-        <h3 style={subheading}>Small (120px)</h3>
-        <div style={{ ...previewBox, padding: '48px', display: 'flex', justifyContent: 'center' }}>
-          <BuzzerButton onPress={() => {}} />
-        </div>
-      </section>
+      <Footer />
     </div>
   )
 })
+
+/** One size row of the matrix: the variant label, then sm / md / lg. */
+const SizeRow = ({ variant }: { variant: ButtonVariant }) => (
+  <>
+    <span className="ds-matrix-label">{variant}</span>
+    {SIZES.map(s => (
+      <Button key={s} variant={variant} size={s}>
+        Button
+      </Button>
+    ))}
+  </>
+)
+
+/** One state row: default, hover, active, focus, disabled. */
+const StateRow = ({ variant }: { variant: ButtonVariant }) => (
+  <>
+    <span className="ds-matrix-label">{variant}</span>
+    {STATES.map(state => (
+      <span className={state.className} key={state.key}>
+        <Button variant={variant} size="md" disabled={state.key === 'disabled'}>
+          Button
+        </Button>
+      </span>
+    ))}
+  </>
+)
 
 DesignSystem.displayName = 'DesignSystem'
 

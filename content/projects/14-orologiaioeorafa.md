@@ -102,7 +102,7 @@ Tutto mio: design, sviluppo e le conversazioni con il negozio per tradurre onlin
 
 ### Il committente
 
-Un negozio tradizionale di *orologiaio e orafa*, con una storia da raccontare, un pubblico fedele, e nessuna casa online per nessuno dei due.
+Un negozio tradizionale di *orologiaio e orafa*, con una storia da raccontare, un pubblico fedele e nessuna casa online per nessuno dei due.
 
 ### La sfida
 
@@ -110,7 +110,7 @@ Il patrimonio artigianale è facile da appiattire con un template. Il vero compi
 
 ### L'approccio
 
-Ho accostato **l'eleganza artigianale** del negozio a un layout *pulito e moderno*: spazi generosi, tipografia calma, e il mestiere a parlare da sé.
+Ho accostato **l'eleganza artigianale** del negozio a un layout *pulito e moderno*: spazi generosi, tipografia calma e il mestiere a parlare da sé.
 
 ### Il risultato
 
@@ -124,11 +124,11 @@ Orologiaio e Orafa
 
 ## Subtitle
 
-Website til en urmager og guldsmed butik
+Website til en urmager- og guldsmedebutik
 
 ## Description
 
-Et site hvor **håndværkstradition** møder det moderne web.
+Et site, hvor **håndværkstradition** møder det moderne web.
 
 ## Role
 
@@ -153,7 +153,7 @@ Alt er mit: design, udvikling og samtalerne med butikken om at oversætte dens h
 
 ### Kunden
 
-En traditionel *urmager- og guldsmedebutik* med en historie at fortælle, et loyalt publikum, og intet hjem online til nogen af delene.
+En traditionel *urmager- og guldsmedebutik* med en historie at fortælle, et loyalt publikum og intet hjem online til nogen af delene.
 
 ### Udfordringen
 

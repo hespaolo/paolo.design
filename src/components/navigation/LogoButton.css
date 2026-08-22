@@ -1,7 +1,7 @@
 .logo-button-container {
   position: relative;
   width: 100%;
-  height:100%;
+  height: 100%;
   flex-shrink: 0;
   pointer-events: auto;
   z-index: 10001;
@@ -11,7 +11,7 @@
   border: var(--stroke);
   border-radius: 50%;
   width: 100%;
-  height:100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -19,7 +19,6 @@
   backdrop-filter: blur(var(--dt-effect-blur-sm));
   -webkit-backdrop-filter: blur(var(--dt-effect-blur-sm));
 }
-
 
 .paolo-design-logo {
   display: block;
@@ -79,24 +78,30 @@
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
-
-
-.paolo-design-logo.world-page {
+.paolo-design-logo.art-page {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
-.close-icon.world-page {
+.close-icon.art-page {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
 /* Match page logo button gradient background (scope to nav container) */
 .nav-container.match-page .logo-button {
-  background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  background-image: linear-gradient(
+    90deg,
+    var(--dt-gradient-match-start),
+    var(--dt-gradient-match-end)
+  );
   border: none;
 }
 
 .nav-container.match-page .logo-button:hover {
-  background-image: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  background-image: linear-gradient(
+    90deg,
+    var(--dt-gradient-match-start),
+    var(--dt-gradient-match-end)
+  );
   opacity: var(--dt-effect-opacity-veryHigh);
 }
 
@@ -110,13 +115,22 @@
   filter: brightness(0) invert(1);
 }
 
-/* World page - revert to original dark ghost style */
-.nav-container.world-page .logo-button {
+/* Dark pages (the 3D room and every content page: manifesto, services, about,
+   queer, the case studies) get the ghost logo — no fill, white mark, white ring.
+   It used to be the World's alone, so everywhere else a white disc with a dark
+   mark sat on a black page and read as a sticker. `home-page` covers the light
+   surfaces (home, contemporary, the legal pages) and keeps the filled version;
+   `match-page` keeps its pink gradient, which is not a dark surface. */
+.nav-container.art-page .logo-button,
+.nav-container.content-page .logo-button {
   background-color: var(--dt-color-semantic-background-button-outlineDark);
-  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-world);
+  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-art);
 }
 
-.nav-container.world-page .paolo-design-logo {
+.nav-container.art-page .paolo-design-logo,
+.nav-container.content-page .paolo-design-logo,
+.nav-container.art-page .close-icon,
+.nav-container.content-page .close-icon {
   filter: brightness(0) invert(1); /* white svg */
 }
 

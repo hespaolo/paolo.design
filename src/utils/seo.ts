@@ -7,11 +7,13 @@ export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/bono-bw.webp`
 export type RouteKey =
   | 'home'
   | 'match'
-  | 'world'
+  | 'art'
   | 'allarme-regio'
   | 'contemporary'
   | 'queer'
   | 'manifesto'
+  | 'services'
+  | 'about'
   | 'project'
   | 'design-system'
   | 'privacy'
@@ -44,13 +46,18 @@ type RouteConfig = {
 export const ROUTE_CONFIGS: Record<RouteKey, RouteConfig> = {
   home: { path: 'home', priority: 1.0 },
   match: { path: 'match', priority: 0.9 },
-  // world / contemporary / queer / allarme-regio are semi-hidden pages (not in
+  // art / contemporary / queer / allarme-regio are semi-hidden pages (not in
   // the main navigation): noindex for now, dedicated case studies will follow.
-  world: { path: 'world', priority: 0.8, noindex: true },
+  // The room was at /world until every label on the site — the menu, this
+  // page's own SEO title, the home section — turned out to say "art" instead.
+  art: { path: 'art', priority: 0.8, noindex: true },
   'allarme-regio': { path: 'allarme-regio', priority: 0.7, isCreativeWork: true, noindex: true },
   contemporary: { path: 'contemporary', priority: 0.7, isCreativeWork: true, noindex: true },
   queer: { path: 'queer', priority: 0.7, isCreativeWork: true, noindex: true },
   manifesto: { path: 'manifesto', priority: 0.8 },
+  // The page that has to convert: same priority as /match, above /manifesto.
+  services: { path: 'services', priority: 0.9 },
+  about: { path: 'about', priority: 0.7 },
   // Per-project case-study pages live at /:lang/project/:id. The slug here is the
   // shared base — Seo receives per-project title/description overrides at runtime.
   project: { path: 'project', priority: 0.6, isCreativeWork: true },
@@ -60,16 +67,25 @@ export const ROUTE_CONFIGS: Record<RouteKey, RouteConfig> = {
   'not-found': { path: '*', noindex: true },
 }
 
-export function canonicalUrl(routeKey: RouteKey, lang: Lang): string {
+/**
+ * `pathOverride` is the path after the language prefix, for routes whose URL
+ * carries a parameter. Without it all eighteen case studies declared the same
+ * canonical — `/:lang/project`, a URL that does not exist — which reads to a
+ * search engine as an instruction to drop every one of them.
+ */
+export function canonicalUrl(routeKey: RouteKey, lang: Lang, pathOverride?: string): string {
   const cfg = ROUTE_CONFIGS[routeKey]
   // For not-found we still produce a canonical pointing to home — noindex means it won't matter.
-  const slug = routeKey === 'not-found' ? 'home' : cfg.path
+  const slug = pathOverride ?? (routeKey === 'not-found' ? 'home' : cfg.path)
   return `${SITE_ORIGIN}/${lang}/${slug}`
 }
 
-export function hreflangAlternates(routeKey: RouteKey): Array<{ hreflang: string; href: string }> {
+export function hreflangAlternates(
+  routeKey: RouteKey,
+  pathOverride?: string,
+): Array<{ hreflang: string; href: string }> {
   if (routeKey === 'not-found') return []
-  const slug = ROUTE_CONFIGS[routeKey].path
+  const slug = pathOverride ?? ROUTE_CONFIGS[routeKey].path
   const langs: Lang[] = SEO_LANGS
   const alternates = langs.map(l => ({
     hreflang: HREFLANG_FOR_LANG[l],
@@ -84,14 +100,16 @@ export function creativeWorkJsonLd(
   lang: Lang,
   title: string,
   description: string,
+  pathOverride?: string,
 ) {
+  const url = canonicalUrl(routeKey, lang, pathOverride)
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    '@id': `${canonicalUrl(routeKey, lang)}#work`,
+    '@id': `${url}#work`,
     name: title,
     description,
-    url: canonicalUrl(routeKey, lang),
+    url,
     inLanguage: HREFLANG_FOR_LANG[lang],
     creator: { '@id': `${SITE_ORIGIN}/#paolo` },
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },

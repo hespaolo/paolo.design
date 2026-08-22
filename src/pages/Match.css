@@ -72,35 +72,31 @@ body.match-page,
     padding-left: 8px !important;
     padding-right: 8px !important;
   }
-  
+
   /* Smaller control buttons for very small screens */
   #swipe-tinder-controls {
     gap: 8px !important;
   }
-  
-  
-  
+
   .swipe-control-button--compact {
     width: 42px !important;
     height: 42px !important;
   }
-  
-  
-  
+
   .swipe-control-icon {
     width: 20px !important;
     height: 20px !important;
   }
-  
+
   /* Card content adjustments */
   .swipe-card-content {
     padding: 12px !important;
   }
-  
+
   .swipe-card-title-row {
     font-size: 1.125rem !important;
   }
-  
+
   .swipe-card-subtitle {
     font-size: 0.75rem !important;
   }
@@ -112,22 +108,20 @@ body.match-page,
     padding-left: 12px !important;
     padding-right: 12px !important;
   }
-  
+
   #swipe-tinder-controls {
     gap: 10px !important;
   }
-  
+
   .swipe-control-button {
-    width: 52px ;
-    height: 52px   ;
+    width: 52px;
+    height: 52px;
   }
   .swipe-control-button--compact {
     width: 44px !important;
     height: 44px !important;
   }
-  
-  
-  
+
   .swipe-control-icon {
     width: 22px !important;
     height: 22px !important;
@@ -143,16 +137,16 @@ body.match-page,
   #swipe-tinder-container {
     padding-top: 75px !important;
   }
-  
+
   #swipe-tinder-card-wrapper {
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
-  
+
   #swipe-tinder-controls {
     gap: 12px !important;
   }
-  
+
   .swipe-control-icon {
     width: 22px !important;
     height: 22px !important;
@@ -168,26 +162,20 @@ body.match-page,
   #swipe-tinder-container {
     padding-top: 80px !important;
   }
-  
+
   #swipe-tinder-card-wrapper {
     padding-left: 24px !important;
     padding-right: 24px !important;
   }
-  
+
   #swipe-tinder-controls {
     gap: 14px !important;
   }
-  
- 
-  
+
   .swipe-control-button--compact {
     width: 52px !important;
     height: 52px !important;
   }
-  
-  
-  
- 
 }
 
 /* Tablet - Large (768px - 899px) */
@@ -195,25 +183,21 @@ body.match-page,
   #swipe-tinder-container {
     padding-top: 85px !important;
   }
-  
+
   #swipe-tinder-card-wrapper {
     padding-left: 32px !important;
     padding-right: 32px !important;
   }
-  
+
   #swipe-tinder-controls {
     gap: 16px !important;
   }
-  
- 
-  
+
   .swipe-control-button--compact {
     width: 54px !important;
     height: 54px !important;
   }
-  
-  
-  
+
   .swipe-control-icon {
     width: 28px !important;
     height: 28px !important;
@@ -225,42 +209,42 @@ body.match-page,
   #swipe-tinder-container {
     padding-top: 90px !important;
   }
-  
+
   #swipe-tinder-card-wrapper {
     padding-left: 40px !important;
     padding-right: 40px !important;
   }
-  
+
   #swipe-tinder-stack-container {
     max-width: 600px !important;
   }
-  
+
   #swipe-tinder-controls {
     gap: 16px !important;
   }
-  
+
   .swipe-control-button {
     width: 64px;
     height: 64px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
-  
+
   .swipe-control-button:hover {
     transform: scale(1.08);
     box-shadow: var(--dt-shadow-buttonHover);
   }
-  
+
   .swipe-control-button--compact {
     width: 56px !important;
     height: 56px !important;
   }
-  
+
   .swipe-control-icon--large {
     width: 45px !important;
     height: 45px !important;
   }
-  
-  
 }
 
 /* Desktop - Large (1440px+) */
@@ -268,31 +252,30 @@ body.match-page,
   #swipe-tinder-container {
     padding-top: 90px !important;
   }
-  
+
   #swipe-tinder-card-wrapper {
     padding-left: 48px !important;
     padding-right: 48px !important;
   }
-  
+
   #swipe-tinder-stack-container {
     max-width: 1000px !important;
   }
-  
+
   #swipe-tinder-controls {
     gap: 18px !important;
   }
-  
+
   .swipe-control-button {
-    
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
-  
+
   .swipe-control-button:hover {
     transform: scale(1.1);
     box-shadow: var(--dt-shadow-lg);
   }
-  
-  
 }
 
 /* ========================================
@@ -301,26 +284,24 @@ body.match-page,
 
 /* Mobile adjustments for expanded view */
 @media screen and (max-width: 479px) {
-  
-  
   #expanded-project-title-overlay {
     padding: 16px !important;
   }
-  
+
   #expanded-project-title-overlay h1 {
     font-size: 1.75rem !important;
   }
-  
+
   #expanded-project-content-section {
     padding: 16px !important;
     padding-top: 24px !important;
     padding-bottom: 24px !important;
   }
-  
+
   #expanded-project-content-section h2 {
     font-size: 1.25rem !important;
   }
-  
+
   #expanded-project-cta-section h2 {
     font-size: 1.5rem !important;
   }
@@ -332,11 +313,11 @@ body.match-page,
     height: 50vh !important;
     min-height: 320px !important;
   }
-  
+
   #expanded-project-title-overlay h1 {
     font-size: 2rem !important;
   }
-  
+
   #expanded-project-content-section {
     padding-left: 24px !important;
     padding-right: 24px !important;
@@ -356,15 +337,15 @@ body.match-page,
   #swipe-tinder-empty-message {
     padding: 20px !important;
   }
-  
+
   #swipe-tinder-empty-message h3 {
     font-size: 1rem !important;
   }
-  
+
   #swipe-tinder-empty-message p {
     font-size: 0.75rem !important;
   }
-  
+
   #swipe-tinder-empty-message button {
     padding: 10px 16px !important;
     font-size: 0.875rem !important;
@@ -375,7 +356,7 @@ body.match-page,
   #swipe-tinder-empty-message {
     padding: 24px !important;
   }
-  
+
   #swipe-tinder-empty-message h3 {
     font-size: 1.125rem !important;
   }
@@ -419,13 +400,21 @@ body.match-page,
 .swipe-card-label--like {
   left: 1rem;
   right: auto;
-  background: linear-gradient(135deg, var(--dt-color-match-like-from) 0%, var(--dt-color-match-like-to) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--dt-color-match-like-from) 0%,
+    var(--dt-color-match-like-to) 100%
+  );
 }
 
 .swipe-card-label--nope {
   right: 1rem;
   left: auto;
-  background: linear-gradient(135deg, var(--dt-color-match-nope-from) 0%, var(--dt-color-match-nope-to) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--dt-color-match-nope-from) 0%,
+    var(--dt-color-match-nope-to) 100%
+  );
 }
 
 /* Mobile: larger readable size + solid-color fallback when gradient text doesn't paint */
@@ -479,13 +468,13 @@ body.match-page,
     -webkit-tap-highlight-color: transparent;
     background-color: var(--dt-color-semantic-background-cardHover);
   }
-  
+
   /* Disable hover effects on touch devices */
   .swipe-control-button:hover {
     transform: none;
     box-shadow: var(--dt-shadow-button);
   }
-  
+
   .swipe-control-button:active {
     transform: scale(0.95);
   }
@@ -660,8 +649,13 @@ body.match-page,
 }
 
 @keyframes pulse-opacity {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* ========================================
@@ -674,8 +668,7 @@ body.match-page,
     width: 24px;
     height: 24px;
   }
-  
-  
+
   .match-tutorial-dismiss-hint {
     font-size: 0.625rem;
     bottom: 80px;
@@ -688,7 +681,6 @@ body.match-page,
     width: 28px;
     height: 28px;
   }
-  
 }
 
 /* Tablet */
@@ -697,8 +689,7 @@ body.match-page,
     width: 36px;
     height: 36px;
   }
-  
-  
+
   .match-tutorial-dismiss-hint {
     font-size: var(--dt-typography-fontSize-xs);
   }
@@ -709,13 +700,12 @@ body.match-page,
   .match-tutorial-card-area {
     max-width: 600px;
   }
-  
+
   .match-tutorial-hand {
     width: 40px;
     height: 40px;
   }
-  
-  
+
   .match-tutorial-dismiss-hint {
     font-size: var(--dt-typography-fontSize-sm);
     bottom: 120px;

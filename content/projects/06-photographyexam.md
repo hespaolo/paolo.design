@@ -22,7 +22,7 @@ imageUrls:
 
 ## Title
 
-The Void left Behind
+The Void Left Behind
 
 ## Subtitle
 
@@ -74,7 +74,7 @@ The void isn't only loss; it's an *ambiguous space of growth*. A personal depart
 
 ## Title
 
-Il vuoto Dietro di Me
+Il vuoto dietro di me
 
 ## Subtitle
 
@@ -147,7 +147,7 @@ Art direction og creative direction i et team på to: temaet, det subtraktive vi
 ## Technologies
 
 - Photoshop
-- Figjam & Notebook for ideer
+- Figjam & notesbog til idéer
 - Lightroom
 
 ## Achievements

@@ -11,7 +11,7 @@ import dk from '../i18n/dk.json'
 const catalogs: Record<string, Record<string, string>> = {
   en: en as Record<string, string>,
   it: it_ as Record<string, string>,
-  dk: dk as Record<string, string>
+  dk: dk as Record<string, string>,
 }
 
 const LANGS = Object.keys(catalogs)
@@ -21,8 +21,8 @@ describe('i18n catalogs', () => {
     const enKeys = new Set(Object.keys(catalogs.en))
     for (const lang of ['it', 'dk']) {
       const langKeys = new Set(Object.keys(catalogs[lang]))
-      const missing = [...enKeys].filter((k) => !langKeys.has(k))
-      const extra = [...langKeys].filter((k) => !enKeys.has(k))
+      const missing = [...enKeys].filter(k => !langKeys.has(k))
+      const extra = [...langKeys].filter(k => !enKeys.has(k))
       expect(missing, `keys present in en but missing in ${lang}`).toEqual([])
       expect(extra, `keys present in ${lang} but missing in en`).toEqual([])
     }
@@ -38,9 +38,7 @@ describe('i18n catalogs', () => {
       for (const key of Object.keys(catalogs[lang])) {
         const m = key.match(arrayKey) ?? key.match(stepKey)
         if (!m) continue
-        const groupId = key.match(stepKey)
-          ? `${m[1]}.steps`
-          : `${m[1]}.${m[2]}`
+        const groupId = key.match(stepKey) ? `${m[1]}.steps` : `${m[1]}.${m[2]}`
         const index = Number(key.match(stepKey) ? m[2] : m[3])
         const list = groups.get(groupId) ?? []
         list.push(index)
@@ -49,10 +47,9 @@ describe('i18n catalogs', () => {
       for (const [groupId, indices] of groups) {
         const sorted = [...indices].sort((a, b) => a - b)
         const expected = Array.from({ length: sorted.length }, (_, i) => i)
-        expect(
-          sorted,
-          `${lang}: match.items.${groupId} indices are not contiguous from 0`
-        ).toEqual(expected)
+        expect(sorted, `${lang}: match.items.${groupId} indices are not contiguous from 0`).toEqual(
+          expected,
+        )
       }
     }
   })

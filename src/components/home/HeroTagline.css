@@ -1,0 +1,108 @@
+/* ============================================================================
+   Hero tagline: two words that behave.
+
+   Both effects are additive. Strip the CSS and you still have the sentence,
+   which matters because this block is the LCP element on mobile and ships in
+   the prerendered HTML.
+   ========================================================================== */
+
+/* Written as p.hero-tagline so it outranks the `white-space: normal` that
+   .home-subtitle sets from 1024px up: the break after "passione" is authored,
+   not a mobile accident, and it has to survive on desktop too. */
+p.hero-tagline {
+  white-space: pre-line;
+  /* the tilted word needs room to lean out of the line box */
+  overflow: visible;
+}
+
+/* The 3D word lives in Tagline3DWord.tsx / .css: it is a canvas now. */
+
+/* ----------------------------- glitch word ------------------------------ */
+
+.hero-tagline-glitch {
+  position: relative;
+  display: inline-block;
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+/* Two offset copies in magenta and cyan, each revealing a different horizontal
+   band at a different rate. The bands never line up, which is what sells it.
+
+   These two are the CRT channel-separation pair, kept literal on purpose: the
+   design tokens' purples were tried here and the effect stopped reading as a
+   broken signal — which is the only thing a glitch has to say. */
+.hero-tagline-glitch::before,
+.hero-tagline-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* opaque so each copy hides the base glyphs inside its own band */
+  background: var(--dt-color-home-cream-warm);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-tagline-glitch::before {
+  left: 0.06em;
+  text-shadow: -0.06em 0 #ff00c1;
+  animation: hero-glitch-a 2.6s infinite linear alternate-reverse;
+}
+
+.hero-tagline-glitch::after {
+  left: -0.06em;
+  text-shadow: 0.06em 0 #00fff9;
+  animation: hero-glitch-b 3.4s infinite linear alternate-reverse;
+}
+
+@keyframes hero-glitch-a {
+  0% {
+    clip-path: inset(14% 0 72% 0);
+  }
+  20% {
+    clip-path: inset(58% 0 20% 0);
+  }
+  40% {
+    clip-path: inset(32% 0 54% 0);
+  }
+  60% {
+    clip-path: inset(78% 0 8% 0);
+  }
+  80% {
+    clip-path: inset(6% 0 86% 0);
+  }
+  100% {
+    clip-path: inset(46% 0 38% 0);
+  }
+}
+
+@keyframes hero-glitch-b {
+  0% {
+    clip-path: inset(64% 0 18% 0);
+  }
+  20% {
+    clip-path: inset(10% 0 78% 0);
+  }
+  40% {
+    clip-path: inset(84% 0 4% 0);
+  }
+  60% {
+    clip-path: inset(26% 0 60% 0);
+  }
+  80% {
+    clip-path: inset(52% 0 32% 0);
+  }
+  100% {
+    clip-path: inset(18% 0 68% 0);
+  }
+}
+
+/* Both effects are decoration. Off means off, not slower. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-tagline-glitch::before,
+  .hero-tagline-glitch::after {
+    display: none;
+  }
+}

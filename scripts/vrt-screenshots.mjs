@@ -10,7 +10,7 @@ const baseUrl = process.argv[3] || 'http://localhost:5173'
 const ROUTES = [
   ['home', '/it/home'],
   ['match', '/it/match'],
-  ['world', '/it/world'],
+  ['art', '/it/art'],
   ['queer', '/it/queer'],
   ['contemporary', '/it/contemporary'],
   ['allarme-regio', '/it/allarme-regio'],
@@ -55,10 +55,10 @@ for (const width of WIDTHS) {
       const step = window.innerHeight / 2
       for (let y = 0; y <= document.body.scrollHeight; y += step) {
         window.scrollTo(0, y)
-        await new Promise((r) => setTimeout(r, 120))
+        await new Promise(r => setTimeout(r, 120))
       }
       window.scrollTo(0, 0)
-      await new Promise((r) => setTimeout(r, 400))
+      await new Promise(r => setTimeout(r, 400))
     })
     await page.addStyleTag({ content: FREEZE_CSS })
     await page.waitForTimeout(600)

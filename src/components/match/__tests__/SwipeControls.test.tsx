@@ -25,10 +25,9 @@ describe('SwipeControls', () => {
   it('fires onGoBack when back button is clicked', async () => {
     const onGoBack = vi.fn()
     const user = userEvent.setup()
-    renderWithProviders(
-      <SwipeControls {...defaultProps} onGoBack={onGoBack} />,
-      { routerProps: { initialEntries: ['/en/match'] } },
-    )
+    renderWithProviders(<SwipeControls {...defaultProps} onGoBack={onGoBack} />, {
+      routerProps: { initialEntries: ['/en/match'] },
+    })
     await user.click(screen.getByLabelText(/back/i))
     expect(onGoBack).toHaveBeenCalledOnce()
   })
@@ -36,10 +35,9 @@ describe('SwipeControls', () => {
   it('fires onSwipeLeft when dislike button is clicked', async () => {
     const onSwipeLeft = vi.fn()
     const user = userEvent.setup()
-    renderWithProviders(
-      <SwipeControls {...defaultProps} onSwipeLeft={onSwipeLeft} />,
-      { routerProps: { initialEntries: ['/en/match'] } },
-    )
+    renderWithProviders(<SwipeControls {...defaultProps} onSwipeLeft={onSwipeLeft} />, {
+      routerProps: { initialEntries: ['/en/match'] },
+    })
     await user.click(screen.getByLabelText(/nope/i))
     expect(onSwipeLeft).toHaveBeenCalledOnce()
   })
@@ -47,27 +45,24 @@ describe('SwipeControls', () => {
   it('fires onSwipeRight when like button is clicked', async () => {
     const onSwipeRight = vi.fn()
     const user = userEvent.setup()
-    renderWithProviders(
-      <SwipeControls {...defaultProps} onSwipeRight={onSwipeRight} />,
-      { routerProps: { initialEntries: ['/en/match'] } },
-    )
+    renderWithProviders(<SwipeControls {...defaultProps} onSwipeRight={onSwipeRight} />, {
+      routerProps: { initialEntries: ['/en/match'] },
+    })
     await user.click(screen.getByLabelText(/like/i))
     expect(onSwipeRight).toHaveBeenCalledOnce()
   })
 
   it('disables back button when canGoBack is false', () => {
-    renderWithProviders(
-      <SwipeControls {...defaultProps} canGoBack={false} />,
-      { routerProps: { initialEntries: ['/en/match'] } },
-    )
+    renderWithProviders(<SwipeControls {...defaultProps} canGoBack={false} />, {
+      routerProps: { initialEntries: ['/en/match'] },
+    })
     expect(screen.getByLabelText(/back/i)).toBeDisabled()
   })
 
   it('enables back button when canGoBack is true', () => {
-    renderWithProviders(
-      <SwipeControls {...defaultProps} canGoBack={true} />,
-      { routerProps: { initialEntries: ['/en/match'] } },
-    )
+    renderWithProviders(<SwipeControls {...defaultProps} canGoBack={true} />, {
+      routerProps: { initialEntries: ['/en/match'] },
+    })
     expect(screen.getByLabelText(/back/i)).toBeEnabled()
   })
 })

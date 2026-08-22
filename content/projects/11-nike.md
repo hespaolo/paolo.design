@@ -42,7 +42,7 @@ Art direction in a team of two: copy strategy first, then a visual system able t
 ## Technologies
 
 - Photoshop
-- Adobe Indesign
+- Adobe InDesign
 - Poincaré Method
 - Copy Strategy
 - Adobe Audition
@@ -57,7 +57,7 @@ Art direction in a team of two: copy strategy first, then a visual system able t
 
 ### The brief
 
-With a colleague, I imagined a *360 degree* advertising campaign for Nike, designed to live across **multiple touchpoints**, from print to street. (Not affiliated with Nike.)
+With a colleague, I imagined a *360-degree* advertising campaign for Nike, designed to live across **multiple touchpoints**, from print to street. (Not affiliated with Nike.)
 
 ### The strategy
 
@@ -69,7 +69,7 @@ From classic channels to **guerrilla marketing**, every format was designed to *
 
 ### The presentation
 
-We packaged it all as an **interactive presentation** that let the audience explore the campaign instead of just watching it: one idea, traceable across every touchpoint.
+We packaged it all as an **interactive presentation** that let the audience explore the campaign instead of just watching it. One idea, traceable across every touchpoint.
 
 # IT
 
@@ -79,11 +79,11 @@ The Space Race: Nike
 
 ## Subtitle
 
-Campagna adv a 360, non affiliata con Nike
+Campagna adv a 360°, non affiliata a Nike
 
 ## Description
 
-Una campagna adv **a 360°**, non affiliata con Nike.
+Una campagna adv **a 360°**, non affiliata a Nike.
 
 ## Role
 
@@ -96,7 +96,7 @@ Art direction in un team di due: prima la copy strategy, poi un sistema visivo c
 ## Technologies
 
 - Photoshop
-- Adobe Indesign
+- Adobe InDesign
 - Metodo Poincaré
 - Copy Strategy
 - Adobe Audition
@@ -111,7 +111,7 @@ Art direction in un team di due: prima la copy strategy, poi un sistema visivo c
 
 ### Il brief
 
-Con un collega ho immaginato una campagna pubblicitaria *a 360 gradi* per Nike, pensata per vivere su **più touchpoint**, dalla stampa alla strada. (Non affiliata con Nike.)
+Con un collega ho immaginato una campagna pubblicitaria *a 360 gradi* per Nike, pensata per vivere su **più touchpoint**, dalla stampa alla strada. (Non affiliata a Nike.)
 
 ### La strategia
 
@@ -123,7 +123,7 @@ Dai canali classici al **guerrilla marketing**, ogni formato è stato pensato pe
 
 ### La presentazione
 
-Abbiamo impacchettato tutto in una **presentazione interattiva** che permetteva di esplorare la campagna invece di guardarla e basta: un'idea sola, rintracciabile su ogni touchpoint.
+Abbiamo impacchettato tutto in una **presentazione interattiva** che permetteva di esplorare la campagna invece di guardarla e basta. Un'idea sola, rintracciabile su ogni touchpoint.
 
 # DK
 
@@ -150,8 +150,8 @@ Art direction i et team på to: først copy-strategien, derefter et visuelt syst
 ## Technologies
 
 - Photoshop
-- Adobe Indesign
-- Poincaré metoden
+- Adobe InDesign
+- Poincaré-metoden
 - Copy Strategy
 - Adobe Audition
 
@@ -169,12 +169,12 @@ Sammen med en kollega forestillede jeg mig en *360 graders* reklamekampagne for 
 
 ### Strategien
 
-Før det visuelle kom **copy strategien**: tone, løfte og bevis, struktureret med *Poincaré metoden*, så hvert artefakt trak i samme retning.
+Før det visuelle kom **copy-strategien**: tone, løfte og bevis, struktureret med *Poincaré-metoden*, så hvert artefakt trak i samme retning.
 
 ### Udførelsen
 
-Fra klassiske kanaler til **guerilla marketing** blev hvert format designet til at *overraske og engagere*, inklusive lydspots produceret i Adobe Audition.
+Fra klassiske kanaler til **guerillamarketing** blev hvert format designet til at *overraske og engagere*, inklusive lydspots produceret i Adobe Audition.
 
 ### Præsentationen
 
-Vi pakkede det hele som en **interaktiv præsentation**, der lod publikum udforske kampagnen i stedet for bare at se den: én idé, genkendelig på tværs af hvert touchpoint.
+Vi pakkede det hele som en **interaktiv præsentation**, der lod publikum udforske kampagnen i stedet for bare at se den. Én idé, genkendelig på tværs af hvert touchpoint.

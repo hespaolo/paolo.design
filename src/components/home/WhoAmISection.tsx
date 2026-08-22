@@ -1,20 +1,9 @@
 import { memo, useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { gsap, ScrollTrigger } from '../../utils/gsapScroll'
+import { gsap } from '../../utils/gsapScroll'
 import { useI18n } from '../../i18n'
-import { smoothScrollTo } from '../../utils/smoothScroll'
 import TriptychCard, { type TriptychVariant } from './TriptychCard'
 import './WhoAmISection.css'
-
-// Mobile pan window (mobile only): while the section is pinned, vertical scroll
-// progress drives the card track horizontally from card 0 to card 2. Engage
-// (pin start) sits at ≈100/260 = 0.385 with the taller mobile track; we start
-// the pan just after so the first card rests centred, and finish just before
-// the pin releases so the last card rests too.
-const PAN_START = 0.44
-const PAN_END = 0.94
-
-const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n)
 
 type CardSpec = {
   variant: TriptychVariant
@@ -51,188 +40,108 @@ const WhoAmISection = memo(() => {
   const containerRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<Array<HTMLElement | null>>([null, null, null])
-  // The pan-mode ScrollTrigger, kept for goToCard's scroll-position math.
-  const panTriggerRef = useRef<ScrollTrigger | null>(null)
   const [isVisible, setIsVisible] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches,
-  )
-
-  // Scroll-driven horizontal pan is mobile-only; on reduced motion we keep the
-  // native swipe carousel (the CSS pin is also disabled there).
-  const lastIndex = CARDS.length - 1
-  const panActive = isMobile && !reduce
 
   const cards = useMemo(
     () =>
-      CARDS.map((c) => ({
+      CARDS.map(c => ({
         ...c,
-        eyebrow: t(`home.about.cards.${c.variant}.eyebrow`),
-        sideLabel: t(`home.about.cards.${c.variant}.sideLabel`),
         heading: t(`home.about.cards.${c.variant}.heading`),
+        back: t(`home.about.cards.${c.variant}.back`),
         imageAlt: t(`home.about.cards.${c.variant}.imageAlt`),
         chips: readChips(t, c.variant),
       })),
     [t],
   )
 
-  // Track the breakpoint live so rotating a tablet flips behaviour cleanly.
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const mq = window.matchMedia('(max-width: 1023px)')
-    const onChange = () => setIsMobile(mq.matches)
-    onChange()
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
-  // All scroll-coupled motion runs on GSAP ScrollTrigger. One scrubbed
-  // timeline per mode, rebuilt when the breakpoint flips or the locale changes
-  // (content heights shift). The trigger geometry mirrors the previous
-  // framer-motion offset ['start end', 'end end']: progress 0 with the section
-  // top at the viewport bottom, ≈0.57 (desktop track) when the CSS pin
-  // engages, 1 when it releases.
-  //
-  // Desktop: pinned zoom reveal — the container goes faint/small → full as the
-  // pin engages. Mobile pan: vertical scroll drives the card track
-  // horizontally; `scrub` adds catch-up smoothing and `snap` settles the
-  // scroll on the nearest card when the finger lifts (the magnet step).
+  // The only scroll-coupled motion left: a zoom reveal on the container as the
+  // section comes up. The cards used to be panned horizontally by vertical
+  // scroll on mobile — that fought the tap-to-flip gesture (you were aiming at
+  // a moving target while scrolling), so the track is now the plain scroll-snap
+  // carousel that desktop already used.
   useEffect(() => {
     const section = sectionRef.current
     const container = containerRef.current
-    const grid = scrollRef.current
-    if (!section || !container || !grid || reduce) return
+    if (!section || !container || reduce) return
 
     const ctx = gsap.context(() => {
-      if (panActive) {
-        const panSpan = PAN_END - PAN_START
-        const seg = panSpan / lastIndex
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom bottom',
-            scrub: 0.45,
-            // re-runs the function-based `x` below on resize/rotate, replacing
-            // the previous ResizeObserver + maxX state
-            invalidateOnRefresh: true,
-            snap: {
-              snapTo: (p) =>
-                p < PAN_START - 0.02 || p > PAN_END + 0.02
-                  ? p // outside the pan window: no magnet
-                  : PAN_START + Math.round((p - PAN_START) / seg) * seg,
-              duration: { min: 0.2, max: 0.5 },
-              ease: 'power3.out',
-              delay: 0.08,
-              directional: false, // settle on the NEAREST card, not the next one ahead
-              // judge by where the scroll actually RESTS, not a velocity
-              // projection — flicks would otherwise overshoot the pan window
-              // entirely and slam to the section edges
-              inertia: false,
-            },
-            onUpdate: (st) => {
-              setIsVisible(st.progress > 0.34)
-              setActiveIndex(Math.round(clamp01((st.progress - PAN_START) / panSpan) * lastIndex))
-            },
-          },
-        })
-        // Fade in early so the pan window starts fully legible
-        tl.to(container, {
-          keyframes: {
-            '0%': { opacity: 0.25 },
-            '6%': { opacity: 0.25 },
-            '28%': { opacity: 1 },
-            '100%': { opacity: 1 },
-            easeEach: 'none',
-          },
-          ease: 'none',
-          duration: 1,
-        }, 0)
-        // Card track travel: first card centred → last card centred (both share
-        // an offsetParent, so the offsetLeft gap is the exact distance)
-        tl.fromTo(grid, { x: 0 }, {
-          x: () => {
-            const first = cardRefs.current[0]
-            const last = cardRefs.current[lastIndex]
-            return first && last ? -Math.max(0, last.offsetLeft - first.offsetLeft) : 0
-          },
-          ease: 'none',
-          duration: panSpan,
-        }, PAN_START)
-        panTriggerRef.current = tl.scrollTrigger ?? null
-      } else {
-        gsap.to(container, {
-          keyframes: {
-            '0%': { opacity: 0.12, scale: 0.85 },
-            '55%': { opacity: 0.18, scale: 0.85 },
-            '90%': { opacity: 1, scale: 1 },
-            '100%': { opacity: 1, scale: 1 },
-            easeEach: 'none',
-          },
-          ease: 'none',
-          duration: 1,
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom bottom',
-            scrub: 0.4,
-            onUpdate: (st) => setIsVisible(st.progress > 0.62),
-          },
-        })
-      }
+      gsap.to(container, {
+        /* The reveal has a floor now, and the floor is an accessibility one.
+
+           It used to open at opacity 0.12 and scale 0.85. That state is not
+           only measured by Lighthouse, it is on screen: the section spends the
+           first half of its travel up the viewport with the headline at 1.3:1
+           against the page — unreadable — and the three carousel dots shrunk
+           from 26px to 22, under the WCAG 2.5.8 target floor.
+
+           0.80 is where the smallest text in the block (.whoami-hint, at
+           --dt-color-semantic-text-secondary) clears 4.5:1 on the cream — 0.75
+           measured 4.28, which is close enough to fail;
+           0.94 is where a 26px dot is still 24px. The zoom is smaller than it
+           was, and it is the whole of what a scroll reveal is allowed to be. */
+        keyframes: {
+          '0%': { opacity: 0.8, scale: 0.94 },
+          '55%': { opacity: 0.86, scale: 0.96 },
+          '90%': { opacity: 1, scale: 1 },
+          '100%': { opacity: 1, scale: 1 },
+          easeEach: 'none',
+        },
+        ease: 'none',
+        duration: 1,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          // Ends where the navbar anchor drops you: with 'bottom bottom' the
+          // reveal was only ~58% done at that point, so jumping here from the
+          // menu left the whole section washed out at opacity 0.18.
+          end: 'top top+=80',
+          // true, not a number: a numeric scrub smooths the animation over that
+          // many seconds, so on a flick the fade trails the finger by 0.4s and
+          // you scroll through washed-out content that catches up afterwards.
+          // Locked to scroll position it can never lag.
+          scrub: true,
+          onUpdate: st => setIsVisible(st.progress > 0.62),
+        },
+      })
     }, section)
 
-    return () => {
-      panTriggerRef.current = null
-      ctx.revert()
-    }
-  }, [panActive, reduce, lastIndex, cards])
+    return () => ctx.revert()
+  }, [reduce, cards])
 
   // Desktop / reduced-motion carousel: active dot follows the native scroll.
   useEffect(() => {
     const root = scrollRef.current
-    if (panActive || !root) return
+    if (!root) return
 
     const observer = new IntersectionObserver(
-      (entries) => {
+      entries => {
         const best = entries
-          .filter((e) => e.isIntersecting)
+          .filter(e => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
         if (!best) return
-        const idx = cardRefs.current.findIndex((el) => el === best.target)
+        const idx = cardRefs.current.findIndex(el => el === best.target)
         if (idx >= 0) setActiveIndex(idx)
       },
       { root, threshold: [0.55, 0.75, 0.9] },
     )
 
-    cardRefs.current.forEach((el) => {
+    cardRefs.current.forEach(el => {
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
-  }, [panActive])
+  }, [])
 
-  const goToCard = useCallback(
-    (idx: number) => {
-      // In pan mode the track doesn't scroll — drive the window to the scroll
-      // position whose progress centres this card, and the pan follows.
-      const st = panTriggerRef.current
-      if (panActive && st) {
-        const p = PAN_START + (idx / lastIndex) * (PAN_END - PAN_START)
-        smoothScrollTo(st.start + p * (st.end - st.start), { duration: 650 })
-        return
-      }
-      const el = cardRefs.current[idx]
-      if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-    },
-    [panActive, lastIndex],
-  )
+  const goToCard = useCallback((idx: number) => {
+    const el = cardRefs.current[idx]
+    if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  }, [])
 
   return (
     <section
       ref={sectionRef}
       id="about-section"
-      className={`whoami-section section-base${panActive ? ' is-pan' : ''}`}
+      className="whoami-section section-base"
       aria-labelledby="about-title"
     >
       <div className="whoami-sticky">
@@ -240,71 +149,63 @@ const WhoAmISection = memo(() => {
             trigger is created (and the CSS pin is disabled), so it renders
             fully opaque and unscaled. */}
         <div className="whoami-container" ref={containerRef}>
-        <div className="whoami-header">
-          <h2 className="whoami-headline" id="about-title">
-            <span className="whoami-headline-line">{t('home.about.headline.line1')}</span>
-            <span className="whoami-headline-line">{t('home.about.headline.line2')}</span>
-          </h2>
-          <p className="whoami-tag">
-            {(() => {
-              const parts = t('home.about.tag').split('\n')
-              return parts.map((line, i) => (
-                <span
-                  key={i}
-                  className={i === parts.length - 1 ? 'whoami-tag-accent' : undefined}
-                >
-                  {line}
-                  {i < parts.length - 1 ? '\n' : null}
-                </span>
-              ))
-            })()}
-          </p>
-        </div>
+          <div className="whoami-header">
+            <h2 className="whoami-headline" id="about-title">
+              <span className="whoami-headline-line">{t('home.about.headline.line1')}</span>
+              <span className="whoami-headline-line">{t('home.about.headline.line2')}</span>
+            </h2>
+          </div>
 
-        <motion.div
-          ref={scrollRef}
-          className="whoami-grid"
-          role="region"
-          aria-label={t('home.about.region.aria')}
-          tabIndex={0}
-          variants={gridMotionVariants}
-          initial="hidden"
-          animate={isVisible ? 'visible' : 'hidden'}
-        >
-          {cards.map((c, i) => (
-            <TriptychCard
-              key={c.variant}
-              ref={(el) => {
-                cardRefs.current[i] = el
-              }}
-              variant={c.variant}
-              eyebrow={c.eyebrow}
-              sideLabel={c.sideLabel}
-              heading={c.heading}
-              imageSrc={c.imageSrc}
-              imageAlt={c.imageAlt}
-              chips={c.chips}
-              flat={panActive}
-            />
-          ))}
-        </motion.div>
+          <p className="whoami-hint">{t('home.about.tap_hint')}</p>
 
-        <div className="whoami-dots" role="group" aria-label={t('home.about.region.aria')}>
-          {cards.map((c, i) => {
-            const label = t('home.about.dot.aria').replace('{name}', c.heading.replace('\n', ' '))
-            return (
-              <button
+          <motion.div
+            ref={scrollRef}
+            className="whoami-grid"
+            role="region"
+            aria-label={t('home.about.region.aria')}
+            tabIndex={0}
+            variants={gridMotionVariants}
+            initial="hidden"
+            animate={isVisible ? 'visible' : 'hidden'}
+          >
+            {cards.map((c, i) => (
+              <TriptychCard
                 key={c.variant}
-                type="button"
-                className="whoami-dot"
-                aria-label={label}
-                aria-current={i === activeIndex ? 'true' : undefined}
-                data-active={i === activeIndex}
-                onClick={() => goToCard(i)}
+                ref={el => {
+                  cardRefs.current[i] = el
+                }}
+                variant={c.variant}
+                heading={c.heading}
+                imageSrc={c.imageSrc}
+                imageAlt={c.imageAlt}
+                chips={c.chips}
+                back={c.back}
+                openLabel={t('home.about.flip_open.aria').replace(
+                  '{name}',
+                  c.heading.replace('\n', ' '),
+                )}
+                backLabel={t('home.about.flip_back')}
+                moreLabel={t('home.about.more_link')}
               />
-            )
-          })}
-        </div>
+            ))}
+          </motion.div>
+
+          <div className="whoami-dots" role="group" aria-label={t('home.about.region.aria')}>
+            {cards.map((c, i) => {
+              const label = t('home.about.dot.aria').replace('{name}', c.heading.replace('\n', ' '))
+              return (
+                <button
+                  key={c.variant}
+                  type="button"
+                  className="whoami-dot tap-44"
+                  aria-label={label}
+                  aria-current={i === activeIndex ? 'true' : undefined}
+                  data-active={i === activeIndex}
+                  onClick={() => goToCard(i)}
+                />
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

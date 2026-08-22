@@ -52,7 +52,7 @@ export function updateRendererViewport(
   renderer: THREE.WebGLRenderer,
   camera: THREE.PerspectiveCamera,
   width: number,
-  height: number
+  height: number,
 ) {
   camera.aspect = width / height
   camera.fov = width < 1000 ? 49 : 75
@@ -65,11 +65,11 @@ export function createOrbObjects(
   scene: THREE.Scene,
   orbDataList: OrbData[],
   orbObjects: THREE.Object3D[],
-  animations: gsap.core.Tween[]
+  animations: gsap.core.Tween[],
 ) {
   const orbGeometry = new THREE.SphereGeometry(0.1, 32, 32)
   const orbMaterial = new THREE.MeshStandardMaterial({
-    color: 0xFFD700,
+    color: 0xffd700,
     emissive: 0x4d00b9,
     roughness: 0.5,
     metalness: 0.1,
@@ -96,7 +96,7 @@ export function createOrbObjects(
         yoyo: true,
         repeat: -1,
         ease: 'power1.inOut',
-      })
+      }),
     )
 
     const light = orbLight.clone()
@@ -135,7 +135,7 @@ function disposeMaterialTextures(material: THREE.Material) {
 }
 
 export function disposeSceneResources(scene: THREE.Scene) {
-  scene.traverse((object) => {
+  scene.traverse(object => {
     if (object instanceof THREE.Light) {
       object.dispose()
       return
@@ -174,7 +174,7 @@ export function isTapGesture(
   touchStart: { x: number; y: number; time: number },
   touchEnd: { x: number; y: number },
   maxDistance = 10,
-  maxDuration = 300
+  maxDuration = 300,
 ) {
   const deltaX = Math.abs(touchEnd.x - touchStart.x)
   const deltaY = Math.abs(touchEnd.y - touchStart.y)

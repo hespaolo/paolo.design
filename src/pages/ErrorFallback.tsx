@@ -49,14 +49,12 @@ const ErrorFallback = memo(() => {
             transition={{ delay: 0.4, duration: 0.6, ease: 'easeOut' }}
             className="error-actions"
           >
-            <Button
-              variant="secondary"
-              onClick={() => navigate('/home')}
-            >
+            <Button variant="secondary" size="md" onClick={() => navigate('/home')}>
               {t('error.goHome')}
             </Button>
             <Button
               variant="primary"
+              size="md"
               onClick={() => window.location.reload()}
               showHighlight
             >

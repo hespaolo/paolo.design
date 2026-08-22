@@ -11,7 +11,11 @@ import { useEffect, useState } from 'react'
  * `setTimeout`. The rAF wrapper guarantees we wait for at least one paint
  * before scheduling the idle work.
  *
- * @param timeout max delay (ms) before mounting even if the thread never idles
+ * @param timeout max delay (ms) before mounting even if the thread never idles.
+ *   Pass `0` to mount on the frame right after first paint, skipping the idle
+ *   wait entirely — still off the critical path (the LCP text has painted), but
+ *   the chunk fetch starts immediately instead of whenever the thread happens
+ *   to go quiet, which on a busy phone could be seconds.
  */
 export function useDeferredMount(timeout = 2000): boolean {
   const [ready, setReady] = useState(false)
@@ -19,6 +23,10 @@ export function useDeferredMount(timeout = 2000): boolean {
   useEffect(() => {
     let idleId: number | undefined
     const rafId = requestAnimationFrame(() => {
+      if (timeout === 0) {
+        setReady(true)
+        return
+      }
       if (typeof window.requestIdleCallback === 'function') {
         idleId = window.requestIdleCallback(() => setReady(true), { timeout })
       } else {

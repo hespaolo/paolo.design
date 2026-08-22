@@ -1,0 +1,60 @@
+/* ============================================================================
+   Tagline3DWord — one word, rendered twice.
+
+   The text node is always there and always sized: it reserves the space in the
+   line and gives the canvas its dimensions to copy. Until the scene is running
+   it is also what you see, wearing the CSS extrusion. Once WebGL takes over the
+   text goes transparent, keeping its box, and the canvas is painted on top.
+   ========================================================================== */
+
+.tagline-3d {
+  position: relative;
+  display: inline-block;
+  /* the canvas is bigger than the word so a tilted glyph never gets clipped */
+  overflow: visible;
+}
+
+.tagline-3d-text {
+  display: inline-block;
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  color: var(--dt-color-semantic-text-primary);
+  letter-spacing: 0.02em;
+  padding-inline: 0.1em;
+  /* CSS fallback extrusion, in em so it scales with the subtitle */
+  text-shadow:
+    0.03em 0.03em 0 rgba(18, 18, 18, 0.38),
+    0.06em 0.06em 0 rgba(18, 18, 18, 0.29),
+    0.09em 0.09em 0 rgba(18, 18, 18, 0.2),
+    0.12em 0.12em 0 rgba(18, 18, 18, 0.12),
+    0.15em 0.15em 0.22em rgba(18, 18, 18, 0.2);
+  transition: opacity 260ms var(--dt-transition-easing-default);
+}
+
+/* Scene running: hand the pixels over, keep the layout box and the text node. */
+.tagline-3d[data-live] .tagline-3d-text {
+  opacity: 0;
+}
+
+.tagline-3d-canvas {
+  position: absolute;
+  /* left/top/width/height are set from JS to match the measured text box.
+     max-width has to be released explicitly: the global `canvas { max-width:
+     100% }` reset clamped this one to its parent, which is exactly as wide as
+     the word — so the scene rendered at half size and off to one side. */
+  max-width: none;
+  max-height: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--dt-transition-easing-default);
+}
+
+.tagline-3d[data-live] .tagline-3d-canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagline-3d-text,
+  .tagline-3d-canvas {
+    transition: none;
+  }
+}

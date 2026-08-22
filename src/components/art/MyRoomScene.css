@@ -13,7 +13,12 @@
   left: 0;
   width: 100%;
   height: 200px;
-  background: linear-gradient(to bottom, var(--dt-color-semantic-background-overlay) 0%, var(--dt-color-semantic-background-overlayLight) 50%, transparent 100%);
+  background: linear-gradient(
+    to bottom,
+    var(--dt-color-semantic-background-overlay) 0%,
+    var(--dt-color-semantic-background-overlayLight) 50%,
+    transparent 100%
+  );
   pointer-events: none;
   z-index: 2;
 }
@@ -31,7 +36,7 @@
 }
 
 /* World Loader */
-.world-loader {
+.art-loader {
   position: fixed;
   bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
   left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
@@ -41,14 +46,14 @@
   gap: 8px;
 }
 
-.world-loader-text {
+.art-loader-text {
   color: var(--dt-color-semantic-text-inverse);
   font-size: var(--dt-typography-fontSize-base);
   white-space: pre-line;
   line-height: 90%;
 }
 
-.world-loader-bar {
+.art-loader-bar {
   width: 120px;
   height: var(--dt-border-width-thick);
   background: var(--dt-color-semantic-background-glassHover);
@@ -56,7 +61,7 @@
   overflow: hidden;
 }
 
-.world-loader-bar-fill {
+.art-loader-bar-fill {
   height: 100%;
   background: var(--dt-color-semantic-text-inverse);
   border-radius: 2px;
@@ -64,7 +69,7 @@
 }
 
 /* Error Overlay */
-.world-error-overlay {
+.art-error-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -81,14 +86,14 @@
   font-family: var(--dt-typography-fontFamily-primary);
 }
 
-.world-error-content {
+.art-error-content {
   text-align: center;
   color: var(--dt-color-base-white);
   max-width: 400px;
   padding: 2rem;
 }
 
-.world-error-spinner {
+.art-error-spinner {
   width: 48px;
   height: 48px;
   border: var(--dt-border-width-thick) solid rgba(255, 255, 255, 0.3);
@@ -98,24 +103,24 @@
   margin: 0 auto 1rem;
 }
 
-.world-error-title {
+.art-error-title {
   margin-bottom: 0.5rem;
   font-size: 1.25rem;
 }
 
-.world-error-message {
+.art-error-message {
   margin-bottom: 1.5rem;
   opacity: 0.9;
   font-size: 0.9rem;
 }
 
-.world-error-hint {
+.art-error-hint {
   margin-bottom: 1.5rem;
   opacity: 0.7;
   font-size: 0.85rem;
 }
 
-.world-error-btn {
+.art-error-btn {
   padding: 0.75rem 1.5rem;
   background: var(--dt-color-semantic-background-glassPill);
   border: var(--dt-border-width-thin) solid rgba(255, 255, 255, 0.3);
@@ -126,142 +131,53 @@
   transition: all var(--dt-transition-duration-normal);
 }
 
-.world-error-btn:hover {
+.art-error-btn:hover {
   background: var(--dt-color-semantic-background-glassHover);
 }
 
-.orb-action-bar .btn-text-nowrap {
-  white-space: nowrap;
+/* The bottom controls are a shared <FloatingActionBar>; only the stacking
+   context is a World concern — it has to clear the 3D canvas but stay under
+   the navigation overlay. */
+.art-fab {
+  /* Just under the cookie banner (9999). The old orb bar sat at 10003, which
+     was harmless only because it appeared exclusively while zoomed in; a tray
+     that is now on screen from the start would cover the banner's buttons. */
+  --fab-z: calc(var(--dt-layout-zIndex-loading) - 1);
 }
 
-.orb-action-bar .btn-icon {
-  margin-right: 8px;
-}
-
-/* Navigation arrow buttons - Mobile only */
-.world-nav-buttons {
-  position: fixed;
-  bottom: 40px;
-  left: 74%;
-  transform: translateX(-50%);
-  display: none; /* Hidden by default on desktop */
-  gap: 16px;
-  z-index: 100;
-}
-
-.world-nav-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--dt-border-radius-circle);
-  background: var(--dt-color-semantic-background-button-world);
-  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-world);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
-  padding: 0;
-}
-
-.world-nav-btn:hover {
-  background: var(--dt-color-semantic-background-button-outlineDarkHover);
-  transform: scale(1.05);
-}
-
-.world-nav-btn:active {
-  transform: scale(0.95);
-}
-
-.world-nav-btn:disabled {
-  opacity: var(--dt-effect-opacity-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.world-nav-btn img {
-  width: 20px;
-  height: auto;
-  display: block;
-}
-
-/* Orb Action Bar */
-.orb-action-bar {
-  position: fixed;
-  justify-content: center;
-  bottom: calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 16px;
-  z-index: calc(var(--dt-layout-zIndex-secondaryNavigation) + 1);
-  animation: slideUp 0.4s ease-out;
-  width: 100%;
-  padding: 0 16px;
-}
-
-.orb-action-bar .btn-wrap:last-child {
+/* The primary orb action keeps a floor so short labels don't make the tray
+   collapse to a stub. */
+.art-fab .fab-action--primary {
   min-width: 210px;
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+/* Arrows only: the pill goes to the right, at every width, and the tutorial
+   line keeps the bottom-left corner to itself. The auto margin beats the dock's
+   own `justify-content: center`, so this is all it takes. */
+.art-fab .fab-tray:not(:has(.fab-action--primary)) {
+  margin-inline-start: auto;
 }
 
 @media (max-width: 768px) {
-  .world-nav-buttons {
-    display: flex; /* Show on mobile */
-  }
-  .back-button {
-    bottom: 30px;
-    padding: 10px 28px;
-    font-size: 14px;
-  }
-
-  .world-nav-buttons {
-    bottom: 20px;
-    gap: 12px;
-  }
-
-  .world-nav-btn {
-    width: 40px;
-    height: 40px;
-  }
-
-  .world-nav-btn img {
-    width: 18px;
-  }
-
-  .orb-action-bar {
-    bottom: calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
-    gap: 12px;
-  }
-
-  /* Mobile: the pair spans the full device width - the back button keeps
-     its intrinsic size, the primary action absorbs the remaining space. */
-  .orb-action-bar .btn-wrap:last-child {
-    flex: 1 1 auto;
-    min-width: 0; /* override the 210px desktop floor so it can shrink */
-  }
-
-  .orb-action-bar .btn-wrap > .btn {
+  /* Mobile: only the zoomed-in pair spans the device width, so the primary
+     action can absorb the space the back button doesn't need. With just the
+     tilt arrows the tray stays a compact pill — and the width change between
+     the two is the whole point of animating it. */
+  .art-fab .fab-tray:has(.fab-action--primary) {
     width: 100%;
   }
-  
+
+  .art-fab .fab-action--primary {
+    min-width: 0; /* override the 210px desktop floor so it can shrink */
+  }
 }
 
 /* Tutorial Text */
-.world-tutorial-wrapper {
+.art-tutorial-wrapper {
   display: contents;
 }
 
-.world-tutorial-text {
+.art-tutorial-text {
   position: fixed;
   bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
   left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
@@ -276,7 +192,7 @@
 }
 
 @media (min-width: 1024px) {
-  .world-tutorial-wrapper {
+  .art-tutorial-wrapper {
     display: block;
     position: fixed;
     bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
@@ -289,7 +205,7 @@
     pointer-events: none;
   }
 
-  .world-tutorial-text {
+  .art-tutorial-text {
     position: static;
     text-align: start;
   }
@@ -307,13 +223,11 @@
 /* Hamburger menu open: fade out the fixed bottom controls so they don't
    overlap the full-screen overlay. Fade-in is delayed to roughly match the
    overlay's 2.05s slide-out, so they don't reappear on top of it. */
-.orb-action-bar,
-.world-nav-buttons {
+.art-fab {
   transition: opacity var(--dt-transition-duration-medium, 0.3s) ease 1.7s;
 }
 
-body.navbar-menu-open .orb-action-bar,
-body.navbar-menu-open .world-nav-buttons {
+body.navbar-menu-open .art-fab {
   opacity: 0;
   pointer-events: none;
   transition-delay: 0s;
