@@ -25,7 +25,7 @@ describe('LogoButton', () => {
   it('navigates to home on click', async () => {
     const user = userEvent.setup()
     renderWithProviders(<LogoButton />, {
-      routerProps: { initialEntries: ['/en/world'] },
+      routerProps: { initialEntries: ['/en/art'] },
     })
     await user.click(screen.getByRole('button'))
     // useLangNavigate prepends /en, so it navigates to /en/home

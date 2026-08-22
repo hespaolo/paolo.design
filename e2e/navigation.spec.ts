@@ -70,21 +70,24 @@ test.describe('Navigation', () => {
       await expect(page).toHaveURL(/\/en\/match/)
     })
 
-    test('navigate to World via hamburger menu', async ({ page }) => {
+    test('navigate to Art via hamburger menu', async ({ page }) => {
       await page.goto('/en/home')
       await page.getByLabel(/toggle menu/i).click()
       await page.locator('.menu-overlay-link').filter({ hasText: 'Discover my art' }).click()
-      await expect(page).toHaveURL(/\/en\/world/)
+      await expect(page).toHaveURL(/\/en\/art/)
     })
 
-    test('clicking About on home scrolls to about section', async ({ page }) => {
+    // About is the one nav entry that owns a page, so it opens the page instead
+    // of scrolling to the home teaser — otherwise /about has no link anywhere
+    // in the navigation.
+    test('clicking About on home opens the about page', async ({ page }) => {
       await page.goto('/en/home')
       // Stay at top so navbar stays visible (hide-on-scroll would hide it if we scrolled down)
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.getByLabel(/toggle menu/i).click()
       await page.locator('.menu-overlay-link').filter({ hasText: 'About' }).click()
-      await expect(page).toHaveURL(/\/en\/home/)
-      await expect(page.locator('#about-section')).toBeInViewport({ timeout: 5_000 })
+      await expect(page).toHaveURL(/\/en\/about/)
+      await expect(page.locator('h1')).toBeVisible({ timeout: 5_000 })
     })
 
     test('clicking Selected Work on home scrolls to websites section', async ({ page }) => {
@@ -105,12 +108,11 @@ test.describe('Navigation', () => {
       await expect(page.locator('#contacts-section')).toBeInViewport({ timeout: 5_000 })
     })
 
-    test('clicking About from World navigates to home and scrolls to about', async ({ page }) => {
-      await page.goto('/en/world')
+    test('clicking About from Art opens the about page', async ({ page }) => {
+      await page.goto('/en/art')
       await page.getByLabel(/toggle menu/i).click()
       await page.locator('.menu-overlay-link').filter({ hasText: 'About' }).click()
-      await expect(page).toHaveURL(/\/en\/home/)
-      await expect(page.locator('#about-section')).toBeInViewport({ timeout: 5_000 })
+      await expect(page).toHaveURL(/\/en\/about/)
     })
 
     test('logo click navigates to home from match page', async ({ page }) => {
@@ -197,19 +199,19 @@ test.describe('Navigation', () => {
       await expect(page).toHaveURL(/\/en\/match/)
     })
 
-    test('navigate to World via desktop nav link', async ({ page }) => {
+    test('navigate to Art via desktop nav link', async ({ page }) => {
       await page.goto('/en/home')
       await page.locator('.desktop-nav-link').filter({ hasText: 'Discover my art' }).click()
-      await expect(page).toHaveURL(/\/en\/world/)
+      await expect(page).toHaveURL(/\/en\/art/)
     })
 
-    test('clicking About on home scrolls to about section (desktop)', async ({ page }) => {
+    test('clicking About on home opens the about page (desktop)', async ({ page }) => {
       await page.goto('/en/home')
       // Stay at top so navbar stays visible (hide-on-scroll would hide it if we scrolled down)
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.locator('.desktop-nav-link').filter({ hasText: 'About' }).click()
-      await expect(page).toHaveURL(/\/en\/home/)
-      await expect(page.locator('#about-section')).toBeInViewport({ timeout: 5_000 })
+      await expect(page).toHaveURL(/\/en\/about/)
+      await expect(page.locator('h1')).toBeVisible({ timeout: 5_000 })
     })
 
     test('clicking Selected Work on home scrolls to websites section (desktop)', async ({
@@ -230,15 +232,12 @@ test.describe('Navigation', () => {
       await expect(page.locator('#contacts-section')).toBeInViewport({ timeout: 5_000 })
     })
 
-    test('clicking About from World navigates to home and scrolls to about (desktop)', async ({
-      page,
-    }) => {
-      await page.goto('/en/world', { waitUntil: 'domcontentloaded' })
+    test('clicking About from Art opens the about page (desktop)', async ({ page }) => {
+      await page.goto('/en/art', { waitUntil: 'domcontentloaded' })
       const aboutLink = page.locator('.desktop-nav-link').filter({ hasText: 'About' })
       await expect(aboutLink).toBeVisible({ timeout: 15_000 })
       await aboutLink.click({ force: true })
-      await expect(page).toHaveURL(/\/en\/home/)
-      await expect(page.locator('#about-section')).toBeInViewport({ timeout: 5_000 })
+      await expect(page).toHaveURL(/\/en\/about/)
     })
 
     test('logo click navigates to home from match page (desktop)', async ({ page }) => {
@@ -267,9 +266,9 @@ test.describe('Navigation', () => {
       await page.goto('/en/match')
       const matchLink = page.locator('.desktop-nav-link').filter({ hasText: 'Do We Match?' })
       await expect(matchLink).toHaveAttribute('aria-current', 'page')
-      await page.goto('/en/world')
-      const worldLink = page.locator('.desktop-nav-link').filter({ hasText: 'Discover my art' })
-      await expect(worldLink).toHaveAttribute('aria-current', 'page')
+      await page.goto('/en/art')
+      const artLink = page.locator('.desktop-nav-link').filter({ hasText: 'Discover my art' })
+      await expect(artLink).toHaveAttribute('aria-current', 'page')
     })
   })
 })

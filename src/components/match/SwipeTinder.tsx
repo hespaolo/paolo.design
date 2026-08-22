@@ -15,151 +15,159 @@ interface SwipeTinderProps {
   className?: string
 }
 
-const SwipeTinder = memo(({
-  items,
-  onSwipeLeft,
-  onSwipeRight,
-  onExpand,
-  threshold,
-  stackSize = 3,
-  className = '',
-}: SwipeTinderProps) => {
-  const [index, setIndex] = useState(0)
-  // Direction of every swipe so far; popped on go-back so the like count stays honest
-  const [swipeHistory, setSwipeHistory] = useState<Array<'left' | 'right'>>([])
-  const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 200)
-  const canSwipe = index < items.length
-  const stack = useMemo(() => items.slice(index, index + stackSize), [index, items, stackSize])
-  const containerRef = useRef<HTMLDivElement | null>(null)
+const SwipeTinder = memo(
+  ({
+    items,
+    onSwipeLeft,
+    onSwipeRight,
+    onExpand,
+    threshold,
+    stackSize = 3,
+    className = '',
+  }: SwipeTinderProps) => {
+    const [index, setIndex] = useState(0)
+    // Direction of every swipe so far; popped on go-back so the like count stays honest
+    const [swipeHistory, setSwipeHistory] = useState<Array<'left' | 'right'>>([])
+    const [effectiveThreshold, setEffectiveThreshold] = useState<number>(threshold ?? 200)
+    const canSwipe = index < items.length
+    const stack = useMemo(() => items.slice(index, index + stackSize), [index, items, stackSize])
+    const containerRef = useRef<HTMLDivElement | null>(null)
 
-  useEffect(() => {
-    const preloadCardImages = async () => {
-      const currentCard = items[index]
-      const nextCard = items[index + 1]
+    useEffect(() => {
+      const preloadCardImages = async () => {
+        const currentCard = items[index]
+        const nextCard = items[index + 1]
 
-      const currentFirstImage = currentCard?.imageUrls?.[0] || currentCard?.imageUrl
-      const nextFirstImage = nextCard?.imageUrls?.[0] || nextCard?.imageUrl
+        const currentFirstImage = currentCard?.imageUrls?.[0] || currentCard?.imageUrl
+        const nextFirstImage = nextCard?.imageUrls?.[0] || nextCard?.imageUrl
 
-      if (currentFirstImage) {
-        await preloadImage(currentFirstImage)
+        if (currentFirstImage) {
+          await preloadImage(currentFirstImage)
+        }
+
+        if (nextFirstImage) {
+          preloadImage(nextFirstImage).catch(() => {})
+        }
       }
 
-      if (nextFirstImage) {
-        preloadImage(nextFirstImage).catch(() => {})
+      preloadCardImages()
+    }, [index, items])
+
+    useEffect(() => {
+      const element = containerRef.current
+      if (!element) return
+
+      const resizeObserver = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          const dynamicThreshold = Math.max(
+            150,
+            Math.min(300, Math.round(entry.contentRect.width * 0.4)),
+          )
+          setEffectiveThreshold(typeof threshold === 'number' ? threshold : dynamicThreshold)
+        }
+      })
+
+      resizeObserver.observe(element)
+      return () => resizeObserver.disconnect()
+    }, [threshold])
+
+    const handleSwipe = useCallback(
+      (direction: 'left' | 'right') => {
+        if (!canSwipe) return
+
+        const item = items[index]
+        if (direction === 'right') {
+          onSwipeRight?.(item)
+        } else {
+          onSwipeLeft?.(item)
+        }
+
+        setSwipeHistory(previous => [...previous, direction])
+        setIndex(previous => previous + 1)
+      },
+      [canSwipe, index, items, onSwipeLeft, onSwipeRight],
+    )
+
+    const handleGoBack = useCallback(() => {
+      if (index > 0) {
+        setSwipeHistory(previous => previous.slice(0, -1))
+        setIndex(previous => previous - 1)
       }
-    }
+    }, [index])
 
-    preloadCardImages()
-  }, [index, items])
+    useEffect(() => {
+      const onKey = (event: KeyboardEvent) => {
+        if (!canSwipe) return
 
-  useEffect(() => {
-    const element = containerRef.current
-    if (!element) return
-
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const dynamicThreshold = Math.max(150, Math.min(300, Math.round(entry.contentRect.width * 0.4)))
-        setEffectiveThreshold(typeof threshold === 'number' ? threshold : dynamicThreshold)
+        if (event.key === 'ArrowRight') handleSwipe('right')
+        if (event.key === 'ArrowLeft') handleSwipe('left')
       }
-    })
 
-    resizeObserver.observe(element)
-    return () => resizeObserver.disconnect()
-  }, [threshold])
+      window.addEventListener('keydown', onKey)
+      return () => window.removeEventListener('keydown', onKey)
+    }, [canSwipe, handleSwipe])
 
-  const handleSwipe = useCallback((direction: 'left' | 'right') => {
-    if (!canSwipe) return
-
-    const item = items[index]
-    if (direction === 'right') {
-      onSwipeRight?.(item)
-    } else {
-      onSwipeLeft?.(item)
-    }
-
-    setSwipeHistory((previous) => [...previous, direction])
-    setIndex((previous) => previous + 1)
-  }, [canSwipe, index, items, onSwipeLeft, onSwipeRight])
-
-  const handleGoBack = useCallback(() => {
-    if (index > 0) {
-      setSwipeHistory((previous) => previous.slice(0, -1))
-      setIndex((previous) => previous - 1)
-    }
-  }, [index])
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (!canSwipe) return
-
-      if (event.key === 'ArrowRight') handleSwipe('right')
-      if (event.key === 'ArrowLeft') handleSwipe('left')
-    }
-
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [canSwipe, handleSwipe])
-
-  return (
-    <div
-      id="swipe-tinder-container"
-      className={`relative w-full h-full ${className}`}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 'var(--dt-spacing-4)',
-        paddingTop: 'var(--dt-spacing-18)',
-        paddingBottom: 'var(--dt-spacing-5)',
-      }}
-    >
+    return (
       <div
-        id="swipe-tinder-card-wrapper"
-        className="flex justify-center items-center md:px-0"
+        id="swipe-tinder-container"
+        className={`relative w-full h-full ${className}`}
         style={{
-          flex: 1,
-          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--dt-spacing-4)',
+          paddingTop: 'var(--dt-spacing-18)',
+          paddingBottom: 'var(--dt-spacing-5)',
         }}
       >
         <div
-          id="swipe-tinder-stack-container"
-          ref={containerRef}
-          className="relative mx-auto"
+          id="swipe-tinder-card-wrapper"
+          className="flex justify-center items-center md:px-0"
           style={{
-            height: '100%',
-            aspectRatio: '3/4',
-            width: 'auto',
-            maxWidth: '100%',
+            flex: 1,
+            minHeight: 0,
           }}
         >
-          {stack.slice(0, 1).map((item) => (
-            <SwipeDraggableCard
-              key={item.id}
-              item={item}
-              onSwipeLeft={() => handleSwipe('left')}
-              onSwipeRight={() => handleSwipe('right')}
-              onExpand={() => onExpand?.(item)}
-              effectiveThreshold={effectiveThreshold}
-            />
-          ))}
+          <div
+            id="swipe-tinder-stack-container"
+            ref={containerRef}
+            className="relative mx-auto"
+            style={{
+              height: '100%',
+              aspectRatio: '3/4',
+              width: 'auto',
+              maxWidth: '100%',
+            }}
+          >
+            {stack.slice(0, 1).map(item => (
+              <SwipeDraggableCard
+                key={item.id}
+                item={item}
+                onSwipeLeft={() => handleSwipe('left')}
+                onSwipeRight={() => handleSwipe('right')}
+                onExpand={() => onExpand?.(item)}
+                effectiveThreshold={effectiveThreshold}
+              />
+            ))}
+          </div>
         </div>
-      </div>
 
-      {canSwipe ? (
-        <SwipeControls
-          canGoBack={index > 0}
-          onGoBack={handleGoBack}
-          onSwipeLeft={() => handleSwipe('left')}
-          onSwipeRight={() => handleSwipe('right')}
-        />
-      ) : (
-        <MatchFinale
-          likedCount={swipeHistory.filter((direction) => direction === 'right').length}
-          totalCount={items.length}
-        />
-      )}
-    </div>
-  )
-})
+        {canSwipe ? (
+          <SwipeControls
+            canGoBack={index > 0}
+            onGoBack={handleGoBack}
+            onSwipeLeft={() => handleSwipe('left')}
+            onSwipeRight={() => handleSwipe('right')}
+          />
+        ) : (
+          <MatchFinale
+            likedCount={swipeHistory.filter(direction => direction === 'right').length}
+            totalCount={items.length}
+          />
+        )}
+      </div>
+    )
+  },
+)
 
 SwipeTinder.displayName = 'SwipeTinder'
 

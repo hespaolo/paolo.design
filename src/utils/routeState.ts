@@ -1,9 +1,9 @@
 /**
- * Drives the navbar's colour scheme. `world-page` also makes the bar
+ * Drives the navbar's colour scheme. `art-page` also makes the bar
  * pointer-events: none so taps reach the 3D scene — which is why every other
  * dark page needs its own type instead of falling through to it.
  */
-export type PageType = 'home-page' | 'match-page' | 'world-page' | 'content-page'
+export type PageType = 'home-page' | 'match-page' | 'art-page' | 'content-page'
 
 export type Lang = 'en' | 'dk' | 'it'
 
@@ -43,8 +43,8 @@ export function getPageType(pathname: string, search: string): PageType {
     return 'home-page'
   }
 
-  if (path === '/world') {
-    return 'world-page'
+  if (path === '/art') {
+    return 'art-page'
   }
 
   // Every other page: same light-on-dark navbar as world, but a bar that

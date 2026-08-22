@@ -25,10 +25,10 @@ const ROOT = path.resolve(__dirname, '..')
 const DIST = path.join(ROOT, 'dist')
 
 const LANGS = ['en', 'it', 'dk']
-const ROUTES = [
+const STATIC_ROUTES = [
   'home',
   'match',
-  'world',
+  'art',
   'allarme-regio',
   'contemporary',
   'queer',
@@ -39,6 +39,23 @@ const ROUTES = [
   'privacy',
   'cookie-policy',
 ]
+
+/* The case studies are the actual portfolio, and they were the one part of the
+   site a JS-less crawler never saw: /:lang/project/:id fell through to the SPA
+   shell, so GPTBot, ClaudeBot and every link previewer got `<div id="root">`.
+   The ids come from the generated project data, so adding a markdown file under
+   content/projects/ is enough — nothing here needs touching. */
+const projectItems = JSON.parse(
+  await fs.readFile(path.join(ROOT, 'src/data/matchItems.json'), 'utf8'),
+)
+// `showInHome: false` is the same flag ProjectPage guards on: those ids redirect
+// to /home rather than rendering a page, so there is nothing to capture and the
+// prerender would just sit waiting for a <Seo> that never mounts.
+const PROJECT_ROUTES = projectItems
+  .filter(item => item.showInHome)
+  .map(item => `project/${item.id}`)
+
+const ROUTES = [...STATIC_ROUTES, ...PROJECT_ROUTES]
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

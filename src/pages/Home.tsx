@@ -1,8 +1,10 @@
-import { memo, lazy, Suspense, useEffect, useState } from 'react'
+import { memo, lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
 import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
-import HomeBottomBar from '../components/home/HomeBottomBar'
+import FloatingActionBar from '../components/common/FloatingActionBar'
+import type { FloatingAction } from '../components/common/FloatingActionBar'
+import { MailIcon } from '../components/ui/icons'
 import WhoAmISection from '../components/home/WhoAmISection'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
@@ -26,8 +28,31 @@ const Home = memo(() => {
   // The bottom bar (mobile/tablet only — hidden ≥1024px in CSS) shows only on the
   // hero, fading out as soon as the about section (.whoami-container) enters view.
   const [showBottomBar, setShowBottomBar] = useState(true)
-  // Hold the three.js sphere back until after first paint + idle.
-  const mountSphere = useDeferredMount()
+  /* The sphere mounts on the frame right after first paint, not on the next
+     idle period. It is still off the critical path — the hero text, which is
+     the LCP element, has already painted — but the three.js chunk starts
+     downloading straight away instead of whenever the main thread happens to
+     go quiet, which on a loaded phone was the several-second wait. */
+  const mountSphere = useDeferredMount(0)
+
+  /* The same glass tray the case-study pages carry, instead of the old
+     text-plus-button strip. Two actions, in reading order: the quiet way to
+     start a conversation on the left, the one that converts on the right.
+     Mobile and tablet only — the dock is hidden from 1024px up in Home.css,
+     where the hero already shows both CTAs inline. */
+  const heroActions = useMemo<FloatingAction[]>(
+    () => [
+      {
+        id: 'contact',
+        label: t('home.cta_contact'),
+        to: '/services',
+        tone: 'secondary',
+        icon: <MailIcon />,
+      },
+      { id: 'match', label: t('home.cta_match'), to: '/match', tone: 'primary' },
+    ],
+    [t],
+  )
 
   useEffect(() => {
     document.body.classList.add('home-page')
@@ -93,14 +118,12 @@ const Home = memo(() => {
           </div>
         </div>
       </div>
-      <HomeBottomBar
-        leftText={t('home.scroll_hint')}
-        buttonLabel={t('home.cta_match')}
-        buttonTo="/match"
-        buttonHighlight
-        buttonVariant="match"
-        showLeftText={true}
-        isVisible={showBottomBar}
+      <FloatingActionBar
+        actions={heroActions}
+        hidden={!showBottomBar}
+        surface="light"
+        className="home-fab"
+        ariaLabel={t('home.actions_aria')}
       />
       <WhoAmISection />
       <section className="home-manifesto" aria-labelledby="home-manifesto-link">

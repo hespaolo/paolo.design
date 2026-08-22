@@ -25,7 +25,7 @@ const HomeBottomBar = memo(
   ({
     leftText,
     buttonLabel,
-    buttonTo = '/world',
+    buttonTo = '/art',
     onButtonClick,
     buttonHighlight = false,
     buttonVariant = 'primary',

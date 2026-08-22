@@ -18,6 +18,7 @@ import ProjectGallery from '../components/project/ProjectGallery'
 import NextProjectLink from '../components/project/NextProjectLink'
 import FloatingActionBar from '../components/common/FloatingActionBar'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
+import { ExternalArrowIcon, MailIcon } from '../components/ui/icons'
 import './ProjectPage.css'
 
 const matchItems = matchItemsData as MatchItemData[]
@@ -174,20 +175,7 @@ const ProjectPageContent = memo(
           href: data.companyLink,
           external: true,
           onClick: handleCtaClick,
-          icon: (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          ),
+          icon: <ExternalArrowIcon />,
         })
       }
       items.push({
@@ -196,20 +184,7 @@ const ProjectPageContent = memo(
         tone: 'primary',
         href: getMailtoUrl(),
         onClick: handleContactClick,
-        icon: (
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
-            <path d="m3.5 6.5 8.5 6 8.5-6" />
-          </svg>
-        ),
+        icon: <MailIcon />,
       })
       return items
     }, [data.companyLink, data.company, t, handleCtaClick, handleContactClick])
@@ -222,6 +197,9 @@ const ProjectPageContent = memo(
           routeKey="project"
           titleOverride={`${data.title} | PAOLO.DESIGN`}
           descriptionOverride={data.subtitle}
+          /* Without this every case study claimed /:lang/project as its
+             canonical — one URL, which does not exist, for eighteen pages. */
+          pathOverride={`project/${item.id}`}
         />
 
         <motion.div

@@ -20,7 +20,7 @@ const Magnetic = ({ children, className, range = 6 }: MagneticProps) => {
   const sy = useSpring(y, { stiffness: 220, damping: 18 })
   const finePointer = useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches,
-    []
+    [],
   )
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -37,7 +37,12 @@ const Magnetic = ({ children, className, range = 6 }: MagneticProps) => {
   }
 
   return (
-    <motion.div className={className} style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <motion.div
+      className={className}
+      style={{ x: sx, y: sy }}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
       {children}
     </motion.div>
   )

@@ -1,6 +1,6 @@
 // Preload utility for better performance
 export const preloadImage = (src: string): Promise<void> => {
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     const img = new Image()
     img.onload = () => resolve()
     img.onerror = () => resolve() // Don't reject, just resolve to not block

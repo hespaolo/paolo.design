@@ -189,10 +189,10 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(homeBtn).toHaveAttribute('aria-current', 'page')
   })
 
-  it('marks Discover my art as active on /en/world', () => {
-    renderNavbarWithLocation('/en/world')
-    const worldBtn = getDesktopLinks().getByText('Discover my art')
-    expect(worldBtn).toHaveAttribute('aria-current', 'page')
+  it('marks Discover my art as active on /en/art', () => {
+    renderNavbarWithLocation('/en/art')
+    const artBtn = getDesktopLinks().getByText('Discover my art')
+    expect(artBtn).toHaveAttribute('aria-current', 'page')
   })
 
   it('marks Do We Match? as active on /en/match', () => {
@@ -206,7 +206,7 @@ describe('Desktop navbar – nav link clicks', () => {
     let container = document.querySelector('.desktop-nav-links') as HTMLElement
     expect(container.querySelectorAll('.desktop-nav-link.active').length).toBe(1)
 
-    renderNavbarWithLocation('/en/world')
+    renderNavbarWithLocation('/en/art')
     container = document.querySelector('.desktop-nav-links') as HTMLElement
     expect(container.querySelectorAll('.desktop-nav-link.active').length).toBe(1)
 
@@ -217,20 +217,20 @@ describe('Desktop navbar – nav link clicks', () => {
 
   it('clicking Home navigates to /en/home', async () => {
     const user = setupUser()
-    renderNavbarWithLocation('/en/world')
+    renderNavbarWithLocation('/en/art')
 
     await user.click(getDesktopLinks().getByText('Home'))
 
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })
 
-  it('clicking Discover my art navigates to /en/world', async () => {
+  it('clicking Discover my art navigates to /en/art', async () => {
     const user = setupUser()
     renderNavbarWithLocation('/en/home')
 
     await user.click(getDesktopLinks().getByText('Discover my art'))
 
-    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/world')
+    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/art')
   })
 
   it('clicking Do We Match? navigates to /en/match', async () => {
@@ -242,16 +242,19 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/match')
   })
 
-  it('clicking About on /home scrolls to about-section (stays on /home)', async () => {
+  // About is the one nav entry that owns a real page. It used to scroll to the
+  // home teaser, which left /about with no link from the navbar at all.
+  it('clicking About on /home leaves home for /en/about', async () => {
     const user = setupUser()
-    const getElementSpy = vi.spyOn(document, 'getElementById')
     renderNavbarWithLocation('/en/home')
 
     await user.click(getDesktopLinks().getByText('About'))
 
-    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
-    expect(getElementSpy).toHaveBeenCalledWith('about-section')
-    getElementSpy.mockRestore()
+    // Not a scroll to #about-section any more: the navbar is the only place
+    // that can hand /about an internal link, so it points at the page.
+    // (getElementById is not a useful probe here — the scroll-spy calls it for
+    // every HOME_SECTION_IDS entry on every render.)
+    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/about')
   })
 
   it('clicking Selected Work on /home scrolls to websites-section (stays on /home)', async () => {
@@ -278,13 +281,13 @@ describe('Desktop navbar – nav link clicks', () => {
     getElementSpy.mockRestore()
   })
 
-  it('clicking About from /world navigates to /en/home', async () => {
+  it('clicking About from /art navigates to /en/about', async () => {
     const user = setupUser()
-    renderNavbarWithLocation('/en/world')
+    renderNavbarWithLocation('/en/art')
 
     await user.click(getDesktopLinks().getByText('About'))
 
-    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
+    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/about')
   })
 
   it('clicking Selected Work from /match navigates to /en/home', async () => {
@@ -296,9 +299,9 @@ describe('Desktop navbar – nav link clicks', () => {
     expect(screen.getByTestId('location-display')).toHaveTextContent('/en/home')
   })
 
-  it('clicking Contact from /world navigates to /en/home', async () => {
+  it('clicking Contact from /art navigates to /en/home', async () => {
     const user = setupUser()
-    renderNavbarWithLocation('/en/world')
+    renderNavbarWithLocation('/en/art')
 
     await user.click(getDesktopLinks().getByText('Contact'))
 
@@ -315,9 +318,9 @@ describe('Desktop navbar – logo button click', () => {
     return screen.getByRole('img', { name: /logo/i }).closest('button')!
   }
 
-  it('clicking logo from /world navigates to /en/home', async () => {
+  it('clicking logo from /art navigates to /en/home', async () => {
     const user = userEvent.setup()
-    renderNavbarWithLocation('/en/world')
+    renderNavbarWithLocation('/en/art')
 
     await user.click(getLogoButton())
 
@@ -344,7 +347,7 @@ describe('Desktop navbar – logo button click', () => {
 
   it('clicking logo preserves language prefix (it)', async () => {
     const user = userEvent.setup()
-    renderNavbarWithLocation('/it/world', 'it')
+    renderNavbarWithLocation('/it/art', 'it')
 
     await user.click(getLogoButton())
 

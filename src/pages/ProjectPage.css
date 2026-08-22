@@ -316,7 +316,11 @@
   font-size: clamp(48px, 6vw, 88px);
   line-height: 1;
   color: var(--pp-on-dark-subtle);
-  opacity: 0.4;
+  /* 0.62 (the token) x 0.4 came out #3f3f3f on black — 1.99:1, well under the
+     3:1 that 48px+ bold text needs. The chapter number is not decoration: it is
+     how you know which chapter you are in. 0.6 gives 3.3:1 and still reads as
+     a number set behind the heading. */
+  opacity: 0.6;
   margin-bottom: 6px;
 }
 .project-page .pp-chapter h2 {
@@ -546,6 +550,12 @@
 .project-page .pp-shot {
   flex: 0 0 auto;
   height: clamp(300px, 46vh, 460px);
+  /* The width comes from the image's own ratio, which is nothing until a lazy
+     image further down the strip has actually loaded — so every shot past the
+     first was a 2px sliver: a target under the WCAG 2.5.8 floor, and a strip
+     that jumped as each one arrived. A minimum reserves the slot; images wider
+     than this still set their own width. */
+  min-width: clamp(160px, 42vw, 240px);
   margin-right: 16px;
   position: relative;
   overflow: hidden;
@@ -768,18 +778,11 @@
    component defaults to. */
 .project-page .pp-fab {
   --fab-z: 120; /* above the page, below the lightbox (200) */
-  padding-inline: var(--pp-gutter);
-}
-.project-page .pp-fab .fab-tray {
-  width: 100%;
-  max-width: 520px;
-}
-.project-page .pp-fab .fab-slot {
-  flex: 1 1 0;
-}
-.project-page .pp-fab .fab-action {
-  min-height: 48px;
-  font-family: var(--pp-font-body);
+  --fab-gutter: var(--pp-gutter);
+  --fab-font: var(--pp-font-body);
+  /* Everything else — the 520px cap, the 48px pills, the equal halves — is now
+     the shared component's default, because this bar is what it was modelled
+     on. The home dock re-points only the palette. */
 }
 
 /* Reserve room so the last section never sits under the bar. */
@@ -788,9 +791,13 @@
   scroll-padding-bottom: calc(var(--pp-dock-h) + env(safe-area-inset-bottom, 0px));
 }
 
+/* The shared component narrows its gutter below 480px, but `.project-page
+   .pp-fab` outranks a bare `.fab-dock`, so --fab-gutter has to be re-pointed
+   here or the bar keeps the desktop gutter on a phone and comes out narrower
+   than the identical bar on the home page. */
 @media (max-width: 480px) {
   .project-page .pp-fab {
-    padding-inline: var(--dt-spacing-4);
+    --fab-gutter: var(--dt-spacing-4);
   }
 }
 

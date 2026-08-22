@@ -78,11 +78,11 @@
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
-.paolo-design-logo.world-page {
+.paolo-design-logo.art-page {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
-.close-icon.world-page {
+.close-icon.art-page {
   filter: brightness(0) invert(1); /* Makes the SVG white */
 }
 
@@ -121,15 +121,15 @@
    mark sat on a black page and read as a sticker. `home-page` covers the light
    surfaces (home, contemporary, the legal pages) and keeps the filled version;
    `match-page` keeps its pink gradient, which is not a dark surface. */
-.nav-container.world-page .logo-button,
+.nav-container.art-page .logo-button,
 .nav-container.content-page .logo-button {
   background-color: var(--dt-color-semantic-background-button-outlineDark);
-  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-world);
+  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-art);
 }
 
-.nav-container.world-page .paolo-design-logo,
+.nav-container.art-page .paolo-design-logo,
 .nav-container.content-page .paolo-design-logo,
-.nav-container.world-page .close-icon,
+.nav-container.art-page .close-icon,
 .nav-container.content-page .close-icon {
   filter: brightness(0) invert(1); /* white svg */
 }

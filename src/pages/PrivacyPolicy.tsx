@@ -22,7 +22,7 @@ const PrivacyPolicy = memo(() => {
   return (
     <LegalPageLayout title={t('legal.privacy.title')} lastUpdated={t('legal.privacy.updated_date')}>
       <Seo routeKey="privacy" />
-      {SECTIONS.map((key) => (
+      {SECTIONS.map(key => (
         <LegalSection
           key={key}
           title={t(`legal.privacy.${key}.title`)}

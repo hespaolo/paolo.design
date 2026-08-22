@@ -1,11 +1,6 @@
 import type { SwipeItem } from '../components/match/types'
 
-export type ProjectContext =
-  | 'client'
-  | 'internship'
-  | 'academic'
-  | 'personal'
-  | 'hackathon'
+export type ProjectContext = 'client' | 'internship' | 'academic' | 'personal' | 'hackathon'
 
 export interface MatchItemData {
   id: number
@@ -27,11 +22,7 @@ type Translate = (key: string) => string
 /**
  * Helper to collect array items from translations (technologies, achievements, hobbies).
  */
-function getArrayFromTranslations(
-  baseKey: string,
-  t: Translate,
-  maxItems: number = 10
-): string[] {
+function getArrayFromTranslations(baseKey: string, t: Translate, maxItems: number = 10): string[] {
   const items: string[] = []
   for (let i = 0; i < maxItems; i++) {
     const key = `${baseKey}.${i}`
@@ -49,7 +40,7 @@ function getArrayFromTranslations(
 function getStepsFromTranslations(
   baseKey: string,
   t: Translate,
-  maxItems: number = 12
+  maxItems: number = 12,
 ): { title: string; content: string; link?: string; linkLabel?: string }[] {
   const steps: { title: string; content: string; link?: string; linkLabel?: string }[] = []
   for (let i = 0; i < maxItems; i++) {
@@ -73,27 +64,18 @@ function getStepsFromTranslations(
 /**
  * Build a SwipeItem from match item data for use in ExpandedProjectView.
  */
-export function buildSwipeItem(
-  itemData: MatchItemData,
-  t: Translate
-): SwipeItem {
+export function buildSwipeItem(itemData: MatchItemData, t: Translate): SwipeItem {
   const itemId = itemData.id.toString()
   const technologies = getArrayFromTranslations(
     `match.items.${itemId}.projectDetails.technologies`,
-    t
+    t,
   )
   const achievements = getArrayFromTranslations(
     `match.items.${itemId}.projectDetails.achievements`,
-    t
+    t,
   )
-  const hobbies = getArrayFromTranslations(
-    `match.items.${itemId}.projectDetails.hobbies`,
-    t
-  )
-  const steps = getStepsFromTranslations(
-    `match.items.${itemId}.projectDetails.steps`,
-    t
-  )
+  const hobbies = getArrayFromTranslations(`match.items.${itemId}.projectDetails.hobbies`, t)
+  const steps = getStepsFromTranslations(`match.items.${itemId}.projectDetails.steps`, t)
 
   const durationKey = `match.items.${itemId}.projectDetails.duration`
   const duration = t(durationKey)
@@ -128,9 +110,9 @@ export function buildSwipeItem(
 export function buildMatchItems(
   itemDataList: MatchItemData[],
   t: Translate,
-  standalone = false
+  standalone = false,
 ): SwipeItem[] {
   return itemDataList
-    .filter((itemData) => itemData.showInMatch || (standalone && itemData.id === 1))
-    .map((itemData) => buildSwipeItem(itemData, t))
+    .filter(itemData => itemData.showInMatch || (standalone && itemData.id === 1))
+    .map(itemData => buildSwipeItem(itemData, t))
 }

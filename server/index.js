@@ -10,15 +10,14 @@ const app = express()
 app.use(compression())
 const PORT = process.env.PORT ?? 3000
 
-const FALLBACK_SENTENCE =
-  'Allarme regio è stato suonato oggi alle {time}, presto corri!'
+const FALLBACK_SENTENCE = 'Allarme regio è stato suonato oggi alle {time}, presto corri!'
 
 function getSentences() {
   try {
     const p = path.join(__dirname, 'sentences.json')
     const raw = readFileSync(p, 'utf-8')
     const arr = JSON.parse(raw)
-    if (Array.isArray(arr) && arr.every((x) => typeof x === 'string')) {
+    if (Array.isArray(arr) && arr.every(x => typeof x === 'string')) {
       return arr
     }
   } catch {
@@ -39,8 +38,7 @@ function setCorsIfAllowed(req, res) {
   const origin = req.headers.origin
   const envOrigin = process.env.ALLOWED_ORIGIN
   const allowOrigin =
-    (envOrigin && origin === envOrigin) ||
-    (origin && ALLOWED_ORIGINS.includes(origin))
+    (envOrigin && origin === envOrigin) || (origin && ALLOWED_ORIGINS.includes(origin))
   if (allowOrigin && origin) {
     res.setHeader('Access-Control-Allow-Origin', origin)
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
@@ -71,8 +69,7 @@ app.post('/api/trigger-alarm', async (req, res) => {
     minute: '2-digit',
   })
   const sentences = getSentences()
-  const template =
-    sentences[Math.floor(Math.random() * sentences.length)] ?? FALLBACK_SENTENCE
+  const template = sentences[Math.floor(Math.random() * sentences.length)] ?? FALLBACK_SENTENCE
   const text = template.replace('{time}', time)
 
   const telegramUrl = `https://api.telegram.org/bot${token}/sendMessage`
@@ -118,8 +115,19 @@ app.use(
         res.setHeader('Cache-Control', 'no-cache')
       }
     },
-  })
+  }),
 )
+
+/* The room moved from /world to /art.
+
+   A real 301 rather than the client-side redirect the router also does: without
+   it the browser downloads the whole app before finding out the page moved, and
+   a search engine reads a soft redirect instead of "this URL is now that one".
+   Matches /world and /:lang/world, keeps the language. */
+app.get(/^\/(?:(en|it|dk)\/)?world\/?$/, (req, res) => {
+  const lang = req.params[0] ?? 'en'
+  res.redirect(301, `/${lang}/art`)
+})
 
 // Clean-URL resolution: GET /en/home -> dist/en/home/index.html if prerendered.
 // Falls back to the SPA shell otherwise so React Router can handle the route.

@@ -17,7 +17,7 @@ export const usePerformance = (enabled: boolean = import.meta.env.DEV) => {
         fps.current = Math.round((frameCount.current * 1000) / (now - lastTime.current))
         frameCount.current = 0
         lastTime.current = now
-        
+
         // Check for performance issues
         // FPS monitoring (silent)
       }
@@ -44,6 +44,6 @@ export const usePerformance = (enabled: boolean = import.meta.env.DEV) => {
   return {
     startRender,
     endRender,
-    fps: fps.current
+    fps: fps.current,
   }
 }

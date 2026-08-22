@@ -3,7 +3,7 @@ import { render as rtlRender } from '@testing-library/react'
 import type { ReactNode } from 'react'
 
 // Mock probeWebGL before importing the component
-vi.mock('../../../utils/webgl', async (importOriginal) => {
+vi.mock('../../../utils/webgl', async importOriginal => {
   const actual = await importOriginal<typeof import('../../../utils/webgl')>()
   return {
     ...actual,

@@ -7,16 +7,27 @@ interface Tagline3DWordProps {
   text: string
 }
 
-/** Degrees of tilt at the edge of the viewport. */
+/** Degrees of tilt at the extremes of the drift. */
 const MAX_TILT = 26
-/** Eases the word toward the input instead of snapping to it. */
-const SMOOTHING = 0.11
+/** Beat between poses. Short and varied: enough to read as a rhythm rather
+ *  than a wander, not enough to look like it stopped. */
+const DWELL_MIN_MS = 140
+const DWELL_MAX_MS = 380
+/** How hard it pulls toward the next pose. Higher lands sooner. */
+const SMOOTHING = 0.17
 /** Slices stacked along z. Fewer and you see the steps. */
 const LAYERS = 26
 /** Total depth, as a fraction of the word's height. */
 const DEPTH = 0.34
 /** Texture supersampling, so the glyphs stay crisp when tilted. */
 const TEXTURE_SCALE = 5
+/**
+ * How far the middle slices swell past the front face. A straight extrusion is
+ * a prism: seen at an angle it has flat sides and dead-square corners. Scaling
+ * the slices along a sine bulges the silhouette in the middle of the depth, so
+ * the word reads as inflated rather than cut out of a block.
+ */
+const PUFF = 0.055
 
 /**
  * A real Three.js scene for one word.
@@ -100,8 +111,18 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
 
       const group = new THREE.Group()
       const materials: import('three').MeshBasicMaterial[] = []
-      const front = new THREE.Color('#121212')
-      const back = new THREE.Color('#9a9992')
+      /* Colour comes from the design tokens, read off :root rather than
+         hardcoded here. The word is the same black as the sentence it sits in;
+         the depth is that black faded toward the page's own cream, which is
+         what a receding face actually does against this background. */
+      const rootStyle = getComputedStyle(document.documentElement)
+      const readToken = (name: string, fallback: string) => {
+        const value = rootStyle.getPropertyValue(name).trim()
+        return new THREE.Color().setStyle(value || fallback)
+      }
+      const front = readToken('--dt-color-semantic-text-primary', '#121212')
+      const back = front.clone().lerp(readToken('--dt-color-home-cream-warm', '#f8f7f2'), 0.62)
+      const face = front
 
       for (let i = 0; i < LAYERS; i++) {
         const t = i / (LAYERS - 1)
@@ -111,11 +132,15 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
           // hard alpha cut, so the z-buffer orders the slices for us and we
           // never have to sort transparent layers by hand
           alphaTest: 0.45,
-          color: i === 0 ? front : front.clone().lerp(back, t),
+          color: i === 0 ? face : front.clone().lerp(back, t),
         })
         materials.push(material)
         const mesh = new THREE.Mesh(geometry, material)
         mesh.position.z = -t * depth
+        // Widest in the middle of the depth, back to the face's size at both
+        // ends: the pillow profile that makes it look inflated.
+        const swell = 1 + PUFF * Math.sin(Math.PI * t)
+        mesh.scale.set(swell, swell, 1)
         group.add(mesh)
       }
       scene.add(group)
@@ -147,28 +172,47 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
       let currentX = 0
       let currentY = 0
 
-      const onPointer = (e: PointerEvent) => {
-        const { innerWidth: w, innerHeight: h } = window
-        targetY = ((e.clientX - w / 2) / (w / 2)) * MAX_TILT
-        targetX = -((e.clientY - h / 2) / (h / 2)) * MAX_TILT
-        run()
+      /* No pointer, no gyroscope: the word drives itself.
+
+         Both inputs were tried and both were worse. The pointer one only
+         existed on desktop, so on a phone the word simply sat still; the
+         gyroscope needs an iOS permission prompt on first tap, which is a
+         system dialog asking for motion access in exchange for a decoration.
+
+         So it drifts: it eases toward a random tilt, and when it gets there it
+         picks another one. Random targets rather than a fixed path, so it never
+         reads as a loop you have already seen. */
+      const pickTarget = () => {
+        targetY = (Math.random() * 2 - 1) * MAX_TILT
+        targetX = (Math.random() * 2 - 1) * MAX_TILT
       }
-      const onOrientation = (e: DeviceOrientationEvent) => {
-        if (e.gamma === null && e.beta === null) return
-        targetY = Math.max(-MAX_TILT, Math.min(MAX_TILT, e.gamma ?? 0))
-        targetX = Math.max(-MAX_TILT, Math.min(MAX_TILT, (e.beta ?? 45) - 45))
-        run()
-      }
-      window.addEventListener('pointermove', onPointer, { passive: true })
-      window.addEventListener('deviceorientation', onOrientation, true)
+      pickTarget()
 
       // ---- loop, paused when the word is off screen or the tab is hidden ----
       let frame = 0
       let visible = true
       const deg = Math.PI / 180
 
-      // Below this the word has settled and further frames are identical.
-      const EPSILON = 0.02
+      // Close enough to count as arrived: time to aim somewhere else. Loose on
+      // purpose — waiting for the last fraction of a degree is what turns a beat
+      // into a drift.
+      const EPSILON = 0.9
+
+      /* Between poses the word rests, and the render loop stops with it — a
+         pause spent redrawing identical frames at 60fps would be the same
+         idle WebGL loop the tagline was fixed for once already. The pause is
+         random so two visits never fall into the same rhythm. */
+      let dwell = 0
+      const rest = () => {
+        dwell = window.setTimeout(
+          () => {
+            dwell = 0
+            pickTarget()
+            run()
+          },
+          DWELL_MIN_MS + Math.random() * (DWELL_MAX_MS - DWELL_MIN_MS),
+        )
+      }
 
       const tick = () => {
         currentX += (targetX - currentX) * SMOOTHING
@@ -176,22 +220,25 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
         group.rotation.x = currentX * deg
         group.rotation.y = currentY * deg
         renderer.render(scene, camera)
-        // Stop once it stops moving. Without this the word held a 60fps WebGL
-        // loop for the life of the page while drawing the same pixels, next to
-        // the hero scene doing its own: two idle render loops on a phone.
         if (Math.abs(targetX - currentX) < EPSILON && Math.abs(targetY - currentY) < EPSILON) {
           frame = 0
+          rest()
           return
         }
         frame = requestAnimationFrame(tick)
       }
       const run = () => {
-        if (frame || !visible || document.hidden) return
+        // `dwell` in the guard as well as `frame`: without it, scrolling the
+        // word back into view mid-pause would start a second loop that settles
+        // immediately and schedules a second timer, and so on.
+        if (frame || dwell || !visible || document.hidden) return
         frame = requestAnimationFrame(tick)
       }
       const halt = () => {
         if (frame) cancelAnimationFrame(frame)
         frame = 0
+        if (dwell) window.clearTimeout(dwell)
+        dwell = 0
       }
 
       // If the GPU drops this context we don't fight for it: the word is
@@ -222,8 +269,6 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
         canvas.removeEventListener('webglcontextlost', onLost)
         io.disconnect()
         document.removeEventListener('visibilitychange', onVisibility)
-        window.removeEventListener('pointermove', onPointer)
-        window.removeEventListener('deviceorientation', onOrientation, true)
         geometry.dispose()
         materials.forEach(m => m.dispose())
         texture.dispose()

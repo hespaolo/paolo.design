@@ -29,14 +29,14 @@
           "instagram": "white",
           "instagramHover": "#f5f5f5",
           "logo": "rgba(248, 247, 243, 0.85)",
-          "world": "rgba(42, 42, 42, 0.8)"
+          "art": "rgba(42, 42, 42, 0.8)"
         },
         "match": {
           "page": "#ffe6f5",
           "pageTranslucent": "rgba(255, 230, 245, 0.7)",
           "overlay": "#ecd4d0"
         },
-        "world": {
+        "art": {
           "overlay": "#250e30"
         },
         "loading": "rgba(0, 0, 0, 0.8)",
@@ -47,6 +47,7 @@
         "glassHover": "rgba(255, 255, 255, 0.22)",
         "glassPill": "rgba(255, 255, 255, 0.1)",
         "glassPillStrong": "rgba(255, 255, 255, 0.15)",
+        "glassPillOnLight": "rgba(250, 249, 245, 0.88)",
         "whoami": {
           "design": "rgba(109, 45, 142, 0.2)",
           "it": "rgba(45, 68, 142, 0.2)"
@@ -64,7 +65,7 @@
         "inverse": "rgba(255, 255, 255, 0.87)",
         "white": "#ffffff",
         "match": "#fc456d",
-        "world": "#ffffff",
+        "art": "#ffffff",
         "onDark": "rgba(255, 255, 255, 0.7)",
         "onDarkSubtle": "rgba(255, 255, 255, 0.65)",
         "onDarkMuted": "rgba(255, 255, 255, 0.62)",
@@ -78,12 +79,13 @@
         "width": "2px",
         "instagram": "rgba(91, 90, 84, 0.3)",
         "instagramHover": "rgba(91, 90, 84, 0.5)",
-        "world": "#f8f7f3",
+        "art": "#f8f7f3",
         "stroke": "rgba(91, 90, 84, 0.8)",
         "glass": "rgba(255, 255, 255, 0.15)",
         "glassSubtle": "rgba(255, 255, 255, 0.12)",
         "glassChip": "rgba(255, 255, 255, 0.22)",
         "divider": "rgba(255, 255, 255, 0.1)",
+        "inkSubtle": "rgba(0, 0, 0, 0.06)",
         "ink": "rgba(0, 0, 0, 0.12)",
         "inkStrong": "rgba(0, 0, 0, 0.16)"
       },
@@ -143,7 +145,7 @@
         "strong": "#111111",
         "body": "#2a2a2a",
         "meta": "#555555",
-        "faded": "#777777"
+        "faded": "#666666"
       }
     },
     "cookie": {
@@ -581,7 +583,7 @@
       "menuOverlay": -1,
       "expanded": 50,
       "expandedClose": 60,
-      "worldNav": 100,
+      "artNav": 100,
       "loading": 9999
     },
     "breakpoint": {
@@ -627,6 +629,7 @@
     "xl": "0 8px 30px rgba(0, 0, 0, 0.12)",
     "button": "0 4px 12px rgba(0, 0, 0, 0.15)",
     "buttonHover": "0 6px 16px rgba(0, 0, 0, 0.2)",
+    "glowMatch": "0 0 22px 2px rgba(254, 114, 86, 0.55), 0 0 8px rgba(251, 43, 122, 0.4)",
     "projectNode": "0 4px 16px rgba(0, 0, 0, 0.1)",
     "projectNodeHover": "0 8px 24px rgba(0, 0, 0, 0.12)",
     "cookieBanner": "0 8px 32px rgba(0, 0, 0, 0.4)",

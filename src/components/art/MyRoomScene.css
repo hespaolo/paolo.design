@@ -36,7 +36,7 @@
 }
 
 /* World Loader */
-.world-loader {
+.art-loader {
   position: fixed;
   bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
   left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
@@ -46,14 +46,14 @@
   gap: 8px;
 }
 
-.world-loader-text {
+.art-loader-text {
   color: var(--dt-color-semantic-text-inverse);
   font-size: var(--dt-typography-fontSize-base);
   white-space: pre-line;
   line-height: 90%;
 }
 
-.world-loader-bar {
+.art-loader-bar {
   width: 120px;
   height: var(--dt-border-width-thick);
   background: var(--dt-color-semantic-background-glassHover);
@@ -61,7 +61,7 @@
   overflow: hidden;
 }
 
-.world-loader-bar-fill {
+.art-loader-bar-fill {
   height: 100%;
   background: var(--dt-color-semantic-text-inverse);
   border-radius: 2px;
@@ -69,7 +69,7 @@
 }
 
 /* Error Overlay */
-.world-error-overlay {
+.art-error-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -86,14 +86,14 @@
   font-family: var(--dt-typography-fontFamily-primary);
 }
 
-.world-error-content {
+.art-error-content {
   text-align: center;
   color: var(--dt-color-base-white);
   max-width: 400px;
   padding: 2rem;
 }
 
-.world-error-spinner {
+.art-error-spinner {
   width: 48px;
   height: 48px;
   border: var(--dt-border-width-thick) solid rgba(255, 255, 255, 0.3);
@@ -103,24 +103,24 @@
   margin: 0 auto 1rem;
 }
 
-.world-error-title {
+.art-error-title {
   margin-bottom: 0.5rem;
   font-size: 1.25rem;
 }
 
-.world-error-message {
+.art-error-message {
   margin-bottom: 1.5rem;
   opacity: 0.9;
   font-size: 0.9rem;
 }
 
-.world-error-hint {
+.art-error-hint {
   margin-bottom: 1.5rem;
   opacity: 0.7;
   font-size: 0.85rem;
 }
 
-.world-error-btn {
+.art-error-btn {
   padding: 0.75rem 1.5rem;
   background: var(--dt-color-semantic-background-glassPill);
   border: var(--dt-border-width-thin) solid rgba(255, 255, 255, 0.3);
@@ -131,14 +131,14 @@
   transition: all var(--dt-transition-duration-normal);
 }
 
-.world-error-btn:hover {
+.art-error-btn:hover {
   background: var(--dt-color-semantic-background-glassHover);
 }
 
 /* The bottom controls are a shared <FloatingActionBar>; only the stacking
    context is a World concern — it has to clear the 3D canvas but stay under
    the navigation overlay. */
-.world-fab {
+.art-fab {
   /* Just under the cookie banner (9999). The old orb bar sat at 10003, which
      was harmless only because it appeared exclusively while zoomed in; a tray
      that is now on screen from the start would cover the banner's buttons. */
@@ -147,8 +147,15 @@
 
 /* The primary orb action keeps a floor so short labels don't make the tray
    collapse to a stub. */
-.world-fab .fab-action--primary {
+.art-fab .fab-action--primary {
   min-width: 210px;
+}
+
+/* Arrows only: the pill goes to the right, at every width, and the tutorial
+   line keeps the bottom-left corner to itself. The auto margin beats the dock's
+   own `justify-content: center`, so this is all it takes. */
+.art-fab .fab-tray:not(:has(.fab-action--primary)) {
+  margin-inline-start: auto;
 }
 
 @media (max-width: 768px) {
@@ -156,27 +163,21 @@
      action can absorb the space the back button doesn't need. With just the
      tilt arrows the tray stays a compact pill — and the width change between
      the two is the whole point of animating it. */
-  .world-fab .fab-tray:has(.fab-action--primary) {
+  .art-fab .fab-tray:has(.fab-action--primary) {
     width: 100%;
   }
 
-  /* Arrows only: keep the pill off to the right, where the old fixed arrows
-     sat, so it doesn't land on top of the tutorial hint in the bottom-left. */
-  .world-fab .fab-tray:not(:has(.fab-action--primary)) {
-    margin-inline-start: auto;
-  }
-
-  .world-fab .fab-action--primary {
+  .art-fab .fab-action--primary {
     min-width: 0; /* override the 210px desktop floor so it can shrink */
   }
 }
 
 /* Tutorial Text */
-.world-tutorial-wrapper {
+.art-tutorial-wrapper {
   display: contents;
 }
 
-.world-tutorial-text {
+.art-tutorial-text {
   position: fixed;
   bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
   left: max(var(--dt-spacing-5), env(safe-area-inset-left, 0px));
@@ -191,7 +192,7 @@
 }
 
 @media (min-width: 1024px) {
-  .world-tutorial-wrapper {
+  .art-tutorial-wrapper {
     display: block;
     position: fixed;
     bottom: calc(var(--dt-spacing-5) + env(safe-area-inset-bottom, 0px));
@@ -204,7 +205,7 @@
     pointer-events: none;
   }
 
-  .world-tutorial-text {
+  .art-tutorial-text {
     position: static;
     text-align: start;
   }
@@ -222,11 +223,11 @@
 /* Hamburger menu open: fade out the fixed bottom controls so they don't
    overlap the full-screen overlay. Fade-in is delayed to roughly match the
    overlay's 2.05s slide-out, so they don't reappear on top of it. */
-.world-fab {
+.art-fab {
   transition: opacity var(--dt-transition-duration-medium, 0.3s) ease 1.7s;
 }
 
-body.navbar-menu-open .world-fab {
+body.navbar-menu-open .art-fab {
   opacity: 0;
   pointer-events: none;
   transition-delay: 0s;

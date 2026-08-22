@@ -343,9 +343,16 @@
     /* The band used to be 150svh tall with its content centered, which left
        ~400px of empty black above the headline on a 390x844 phone. The band is
        now sized by its content and spaced by padding alone. */
-    min-height: auto;
-    align-items: flex-start;
+    /* It was 150svh centred once, which left ~400px of empty black above the
+       headline. 80svh is the middle ground asked for: the band still reads as
+       its own screen, but it can no longer run away from its content. */
+    min-height: 80svh;
+    align-items: center;
     padding: var(--dt-spacing-15) 0;
+  }
+
+  .contacts-container {
+    justify-content: center;
   }
 
   /* the headline sat 80px above the mail pill: second source of the gap */
@@ -357,8 +364,7 @@
 @media (max-width: 480px) {
   .contacts-section {
     margin-top: var(--dt-spacing-15);
-    /* was inherited from the 768px block, where it was never reset */
-    min-height: auto;
+    min-height: 80svh;
     padding: var(--dt-spacing-14) 0;
   }
 }

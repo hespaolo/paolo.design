@@ -16,84 +16,90 @@ type SeoProps = {
   /** Optional explicit overrides — by default Seo pulls titles/descriptions from i18n. */
   titleOverride?: string
   descriptionOverride?: string
+  /** Path after the language prefix, for parameterised routes (e.g. "project/3"). */
+  pathOverride?: string
   /** Optional extra JSON-LD blob (e.g. ItemList, Article). Merged alongside the per-route default. */
   extraJsonLd?: object
 }
 
-const Seo = memo(({ routeKey, titleOverride, descriptionOverride, extraJsonLd }: SeoProps) => {
-  const { t, lang } = useI18n()
-  const cfg = ROUTE_CONFIGS[routeKey]
+const Seo = memo(
+  ({ routeKey, titleOverride, descriptionOverride, pathOverride, extraJsonLd }: SeoProps) => {
+    const { t, lang } = useI18n()
+    const cfg = ROUTE_CONFIGS[routeKey]
 
-  const title = titleOverride ?? t(`seo.${routeKey}.title`)
-  const description = descriptionOverride ?? t(`seo.${routeKey}.description`)
-  const canonical = canonicalUrl(routeKey, lang)
-  const alternates = hreflangAlternates(routeKey)
-  const ogLocale = OG_LOCALE_FOR_LANG[lang]
-  const robots = cfg.noindex
-    ? 'noindex, follow'
-    : 'index, follow, max-image-preview:large, max-snippet:-1'
+    const title = titleOverride ?? t(`seo.${routeKey}.title`)
+    const description = descriptionOverride ?? t(`seo.${routeKey}.description`)
+    const canonical = canonicalUrl(routeKey, lang, pathOverride)
+    const alternates = hreflangAlternates(routeKey, pathOverride)
+    const ogLocale = OG_LOCALE_FOR_LANG[lang]
+    const robots = cfg.noindex
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1'
 
-  const jsonLd = cfg.isCreativeWork ? creativeWorkJsonLd(routeKey, lang, title, description) : null
+    const jsonLd = cfg.isCreativeWork
+      ? creativeWorkJsonLd(routeKey, lang, title, description, pathOverride)
+      : null
 
-  // The tab title is a running marquee (see AnimatedTitle), so `document.title`
-  // cannot be used to find out which page we are on. Publish the real, human
-  // title here instead — RouteAnnouncer reads it to announce route changes.
-  useEffect(() => {
-    if (typeof document === 'undefined') return
-    document.documentElement.setAttribute('data-route-title', title)
-  }, [title])
+    // The tab title is a running marquee (see AnimatedTitle), so `document.title`
+    // cannot be used to find out which page we are on. Publish the real, human
+    // title here instead — RouteAnnouncer reads it to announce route changes.
+    useEffect(() => {
+      if (typeof document === 'undefined') return
+      document.documentElement.setAttribute('data-route-title', title)
+    }, [title])
 
-  // Prerender readiness: after Helmet has flushed (next animation frame after
-  // mount), mark the document so the prerender script can capture HTML with
-  // the right per-route meta — even when this Seo lives inside a lazy chunk.
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    if (!window.location.search.includes('prerender=1')) return
-    const html = document.documentElement
-    html.setAttribute('data-seo-applied', 'false')
-    let raf2 = 0
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        html.setAttribute('data-seo-applied', 'true')
+    // Prerender readiness: after Helmet has flushed (next animation frame after
+    // mount), mark the document so the prerender script can capture HTML with
+    // the right per-route meta — even when this Seo lives inside a lazy chunk.
+    useEffect(() => {
+      if (typeof window === 'undefined') return
+      if (!window.location.search.includes('prerender=1')) return
+      const html = document.documentElement
+      html.setAttribute('data-seo-applied', 'false')
+      let raf2 = 0
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          html.setAttribute('data-seo-applied', 'true')
+        })
       })
-    })
-    return () => {
-      cancelAnimationFrame(raf1)
-      if (raf2) cancelAnimationFrame(raf2)
-    }
-  }, [routeKey, lang, title, description])
+      return () => {
+        cancelAnimationFrame(raf1)
+        if (raf2) cancelAnimationFrame(raf2)
+      }
+    }, [routeKey, lang, title, description])
 
-  return (
-    <Helmet>
-      <html lang={lang === 'dk' ? 'da' : lang} />
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <meta name="robots" content={robots} />
-      <link rel="canonical" href={canonical} />
+    return (
+      <Helmet>
+        <html lang={lang === 'dk' ? 'da' : lang} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content={robots} />
+        <link rel="canonical" href={canonical} />
 
-      {alternates.map(alt => (
-        <link key={alt.hreflang} rel="alternate" hrefLang={alt.hreflang} href={alt.href} />
-      ))}
+        {alternates.map(alt => (
+          <link key={alt.hreflang} rel="alternate" hrefLang={alt.hreflang} href={alt.href} />
+        ))}
 
-      <meta property="og:type" content={cfg.isCreativeWork ? 'article' : 'website'} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonical} />
-      <meta property="og:site_name" content="PAOLO.DESIGN" />
-      <meta property="og:locale" content={ogLocale} />
-      <meta property="og:image" content={DEFAULT_OG_IMAGE} />
-      <meta property="og:image:alt" content={title} />
+        <meta property="og:type" content={cfg.isCreativeWork ? 'article' : 'website'} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content="PAOLO.DESIGN" />
+        <meta property="og:locale" content={ogLocale} />
+        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+        <meta property="og:image:alt" content={title} />
 
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
 
-      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
-      {extraJsonLd && <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>}
-    </Helmet>
-  )
-})
+        {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
+        {extraJsonLd && <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>}
+      </Helmet>
+    )
+  },
+)
 
 Seo.displayName = 'Seo'
 

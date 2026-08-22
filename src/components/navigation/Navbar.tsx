@@ -261,17 +261,21 @@ const Navbar = memo(() => {
     key: string
     path: string | null
     sectionId?: string
-    gradient?: 'world' | 'match'
+    gradient?: 'art' | 'match'
   }[] = [
     { key: 'nav.home', path: '/home' },
-    { key: 'nav.about', path: null, sectionId: 'about-section' },
+    // The full page, not the home teaser: /about is prerendered, indexed and in
+    // the sitemap, and until now nothing in the navbar pointed at it — its only
+    // internal link was on the back of a card. The home section stays as the
+    // teaser it is, with its own link through to the same page.
+    { key: 'nav.about', path: '/about' },
     { key: 'nav.websites', path: null, sectionId: 'websites-section' },
     { key: 'nav.contacts_cv', path: null, sectionId: 'contacts-section' },
     // Services took the manifesto's slot: the navbar is the most expensive space
     // on the site, and a page that converts earns it over one that explains.
     // The manifesto stays reachable from the home teaser and the footer.
     { key: 'nav.services', path: '/services' },
-    { key: 'nav.world', path: '/world', gradient: 'world' },
+    { key: 'nav.art', path: '/art', gradient: 'art' },
     { key: 'nav.do_we_match', path: '/match', gradient: 'match' },
   ]
 
@@ -337,6 +341,18 @@ const Navbar = memo(() => {
       className={`navbar ${pageType} ${scrolled ? 'is-scrolled' : ''} ${hidden || isExpanded ? 'hide-nav' : ''}`}
       aria-label={t('aria.secondary_nav')}
     >
+      {/* Progressive-blur scrim. Three stacked layers, each blurring what the
+          one below it already blurred and masked to a shorter band, so the blur
+          is strongest against the top edge and gone by the bottom — a hard cut
+          would read as a bar sitting on the page. Colour and geometry come from
+          the --nav-scrim-* variables in Navbar.css, which is also where the
+          light and dark page variants live. */}
+      <div className="navbar-scrim" aria-hidden="true">
+        <span className="navbar-scrim-layer" />
+        <span className="navbar-scrim-layer" />
+        <span className="navbar-scrim-layer" />
+        <span className="navbar-scrim-tint" />
+      </div>
       <div className="navbar-container">
         <nav
           className={`navigation ${hidden || isExpanded ? 'hide-nav' : ''}`}
@@ -365,8 +381,8 @@ const Navbar = memo(() => {
           {menuItems.map(item => {
             const isActive = getIsActive(item)
             const gradientClass =
-              item.gradient === 'world'
-                ? 'desktop-link-gradient-world'
+              item.gradient === 'art'
+                ? 'desktop-link-gradient-art'
                 : item.gradient === 'match'
                   ? 'desktop-link-gradient-match'
                   : ''
@@ -444,7 +460,7 @@ const Navbar = memo(() => {
             {menuItems.map(item => {
               const isActive = getIsActive(item)
               const gradientClass =
-                item.gradient === 'world'
+                item.gradient === 'art'
                   ? 'gradient-text'
                   : item.gradient === 'match'
                     ? 'gradient-text-match'

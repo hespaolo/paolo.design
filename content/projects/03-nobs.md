@@ -31,7 +31,7 @@ NOBS TATTOO CLUB
 
 ## Subtitle
 
-Six months as a UI/UX design intern in a tattoo club that let me touch all of its digital
+Six months as a UI/UX design intern: an entrance kiosk, a 3D thank-you page, and the NOBS corner inside the One club, modelled in Blender
 
 ## Description
 
@@ -97,7 +97,7 @@ NOBS TATTOO CLUB
 
 ## Subtitle
 
-Sei mesi di stage da UI/UX designer in un tattoo club che mi ha lasciato toccare tutto il suo digitale
+Sei mesi di stage da UI/UX designer: un kiosk all'ingresso, una pagina di ringraziamento in 3D e il corner NOBS dentro il One club, modellato in Blender
 
 ## Description
 
@@ -163,7 +163,7 @@ NOBS TATTOO CLUB
 
 ## Subtitle
 
-Seks måneders praktik som UI/UX-designer i en tattoo-klub, der lod mig røre ved hele deres digitale univers
+Seks måneders praktik som UI/UX-designer: en kiosk ved indgangen, en 3D-takkeside og NOBS-hjørnet inde i One club, modelleret i Blender
 
 ## Description
 

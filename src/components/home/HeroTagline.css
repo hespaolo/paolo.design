@@ -26,8 +26,12 @@ p.hero-tagline {
   color: var(--dt-color-semantic-text-primary);
 }
 
-/* Two offset copies in cyan and magenta, each revealing a different horizontal
-   band at a different rate. The bands never line up, which is what sells it. */
+/* Two offset copies in magenta and cyan, each revealing a different horizontal
+   band at a different rate. The bands never line up, which is what sells it.
+
+   These two are the CRT channel-separation pair, kept literal on purpose: the
+   design tokens' purples were tried here and the effect stopped reading as a
+   broken signal — which is the only thing a glitch has to say. */
 .hero-tagline-glitch::before,
 .hero-tagline-glitch::after {
   content: attr(data-text);

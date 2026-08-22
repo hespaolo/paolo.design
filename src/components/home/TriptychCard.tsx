@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Chip from '../ui/Chip'
 import LangLink from '../common/LangLink'
 import { renderRichText } from '../../utils/renderRichText'
+import { getResponsiveImageProps } from '../../utils/imageVariants'
 
 export type TriptychVariant = 'designer' | 'nerd' | 'storyteller'
 
@@ -130,7 +131,9 @@ const TriptychCard = memo(
             <div className="triptych-card-image-frame">
               <img
                 className="triptych-card-image"
-                src={imageSrc}
+                /* Was a bare src: a 390px phone pulled the full 249KB portrait
+                   for a card 84vw wide. The -mobile variants are 600px. */
+                {...getResponsiveImageProps(imageSrc, { sizes: '(max-width: 1023px) 84vw, 380px' })}
                 alt={imageAlt}
                 loading="lazy"
                 decoding="async"

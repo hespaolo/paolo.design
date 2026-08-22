@@ -27,8 +27,8 @@ export function probeWebGL(): boolean {
  */
 export function getRendererOptions(mobile: boolean): WebGLContextAttributes {
   return {
-    antialias: !mobile,          // MSAA disabled on mobile for 60fps
-    alpha: false,                // Opaque canvas — avoids compositing overhead
+    antialias: !mobile, // MSAA disabled on mobile for 60fps
+    alpha: false, // Opaque canvas — avoids compositing overhead
     // 'high-performance' on iOS raises the odds of the OS reclaiming the
     // context under memory pressure — prefer the default GPU on mobile.
     powerPreference: mobile ? 'default' : 'high-performance',

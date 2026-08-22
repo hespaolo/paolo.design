@@ -4,6 +4,7 @@ import Seo from '../components/seo/Seo'
 import Footer from '../components/home/Footer'
 import LangLink from '../components/common/LangLink'
 import Button from '../components/common/Button'
+import PriceRoll from '../components/ui/PriceRoll'
 import { useI18n } from '../i18n'
 import { renderRichText } from '../utils/renderRichText'
 import { getMailtoUrl } from '../config/contact'
@@ -13,8 +14,14 @@ import './Services.css'
 const PACKAGES = [0, 1, 2] as const
 const PROCESS_STEPS = [0, 1, 2, 3] as const
 /** One accordion for the lot: terms first, then the glossary. */
-const TERMS = [0, 1, 2, 3, 4, 5] as const
-const GLOSSARY = [0, 1, 2, 3] as const
+/* The FAQ, in one list. "How does payment work" moved out (the split is on the
+   card, next to the price, where the decision is made) and the glossary's GDPR
+   entry repeated the answer two rows above it. SEO and GEO were two entries
+   describing one choice, so they are one. */
+const TERMS = [0, 1, 2, 3, 4] as const
+const GLOSSARY = [0, 1] as const
+/** The GDPR answer is the one that earns a link to the privacy policy. */
+const GDPR_TERM = 3
 
 /** Per-package copy shape. Kept as literal index lists so `t()` never probes a missing key. */
 const INCLUDES = { 0: [0, 1, 2, 3, 4], 1: [0, 1, 2, 3, 4, 5], 2: [0, 1, 2, 3, 4, 5] } as const
@@ -165,13 +172,19 @@ const Services = memo(() => {
           <div className="services-packages">
             {PACKAGES.map(i => {
               const on = HAS_UPSELL[i] && Boolean(withUpsell[i])
+              // A <div>, not an <article>: role="tabpanel" is not allowed on an
+              // element that already carries an implicit role, and it silently
+              // replaced the article semantics anyway.
               return (
-                <article
+                <div
                   key={i}
                   id={`services-panel-${i}`}
                   role="tabpanel"
                   aria-labelledby={`services-tab-${i}`}
                   data-active={i === activeTier}
+                  // Flipping the add-on on adds this attribute, which is what
+                  // fires the price's one-shot bump — no state, no timer.
+                  data-upsell={on || undefined}
                   className={`services-card${i === FEATURED ? ' services-card--featured' : ''}`}
                 >
                   {/* Desktop only: below 1024px the same pill rides the tier tab,
@@ -185,7 +198,9 @@ const Services = memo(() => {
                   <h3 className="services-card-name">{t(`services.packages.${i}.name`)}</h3>
 
                   <p className="services-card-price">
-                    {t(`services.packages.${i}.${on ? 'price_with_upsell' : 'price'}`)}
+                    <PriceRoll
+                      value={t(`services.packages.${i}.${on ? 'price_with_upsell' : 'price'}`)}
+                    />
                   </p>
 
                   <p className="services-card-for">{t(`services.packages.${i}.for_who`)}</p>
@@ -284,7 +299,7 @@ const Services = memo(() => {
                         </div>
                       </div>
                       {i === 2 && (
-                        <LangLink to="/world" className="services-inline-link">
+                        <LangLink to="/art" className="services-inline-link">
                           {t('services.packages.2.upsell.link')} →
                         </LangLink>
                       )}
@@ -342,7 +357,7 @@ const Services = memo(() => {
                       {t(`services.packages.${i}.cta`)}
                     </Button>
                   </a>
-                </article>
+                </div>
               )
             })}
           </div>
@@ -367,7 +382,6 @@ const Services = memo(() => {
             and type treatments. One section, one treatment, one rhythm. */}
         <section className="services-section" aria-labelledby="services-details-title">
           <h2 id="services-details-title">{t('services.details.title')}</h2>
-          <p className="services-terms-summary">{t('services.terms.summary')}</p>
           <div className="services-accordion">
             {TERMS.map(i => (
               <details key={`t${i}`} className="services-disclosure">
@@ -377,7 +391,7 @@ const Services = memo(() => {
                 </summary>
                 <div className="services-disclosure-body">
                   <p>{renderRichText(t(`services.terms.${i}.a`))}</p>
-                  {i === 4 && (
+                  {i === GDPR_TERM && (
                     <LangLink to="/privacy" className="services-inline-link">
                       {t('footer.legal.privacy')} →
                     </LangLink>

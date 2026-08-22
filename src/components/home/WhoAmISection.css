@@ -1,21 +1,24 @@
-/* Scroll track for the pinned zoom reveal: the extra height beyond the sticky
-   child (~75svh) is how long the section stays pinned while it zooms in.
-   overflow must be `clip`, not `hidden` — hidden creates a scroll container
-   and silently disables position: sticky on descendants. */
+/* No pin.
+
+   This used to be a 175svh track holding a sticky child, so the section stayed
+   nailed to the top of the viewport for most of a screen's worth of scroll
+   while the zoom played. The zoom is over by `top top+=80` (see the
+   ScrollTrigger in WhoAmISection.tsx), so the rest of that track was scrolling
+   that moved nothing — which is exactly what it felt like: the page stopping
+   for a beat at "three sides, one Paolo" and then starting again.
+
+   The reveal itself is unchanged: it is scrubbed against the section's entry,
+   which does not need the section to be taller than its content. */
 .whoami-section {
   /* the only block that needs both: the hero above it has no padding of its
      own, so half the gap has to come from here. */
   margin-top: var(--home-gap-half);
   padding-block: var(--home-gap-half);
-  min-height: 175vh;
-  min-height: 175svh;
   overflow: clip;
 }
 
-/* Pinned viewport-filling frame the content zooms inside of */
+/* Viewport-filling frame the content zooms inside of */
 .whoami-sticky {
-  position: sticky;
-  top: 0;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -414,15 +417,17 @@
 /* Same reason as the language chips: 26px is the pitch between dots, so the
    tap areas meet without overlapping. Height still goes to the full 44. */
 .whoami-dot {
-  --tap-min: 26px;
+  --tap-min: 28px;
 
-  /* 24x24 touch target (WCAG 2.5.8) with an 8px visible dot: the 8px padding +
-     background-clip: content-box keeps the painted dot small while the button
-     itself stays tappable. */
+  /* 26x26, not 24: the section's scroll reveal opens at scale(0.94), and a 24px
+     button inside it measures 22 — under the WCAG 2.5.8 floor for the whole
+     first half of the reveal. 26 x 0.94 is 24.4.
+     The 9px padding + background-clip: content-box keeps the painted dot small
+     while the button itself stays tappable. */
   box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  padding: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 9px;
   border: none;
   border-radius: var(--dt-border-radius-button);
   background: var(--dt-color-whoami-dot);
@@ -443,8 +448,8 @@
 
 .whoami-dot[data-active='true'] {
   background: var(--dt-color-semantic-text-primary, #121212);
-  /* 22px visible pill = 38px element minus the 8px padding on each side. */
-  width: 38px;
+  /* 22px visible pill = 40px element minus the 9px padding on each side. */
+  width: 40px;
 }
 
 .whoami-dot:focus-visible {
@@ -466,11 +471,13 @@
     gap: 16px;
     overflow-x: auto;
     overflow-y: visible;
-    scroll-snap-type: x mandatory;
+    /* No scroll-snap. A mandatory snap on a horizontal track that sits inside a
+       vertically scrolling page reads as the page grabbing the finger: you flick
+       down, the track catches the horizontal component and pulls a card into
+       place. Free scrolling costs a little tidiness and removes the tug. */
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    scroll-padding-inline: 8vw;
     padding: 24px 8vw 32px;
     /* Pull padding out so cards can peek at viewport edges */
     margin: 0 calc(-1 * clamp(24px, 5vw, 96px));
@@ -483,7 +490,6 @@
   .triptych-card {
     flex: 0 0 84vw;
     max-width: 380px;
-    scroll-snap-align: center;
   }
 
   .triptych-card[data-variant='nerd'] .triptych-card-chip:nth-child(4) {
@@ -500,8 +506,6 @@
 @media (max-width: 480px) {
   .whoami-section {
     margin-top: var(--dt-spacing-18);
-    min-height: 165vh;
-    min-height: 165svh;
   }
 
   .whoami-sticky {
@@ -592,14 +596,10 @@
 /* ───────────────────────── Reduced motion ───────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  /* no pin: the section is content-sized and static, the JS side keeps the
-     container at full opacity/scale */
-  .whoami-section {
-    min-height: auto;
-  }
-
+  /* The pin is gone for everyone now; here the frame also collapses to its
+     content, since the JS side holds the container at full opacity/scale and
+     there is nothing to reveal. */
   .whoami-sticky {
-    position: static;
     min-height: auto;
   }
 

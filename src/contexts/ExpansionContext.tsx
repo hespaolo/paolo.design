@@ -24,11 +24,7 @@ export const ExpansionProvider = ({ children }: { children: ReactNode }) => {
 
   const value = useMemo(() => ({ isExpanded, setIsExpanded }), [isExpanded, setIsExpanded])
 
-  return (
-    <ExpansionContext.Provider value={value}>
-      {children}
-    </ExpansionContext.Provider>
-  )
+  return <ExpansionContext.Provider value={value}>{children}</ExpansionContext.Provider>
 }
 
 export const useExpansion = () => {
@@ -38,4 +34,3 @@ export const useExpansion = () => {
   }
   return context
 }
-

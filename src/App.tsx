@@ -37,7 +37,7 @@ import CookieBanner from './components/legal/CookieBanner'
 // Everything else is lazy — off the critical path, then warmed by an
 // idle-time prefetch (prefetchRoutes below) so transitions stay instant.
 const Match = lazy(() => import('./pages/Match'))
-const World = lazy(() => import('./pages/World'))
+const Art = lazy(() => import('./pages/Art'))
 const AllarmeRegio = lazy(() => import('./pages/AllarmeRegio'))
 const Contemporary = lazy(() => import('./pages/Contemporary'))
 const Queer = lazy(() => import('./pages/Queer'))
@@ -55,7 +55,7 @@ const About = lazy(() => import('./pages/About'))
 const prefetchRoutes = () => {
   import('./pages/ProjectPage')
   import('./pages/Match')
-  import('./pages/World')
+  import('./pages/Art')
   import('./pages/Contemporary')
   import('./pages/Queer')
   import('./pages/AllarmeRegio')
@@ -210,6 +210,14 @@ const LangRedirect = memo(() => {
 
 LangRedirect.displayName = 'LangRedirect'
 
+/** /world and /:lang/world both land on the room's current URL, /:lang/art. */
+const WorldToArt = memo(() => {
+  const { lang } = useI18n()
+  return <Navigate to={`/${lang}/art`} replace />
+})
+
+WorldToArt.displayName = 'WorldToArt'
+
 /** Redirects root / to /{lang}/home */
 const RootRedirect = memo(() => {
   const { lang } = useI18n()
@@ -219,6 +227,19 @@ const RootRedirect = memo(() => {
 RootRedirect.displayName = 'RootRedirect'
 
 const SCROLL_KEY_PREFIX = 'scroll:'
+
+/* Reloading the home page starts you at the top.
+
+   Everywhere else, restoring the position on reload is the right call — you
+   were reading something. The home page opens on the hero, and landing halfway
+   down a reloaded home reads as a broken scroll position rather than a restored
+   one. Module scope and consumed once, because the navigation entry keeps
+   reporting 'reload' for the life of the document: without the flag, a genuine
+   back-navigation to home later in the same session would be skipped too. */
+let pendingReload =
+  typeof performance !== 'undefined' &&
+  (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)
+    ?.type === 'reload'
 // Route swap timing: the AnimatedRouteWrapper fade is 0.3s (mode="wait"), so
 // the incoming page exists only after that — don't assert scroll before it.
 const RESTORE_START_DELAY_MS = 320
@@ -266,6 +287,15 @@ const ScrollMemory = memo(() => {
     }
 
     if (navType !== 'POP') return
+
+    if (pendingReload) {
+      pendingReload = false
+      if (stripLangPrefix(location.pathname) === '/home') {
+        window.scrollTo(0, 0)
+        return
+      }
+    }
+
     let raw: string | null = null
     try {
       raw = sessionStorage.getItem(SCROLL_KEY_PREFIX + location.key)
@@ -354,13 +384,17 @@ const AnimatedRoutes = memo(() => {
             }
           />
           <Route
-            path="world"
+            path="art"
             element={
-              <AnimatedRouteWrapper routeKey="world">
-                <World />
+              <AnimatedRouteWrapper routeKey="art">
+                <Art />
               </AnimatedRouteWrapper>
             }
           />
+          {/* The room lived at /world until every label on the site — the menu,
+              the SEO title, the home section — turned out to say "art" instead.
+              The old URL keeps working: it has been shared. */}
+          <Route path="world" element={<WorldToArt />} />
           <Route
             path="design-system"
             element={
@@ -457,7 +491,8 @@ const AnimatedRoutes = memo(() => {
         {/* Backward-compat: old paths without lang prefix redirect to /{lang}/path */}
         <Route path="/home" element={<LangRedirect />} />
         <Route path="/match" element={<LangRedirect />} />
-        <Route path="/world" element={<LangRedirect />} />
+        <Route path="/art" element={<LangRedirect />} />
+        <Route path="/world" element={<WorldToArt />} />
         <Route path="/design-system" element={<LangRedirect />} />
         <Route path="/allarme-regio" element={<LangRedirect />} />
         <Route path="/contemporary" element={<LangRedirect />} />

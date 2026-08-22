@@ -12,8 +12,8 @@ test.describe('Three.js Scenes', () => {
     await expect(page.locator(MAIN_SCENE).first()).toBeVisible({ timeout: 10_000 })
   })
 
-  test('World page renders a canvas element for the 3D room', async ({ page }) => {
-    await page.goto('/en/world')
+  test('Art page renders a canvas element for the 3D room', async ({ page }) => {
+    await page.goto('/en/art')
     await expect(page.locator(MAIN_SCENE).first()).toBeVisible({ timeout: 15_000 })
   })
 
@@ -51,8 +51,15 @@ test.describe('WebGL context-loss recovery', () => {
       const gl = el.getContext('webgl2') ?? el.getContext('webgl')
       gl?.getExtension('WEBGL_lose_context')?.loseContext()
     })
-    // After the 3s timeout the scene remounts: tagged canvas gone, new one up.
-    await expect(page.locator('canvas[data-gen="1"]')).toHaveCount(0, { timeout: 6_000 })
-    await expect(page.locator(MAIN_SCENE).first()).toBeVisible({ timeout: 6_000 })
+    /* After RESTORE_TIMEOUT_MS (3s, ThreeScene.tsx) the scene remounts: tagged
+       canvas gone, new one up.
+
+       15s, not 6. The budget was barely twice the app's own timer, and the
+       remount has to re-init WebGL on SwiftShader — on a loaded machine that
+       alone took 10.5s, so this test failed for being slow rather than wrong,
+       which is the kind of red that teaches you to ignore reds. The assertion
+       is unchanged: a scene that never comes back still fails it. */
+    await expect(page.locator('canvas[data-gen="1"]')).toHaveCount(0, { timeout: 15_000 })
+    await expect(page.locator(MAIN_SCENE).first()).toBeVisible({ timeout: 15_000 })
   })
 })

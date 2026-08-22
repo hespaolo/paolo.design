@@ -1,13 +1,43 @@
 /* ============================================================================
-   FloatingActionBar — the project page's glass tray, made transversal.
+   FloatingActionBar — one glass tray for every page.
 
-   Layout note: the tray sizes to its content (width: max-content) rather than
-   filling the dock. That is what lets the layout animation read as the glass
-   growing and shrinking around the buttons; a full-width tray would only ever
-   redistribute its children.
+   Geometry and colour are both driven by the --fab-* custom properties below,
+   set on `.fab-dock`. A page never reaches inside for `.fab-tray` or
+   `.fab-action`: it re-points variables and gets a themed bar. The defaults ARE
+   the case-study bar, so /project/:id and the home hero are the same object at
+   the same size, and only the palette differs between a dark page and a light
+   one.
+
+   The knobs:
+     --fab-z              stacking (project pages keep the lightbox above it)
+     --fab-gutter         space between the dock and the screen edges
+     --fab-max-width      tray width cap — 520px keeps it a bar, not a banner
+     --fab-action-height  the pill height; 48px, above the 44px touch floor
+     --fab-font           label family
+     --fab-tray-bg / --fab-tray-border          the glass itself
+     --fab-label          secondary label colour
+     --fab-secondary-border / --fab-secondary-hover
+     --fab-primary-bg / --fab-primary-label / --fab-primary-hover
+     --fab-primary-glow   box-shadow on the primary action, `none` by default
+     --fab-focus-ring     focus outline colour
    ========================================================================== */
 
 .fab-dock {
+  --fab-gutter: var(--dt-spacing-6);
+  --fab-max-width: 520px;
+  --fab-action-height: 48px;
+  --fab-font: var(--font-sf-pro);
+  --fab-tray-bg: var(--dt-color-semantic-background-glassPillStrong);
+  --fab-tray-border: var(--dt-color-semantic-border-glass);
+  --fab-label: var(--dt-color-base-white);
+  --fab-secondary-border: var(--dt-color-semantic-border-glass);
+  --fab-secondary-hover: var(--dt-color-semantic-background-glassStrong);
+  --fab-primary-bg: var(--dt-color-base-white);
+  --fab-primary-label: var(--dt-color-semantic-text-primary);
+  --fab-primary-hover: var(--dt-color-semantic-background-button-instagramHover);
+  --fab-primary-glow: none;
+  --fab-focus-ring: var(--dt-color-base-white);
+
   position: fixed;
   left: 0;
   right: 0;
@@ -15,7 +45,7 @@
   display: flex;
   justify-content: center;
   z-index: var(--fab-z, 120);
-  padding: 0 var(--dt-spacing-6) calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--fab-gutter) calc(var(--dt-spacing-4) + env(safe-area-inset-bottom, 0px));
   pointer-events: none; /* only the tray itself is clickable */
   transition:
     opacity var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
@@ -33,16 +63,26 @@
   display: flex;
   align-items: center;
   gap: var(--dt-spacing-3);
-  width: max-content;
-  max-width: 100%;
+  width: 100%;
+  max-width: var(--fab-max-width);
   padding: var(--dt-spacing-3);
   border-radius: var(--dt-border-radius-button);
-  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-glass);
-  background: var(--dt-color-semantic-background-glassPillStrong);
+  border: var(--dt-border-width-default) solid var(--fab-tray-border);
+  background: var(--fab-tray-bg);
   backdrop-filter: blur(var(--dt-effect-blur-lg));
   -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
   box-shadow: var(--dt-shadow-lg);
   transform-origin: bottom center;
+}
+
+/* A tray of nothing but icon buttons hugs them.
+
+   The default above is full width up to --fab-max-width, which is right when
+   there are labels to give the room to. With only icons there is nothing to
+   stretch: two 44px squares floating at the left end of a 520px pill, which on
+   /world also parked that pill on top of the tutorial line in the corner. */
+.fab-tray:not(:has(.fab-slot:not(.fab-slot--icon))) {
+  width: max-content;
 }
 
 .fab-slot {
@@ -50,22 +90,24 @@
   transform-origin: center;
 }
 
-/* Text actions share the row; icon-only ones keep their square footprint. */
+/* Equal halves, so two actions read as one balanced bar however long their
+   labels are; icon-only ones keep their square footprint. */
 .fab-slot:not(.fab-slot--icon) {
-  flex: 1 1 auto;
+  flex: 1 1 0;
 }
 
 .fab-action {
   width: 100%;
   min-width: 0;
-  min-height: var(--dt-size-button-sm); /* 44px touch floor */
+  /* Default 48px, comfortably over the 44px touch floor in --dt-size-button-sm. */
+  min-height: var(--fab-action-height);
+  font-family: var(--fab-font);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--dt-spacing-2);
   padding: 0 var(--dt-spacing-5);
   border-radius: var(--dt-border-radius-button);
-  font-family: inherit;
   font-size: var(--dt-typography-fontSize-sm);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: 0.02em;
@@ -92,7 +134,7 @@
 }
 
 .fab-action:focus-visible {
-  outline: var(--dt-border-width-default) solid var(--dt-color-base-white);
+  outline: var(--dt-border-width-default) solid var(--fab-focus-ring);
   outline-offset: 3px;
 }
 
@@ -112,30 +154,35 @@
    colour — white on white, on a dark page. */
 .fab-tray .fab-action--secondary {
   background: transparent;
-  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-glass);
-  color: var(--dt-color-base-white);
+  border: var(--dt-border-width-default) solid var(--fab-secondary-border);
+  color: var(--fab-label);
 }
 
 .fab-tray .fab-action--secondary:hover:not(:disabled) {
-  background: var(--dt-color-semantic-background-glassStrong);
-  border-color: var(--dt-color-semantic-border-glassChip);
+  background: var(--fab-secondary-hover);
+  border-color: var(--fab-secondary-border);
 }
 
 /* the one action the page is actually asking for */
 .fab-tray .fab-action--primary {
-  background: var(--dt-color-base-white);
-  border: var(--dt-border-width-default) solid var(--dt-color-base-white);
-  color: var(--dt-color-semantic-text-primary);
+  background: var(--fab-primary-bg);
+  border: var(--dt-border-width-default) solid var(--fab-primary-bg);
+  color: var(--fab-primary-label);
+  box-shadow: var(--fab-primary-glow);
 }
 
 .fab-tray .fab-action--primary:hover:not(:disabled) {
-  background: var(--dt-color-semantic-background-button-instagramHover);
+  background: var(--fab-primary-hover);
 }
 
 /* square, label read by assistive tech only */
+/* Square, so the pill radius reads as a circle. Width comes from the same
+   variable as the height for exactly that reason: it used to be pinned to
+   --dt-size-button-sm (44px) while the height moved to --fab-action-height
+   (48px), and the tilt arrows on /world came out as ovals. */
 .fab-action--icon {
-  width: var(--dt-size-button-sm);
-  min-width: var(--dt-size-button-sm);
+  width: var(--fab-action-height);
+  min-width: var(--fab-action-height);
   padding: 0;
 }
 
@@ -147,7 +194,9 @@
 
 @media (max-width: 480px) {
   .fab-dock {
-    padding-inline: var(--dt-spacing-4);
+    /* Through the variable, not padding-inline: a page that sets --fab-gutter
+       would otherwise see its value silently ignored on small phones. */
+    --fab-gutter: var(--dt-spacing-4);
   }
 
   .fab-action:not(.fab-action--icon) {
@@ -164,4 +213,26 @@
   .fab-action:active:not(:disabled) {
     transform: none;
   }
+}
+
+/* ─────────────────── Surface variants ───────────────────
+
+   The defaults above are the `dark` surface: a white-on-glass tray, which is
+   what a black case study needs. `light` is the same object inverted, for the
+   cream pages — the home hero above all, where the white label came out white
+   on near-white and a portrait drifts behind the tray as you scroll (hence a
+   nearly opaque pill rather than 15% white).
+
+   Picked with the component's `surface` prop, not by a page reaching in. */
+
+.fab-dock--on-light {
+  --fab-tray-bg: var(--dt-color-semantic-background-glassPillOnLight);
+  --fab-tray-border: var(--dt-color-semantic-border-inkSubtle);
+  --fab-label: var(--dt-color-semantic-text-primary);
+  --fab-secondary-border: var(--dt-color-semantic-border-ink);
+  --fab-secondary-hover: var(--dt-color-semantic-border-inkSubtle);
+  --fab-primary-bg: var(--dt-color-base-black);
+  --fab-primary-label: var(--dt-color-base-white);
+  --fab-primary-hover: var(--dt-color-base-ink);
+  --fab-focus-ring: var(--dt-color-semantic-text-primary);
 }

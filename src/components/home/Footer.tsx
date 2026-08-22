@@ -78,7 +78,7 @@ const Footer = memo(() => {
               </a>
             </li>
             <li>
-              <LangLink to="/world" className="footer-link">
+              <LangLink to="/art" className="footer-link">
                 {t('footer.misc.art')}
               </LangLink>
             </li>

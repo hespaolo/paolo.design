@@ -238,7 +238,11 @@
   padding: var(--dt-spacing-4) var(--dt-spacing-5);
 }
 
+/* Same as .bento-card: a real link to the case study, not a scripted div. */
 .ws-panel {
+  display: block;
+  color: inherit;
+  text-decoration: none;
   position: relative;
   height: 80px;
   border-radius: var(--dt-border-radius-card);
@@ -260,10 +264,12 @@
 .ws-panel-image {
   position: absolute;
   inset: 0;
-  background-size: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   /* Screenshots read from the top: cropping from the centre cut headlines
      mid-word and showed random page middles. */
-  background-position: center top;
+  object-position: center top;
   transition: transform var(--dt-transition-duration-slowest) var(--dt-transition-easing-cubic);
 }
 
@@ -448,7 +454,12 @@
   grid-row: span 2;
 }
 
+/* An <a> to /:lang/project/:id, not a div with a click handler: the whole card
+   is one link, so keyboard, middle-click and crawlers all get it for free. */
 .bento-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
   position: relative;
   min-height: 240px;
   border-radius: var(--dt-border-radius-card);
@@ -456,7 +467,13 @@
   cursor: pointer;
   background: var(--dt-color-semantic-background-glassSubtle);
   border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glassSubtle);
-  backdrop-filter: blur(var(--dt-effect-blur-md));
+  /* No backdrop-filter: the cover photo is opaque and fills the card, so the
+     blur had nothing to show and cost a compositor pass per frame anyway. */
+}
+
+.bento-card:focus-visible {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 3px;
 }
 
 .bento-grid .bento-card:nth-child(1),
@@ -470,15 +487,8 @@
   outline-offset: 4px;
 }
 
-.bento-card-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-}
+/* The cover itself lives in BentoCover.css: stacked <img> layers that
+   cross-fade, instead of the single background-image this used to be. */
 
 .bento-card-overlay {
   position: absolute;
@@ -815,4 +825,16 @@
   .ws-panel:active {
     transform: none;
   }
+}
+
+/* The two indicators use the shared <ExternalArrowIcon>, which carries no
+   width/height of its own — it is sized by whatever hosts it. */
+.ws-panel-indicator svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bento-card-link-indicator svg {
+  width: 14px;
+  height: 14px;
 }

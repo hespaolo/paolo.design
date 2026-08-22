@@ -163,12 +163,12 @@
   --dt-color-semantic-background-button-instagram: white;
   --dt-color-semantic-background-button-instagramHover: #f5f5f5;
   --dt-color-semantic-background-button-logo: rgba(248, 247, 243, 0.85);
-  --dt-color-semantic-background-button-world: rgba(42, 42, 42, 0.8);
+  --dt-color-semantic-background-button-art: rgba(42, 42, 42, 0.8);
 
   --dt-color-semantic-background-match-page: #ffe6f5;
   --dt-color-semantic-background-match-pageTranslucent: rgba(255, 230, 245, 0.7);
   --dt-color-semantic-background-match-overlay: #ecd4d0;
-  --dt-color-semantic-background-world-overlay: #250e30;
+  --dt-color-semantic-background-art-overlay: #250e30;
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
   --dt-color-semantic-background-error: rgba(36, 36, 36, 0.9);
 
@@ -178,6 +178,10 @@
   --dt-color-semantic-background-glassHover: rgba(255, 255, 255, 0.22);
   --dt-color-semantic-background-glassPill: rgba(255, 255, 255, 0.1);
   --dt-color-semantic-background-glassPillStrong: rgba(255, 255, 255, 0.15);
+  /* The glass pills above are all white-on-dark. This is the same pill for a
+     light page: nearly opaque, because a photo can pass behind it and dark text
+     on 15% white over a photo is unreadable. */
+  --dt-color-semantic-background-glassPillOnLight: rgba(250, 249, 245, 0.88);
 
   --dt-color-semantic-background-whoami-design: rgba(109, 45, 142, 0.2);
   --dt-color-semantic-background-whoami-it: rgba(45, 68, 142, 0.2);
@@ -202,7 +206,7 @@
   --dt-color-semantic-text-inverse: rgba(255, 255, 255, 0.87);
   --dt-color-semantic-text-white: #ffffff;
   --dt-color-semantic-text-match: #fc456d;
-  --dt-color-semantic-text-world: #ffffff;
+  --dt-color-semantic-text-art: #ffffff;
   --dt-color-semantic-text-onDark: rgba(255, 255, 255, 0.7);
   --dt-color-semantic-text-onDarkSubtle: rgba(255, 255, 255, 0.65);
   --dt-color-semantic-text-onDarkMuted: rgba(255, 255, 255, 0.62); /* ≥4.5:1 on black (WCAG AA) */
@@ -217,7 +221,8 @@
   --dt-color-legal-text-strong: #111111;
   --dt-color-legal-text-body: #2a2a2a;
   --dt-color-legal-text-meta: #555555;
-  --dt-color-legal-text-faded: #777777;
+  /* #777 was 4.14:1 on the legal pages' cream — under AA for 14px body text. */
+  --dt-color-legal-text-faded: #666666;
 
   /* Cookie banner (dark glass) */
   --dt-color-cookie-banner-bg: rgba(20, 20, 20, 0.96);
@@ -244,12 +249,13 @@
   --dt-color-semantic-border-width: 2px;
   --dt-color-semantic-border-instagram: rgba(91, 90, 84, 0.3);
   --dt-color-semantic-border-instagramHover: rgba(91, 90, 84, 0.5);
-  --dt-color-semantic-border-world: #f8f7f3;
+  --dt-color-semantic-border-art: #f8f7f3;
   --dt-color-semantic-border-stroke: rgba(91, 90, 84, 0.8);
   --dt-color-semantic-border-glass: rgba(255, 255, 255, 0.15);
   --dt-color-semantic-border-glassSubtle: rgba(255, 255, 255, 0.12);
   --dt-color-semantic-border-glassChip: rgba(255, 255, 255, 0.22);
   --dt-color-semantic-border-divider: rgba(255, 255, 255, 0.1);
+  --dt-color-semantic-border-inkSubtle: rgba(0, 0, 0, 0.06);
   --dt-color-semantic-border-ink: rgba(0, 0, 0, 0.12);
   --dt-color-semantic-border-inkStrong: rgba(0, 0, 0, 0.16);
 
@@ -362,7 +368,7 @@
   --dt-layout-zIndex-menuOverlay: -1;
   --dt-layout-zIndex-expanded: 50;
   --dt-layout-zIndex-expandedClose: 60;
-  --dt-layout-zIndex-worldNav: 100;
+  --dt-layout-zIndex-artNav: 100;
   --dt-layout-zIndex-loading: 9999;
 
   --dt-layout-breakpoint-mobile: 480px;
@@ -415,6 +421,9 @@
   --dt-shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.12);
   --dt-shadow-button: 0 4px 12px rgba(0, 0, 0, 0.15);
   --dt-shadow-buttonHover: 0 6px 16px rgba(0, 0, 0, 0.2);
+  /* Same pink-to-orange as the match button's blurred halo (--dt-gradient-match-*),
+     as a shadow: no extra layer, no per-frame blur filter. */
+  --dt-shadow-glowMatch: 0 0 22px 2px rgba(254, 114, 86, 0.55), 0 0 8px rgba(251, 43, 122, 0.4);
   --dt-shadow-projectNode: 0 4px 16px rgba(0, 0, 0, 0.1);
   --dt-shadow-projectNodeHover: 0 8px 24px rgba(0, 0, 0, 0.12);
   --dt-shadow-cookieBanner: 0 8px 32px rgba(0, 0, 0, 0.4);

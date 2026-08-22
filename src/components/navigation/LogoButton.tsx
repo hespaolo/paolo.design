@@ -22,18 +22,8 @@ const LogoButton = memo(() => {
 
   return (
     <div className={`logo-button-container`}>
-      <button 
-        className="logo-button"
-        onClick={handleClick}
-        aria-label={t('aria.go_to_homepage')}
-      >
-        
-          <img 
-            src={paoloLogo} 
-            alt={t('aria.logo_alt')} 
-            className={`paolo-design-logo`}
-          />
-        
+      <button className="logo-button" onClick={handleClick} aria-label={t('aria.go_to_homepage')}>
+        <img src={paoloLogo} alt={t('aria.logo_alt')} className={`paolo-design-logo`} />
       </button>
     </div>
   )

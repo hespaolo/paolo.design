@@ -1,5 +1,6 @@
 import { memo, useRef, useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { gsap } from '../../utils/gsapScroll'
 import { useI18n } from '../../i18n'
@@ -7,8 +8,9 @@ import matchItemsData from '../../data/matchItems.json'
 import { trackClick } from '../../utils/analytics'
 import Eyebrow from '../ui/Eyebrow'
 import Chip from '../ui/Chip'
-import ProjectStoryCard, { type StoryOrigin } from './ProjectStoryCard'
-import { useExpansion } from '../../contexts/ExpansionContext'
+import BentoCover from './BentoCover'
+import { getResponsiveImageProps } from '../../utils/imageVariants'
+import { ExternalArrowIcon } from '../ui/icons'
 import type { MatchItemData } from '../../utils/buildSwipeItem'
 import './ProjectsSection.css'
 
@@ -35,34 +37,40 @@ const VIEW_COUNTS: Record<ProjectView, number> = {
   other: otherProjects.length,
 }
 
-// Helper to encode image URLs with spaces
-const encodeImageUrl = (url: string) => {
-  // Split the path to only encode the filename part
-  const parts = url.split('/')
-  const filename = parts.pop() || ''
-  const encodedFilename = encodeURIComponent(filename)
-  return [...parts, encodedFilename].join('/')
-}
+/* Bento cross-fade timing.
+
+   One interval for the whole grid (see the tick effect below), one CSS
+   transition per card. Six cards of stagger at 700ms each, plus the fade
+   itself, is 5.4s — so every card has settled before the next tick at 6s.
+   Push the stagger higher and the last card would still be fading when the
+   next cycle starts. */
+const BENTO_CYCLE_MS = 6000
+const BENTO_FADE_MS = 1200
+const BENTO_STAGGER_MS = 700
+
+// Cards are real anchors now, so framer wraps the router Link rather than a
+// plain <a>: client-side navigation stays, and the href ships in the HTML.
+const MotionLink = motion(Link)
 
 const ProjectsSection = memo(() => {
   const { t, lang } = useI18n()
-  const navigate = useNavigate()
   const reduce = useReducedMotion()
   const sectionRef = useRef<HTMLDivElement>(null)
   const viewsRef = useRef<HTMLDivElement>(null)
   const tablistRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
-  // Hover-capable (desktop) devices open a panel on hover/focus and navigate on click.
-  // Touch devices have no hover, so we keep nothing pre-opened and require a tap to expand.
+  // Hover-capable (desktop) devices open a panel on hover/focus. Touch devices
+  // have no hover, so nothing is pre-opened and a tap opens the panel it lands on.
   const [hoverCapable] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches,
   )
   const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
   const [view, setView] = useState<ProjectView>('websites')
-  // Touch only: the tapped project blown up to a fullscreen story card, plus the
-  // rect it was tapped from so the card can grow out of it.
-  const [story, setStory] = useState<{ project: MatchItem; origin: StoryOrigin } | null>(null)
-  const { setIsExpanded } = useExpansion()
+  // Shared counter driving every bento cover's cross-fade.
+  const [tick, setTick] = useState(0)
+  const [docVisible, setDocVisible] = useState(
+    () => typeof document === 'undefined' || !document.hidden,
+  )
 
   // Scroll-scrubbed parallax fade (GSAP): in at the section's entry, full
   // through the middle, out toward the exit. Geometry mirrors the previous
@@ -117,11 +125,20 @@ const ProjectsSection = memo(() => {
   }, [])
 
   useEffect(() => {
-    setIsExpanded(story !== null)
-    // Navigating out of the section while a story is open must not leave the
-    // navbar permanently hidden.
-    return () => setIsExpanded(false)
-  }, [story, setIsExpanded])
+    const onVisibility = () => setDocVisible(!document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  /* One timer for the whole grid: seven independent ones would wake the main
+     thread seven times as often for the same result. It runs only while the
+     bento is the visible view, the section is on screen and the tab is in the
+     foreground — and never under reduced motion, where the first photo stays. */
+  useEffect(() => {
+    if (reduce || view !== 'other' || !isVisible || !docVisible) return
+    const id = window.setInterval(() => setTick(v => v + 1), BENTO_CYCLE_MS)
+    return () => window.clearInterval(id)
+  }, [reduce, view, isVisible, docVisible])
 
   const handleViewChange = useCallback(
     (next: ProjectView) => {
@@ -146,72 +163,32 @@ const ProjectsSection = memo(() => {
     [view, handleViewChange],
   )
 
-  const handleProjectClick = useCallback(
+  // Navigation is the Link's job now — this only reports the click.
+  const trackProjectClick = useCallback(
     (project: MatchItem, source: string) => {
       trackClick('project-card', {
         source,
         project_id: project.id,
         project_name: t(`match.items.${project.id}.title`),
       })
-      navigate(`/${lang}/project/${project.id}`)
-    },
-    [t, lang, navigate],
-  )
-
-  const openStory = useCallback(
-    (project: MatchItem, element: HTMLElement, source: string) => {
-      const rect = element.getBoundingClientRect()
-      trackClick('project-story-open', {
-        source,
-        project_id: project.id,
-        project_name: t(`match.items.${project.id}.title`),
-      })
-      setStory({
-        project,
-        origin: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
-      })
     },
     [t],
   )
 
-  const closeStory = useCallback(() => setStory(null), [])
+  /* No intermediate fullscreen overview any more, on any input.
 
-  const openStoryProject = useCallback(
-    (project: { id: number }) => {
-      const full = matchItems.find(item => item.id === project.id)
-      if (!full) return
-      setStory(null)
-      handleProjectClick(full, 'project-story')
-    },
-    [handleProjectClick],
-  )
-
-  // With a pointer, a click goes straight to the case study: the panel is
-  // already open under the cursor and shows the cover, the title and the year,
-  // so a fullscreen overview in between is a screen that says what you just
-  // looked at. On touch there is no hover, nothing is pre-opened, and the
-  // overview is what gives the tap somewhere to land.
-  const handlePanelActivate = useCallback(
-    (project: MatchItem, index: number, element: HTMLElement) => {
+     It used to exist for touch only: with no hover nothing was pre-opened, so
+     the overview was what a tap had to land on. It was a screen that repeated
+     the cover, the title and the year you had just tapped, then asked for a
+     second tap to reach the actual case study. Now every card is a link
+     straight to /:lang/project/:id — which also means a crawler can finally
+     follow the home page into the eighteen project pages. */
+  const handlePanelClick = useCallback(
+    (project: MatchItem, index: number) => {
       setOpenPanel(index)
-      if (hoverCapable) {
-        handleProjectClick(project, 'projects-panels')
-        return
-      }
-      openStory(project, element, 'projects-panels')
+      trackProjectClick(project, 'projects-panels')
     },
-    [openStory, hoverCapable, handleProjectClick],
-  )
-
-  const handleBentoActivate = useCallback(
-    (project: MatchItem, element: HTMLElement) => {
-      if (hoverCapable) {
-        handleProjectClick(project, 'projects-bento')
-        return
-      }
-      openStory(project, element, 'projects-bento')
-    },
-    [openStory, hoverCapable, handleProjectClick],
+    [trackProjectClick],
   )
 
   const viewTransition = reduce
@@ -298,25 +275,44 @@ const ProjectsSection = memo(() => {
               >
                 <div className="ws-panels">
                   {websiteMatchProjects.map((project, index) => (
-                    <div
+                    <Link
                       key={project.id}
+                      to={`/${lang}/project/${project.id}`}
                       className={`ws-panel ${index === openPanel ? 'open' : ''}`}
+                      /* Explicit, not derived from the content: the spine that
+                         shows the title on a closed panel is aria-hidden (it
+                         would say the name twice on an open one), and the block
+                         that holds the real title sits at opacity 0 until the
+                         panel opens — which axe, correctly, reads as a link
+                         with no accessible text. */
+                      aria-label={t(`match.items.${project.id}.title`)}
                       onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
                       onFocus={hoverCapable ? () => setOpenPanel(index) : undefined}
-                      onClick={e => handlePanelActivate(project, index, e.currentTarget)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={e =>
-                        e.key === 'Enter' && handlePanelActivate(project, index, e.currentTarget)
-                      }
-                      aria-label={t(`match.items.${project.id}.title`)}
+                      onClick={() => handlePanelClick(project, index)}
                     >
-                      <div
+                      {/* A real <img>, not a CSS background: a background can
+                          neither be lazy-loaded nor carry a srcset, so all eight
+                          covers were fetched at full size the moment the home
+                          page loaded — around 1MB of screenshots for a strip
+                          that sits well below the fold. */}
+                      <img
                         className="ws-panel-image"
-                        style={{ backgroundImage: `url(${encodeImageUrl(project.imageUrls[0])})` }}
+                        {...getResponsiveImageProps(project.imageUrls[0], {
+                          sizes: '(max-width: 767px) 100vw, 720px',
+                        })}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
                       />
                       <div className="ws-panel-overlay" />
-                      <span className="ws-panel-spine">{t(`match.items.${project.id}.title`)}</span>
+                      {/* The spine repeats the title for the collapsed state, so
+                          it is hidden from assistive tech: the link would
+                          otherwise announce the project name twice. */}
+                      <span className="ws-panel-spine" aria-hidden="true">
+                        {t(`match.items.${project.id}.title`)}
+                      </span>
                       <div className="ws-panel-reveal">
                         <span className="ws-panel-year">{project.year}</span>
                         <span className="ws-panel-year ws-panel-context">
@@ -328,22 +324,9 @@ const ProjectsSection = memo(() => {
                         </p>
                       </div>
                       <div className="ws-panel-indicator">
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 17L17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
+                        <ExternalArrowIcon />
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </motion.div>
@@ -358,10 +341,14 @@ const ProjectsSection = memo(() => {
                 exit={{ opacity: 0, y: -16 }}
                 transition={viewTransition}
               >
-                <div className="bento-grid">
+                <div
+                  className="bento-grid"
+                  style={{ '--bento-cover-fade': `${BENTO_FADE_MS}ms` } as CSSProperties}
+                >
                   {otherProjects.map((project, index) => (
-                    <motion.article
+                    <MotionLink
                       key={project.id}
+                      to={`/${lang}/project/${project.id}`}
                       className="bento-card"
                       initial={reduce ? false : { opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -370,20 +357,15 @@ const ProjectsSection = memo(() => {
                         delay: reduce ? 0 : index * 0.06,
                         ease: 'easeOut',
                       }}
-                      onClick={e => handleBentoActivate(project, e.currentTarget)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={e =>
-                        e.key === 'Enter' && handleBentoActivate(project, e.currentTarget)
-                      }
-                      aria-label={t(`match.items.${project.id}.title`)}
+                      onClick={() => trackProjectClick(project, 'projects-bento')}
                     >
-                      <div
-                        className="bento-card-image"
-                        style={{ backgroundImage: `url(${encodeImageUrl(project.imageUrls[0])})` }}
-                      >
-                        <div className="bento-card-overlay" />
-                      </div>
+                      <BentoCover
+                        images={project.imageUrls}
+                        tick={tick}
+                        cardIndex={index}
+                        staggerMs={BENTO_STAGGER_MS}
+                      />
+                      <div className="bento-card-overlay" />
                       <div className="bento-card-content">
                         <div className="bento-card-meta">
                           <Eyebrow as="span" variant="tag" className="bento-card-year">
@@ -402,22 +384,9 @@ const ProjectsSection = memo(() => {
                         </p>
                       </div>
                       <div className="bento-card-link-indicator">
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 17L17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
+                        <ExternalArrowIcon />
                       </div>
-                    </motion.article>
+                    </MotionLink>
                   ))}
                 </div>
               </motion.div>
@@ -425,13 +394,6 @@ const ProjectsSection = memo(() => {
           </AnimatePresence>
         </div>
       </div>
-
-      <ProjectStoryCard
-        project={story?.project ?? null}
-        origin={story?.origin ?? null}
-        onClose={closeStory}
-        onOpenProject={openStoryProject}
-      />
     </section>
   )
 })

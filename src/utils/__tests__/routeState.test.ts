@@ -96,13 +96,15 @@ describe('getPageType', () => {
 
   it('returns match-page when standalone=true regardless of path', () => {
     expect(getPageType('/en/home', '?standalone=true')).toBe('match-page')
-    expect(getPageType('/en/world', '?standalone=true')).toBe('match-page')
+    expect(getPageType('/en/art', '?standalone=true')).toBe('match-page')
   })
 
-  // Only /world may be world-page: that type also sets pointer-events: none on
-  // the bar so taps reach the 3D scene, which broke the navbar everywhere else.
-  it('returns world-page only for /world', () => {
-    expect(getPageType('/en/world', '')).toBe('world-page')
+  // Only /art may be art-page: that type also sets pointer-events: none on the
+  // bar so taps reach the 3D scene, which broke the navbar everywhere else.
+  it('returns art-page only for /art (the room, renamed from /world)', () => {
+    expect(getPageType('/en/art', '')).toBe('art-page')
+    // /world is a redirect now, not a page type of its own.
+    expect(getPageType('/en/world', '')).toBe('content-page')
     expect(getPageType('/en/design-system', '')).toBe('content-page')
     expect(getPageType('/en/allarme-regio', '')).toBe('content-page')
     expect(getPageType('/en/queer', '')).toBe('content-page')
@@ -126,7 +128,7 @@ describe('shouldHideChrome', () => {
   it('returns false for normal pages', () => {
     expect(shouldHideChrome('/en/home', '')).toBe(false)
     expect(shouldHideChrome('/en/match', '')).toBe(false)
-    expect(shouldHideChrome('/en/world', '')).toBe(false)
+    expect(shouldHideChrome('/en/art', '')).toBe(false)
   })
 
   it('returns false when standalone=true even for hidden paths', () => {

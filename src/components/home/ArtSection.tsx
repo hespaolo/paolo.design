@@ -12,7 +12,6 @@ const ArtSection = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
   const [hasAnimated, setHasAnimated] = useState(false)
 
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -21,7 +20,7 @@ const ArtSection = memo(() => {
           setHasAnimated(true)
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     )
 
     if (sectionRef.current) {
@@ -49,8 +48,6 @@ const ArtSection = memo(() => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="art-header section-header"
         >
-          
-
           <h2 id="art-title" className="section-title">
             <span className="art-title-line">{t('home.art.title').split('\n')[0]}</span>
             <span className="art-title-line art-title-line--graphic">
@@ -62,10 +59,8 @@ const ArtSection = memo(() => {
               />
             </span>
           </h2>
-          <p className="art-subtitle section-subtitle">
-            {renderRichText(t('home.art.subtitle'))}
-          </p>
-          <LangLink to="/world" className="art-cta-link" aria-label={t('home.art.cta')}>
+          <p className="art-subtitle section-subtitle">{renderRichText(t('home.art.subtitle'))}</p>
+          <LangLink to="/art" className="art-cta-link" aria-label={t('home.art.cta')}>
             <Button variant="primary" size="md" showHighlight>
               {t('home.art.cta')}
             </Button>

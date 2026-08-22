@@ -31,6 +31,12 @@ interface FloatingActionBarProps {
   actions: FloatingAction[]
   /** Slides the whole tray out of the way (e.g. while a lightbox is open). */
   hidden?: boolean
+  /**
+   * The page behind the tray. `dark` (default) is the case-study look: white
+   * label on 15% glass. `light` inverts it for the cream pages — see the
+   * surface variants in FloatingActionBar.css.
+   */
+  surface?: 'dark' | 'light'
   /** Extra class on the fixed positioner, for per-page z-index or offsets. */
   className?: string
   /** Names the toolbar for screen readers. */
@@ -55,7 +61,13 @@ const ITEM_SPRING = { type: 'spring', stiffness: 520, damping: 32, mass: 0.7 } a
  * mid-flight and frozen into the static HTML at partial opacity.
  */
 const FloatingActionBar = memo(
-  ({ actions, hidden = false, className = '', ariaLabel }: FloatingActionBarProps) => {
+  ({
+    actions,
+    hidden = false,
+    surface = 'dark',
+    className = '',
+    ariaLabel,
+  }: FloatingActionBarProps) => {
     const reduce = useReducedMotion()
 
     const traySpring = useMemo(() => (reduce ? { duration: 0 } : TRAY_SPRING), [reduce])
@@ -69,7 +81,11 @@ const FloatingActionBar = memo(
     )
 
     return (
-      <div className={`fab-dock${hidden ? ' is-hidden' : ''} ${className}`.trim()}>
+      <div
+        className={`fab-dock${surface === 'light' ? ' fab-dock--on-light' : ''}${
+          hidden ? ' is-hidden' : ''
+        } ${className}`.trim()}
+      >
         <AnimatePresence initial={false}>
           {actions.length > 0 && (
             <motion.div

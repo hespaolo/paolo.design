@@ -9,11 +9,14 @@ const LangLink = memo(function LangLink({ to, onClick, ...props }: LinkProps) {
   const { lang } = useI18n()
   const localizedTo = typeof to === 'string' && to.startsWith('/') ? `/${lang}${to}` : to
 
-  const handleClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
-    const destination = typeof localizedTo === 'string' ? localizedTo : ''
-    trackClick(destination || 'nav-link', { source: 'lang-link', destination })
-    onClick?.(event)
-  }, [localizedTo, onClick])
+  const handleClick = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      const destination = typeof localizedTo === 'string' ? localizedTo : ''
+      trackClick(destination || 'nav-link', { source: 'lang-link', destination })
+      onClick?.(event)
+    },
+    [localizedTo, onClick],
+  )
 
   return <Link to={localizedTo} onClick={handleClick} {...props} />
 })

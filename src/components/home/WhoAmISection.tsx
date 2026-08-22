@@ -67,9 +67,22 @@ const WhoAmISection = memo(() => {
 
     const ctx = gsap.context(() => {
       gsap.to(container, {
+        /* The reveal has a floor now, and the floor is an accessibility one.
+
+           It used to open at opacity 0.12 and scale 0.85. That state is not
+           only measured by Lighthouse, it is on screen: the section spends the
+           first half of its travel up the viewport with the headline at 1.3:1
+           against the page — unreadable — and the three carousel dots shrunk
+           from 26px to 22, under the WCAG 2.5.8 target floor.
+
+           0.80 is where the smallest text in the block (.whoami-hint, at
+           --dt-color-semantic-text-secondary) clears 4.5:1 on the cream — 0.75
+           measured 4.28, which is close enough to fail;
+           0.94 is where a 26px dot is still 24px. The zoom is smaller than it
+           was, and it is the whole of what a scroll reveal is allowed to be. */
         keyframes: {
-          '0%': { opacity: 0.12, scale: 0.85 },
-          '55%': { opacity: 0.18, scale: 0.85 },
+          '0%': { opacity: 0.8, scale: 0.94 },
+          '55%': { opacity: 0.86, scale: 0.96 },
           '90%': { opacity: 1, scale: 1 },
           '100%': { opacity: 1, scale: 1 },
           easeEach: 'none',

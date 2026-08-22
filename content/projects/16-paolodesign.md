@@ -71,7 +71,7 @@ I set out to bet everything on the **Tinder-style swipe**. Letting the idea sett
 
 The technically hardest thing I've solved is an explorable room in **Three.js**, with interactions, movements and objects telling my hobbies. It's the piece I'm proudest of.
 
-Link: [Enter the room](https://www.paolo.design/en/world)
+Link: [Enter the room](https://www.paolo.design/en/art)
 
 ### Three languages, three reasons
 
@@ -134,7 +134,7 @@ Ero partito per puntare tutto sullo **swipe alla Tinder**. Lasciando sedimentare
 
 La cosa tecnicamente più difficile che ho risolto è una stanza esplorabile in **Three.js**, con interazioni, movimenti e oggetti che raccontano i miei hobby. È il pezzo di cui vado più fiero.
 
-Link: [Entra nella stanza](https://www.paolo.design/it/world)
+Link: [Entra nella stanza](https://www.paolo.design/it/art)
 
 ### Tre lingue, tre ragioni
 
@@ -197,7 +197,7 @@ Jeg gik i gang for at satse alt på **Tinder-swipet**. Ved at lade idéen bundf�
 
 Det teknisk sværeste, jeg har løst, er et udforskeligt rum i **Three.js**, med interaktioner, bevægelser og objekter, der fortæller om mine hobbyer. Det er det stykke, jeg er mest stolt af.
 
-Link: [Gå ind i rummet](https://www.paolo.design/dk/world)
+Link: [Gå ind i rummet](https://www.paolo.design/dk/art)
 
 ### Tre sprog, tre grunde
 

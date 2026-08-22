@@ -17,7 +17,7 @@ import { isValidLang, stripLangPrefix } from '../utils/routeState'
 // Lightweight page stubs that just render a data-testid so we can assert which page rendered
 const StubHome = () => <div data-testid="page-home">Home</div>
 const StubMatch = () => <div data-testid="page-match">Match</div>
-const StubWorld = () => <div data-testid="page-world">World</div>
+const StubArt = () => <div data-testid="page-art">Art</div>
 const StubDesignSystem = () => <div data-testid="page-design-system">Design System</div>
 const StubAllarmeRegio = () => <div data-testid="page-allarme-regio">Allarme Regio</div>
 const StubContemporary = () => <div data-testid="page-contemporary">Contemporary</div>
@@ -56,6 +56,11 @@ const LangRedirect = memo(() => {
   return <Navigate to={`/${lang}${location.pathname}${location.search}`} replace />
 })
 
+const WorldToArt = memo(() => {
+  const { lang } = useI18n()
+  return <Navigate to={`/${lang}/art`} replace />
+})
+
 const RootRedirect = memo(() => {
   const { lang } = useI18n()
   return <Navigate to={`/${lang}/home`} replace />
@@ -82,7 +87,8 @@ function TestApp({ initialEntries }: { initialEntries: string[] }) {
               <Route index element={<Navigate to="home" replace />} />
               <Route path="home" element={<StubHome />} />
               <Route path="match" element={<StubMatch />} />
-              <Route path="world" element={<StubWorld />} />
+              <Route path="art" element={<StubArt />} />
+              <Route path="world" element={<WorldToArt />} />
               <Route path="design-system" element={<StubDesignSystem />} />
               <Route path="allarme-regio" element={<StubAllarmeRegio />} />
               <Route path="contemporary" element={<StubContemporary />} />
@@ -97,7 +103,8 @@ function TestApp({ initialEntries }: { initialEntries: string[] }) {
 
             <Route path="/home" element={<LangRedirect />} />
             <Route path="/match" element={<LangRedirect />} />
-            <Route path="/world" element={<LangRedirect />} />
+            <Route path="/art" element={<LangRedirect />} />
+            <Route path="/world" element={<WorldToArt />} />
             <Route path="/design-system" element={<LangRedirect />} />
             <Route path="/allarme-regio" element={<LangRedirect />} />
             <Route path="/contemporary" element={<LangRedirect />} />
@@ -145,9 +152,9 @@ describe('Routing', () => {
       expect(screen.getByTestId('page-manifesto')).toBeInTheDocument()
     })
 
-    it('/en/world renders World', () => {
-      render(<TestApp initialEntries={['/en/world']} />)
-      expect(screen.getByTestId('page-world')).toBeInTheDocument()
+    it('/en/art renders Art', () => {
+      render(<TestApp initialEntries={['/en/art']} />)
+      expect(screen.getByTestId('page-art')).toBeInTheDocument()
     })
 
     it('/en/design-system renders DesignSystem', () => {
@@ -207,10 +214,18 @@ describe('Routing', () => {
       expect(screen.getByTestId('location-display').textContent).toBe('/en/match')
     })
 
-    it('/world redirects to /en/world', () => {
+    // The room moved from /world to /art. Both spellings of the old URL keep
+    // working, because both have been shared.
+    it('/world redirects to /en/art', () => {
       render(<TestApp initialEntries={['/world']} />)
-      expect(screen.getByTestId('page-world')).toBeInTheDocument()
-      expect(screen.getByTestId('location-display').textContent).toBe('/en/world')
+      expect(screen.getByTestId('page-art')).toBeInTheDocument()
+      expect(screen.getByTestId('location-display').textContent).toBe('/en/art')
+    })
+
+    it('/en/world redirects to /en/art', () => {
+      render(<TestApp initialEntries={['/en/art']} />)
+      expect(screen.getByTestId('page-art')).toBeInTheDocument()
+      expect(screen.getByTestId('location-display').textContent).toBe('/en/art')
     })
 
     // The legacy block sits ~20 lines below the real route tree and is easy to

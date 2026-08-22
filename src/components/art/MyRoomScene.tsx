@@ -51,15 +51,15 @@ const orbsMap = new Map<string, OrbData>()
 
 const MyRoomScene = memo(() => {
   const { t } = useI18n()
-  const worldDebugEnabled =
+  const artDebugEnabled =
     import.meta.env.DEV &&
     (() => {
       const params = new URLSearchParams(window.location.search)
       const queryEnabled = ['1', 'true', 'yes', 'on'].includes(
-        (params.get('worldDebug') ?? '').toLowerCase(),
+        (params.get('artDebug') ?? '').toLowerCase(),
       )
       const storageEnabled = ['1', 'true', 'yes', 'on'].includes(
-        (localStorage.getItem('worldDebugOrbs') ?? '').toLowerCase(),
+        (localStorage.getItem('artDebugOrbs') ?? '').toLowerCase(),
       )
       return queryEnabled || storageEnabled
     })()
@@ -132,9 +132,9 @@ const MyRoomScene = memo(() => {
       .filter(intersection => isObjectVisible(intersection.object))
   }
 
-  const debugWorld = (event: string, payload: Record<string, unknown> = {}) => {
-    if (!worldDebugEnabled) return
-    console.info('[WorldDebug]', event, {
+  const debugArt = (event: string, payload: Record<string, unknown> = {}) => {
+    if (!artDebugEnabled) return
+    console.info('[ArtDebug]', event, {
       ts: new Date().toISOString(),
       route: window.location.pathname + window.location.search,
       ...payload,
@@ -150,14 +150,14 @@ const MyRoomScene = memo(() => {
   }
 
   useEffect(() => {
-    if (worldDebugEnabled) {
-      console.info('[WorldDebug]', 'debug_enabled', {
+    if (artDebugEnabled) {
+      console.info('[ArtDebug]', 'debug_enabled', {
         ts: new Date().toISOString(),
         route: window.location.pathname + window.location.search,
-        hint: "Disable with localStorage.removeItem('worldDebugOrbs') and remove ?worldDebug=1",
+        hint: "Disable with localStorage.removeItem('artDebugOrbs') and remove ?artDebug=1",
       })
     }
-  }, [worldDebugEnabled])
+  }, [artDebugEnabled])
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -398,7 +398,7 @@ const MyRoomScene = memo(() => {
 
   const handleInteraction = (clientX: number, clientY: number) => {
     if (!sceneClickable || !cameraRef.current || !controlsRef.current) {
-      debugWorld('interaction_skipped', {
+      debugArt('interaction_skipped', {
         clientX,
         clientY,
         sceneClickable,
@@ -408,12 +408,12 @@ const MyRoomScene = memo(() => {
       return
     }
     if (isTransitioningRef.current) {
-      debugWorld('interaction_skipped_transitioning', { clientX, clientY })
+      debugArt('interaction_skipped_transitioning', { clientX, clientY })
       return
     }
 
     const intersects = getIntersectionsAtClientPosition(clientX, clientY)
-    debugWorld('interaction_raycast', {
+    debugArt('interaction_raycast', {
       clientX,
       clientY,
       intersectsCount: intersects.length,
@@ -425,20 +425,20 @@ const MyRoomScene = memo(() => {
       // Prioritize orb-like hits (including child mesh hits resolved through parent chain)
       const orbHit = intersects.find(intersection => getOrbNameFromObject(intersection.object))
       const targetObject = orbHit?.object ?? intersects[0].object
-      debugWorld('interaction_target_resolved', {
+      debugArt('interaction_target_resolved', {
         targetObjectName: targetObject.name || '(unnamed)',
         resolvedOrbName: getOrbNameFromObject(targetObject),
       })
       handleObjectClick(targetObject)
     } else {
-      debugWorld('interaction_no_hit', { clientX, clientY })
+      debugArt('interaction_no_hit', { clientX, clientY })
     }
   }
 
   const handleClick = (event: React.MouseEvent) => {
     const sinceTouchMs = Date.now() - lastTouchInteractionAtRef.current
     if (sinceTouchMs >= 0 && sinceTouchMs < 650) {
-      debugWorld('click_suppressed_after_touch', { sinceTouchMs })
+      debugArt('click_suppressed_after_touch', { sinceTouchMs })
       return
     }
     handleInteraction(event.clientX, event.clientY)
@@ -452,7 +452,7 @@ const MyRoomScene = memo(() => {
       // Check if touch starts on an orb - if so, we want to prioritize tap detection
       const intersects = getIntersectionsAtClientPosition(touch.clientX, touch.clientY)
       const isOnOrb = intersects.some(intersection => getOrbNameFromObject(intersection.object))
-      debugWorld('touch_start', {
+      debugArt('touch_start', {
         clientX: touch.clientX,
         clientY: touch.clientY,
         intersectsCount: intersects.length,
@@ -487,7 +487,7 @@ const MyRoomScene = memo(() => {
         maxTapDistance,
         maxTapDuration,
       )
-      debugWorld('touch_end', {
+      debugArt('touch_end', {
         clientX: touch.clientX,
         clientY: touch.clientY,
         startX: touchStart.x,
@@ -514,7 +514,7 @@ const MyRoomScene = memo(() => {
   }
 
   const handleTouchCancel = () => {
-    debugWorld('touch_cancel', {})
+    debugArt('touch_cancel', {})
     if (touchStartedOnOrbRef.current && controlsRef.current && !isZoomedIn) {
       controlsRef.current.enableRotate = true
     }
@@ -525,7 +525,7 @@ const MyRoomScene = memo(() => {
   const handleObjectClick = (clickedObject: THREE.Object3D) => {
     const orbName = getOrbNameFromObject(clickedObject)
     const orbData = orbName ? orbsMap.get(orbName) : undefined
-    debugWorld('object_click_attempt', {
+    debugArt('object_click_attempt', {
       clickedObjectName: clickedObject.name || '(unnamed)',
       resolvedOrbName: orbName,
       hasOrbData: Boolean(orbData),
@@ -534,11 +534,11 @@ const MyRoomScene = memo(() => {
     })
     if (!orbData || !controlsRef.current || !cameraRef.current) return
     if (isTransitioningRef.current) {
-      debugWorld('object_click_ignored_transitioning', { orbName })
+      debugArt('object_click_ignored_transitioning', { orbName })
       return
     }
     if (isZoomedIn && clickedOrbName === orbName) {
-      debugWorld('object_click_ignored_same_orb', { orbName })
+      debugArt('object_click_ignored_same_orb', { orbName })
       return
     }
 
@@ -635,7 +635,7 @@ const MyRoomScene = memo(() => {
     if (!controlsRef.current || !cameraRef.current) return
     // A zoom-in in progress is interrupted below; only an in-flight return is a no-op.
     if (isTransitioningRef.current && transitionKindRef.current === 'out') {
-      debugWorld('go_back_ignored_returning', {})
+      debugArt('go_back_ignored_returning', {})
       return
     }
 
@@ -751,11 +751,11 @@ const MyRoomScene = memo(() => {
 
   const zoomedOrb = isZoomedIn && clickedOrbName ? orbsMap.get(clickedOrbName) : undefined
 
-  const worldActions: FloatingAction[] = zoomedOrb
+  const artActions: FloatingAction[] = zoomedOrb
     ? [
         {
-          id: 'world-back',
-          label: t('world.go_back'),
+          id: 'art-back',
+          label: t('art.go_back'),
           ariaLabel: t('aria.go_back'),
           onClick: returnToOriginalView,
           icon: (
@@ -771,7 +771,7 @@ const MyRoomScene = memo(() => {
           ),
         },
         {
-          id: `world-orb-${zoomedOrb.id}`,
+          id: `art-orb-${zoomedOrb.id}`,
           label: zoomedOrb.button.text,
           ariaLabel: `${zoomedOrb.button.text} for ${zoomedOrb.id}`,
           tone: 'primary',
@@ -837,7 +837,7 @@ const MyRoomScene = memo(() => {
             iconOnly: true,
             disabled: cameraTilt === -1,
             onClick: () => tiltCamera('left'),
-            icon: <img src="/icons-world/left-arrow.svg" alt="" aria-hidden="true" />,
+            icon: <img src="/icons-art/left-arrow.svg" alt="" aria-hidden="true" />,
           },
           {
             id: 'tilt-right',
@@ -845,7 +845,7 @@ const MyRoomScene = memo(() => {
             iconOnly: true,
             disabled: cameraTilt === 1,
             onClick: () => tiltCamera('right'),
-            icon: <img src="/icons-world/right-arrow.svg" alt="" aria-hidden="true" />,
+            icon: <img src="/icons-art/right-arrow.svg" alt="" aria-hidden="true" />,
           },
         ]
       : []
@@ -866,31 +866,31 @@ const MyRoomScene = memo(() => {
 
       {/* Tutorial text */}
       {showTutorial && !isZoomedIn && (
-        <div className="world-tutorial-wrapper">
-          <div className="world-tutorial-text">{t('world.tutorial_hint')}</div>
+        <div className="art-tutorial-wrapper">
+          <div className="art-tutorial-text">{t('art.tutorial_hint')}</div>
         </div>
       )}
 
       {loading && !error && (
-        <div className="world-loader">
-          <div className="world-loader-text">{t('world.loading')}</div>
-          <div className="world-loader-bar">
-            <div className="world-loader-bar-fill" style={{ width: `${loadingProgress}%` }} />
+        <div className="art-loader">
+          <div className="art-loader-text">{t('art.loading')}</div>
+          <div className="art-loader-bar">
+            <div className="art-loader-bar-fill" style={{ width: `${loadingProgress}%` }} />
           </div>
         </div>
       )}
 
       {error && (
-        <div className="world-error-overlay">
-          <div className="world-error-content">
-            <h2 className="world-error-title">
+        <div className="art-error-overlay">
+          <div className="art-error-content">
+            <h2 className="art-error-title">
               {error.includes('3D graphics are not available')
                 ? 'WebGL Unavailable'
                 : 'Loading Error'}
             </h2>
-            <p className="world-error-message">{error}</p>
+            <p className="art-error-message">{error}</p>
             <button
-              className="world-error-btn"
+              className="art-error-btn"
               onClick={() => {
                 setError(null)
                 setLoading(true)
@@ -902,26 +902,26 @@ const MyRoomScene = memo(() => {
                 }
               }}
             >
-              {sceneRef.current ? 'Retry' : t('world.reload_page')}
+              {sceneRef.current ? 'Retry' : t('art.reload_page')}
             </button>
           </div>
         </div>
       )}
 
       {isContextLost && (
-        <div className="world-error-overlay">
-          <div className="world-error-content">
-            <div className="world-error-spinner" />
-            <h2 className="world-error-title">WebGL Context Lost</h2>
-            <p className="world-error-message">
+        <div className="art-error-overlay">
+          <div className="art-error-content">
+            <div className="art-error-spinner" />
+            <h2 className="art-error-title">WebGL Context Lost</h2>
+            <p className="art-error-message">
               The 3D graphics context was lost. The scene will automatically restore when the
               browser recovers.
             </p>
-            <p className="world-error-hint">
+            <p className="art-error-hint">
               This can happen due to GPU driver issues, system sleep, or too many WebGL contexts.
             </p>
-            <button className="world-error-btn" onClick={() => window.location.reload()}>
-              {t('world.reload_page')}
+            <button className="art-error-btn" onClick={() => window.location.reload()}>
+              {t('art.reload_page')}
             </button>
           </div>
         </div>
@@ -931,11 +931,7 @@ const MyRoomScene = memo(() => {
           the orb's own actions once you zoom in. Handing the same
           FloatingActionBar two different action lists is what makes the glass
           morph between them instead of one bar swapping for another. */}
-      <FloatingActionBar
-        actions={worldActions}
-        className="world-fab"
-        ariaLabel={t('world.go_back')}
-      />
+      <FloatingActionBar actions={artActions} className="art-fab" ariaLabel={t('art.go_back')} />
     </div>
   )
 })

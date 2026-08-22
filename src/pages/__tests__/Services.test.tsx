@@ -36,8 +36,11 @@ describe('Services', () => {
     ['dk' as const, ['fra 1.500 €', 'fra 2.500 €', 'fra 5.000 €']],
   ])('shows the right prices in %s', (lang, prices) => {
     const { container } = renderServices(lang)
+    // The visible price is an odometer (PriceRoll): ten digits per column, all
+    // of them in textContent. The .sr-only copy is the single plain string —
+    // which is also exactly what a screen reader announces.
     const onCards = [...container.querySelectorAll('.services-card-price')].map(e =>
-      e.textContent?.trim(),
+      e.querySelector('.sr-only')?.textContent?.trim(),
     )
     expect(onCards).toEqual(prices)
   })
@@ -51,8 +54,8 @@ describe('Services', () => {
   it('renders every disclosure closed by default', () => {
     const { container } = renderServices()
     const details = container.querySelectorAll('details')
-    // 3 cards x (scope + timings) + 6 terms + 4 glossary
-    expect(details).toHaveLength(16)
+    // 3 cards x (scope + timings) + 5 terms + 2 glossary
+    expect(details).toHaveLength(13)
     expect([...details].every(d => !(d as HTMLDetailsElement).open)).toBe(true)
   })
 
@@ -62,9 +65,9 @@ describe('Services', () => {
   it('keeps collapsed copy in the DOM', () => {
     const { container } = renderServices()
     expect(container.querySelector('details')?.open).toBe(false)
-    expect(screen.getByText(/new features, new pages or new sections/i)).toBeInTheDocument()
+    expect(screen.getByText(/new pages or features/i)).toBeInTheDocument()
     // a line that lives only inside a collapsed <details>, not in the visible summary
-    expect(screen.getByText(/No work starts before the first payment/i)).toBeInTheDocument()
+    expect(screen.getByText(/the revision counts as used/i)).toBeInTheDocument()
   })
 
   it('switches package with the tier tabs', async () => {

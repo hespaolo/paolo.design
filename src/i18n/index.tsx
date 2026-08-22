@@ -13,7 +13,7 @@ type Catalog = Record<Lang, Resources>
 const catalog: Catalog = {
   en,
   dk,
-  it
+  it,
 }
 
 type I18nContextValue = {
@@ -36,7 +36,11 @@ type ProviderProps = {
   available?: Lang[]
 }
 
-export function I18nProvider({ children, defaultLang = 'en', available = ['en', 'dk', 'it'] }: ProviderProps) {
+export function I18nProvider({
+  children,
+  defaultLang = 'en',
+  available = ['en', 'dk', 'it'],
+}: ProviderProps) {
   const [lang, setLangState] = useState<Lang>(() => getStoredLang() ?? defaultLang)
 
   useEffect(() => {
@@ -51,12 +55,12 @@ export function I18nProvider({ children, defaultLang = 'en', available = ['en', 
     (key: string) => {
       return dict[key] ?? key
     },
-    [dict]
+    [dict],
   )
 
   const value: I18nContextValue = useMemo(
     () => ({ lang, setLang, t, available }),
-    [lang, setLang, t, available]
+    [lang, setLang, t, available],
   )
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>

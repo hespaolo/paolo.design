@@ -16,17 +16,13 @@ describe('Button', () => {
     expect(btn.className).toContain('btn-size-md')
   })
 
-  it.each([
-    'primary',
-    'secondary',
-    'outline-dark',
-    'outline-light',
-    'circle',
-    'match',
-  ] as const)('applies variant class for "%s"', variant => {
-    render(<Button variant={variant}>V</Button>)
-    expect(screen.getByRole('button').className).toContain(`btn-${variant}`)
-  })
+  it.each(['primary', 'secondary', 'outline-dark', 'outline-light', 'circle', 'match'] as const)(
+    'applies variant class for "%s"',
+    variant => {
+      render(<Button variant={variant}>V</Button>)
+      expect(screen.getByRole('button').className).toContain(`btn-${variant}`)
+    },
+  )
 
   it.each(['sm', 'md', 'lg'] as const)('applies size class for "%s"', size => {
     render(<Button size={size}>S</Button>)
@@ -55,7 +51,11 @@ describe('Button', () => {
   it('does not fire onClick when disabled', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
-    render(<Button onClick={onClick} disabled>Disabled</Button>)
+    render(
+      <Button onClick={onClick} disabled>
+        Disabled
+      </Button>,
+    )
     await user.click(screen.getByRole('button'))
     expect(onClick).not.toHaveBeenCalled()
   })

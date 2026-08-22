@@ -292,7 +292,10 @@ body.match-page {
     animation: heroFadeUp 0.7s ease-out 0.55s both;
   }
 
-  .home-page .home-bottom-bar {
+  .home-page .home-bottom-bar,
+  /* The hero already shows both CTAs inline on desktop; the dock would only
+     repeat them over the sphere. */
+  .home-page .home-fab {
     display: none;
   }
 }
@@ -400,4 +403,12 @@ body.match-page {
   .home-subtitle {
     margin-top: var(--dt-spacing-3);
   }
+}
+
+/* Home dock: the shared FloatingActionBar in its `light` surface (see the
+   component's own CSS). All this page adds is the match halo on the primary
+   action — the same pink-to-orange the hero CTA carries — and hiding the dock
+   on desktop, where the hero already shows both calls to action inline. */
+.home-fab {
+  --fab-primary-glow: var(--dt-shadow-glowMatch);
 }

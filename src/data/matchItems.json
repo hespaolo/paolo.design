@@ -160,26 +160,6 @@
     ]
   },
   {
-    "id": 8,
-    "year": 2025,
-    "showInMatch": false,
-    "showInHome": false,
-    "homeSection": "websites",
-    "category": null,
-    "company": "NOBS TATTOO 3D",
-    "companyLink": "https://thankyou-5jcj.onrender.com",
-    "context": "internship",
-    "client": "NOBS Tattoo Club",
-    "teamSize": 1,
-    "imageUrls": [
-      "/matchprojects/8nobs3d/0 thx.webp",
-      "/matchprojects/8nobs3d/1 thx.webp",
-      "/matchprojects/8nobs3d/2 thx.webp",
-      "/matchprojects/8nobs3d/3 thx.webp",
-      "/matchprojects/8nobs3d/4 thx.webp"
-    ]
-  },
-  {
     "id": 9,
     "year": 2025,
     "showInMatch": true,
@@ -247,7 +227,9 @@
     "context": "academic",
     "client": null,
     "teamSize": 1,
-    "imageUrls": ["/matchprojects/12mycontemporary/myContemporary.webp"]
+    "imageUrls": [
+      "/matchprojects/12mycontemporary/myContemporary.webp"
+    ]
   },
   {
     "id": 13,
@@ -261,7 +243,9 @@
     "context": "academic",
     "client": null,
     "teamSize": 1,
-    "imageUrls": ["/matchprojects/13chess-3d/chess-3d.webp"]
+    "imageUrls": [
+      "/matchprojects/13chess-3d/chess-3d.webp"
+    ]
   },
   {
     "id": 14,
@@ -275,7 +259,9 @@
     "context": "client",
     "client": "Orologiaio e Orafa",
     "teamSize": 1,
-    "imageUrls": ["/matchprojects/14-orologiaioeorafa/oeo-hero.webp"]
+    "imageUrls": [
+      "/matchprojects/14-orologiaioeorafa/oeo-hero.webp"
+    ]
   },
   {
     "id": 15,
@@ -289,7 +275,9 @@
     "context": "hackathon",
     "client": null,
     "teamSize": 5,
-    "imageUrls": ["/matchprojects/15aurora/aurora_thumbnail.webp"]
+    "imageUrls": [
+      "/matchprojects/15aurora/aurora_thumbnail.webp"
+    ]
   },
   {
     "id": 16,

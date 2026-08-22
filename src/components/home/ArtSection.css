@@ -151,6 +151,15 @@
        The vertical rhythm stays on --home-gap like every other block. */
     margin-top: 0;
     padding: var(--home-gap-half) var(--dt-spacing-2);
+    /* section-base gives every section 100vh; on a phone that left the block
+       taller than its content with the lockup pinned to the top. 80svh with the
+       content centred, same treatment as the contacts band above it. */
+    min-height: 80svh;
+    align-items: center;
+  }
+
+  .art-container {
+    justify-content: center;
   }
 
   .art-subtitle,
@@ -167,6 +176,7 @@
   .art-section {
     margin-top: 0;
     padding: var(--home-gap-half) var(--dt-spacing-2);
+    min-height: 80svh;
   }
 
   .art-header {

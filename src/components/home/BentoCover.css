@@ -1,0 +1,38 @@
+/* See BentoCover.tsx for why the fade is CSS-only and why `is-prev` exists. */
+
+.bento-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.bento-cover-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  z-index: 0;
+}
+
+/* The photo being covered: fully opaque, no transition — it sits underneath. */
+.bento-cover-layer.is-prev {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* The incoming photo fades in on top of it. */
+.bento-cover-layer.is-active {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity var(--bento-cover-fade, 1200ms) linear;
+  transition-delay: var(--bento-cover-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-cover-layer.is-active {
+    transition: none;
+    transition-delay: 0s;
+  }
+}

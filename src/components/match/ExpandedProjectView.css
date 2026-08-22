@@ -101,7 +101,8 @@
   border-radius: var(--dt-border-radius-circle);
   color: var(--dt-color-semantic-text-primary);
   cursor: pointer;
-  transition: transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+  transition:
+    transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
     background var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
   box-shadow: var(--dt-shadow-button);
 }
@@ -153,7 +154,9 @@
   font-size: var(--dt-typography-fontSize-sm);
   font-weight: var(--dt-typography-fontWeight-medium);
   text-decoration: none;
-  transition: background var(--dt-transition-duration-normal), transform var(--dt-transition-duration-fast);
+  transition:
+    background var(--dt-transition-duration-normal),
+    transform var(--dt-transition-duration-fast);
 }
 
 .expanded-hero-visit-link:hover {
@@ -270,7 +273,9 @@
   border-radius: var(--dt-border-radius-circle);
   color: var(--dt-color-semantic-text-primary);
   cursor: pointer;
-  transition: transform var(--dt-transition-duration-normal), background var(--dt-transition-duration-normal);
+  transition:
+    transform var(--dt-transition-duration-normal),
+    background var(--dt-transition-duration-normal);
   box-shadow: var(--dt-shadow-lg);
 }
 

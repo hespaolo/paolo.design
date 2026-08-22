@@ -34,7 +34,9 @@ export default function PaoloSfera({
   minDistance = 2,
   fadeDurationMs = 1000,
   lifetimeMsRange = DEFAULT_LIFETIME_RANGE,
-  rotationSpeed = 0.005
+  // Radians per second. Was 0.005 per *frame* — 0.3 rad/s at 60Hz, and a fast
+  // spin for something that is meant to sit behind a headline.
+  rotationSpeed = 0.1,
 }: PaoloSferaProps) {
   const groupRef = useRef<THREE.Group>(null)
   const activePlanes = useRef<THREE.Mesh[]>([])
@@ -47,9 +49,9 @@ export default function PaoloSfera({
       imageSrc,
       () => setTextureOk(true),
       undefined,
-      (_err) => {
+      _err => {
         setTextureOk(false)
-      }
+      },
     )
     tex.colorSpace = THREE.SRGBColorSpace
     return tex
@@ -100,68 +102,79 @@ export default function PaoloSfera({
     ;(plane.material as THREE.Material).dispose()
   }, [])
 
-  const repositionPlane = useCallback((plane: THREE.Mesh) => {
-    if (!groupRef.current) return
+  const repositionPlane = useCallback(
+    (plane: THREE.Mesh) => {
+      if (!groupRef.current) return
 
-    let placed = false
-    let attempts = 0
-    const maxAttempts = 100 // Prevent infinite loop
+      let placed = false
+      let attempts = 0
+      const maxAttempts = 100 // Prevent infinite loop
 
-    while (!placed && attempts < maxAttempts) {
-      attempts++
-      const phi = Math.acos(-1 + 2 * Math.random())
-      const theta = Math.random() * Math.PI * 2
-      const x = radius * Math.sin(phi) * Math.cos(theta)
-      const y = radius * Math.cos(phi)
-      const z = radius * Math.sin(phi) * Math.sin(theta)
+      while (!placed && attempts < maxAttempts) {
+        attempts++
+        const phi = Math.acos(-1 + 2 * Math.random())
+        const theta = Math.random() * Math.PI * 2
+        const x = radius * Math.sin(phi) * Math.cos(theta)
+        const y = radius * Math.cos(phi)
+        const z = radius * Math.sin(phi) * Math.sin(theta)
 
-      plane.position.set(x, y, z)
-      plane.lookAt(0, 0, 0)
+        plane.position.set(x, y, z)
+        plane.lookAt(0, 0, 0)
 
-      placed = activePlanes.current.every(p => p === plane || plane.position.distanceTo(p.position) >= minDistance)
-    }
-  }, [radius, minDistance])
-
-  const addPlane = useCallback((now: number) => {
-    if (!groupRef.current) return
-
-    let plane: THREE.Mesh | null = null
-    let isValid = false
-    let attempts = 0
-    const maxAttempts = 100 // Prevent infinite loop
-
-    while (!isValid && attempts < maxAttempts) {
-      attempts++
-      const phi = Math.acos(-1 + 2 * Math.random())
-      const theta = Math.random() * Math.PI * 2
-      const x = radius * Math.sin(phi) * Math.cos(theta)
-      const y = radius * Math.cos(phi)
-      const z = radius * Math.sin(phi) * Math.sin(theta)
-
-      const mat = baseMaterial.clone()
-      mat.opacity = 0
-      plane = new THREE.Mesh(planeGeometry, mat) // Reuse shared geometry
-      plane.position.set(x, y, z)
-      plane.lookAt(0, 0, 0)
-
-      isValid = activePlanes.current.every(p => plane!.position.distanceTo(p.position) >= minDistance)
-    }
-
-    if (plane) {
-      const userData: PlaneUserData = {
-        fade: 'in',
-        fadeStart: now,
-        fadeDuration: fadeDurationMs,
-        deathAt: now + lifetimeMsRange[0] + Math.random() * (lifetimeMsRange[1] - lifetimeMsRange[0])
+        placed = activePlanes.current.every(
+          p => p === plane || plane.position.distanceTo(p.position) >= minDistance,
+        )
       }
-      plane.userData = userData
-      groupRef.current.add(plane)
-      activePlanes.current.push(plane)
-    }
-  }, [radius, baseMaterial, planeGeometry, minDistance, fadeDurationMs, lifetimeMsRange])
+    },
+    [radius, minDistance],
+  )
+
+  const addPlane = useCallback(
+    (now: number) => {
+      if (!groupRef.current) return
+
+      let plane: THREE.Mesh | null = null
+      let isValid = false
+      let attempts = 0
+      const maxAttempts = 100 // Prevent infinite loop
+
+      while (!isValid && attempts < maxAttempts) {
+        attempts++
+        const phi = Math.acos(-1 + 2 * Math.random())
+        const theta = Math.random() * Math.PI * 2
+        const x = radius * Math.sin(phi) * Math.cos(theta)
+        const y = radius * Math.cos(phi)
+        const z = radius * Math.sin(phi) * Math.sin(theta)
+
+        const mat = baseMaterial.clone()
+        mat.opacity = 0
+        plane = new THREE.Mesh(planeGeometry, mat) // Reuse shared geometry
+        plane.position.set(x, y, z)
+        plane.lookAt(0, 0, 0)
+
+        isValid = activePlanes.current.every(
+          p => plane!.position.distanceTo(p.position) >= minDistance,
+        )
+      }
+
+      if (plane) {
+        const userData: PlaneUserData = {
+          fade: 'in',
+          fadeStart: now,
+          fadeDuration: fadeDurationMs,
+          deathAt:
+            now + lifetimeMsRange[0] + Math.random() * (lifetimeMsRange[1] - lifetimeMsRange[0]),
+        }
+        plane.userData = userData
+        groupRef.current.add(plane)
+        activePlanes.current.push(plane)
+      }
+    },
+    [radius, baseMaterial, planeGeometry, minDistance, fadeDurationMs, lifetimeMsRange],
+  )
 
   // Single unified animation loop via useFrame (removed duplicate RAF)
-  useFrame(() => {
+  useFrame((_state, delta) => {
     if (!groupRef.current) return
 
     const scrollProgress = progressRef.current
@@ -172,8 +185,15 @@ export default function PaoloSfera({
       addPlane(now)
     }
 
-    // Base rotation
-    groupRef.current.rotation.y += rotationSpeed
+    /* Base rotation, in radians per second rather than per frame.
+
+       It used to add a fixed amount every frame, which meant the sphere span
+       at whatever rate the display refreshed: the same page turned twice as
+       fast on a 120Hz phone as on a 60Hz laptop. Multiplying by delta pins it
+       to wall-clock time, and `delta` is clamped because a tab returning from
+       the background reports one enormous frame, which would jump the sphere
+       a quarter turn in a single step. */
+    groupRef.current.rotation.y += rotationSpeed * Math.min(delta, 0.05)
 
     // Scroll-based rotation and tilt
     groupRef.current.rotation.z = scrollProgress * Math.PI * 0.1
@@ -182,7 +202,10 @@ export default function PaoloSfera({
     // Calculate scroll opacity once
     const fadeStart = 0.05
     const fadeEnd = 0.15
-    const fadeProgress = Math.max(0, Math.min(1, (scrollProgress - fadeStart) / (fadeEnd - fadeStart)))
+    const fadeProgress = Math.max(
+      0,
+      Math.min(1, (scrollProgress - fadeStart) / (fadeEnd - fadeStart)),
+    )
     const scrollOpacity = 1 - fadeProgress
 
     // Process planes - iterate with index to safely handle removals
@@ -215,7 +238,8 @@ export default function PaoloSfera({
           mat.opacity = 0
           data.fade = 'in'
           data.fadeStart = now
-          data.deathAt = now + lifetimeMsRange[0] + Math.random() * (lifetimeMsRange[1] - lifetimeMsRange[0])
+          data.deathAt =
+            now + lifetimeMsRange[0] + Math.random() * (lifetimeMsRange[1] - lifetimeMsRange[0])
         }
       }
     }

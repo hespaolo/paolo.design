@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/world", "destination": "/en/art", "permanent": true },
+    { "source": "/:lang(en|it|dk)/world", "destination": "/:lang/art", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!.*\\.).*)",
@@ -10,21 +14,15 @@
   "headers": [
     {
       "source": "/(.*)/index.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/fonts/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=2592000" }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
     },
     {
       "source": "/sitemap.xml",
@@ -35,9 +33,7 @@
     },
     {
       "source": "/robots.txt",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
       "source": "/llms.txt",
@@ -55,9 +51,7 @@
     },
     {
       "source": "/manifest.webmanifest",
-      "headers": [
-        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
-      ]
+      "headers": [{ "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }]
     }
   ]
 }

@@ -18,11 +18,11 @@ describe('LangLink', () => {
   })
 
   it('uses the it lang prefix when context is Italian', () => {
-    renderWithProviders(<LangLink to="/world">World</LangLink>, {
+    renderWithProviders(<LangLink to="/art">Art</LangLink>, {
       lang: 'it',
       routerProps: { initialEntries: ['/it/home'] },
     })
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/it/world')
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/it/art')
   })
 
   it('does not prepend lang for non-absolute paths (passes through as-is)', () => {

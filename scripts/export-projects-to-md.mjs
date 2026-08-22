@@ -13,7 +13,10 @@ const outDir = join(root, 'content', 'projects')
 
 const matchItems = JSON.parse(readFileSync(join(root, 'src', 'data', 'matchItems.json'), 'utf8'))
 const dicts = Object.fromEntries(
-  LANGS.map((lang) => [lang, JSON.parse(readFileSync(join(root, 'src', 'i18n', `${lang}.json`), 'utf8'))]),
+  LANGS.map(lang => [
+    lang,
+    JSON.parse(readFileSync(join(root, 'src', 'i18n', `${lang}.json`), 'utf8')),
+  ]),
 )
 
 const SCAN_LIMIT = 50
@@ -73,7 +76,7 @@ mkdirSync(outDir, { recursive: true })
 for (const item of matchItems) {
   const project = {
     meta: item,
-    locales: Object.fromEntries(LANGS.map((lang) => [lang, extractLocale(dicts[lang], item.id)])),
+    locales: Object.fromEntries(LANGS.map(lang => [lang, extractLocale(dicts[lang], item.id)])),
   }
   const filename = `${String(item.id).padStart(2, '0')}-${slugFor(item)}.md`
   writeFileSync(join(outDir, filename), serializeProject(project), 'utf8')

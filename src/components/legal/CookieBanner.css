@@ -17,12 +17,19 @@
   font-family: inherit;
   font-size: var(--dt-typography-fontSize-sm);
   line-height: var(--dt-typography-lineHeight-normal);
-  animation: cookie-banner-in var(--dt-transition-duration-normal) var(--dt-transition-easing-easeOut);
+  animation: cookie-banner-in var(--dt-transition-duration-normal)
+    var(--dt-transition-easing-easeOut);
 }
 
 @keyframes cookie-banner-in {
-  from { opacity: 0; transform: translateY(var(--dt-spacing-7)); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(var(--dt-spacing-7));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .cookie-banner__message {

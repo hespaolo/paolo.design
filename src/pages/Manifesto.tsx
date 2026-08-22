@@ -59,7 +59,7 @@ const Manifesto = memo(() => {
           <p>{t('manifesto.style.body')}</p>
           <p className="manifesto-rule">{renderRichText(t('manifesto.style.rule'))}</p>
           <p>{t('manifesto.style.anchor')}</p>
-          <LangLink to="/world" className="manifesto-link">
+          <LangLink to="/art" className="manifesto-link">
             {t('manifesto.style.anchorLink')} →
           </LangLink>
         </section>

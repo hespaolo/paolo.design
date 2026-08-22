@@ -27,7 +27,7 @@ const Match = memo(() => {
 
   const items = useMemo(
     () => buildMatchItems(matchItemsData as MatchItemData[], t, standalone),
-    [t, standalone]
+    [t, standalone],
   )
 
   return (
@@ -43,16 +43,18 @@ const Match = memo(() => {
       }}
     >
       <Seo routeKey="match" />
+      {/* The page is a full-screen swipe deck with nowhere to put a visible
+          heading, so it had none at all: no <h1>, on an indexed route. A
+          screen reader landing here had no idea what the page was, and a
+          crawler had a title and no heading to match it. */}
+      <h1 className="sr-only">{t('match.heading')}</h1>
       <SwipeTinder
         items={items}
-        onSwipeLeft={(item) => trackSwipe('left', item)}
-        onSwipeRight={(item) => trackSwipe('right', item)}
-        onExpand={(item) => setExpandedProject(item)}
+        onSwipeLeft={item => trackSwipe('left', item)}
+        onSwipeRight={item => trackSwipe('right', item)}
+        onExpand={item => setExpandedProject(item)}
       />
-      <ExpandedProjectView
-        project={expandedProject}
-        onClose={() => setExpandedProject(null)}
-      />
+      <ExpandedProjectView project={expandedProject} onClose={() => setExpandedProject(null)} />
       <MatchTutorial />
     </div>
   )

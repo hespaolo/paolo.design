@@ -1,0 +1,58 @@
+/* See PriceRoll.tsx for the baseline trick, the repeated strip and why the
+   spin is a class rather than a permanent transition. */
+
+.price-roll {
+  display: inline;
+}
+
+/* Inherits the price's own font, weight and tabular-nums. */
+.price-roll-visual {
+  white-space: nowrap;
+}
+
+/* No overflow on the column itself, on purpose: the ghost digit is what keeps
+   it sitting on the same baseline as the "da" and the "€" beside it. */
+.price-roll-digit {
+  position: relative;
+  display: inline-block;
+}
+
+.price-roll-ghost {
+  visibility: hidden;
+}
+
+.price-roll-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Forty slots stacked, so the shift is a percentage of the whole strip — the
+   exact value is computed in the component, which is the only place that knows
+   how many slots there are. */
+.price-roll-strip {
+  position: absolute;
+  inset: 0 0 auto 0;
+  transform: translateY(var(--price-roll-shift, 0%));
+  /* Off by default: the strip is re-homed after every spin, and that move must
+     be instant or you would see the odometer crawl back. */
+  transition: none;
+}
+
+.price-roll.is-spinning .price-roll-strip {
+  /* Quick off the mark, long settle — a counter running down, not a slider. */
+  transition: transform var(--price-roll-spin, 1100ms) cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--price-roll-delay, 0ms);
+}
+
+/* Height comes from the inherited line-height, which is exactly the height of
+   the window above — set it explicitly and the two drift apart. */
+.price-roll-strip > span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price-roll.is-spinning .price-roll-strip {
+    transition: none;
+  }
+}

@@ -23,6 +23,8 @@
     "projects:build": "node scripts/build-projects-from-md.mjs",
     "projects:check": "node scripts/build-projects-from-md.mjs --check",
     "projects:export": "node scripts/export-projects-to-md.mjs",
+    "sitemap:build": "node scripts/build-sitemap.mjs",
+    "sitemap:check": "node scripts/build-sitemap.mjs --check",
     "prepare": "husky",
     "test": "node scripts/run-tests.mjs",
     "test:run": "node scripts/run-tests.mjs run",
