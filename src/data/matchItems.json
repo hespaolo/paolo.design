@@ -316,7 +316,32 @@
       "/matchprojects/16paolodesign/02-home-projects.webp",
       "/matchprojects/16paolodesign/03-match.webp",
       "/matchprojects/16paolodesign/04-world.webp",
-      "/matchprojects/16paolodesign/05-manifesto.webp"
+      "/matchprojects/16paolodesign/05-manifesto.webp",
+      "/matchprojects/16paolodesign/06-v1-home.webp",
+      "/matchprojects/16paolodesign/07-v1-myworld.webp"
+    ]
+  },
+  {
+    "id": 17,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "other",
+    "category": "New Media Art",
+    "company": "CLUB SILENCIO",
+    "companyLink": "https://clubsilencio.it/",
+    "context": "client",
+    "client": "Club Silencio",
+    "teamSize": 1,
+    "imageUrls": [
+      "/matchprojects/17nucleo/01-light-arc.webp",
+      "/matchprojects/17nucleo/02-visual-camera.webp",
+      "/matchprojects/17nucleo/03-visual-mrsn.webp",
+      "/matchprojects/17nucleo/04-gobo-beam.webp",
+      "/matchprojects/17nucleo/05-volumetric-beam.webp",
+      "/matchprojects/17nucleo/06-workshop-beam.webp",
+      "/matchprojects/17nucleo/07-crowd-haze.webp",
+      "/matchprojects/17nucleo/08-dmx-node.webp"
     ]
   }
 ]

@@ -58,17 +58,6 @@ const Footer = memo(() => {
           <ul className="footer-links">
             <li>
               <a
-                href="https://paolofrassato.onrender.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-                onClick={() => trackClick('old-website', { source: 'footer' })}
-              >
-                {t('footer.misc.old_website')}
-              </a>
-            </li>
-            <li>
-              <a
                 href="/cv-download/CV-PaoloFrassato-ENG.pdf"
                 download
                 className="footer-link"

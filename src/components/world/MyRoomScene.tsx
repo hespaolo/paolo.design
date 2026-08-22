@@ -6,6 +6,7 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import gsap from 'gsap';
 import Button from '../common/Button';
 import { createVideoPlane, disposeVideo, playVideo, pauseVideo } from '../../utils/video';
+import TvControls from './TvControls';
 import orbsData from '../../data/orbs.json';
 import { useI18n } from '../../i18n';
 import { getRendererOptions } from '../../utils/webgl';
@@ -359,7 +360,7 @@ const MyRoomScene = memo(() => {
       });
 
       // Add video plane
-      const videoPlane = createVideoPlane('/room/tempvideo.mp4');
+      const videoPlane = createVideoPlane();
       scene.add(videoPlane);
       videoPlaneRef.current = videoPlane;
 
@@ -805,6 +806,11 @@ const MyRoomScene = memo(() => {
             </button>
           </div>
         </div>
+      )}
+
+      {/* TV playback controls - Shows when the TV orb is zoomed in */}
+      {isZoomedIn && clickedOrbName && orbsMap.get(clickedOrbName)?.id === 'tv' && (
+        <TvControls />
       )}
 
       {/* Bottom Action Bar - Shows when orb is clicked */}

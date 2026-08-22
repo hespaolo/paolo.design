@@ -1,0 +1,170 @@
+/* Playback bar for the TV of the room. Sits above the orb action bar. */
+.tv-controls {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--dt-spacing-4) + 72px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: calc(var(--dt-layout-zIndex-secondaryNavigation) + 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(520px, calc(100% - 32px));
+  padding: 10px 14px;
+  border-radius: var(--dt-border-radius-card);
+  background: var(--dt-color-semantic-background-button-world);
+  border: var(--dt-border-width-default) solid var(--dt-color-semantic-border-world);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--dt-color-semantic-text-world);
+  animation: slideUp 0.4s ease-out;
+}
+
+.tv-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tv-controls-btn {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--dt-border-radius-circle);
+  background: transparent;
+  color: var(--dt-color-semantic-text-world);
+  cursor: pointer;
+  transition: background var(--dt-transition-duration-medium) var(--dt-transition-easing-default),
+    transform var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+}
+
+.tv-controls-btn:hover {
+  background: var(--dt-color-semantic-background-button-outlineDarkHover);
+  transform: scale(1.05);
+}
+
+.tv-controls-btn:active {
+  transform: scale(0.95);
+}
+
+.tv-controls-btn-play {
+  background: var(--dt-color-semantic-background-button-outlineDark);
+}
+
+.tv-controls-time {
+  flex: 0 0 auto;
+  font-size: var(--dt-typography-fontSize-xs);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* Seek bar: the filled part is driven by the --tv-progress custom property. */
+.tv-controls-seek {
+  flex: 1 1 auto;
+  min-width: 80px;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tv-controls-seek:disabled {
+  opacity: var(--dt-effect-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.tv-controls-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--dt-color-semantic-text-world) 0%,
+    var(--dt-color-semantic-text-world) var(--tv-progress, 0%),
+    rgba(255, 255, 255, 0.3) var(--tv-progress, 0%),
+    rgba(255, 255, 255, 0.3) 100%
+  );
+}
+
+.tv-controls-seek::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tv-controls-seek::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dt-color-semantic-text-world);
+}
+
+.tv-controls-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: none;
+  border-radius: var(--dt-border-radius-circle);
+  background: var(--dt-color-semantic-text-world);
+}
+
+.tv-controls-seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: var(--dt-border-radius-circle);
+  background: var(--dt-color-semantic-text-world);
+}
+
+.tv-controls-seek:focus-visible {
+  outline: var(--dt-border-width-thick) solid var(--dt-color-semantic-border-world);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.tv-controls-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--dt-typography-fontSize-xs);
+  opacity: 0.75;
+}
+
+.tv-controls-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tv-controls-count {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .tv-controls {
+    bottom: calc(var(--dt-spacing-4) + 64px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 12px;
+  }
+
+  .tv-controls-time {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-controls {
+    animation: none;
+  }
+
+  .tv-controls-btn:hover,
+  .tv-controls-btn:active {
+    transform: none;
+  }
+}
