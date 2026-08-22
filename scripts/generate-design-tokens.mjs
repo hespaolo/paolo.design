@@ -131,8 +131,10 @@ const ordered = Object.fromEntries(
 const json = JSON.stringify(ordered, null, 2) + '\n'
 
 if (process.argv.includes('--check')) {
+  // Line endings normalised before comparing: the checkout is CRLF (core.autocrlf)
+  // and this script writes LF, so raw bytes would report a drift git does not see.
   const current = readFileSync(OUT_PATH, 'utf8')
-  if (current !== json) {
+  if (current.replace(/\r\n/g, '\n') !== json) {
     console.error(
       'design-tokens.json is out of sync with src/index.css — run: npm run tokens:generate',
     )

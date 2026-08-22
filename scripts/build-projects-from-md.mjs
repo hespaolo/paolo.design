@@ -146,9 +146,16 @@ const matchItemsOut = JSON.stringify(matchItems, null, 2) + '\n'
 
 let changed = false
 
+// The repo is checked out with core.autocrlf=true, so anything prettier or an editor
+// rewrites comes back CRLF while this script writes LF. Comparing raw bytes made
+// --check call the targets stale after every commit hook, over a difference git itself
+// normalises away: a guard that is always red guards nothing. Same reason as the
+// identical normalisation in scripts/build-sitemap.mjs.
+const sameText = (a, b) => a.replace(/\r\n/g, '\n') === b.replace(/\r\n/g, '\n')
+
 function writeTarget(path, output, label) {
   const current = readFileSync(path, 'utf8')
-  if (current === output) return
+  if (sameText(current, output)) return
   changed = true
   if (checkOnly) {
     console.error(
