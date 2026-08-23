@@ -8,6 +8,8 @@ import { trackClick } from '../../utils/analytics'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { renderRichText } from '../../utils/renderRichText'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import SiteChoicePopover from '../project/SiteChoicePopover'
+import { getProjectSiteLinks } from '../../config/projectSiteLinks'
 import './ExpandedProjectView.css'
 
 const DESKTOP_BREAKPOINT = 1024
@@ -20,6 +22,18 @@ interface ExpandedProjectViewProps {
 const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps) => {
   const { t } = useI18n()
   const [isDesktop, setIsDesktop] = useState(false)
+
+  // NOBS shipped three live things, so its one "visit" link opens a chooser
+  // instead of picking one of them for you.
+  const siteLinks = getProjectSiteLinks(project?.id)
+  const [siteChoiceOpen, setSiteChoiceOpen] = useState(false)
+  const siteChoiceOrigin = useRef<{ x: number; y: number } | null>(null)
+  const openSiteChoice = useCallback((event: React.MouseEvent) => {
+    event.preventDefault()
+    siteChoiceOrigin.current = { x: event.clientX, y: event.clientY }
+    setSiteChoiceOpen(open => !open)
+  }, [])
+
   const modalRef = useRef<HTMLDivElement>(null)
 
   const handleClose = useCallback(() => {
@@ -233,7 +247,10 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                 href={project.companyLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleCompanyLinkClick}
+                onClick={event => {
+                  handleCompanyLinkClick()
+                  if (siteLinks) openSiteChoice(event)
+                }}
                 className="expanded-hero-visit-link"
               >
                 <span>{project.company || 'Visit Project'}</span>
@@ -528,6 +545,14 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               {gallerySection}
               {ctaSection}
             </div>
+            {siteChoiceOpen && siteLinks && (
+              <SiteChoicePopover
+                links={siteLinks}
+                origin={siteChoiceOrigin.current}
+                projectId={project.id}
+                onClose={() => setSiteChoiceOpen(false)}
+              />
+            )}
           </motion.div>
         </div>
       </AnimatePresence>
@@ -669,6 +694,10 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
                       fontSize: 'var(--dt-typography-fontSize-sm)',
                       fontWeight: 500,
                       textDecoration: 'none',
+                    }}
+                    onClick={event => {
+                      handleCompanyLinkClick()
+                      if (siteLinks) openSiteChoice(event)
                     }}
                   >
                     {project.company || 'Visit Project'}
@@ -868,6 +897,14 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
             {ctaSection}
           </div>
         </div>
+        {siteChoiceOpen && siteLinks && (
+          <SiteChoicePopover
+            links={siteLinks}
+            origin={siteChoiceOrigin.current}
+            projectId={project.id}
+            onClose={() => setSiteChoiceOpen(false)}
+          />
+        )}
       </motion.div>
     </AnimatePresence>
   )

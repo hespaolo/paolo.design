@@ -237,6 +237,11 @@
           "max": "30px"
         },
         "verticalTitle": "5rem",
+        "pageTitle": {
+          "clamp": "clamp(38px, 8.2vw, 92px)",
+          "min": "38px",
+          "max": "92px"
+        },
         "hero": {
           "clamp": "clamp(77px, 6.4vw, 112px)",
           "min": "77px",
@@ -597,6 +602,12 @@
       "maxWidth": "1400px",
       "maxWidthMenu": "1440px",
       "maxWidth4k": "2000px"
+    },
+    "page": {
+      "maxWidth": "1200px",
+      "gutter": "clamp(20px, 6vw, 64px)",
+      "top": "clamp(88px, 12vh, 128px)",
+      "bottom": "clamp(56px, 9vh, 96px)"
     }
   },
   "border": {
@@ -609,11 +620,8 @@
       "cardLarge": "18px",
       "cardXl": "20px",
       "focusRing": "24px",
-      "md": "50px",
       "lg": "50px",
-      "full": "50%",
       "button": "999px",
-      "pill": "50px",
       "circle": "50%"
     },
     "width": {

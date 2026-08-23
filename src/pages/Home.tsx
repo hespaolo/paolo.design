@@ -4,8 +4,8 @@ import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
 import FloatingActionBar from '../components/common/FloatingActionBar'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
-import { MailIcon } from '../components/ui/icons'
 import WhoAmISection from '../components/home/WhoAmISection'
+import ManifestoTeaser from '../components/home/ManifestoTeaser'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
 import ArtSection from '../components/home/ArtSection'
@@ -43,11 +43,13 @@ const Home = memo(() => {
   const heroActions = useMemo<FloatingAction[]>(
     () => [
       {
-        id: 'contact',
-        label: t('home.cta_contact'),
+        // Named after where it goes, not after what it used to do: the label
+        // said "write to me" and the envelope agreed with it, while the tap
+        // landed on the price list.
+        id: 'packages',
+        label: t('home.cta_services'),
         to: '/services',
         tone: 'secondary',
-        icon: <MailIcon />,
       },
       { id: 'match', label: t('home.cta_match'), to: '/match', tone: 'primary' },
     ],
@@ -126,12 +128,7 @@ const Home = memo(() => {
         ariaLabel={t('home.actions_aria')}
       />
       <WhoAmISection />
-      <section className="home-manifesto" aria-labelledby="home-manifesto-link">
-        <p className="home-manifesto-excerpt">{t('home.manifesto.excerpt')}</p>
-        <LangLink to="/manifesto" id="home-manifesto-link" className="home-manifesto-link">
-          {t('home.manifesto.link')} →
-        </LangLink>
-      </section>
+      <ManifestoTeaser />
       <ProjectsSection />
       <section className="home-services" aria-labelledby="home-services-title">
         <h2 id="home-services-title" className="home-services-title">

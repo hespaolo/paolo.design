@@ -188,7 +188,9 @@ body.navbar-menu-open .navigation {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-radius: var(--dt-border-radius-pill);
+  /* Square element, so the percentage token is the right one: 56x56 with a 50px
+     radius was already rendering as a circle, this just says so. */
+  border-radius: var(--dt-border-radius-circle);
   padding: 0;
   overflow: visible;
   height: 56px;
@@ -255,9 +257,16 @@ body.navbar-menu-open .navigation {
     transform: translateY(-120%);
   }
 
+  /* Desktop disc at 0.9 of what it was (44px): sized on the box, never with a
+     transform. A scale() on this element would promote a composited layer for
+     something that never animates and would soften the 2px ring; width/height
+     costs one layout at load and stays crisp. The inset scales with it so the
+     mark keeps its proportion inside the ring, and the navbar row centres the
+     disc on its own, so nothing else has to move. */
   .nav-container {
-    height: 44px;
-    width: 44px;
+    height: 40px;
+    width: 40px;
+    --nav-logo-inset: 5.4px;
   }
 }
 
@@ -475,6 +484,13 @@ body.navbar-menu-open .navigation {
 
 body.navbar-menu-open .navbar {
   --nav-fg: var(--dt-color-semantic-text-tertiary);
+}
+
+/* The art page is the one exception: its overlay is the dark glass of the room,
+   not the cream panel, so the dark bar above turns invisible on it (#2c2c2c on
+   #250e30 is 1.2:1). There the open menu keeps the white bar. */
+body.navbar-menu-open .navbar.art-page {
+  --nav-fg: var(--dt-color-semantic-text-art);
 }
 
 /* The overlay behind the bar is opaque, so there is nothing left to blur. */

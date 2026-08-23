@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react'
-import type { ReactNode } from 'react'
+import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import LangLink from './LangLink'
 import './FloatingActionBar.css'
@@ -18,7 +18,9 @@ export interface FloatingAction {
   tone?: 'primary' | 'secondary'
   to?: string
   href?: string
-  onClick?: () => void
+  /** Receives the event: an action that opens something anchored to the press
+   *  (the site chooser) needs to know where the press landed. */
+  onClick?: (event: ReactMouseEvent) => void
   /** Opens in a new tab; adds rel="noopener noreferrer". */
   external?: boolean
   disabled?: boolean

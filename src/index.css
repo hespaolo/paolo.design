@@ -299,6 +299,10 @@
   --dt-typography-fontSize-responsive-menu-clamp: clamp(22px, 5vw, 30px);
   --dt-typography-fontSize-responsive-verticalTitle: 5rem;
 
+  /* Reading pages (project detail, manifesto, chi sono) share one hero size:
+     three different scales made the same kind of page look like three sites. */
+  --dt-typography-fontSize-responsive-pageTitle-clamp: clamp(38px, 8.2vw, 92px);
+
   /* Home hero — explicit token scale per breakpoint so the hero stays inside the design system */
   --dt-typography-fontSize-responsive-hero-clamp: clamp(77px, 6.4vw, 112px);
   --dt-typography-fontSize-responsive-hero-large-clamp: clamp(88px, 5.6vw, 128px);
@@ -381,6 +385,14 @@
   --dt-layout-container-maxWidthMenu: 1440px;
   --dt-layout-container-maxWidth-4k: 2000px;
 
+  /* Editorial cage: the reading pages (project detail, manifesto, chi sono)
+     use the same width, the same gutter and the same offset under the navbar,
+     so the text column does not move when you navigate between them. */
+  --dt-layout-page-maxWidth: 1200px;
+  --dt-layout-page-gutter: clamp(20px, 6vw, 64px);
+  --dt-layout-page-top: clamp(88px, 12vh, 128px);
+  --dt-layout-page-bottom: clamp(56px, 9vh, 96px);
+
   /* Design Tokens - Border */
   --dt-border-radius-none: 0;
   --dt-border-radius-sm: 8px;
@@ -390,11 +402,15 @@
   --dt-border-radius-cardLarge: 18px;
   --dt-border-radius-cardXl: 20px;
   --dt-border-radius-focusRing: 24px;
-  --dt-border-radius-md: 50px;
   --dt-border-radius-lg: 50px;
-  --dt-border-radius-full: 50%;
+  /* Two shape tokens, and the difference between them is not a matter of taste.
+     `button` is the capsule: any control wider than it is tall (a button, a link
+     that looks like one, a pill) takes this one and stays a capsule at any width.
+     `circle` is a percentage, so it only ever goes on an element that is square:
+     put it on a 200x44 button and you get an ellipse, which is the bug that kept
+     coming back. There used to be md, pill and full too, all duplicates of these
+     two at different names, which is how the wrong one kept getting picked. */
   --dt-border-radius-button: 999px;
-  --dt-border-radius-pill: 50px;
   --dt-border-radius-circle: 50%;
 
   --dt-border-width-thin: 1px;
@@ -500,7 +516,10 @@ html {
   -webkit-overflow-scrolling: touch;
   /* Prevent iOS text size adjustment */
   -webkit-text-size-adjust: 100%;
-  /* Background color shows through iOS liquid glass */
+  /* What shows through the iOS liquid glass bar and in the overscroll rubber
+     band. Black for every route drew a hard line under a cream page, so
+     usePageCanvasColor overwrites this with the page's own background as soon
+     as the route mounts; this value is only what is painted before that. */
   background-color: #000;
 
   /* Hide scrollbar for IE, Edge and Firefox */

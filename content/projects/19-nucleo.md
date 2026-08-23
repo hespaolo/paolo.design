@@ -6,7 +6,7 @@ showInHome: true
 homeSection: "other"
 category: "New Media Art"
 company: "CLUB SILENCIO"
-companyLink: "https://clubsilencio.it/"
+companyLink: "https://www.instagram.com/p/DRNIL93jR2Q/"
 context: "client"
 client: "Club Silencio"
 teamSize: 1

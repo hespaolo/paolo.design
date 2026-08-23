@@ -150,7 +150,9 @@ const ThreeScene = memo(
 
     const overlayStyle: React.CSSProperties = {
       width: '100%',
-      height: '100dvh',
+      // Height comes from .fixed-viewport-layer when this is the fixed
+      // background: dvh stops at the iOS floating bar, lvh runs under it.
+      height: asBackground ? undefined : '100dvh',
       background: backgroundColor,
       position: asBackground ? 'fixed' : 'absolute',
       top: 0,
@@ -161,7 +163,13 @@ const ThreeScene = memo(
     // WebGL unavailable on this device/browser — render a plain background so the
     // page still looks intentional instead of crashing with repeated retries.
     if (!webglAvailable) {
-      const el = <div style={overlayStyle} aria-hidden />
+      const el = (
+        <div
+          className={asBackground ? 'fixed-viewport-layer' : undefined}
+          style={overlayStyle}
+          aria-hidden
+        />
+      )
       return asBackground ? createPortal(el, document.body) : el
     }
 
@@ -214,12 +222,13 @@ const ThreeScene = memo(
           performance={{ min: 0.5 }}
           frameloop={trackScroll && idle ? 'never' : 'always'}
           gl={getRendererOptions(isMobile)}
+          className={asBackground ? 'fixed-viewport-layer' : undefined}
           style={{
             position: asBackground ? 'fixed' : 'absolute',
             top: 0,
             left: 0,
             width: '100%',
-            height: '100dvh',
+            height: asBackground ? undefined : '100dvh',
             zIndex: asBackground ? 0 : 1,
             pointerEvents: asBackground ? 'none' : 'auto',
           }}

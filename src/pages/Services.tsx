@@ -1,4 +1,4 @@
-import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigationType } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import Footer from '../components/home/Footer'
@@ -62,17 +62,76 @@ const Services = memo(() => {
   const [withUpsell, setWithUpsell] = useState<Record<number, boolean>>({})
   // Only one add-on explanation open at a time — they are one line apart.
   const [openInfo, setOpenInfo] = useState<number | null>(null)
+  // Same rule for the two panels on each card, and across all three of them.
+  // On desktop those panels float over the grid: two open at once sat on top of
+  // each other, and the one underneath was unreadable and unclosable.
+  const [openPanel, setOpenPanel] = useState<string | null>(null)
+  // Where the finger or the cursor landed, so the panel can grow out of it.
+  const originRef = useRef<{ x: number; y: number } | null>(null)
   const tablistRef = useRef<HTMLDivElement>(null)
 
-  // On desktop the card detail floats above its summary, so when the card sits
-  // high on screen the panel can open past the top edge. Pull it back in.
-  const handleDetailToggle = useCallback((e: React.SyntheticEvent<HTMLDetailsElement>) => {
-    if (!e.currentTarget.open) return
-    const panel = e.currentTarget.querySelector('.services-disclosure-body')
-    if (panel && panel.getBoundingClientRect().top < 0) {
+  // Controlled, not native: a <details> left to itself has no idea the other
+  // five exist. preventDefault keeps the browser from toggling it as well,
+  // which would fight the state on the next click.
+  const togglePanel = useCallback((id: string, event: React.MouseEvent) => {
+    event.preventDefault()
+    originRef.current = { x: event.clientX, y: event.clientY }
+    setOpenPanel(prev => (prev === id ? null : id))
+    setOpenInfo(null)
+  }, [])
+
+  // The panel grows out of the point that opened it. Measured after layout,
+  // because the panel is centred on its summary and is wider than the card:
+  // the click's share of the summary is not its share of the panel.
+  useLayoutEffect(() => {
+    if (!openPanel) return
+    const panel = document.querySelector<HTMLElement>(`[data-panel="${openPanel}"]`)
+    const origin = originRef.current
+    if (!panel) return
+
+    if (origin) {
+      const rect = panel.getBoundingClientRect()
+      const clamp = (value: number) => Math.max(0, Math.min(100, value))
+      panel.style.setProperty(
+        '--reveal-x',
+        `${clamp(((origin.x - rect.left) / rect.width) * 100)}%`,
+      )
+      panel.style.setProperty(
+        '--reveal-y',
+        `${clamp(((origin.y - rect.top) / rect.height) * 100)}%`,
+      )
+    }
+
+    // On desktop the panel floats above its summary, so a card high on screen
+    // can open it past the top edge. Pull it back in.
+    if (panel.getBoundingClientRect().top < 0) {
       panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
-  }, [])
+  }, [openPanel])
+
+  // Anywhere else, or Escape: a floating panel that only closes from its own
+  // summary is a panel you have to hunt for.
+  useEffect(() => {
+    if (!openPanel && openInfo === null) return
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as HTMLElement
+      if (!target.closest('.services-disclosure')) setOpenPanel(null)
+      // The note lives inside the add-on row, so a press anywhere else closes it
+      // too. It used to stay open until you pressed its own button again.
+      if (!target.closest('.services-upsell')) setOpenInfo(null)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpenPanel(null)
+      setOpenInfo(null)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [openPanel, openInfo])
 
   const handleTabsKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -268,13 +327,16 @@ const Services = memo(() => {
                       case study that backs the price. */}
                   <details
                     className="services-disclosure services-disclosure--inline"
-                    onToggle={handleDetailToggle}
+                    open={openPanel === `more-${i}`}
                   >
-                    <summary className="services-disclosure-summary">
+                    <summary
+                      className="services-disclosure-summary"
+                      onClick={event => togglePanel(`more-${i}`, event)}
+                    >
                       <span className="services-disclosure-label">{t('services.card_more')}</span>
                       <span className="services-disclosure-icon" aria-hidden="true" />
                     </summary>
-                    <div className="services-disclosure-body">
+                    <div className="services-disclosure-body" data-panel={`more-${i}`}>
                       {/* Side by side, because the two lists only mean something
                           against each other: read alone, "cosa non include"
                           sounds like a warning instead of a boundary. */}
@@ -311,15 +373,18 @@ const Services = memo(() => {
                       answered by scrolling past what. Their own summary. */}
                   <details
                     className="services-disclosure services-disclosure--inline"
-                    onToggle={handleDetailToggle}
+                    open={openPanel === `timings-${i}`}
                   >
-                    <summary className="services-disclosure-summary">
+                    <summary
+                      className="services-disclosure-summary"
+                      onClick={event => togglePanel(`timings-${i}`, event)}
+                    >
                       <span className="services-disclosure-label">
                         {t('services.card_timings')}
                       </span>
                       <span className="services-disclosure-icon" aria-hidden="true" />
                     </summary>
-                    <div className="services-disclosure-body">
+                    <div className="services-disclosure-body" data-panel={`timings-${i}`}>
                       <dl className="services-card-facts">
                         <div>
                           <dt>{t(`services.packages.${i}.timeline_label`)}</dt>
@@ -380,7 +445,10 @@ const Services = memo(() => {
 
         {/* Terms and glossary were separate sections with their own headings
             and type treatments. One section, one treatment, one rhythm. */}
-        <section className="services-section" aria-labelledby="services-details-title">
+        <section
+          className="services-section services-section--faq"
+          aria-labelledby="services-details-title"
+        >
           <h2 id="services-details-title">{t('services.details.title')}</h2>
           <div className="services-accordion">
             {TERMS.map(i => (

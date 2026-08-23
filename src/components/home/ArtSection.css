@@ -108,6 +108,13 @@
 }
 
 @media (min-width: 1024px) {
+  .art-section {
+    /* The lockup is pinned to the top of a 100vh block, so the breathing room
+       above it is the section's own padding: on desktop it gets an extra step
+       beyond --home-gap-half. Bottom padding stays on the shared rhythm. */
+    padding-top: calc(var(--home-gap-half) + clamp(48px, 6vh, 96px));
+  }
+
   .art-container {
     max-width: 1200px;
     padding: 0 var(--dt-spacing-8);

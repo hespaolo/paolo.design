@@ -1,0 +1,89 @@
+/* The manifesto teaser: one paragraph that fills in as it goes past.
+
+   Every word interpolates a single custom property, --fill, from 0 to 1 under
+   a scrubbed ScrollTrigger, and the colour is a mix between the resting grey
+   and full ink driven by it. One property per word, no class toggling and no
+   duplicated text under the readable one. */
+
+.home-manifesto {
+  --manifesto-rest: #6f6f6f; /* 5.4:1 on the cream: legible before it fills */
+  --manifesto-ink: var(--dt-color-semantic-text-primary);
+  max-width: 760px;
+  margin: 0 auto;
+  /* Taller than the blocks around it on purpose: this is the one place on the
+     home page that asks to be read rather than scanned. */
+  padding: clamp(96px, 18vh, 200px) var(--dt-spacing-6);
+  text-align: center;
+}
+
+.home-manifesto-excerpt {
+  margin: 0 0 clamp(28px, 5vh, 44px);
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  font-size: clamp(22px, 3.2vw, 30px);
+  line-height: 1.42;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+}
+
+.home-manifesto-word {
+  --fill: 0;
+  color: color-mix(in srgb, var(--manifesto-ink) calc(var(--fill) * 100%), var(--manifesto-rest));
+}
+
+/* Where color-mix is missing the words simply start at full ink: the paragraph
+   is readable either way, only the reveal is lost. */
+@supports not (color: color-mix(in srgb, black 50%, white)) {
+  .home-manifesto-word {
+    color: var(--manifesto-ink);
+  }
+}
+
+/* The pop, and it is deliberately one phrase: everything around it is ink,
+   which is the rule the manifesto itself states. It does not fill, it is lit
+   from the start, so the paragraph has a fixed point while the rest arrives.
+   Same purple as "new media art" in the art section: one accent, one meaning. */
+.home-manifesto-word.is-accent {
+  background-image: linear-gradient(
+    90deg,
+    var(--dt-gradient-highlight-secondary),
+    var(--dt-gradient-highlight-primary)
+  );
+  /* One gradient per phrase, not per word: adjacent accented words come out of
+     the tokeniser as a single span for exactly this reason. */
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Safari paints a clipped background one pixel short at some sizes. */
+  padding-right: 0.02em;
+}
+
+/* Reduced motion, and the prerendered HTML before hydration: full ink. */
+.home-manifesto-excerpt[data-filled] .home-manifesto-word {
+  --fill: 1;
+}
+
+.home-manifesto-link {
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  font-size: var(--dt-typography-fontSize-lg);
+  color: var(--dt-color-semantic-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.home-manifesto-link:hover {
+  opacity: 0.7;
+}
+
+/* Phones: justified, because at this size the ragged right of a centred block
+   this tall reads as an accident. Hyphenation on, or Italian justified at 22px
+   opens rivers between the words. */
+@media (max-width: 767px) {
+  .home-manifesto-excerpt {
+    text-align: justify;
+    text-align-last: center;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}

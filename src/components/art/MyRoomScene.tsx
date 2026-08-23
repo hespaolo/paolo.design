@@ -8,6 +8,7 @@ import FloatingActionBar from '../common/FloatingActionBar'
 import type { FloatingAction } from '../common/FloatingActionBar'
 import { createVideoPlane, disposeVideo, playVideo, pauseVideo } from '../../utils/video'
 import TvControls from './TvControls'
+import { useGyroLook } from './useGyroLook'
 import orbsData from '../../data/orbs.json'
 import { useI18n } from '../../i18n'
 import { getRendererOptions } from '../../utils/webgl'
@@ -23,6 +24,10 @@ import {
   updateRendererViewport,
 } from './myRoomSceneUtils'
 import './MyRoomScene.css'
+
+/** How far the focus point travels to reach a side wall. The arrows step to it,
+ *  the motion sensor slides along it. */
+const GYRO_PAN_DISTANCE = 2.5
 
 // Cached loaders (created once, reused across component remounts)
 let cachedGLTFLoader: GLTFLoader | null = null
@@ -79,6 +84,11 @@ const MyRoomScene = memo(() => {
   const [isContextLost, setIsContextLost] = useState(false)
   const [showTutorial, setShowTutorial] = useState(false)
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
+  // Phone as a look control. `panRef` is read by the render loop, so turning the
+  // phone never goes through React; `isZoomedInRef` mirrors the state for the
+  // same reason, since the loop closes over its first render.
+  const { state: gyroState, panRef: gyroPanRef } = useGyroLook(isMobile)
+  const isZoomedInRef = useRef(false)
 
   const orbObjectsRef = useRef<THREE.Object3D[]>([])
   const nonOrbObjectsRef = useRef<THREE.Object3D[]>([])
@@ -255,6 +265,13 @@ const MyRoomScene = memo(() => {
     // Animation loop
     const animate = () => {
       animationFrameRef.current = requestAnimationFrame(animate)
+      // The phone pans the focus point over the same span the arrows step through,
+      // eased towards the reading instead of snapped onto it: the sensor is noisy
+      // enough that following it frame for frame reads as a tremor.
+      const pan = gyroPanRef.current
+      if (pan !== null && !isZoomedInRef.current && controls.enabled) {
+        controls.target.x += (pan * GYRO_PAN_DISTANCE - controls.target.x) * 0.08
+      }
       controls.update()
       renderer.render(scene, camera)
     }
@@ -326,7 +343,7 @@ const MyRoomScene = memo(() => {
       nonOrbObjectsRef.current = []
       clickableObjectsRef.current = []
     }
-  }, [])
+  }, [gyroPanRef])
 
   const createOrbs = (scene: THREE.Scene) => {
     createOrbObjects(scene, orbsData as OrbData[], orbObjectsRef.current, gsapAnimationsRef.current)
@@ -389,6 +406,10 @@ const MyRoomScene = memo(() => {
   }
 
   // Update clickable objects when zoom state changes
+  useEffect(() => {
+    isZoomedInRef.current = isZoomedIn
+  }, [isZoomedIn])
+
   useEffect(() => {
     if (isZoomedIn) {
       clickableObjectsRef.current = [...orbObjectsRef.current]
@@ -731,8 +752,7 @@ const MyRoomScene = memo(() => {
     setCameraTilt(newTilt)
 
     // Move the focus point (target) left or right
-    const panDistance = 2.5 // Distance to pan the focus point
-    const targetX = newTilt * panDistance
+    const targetX = newTilt * GYRO_PAN_DISTANCE
 
     // Disable controls during animation to prevent wobbling
     controls.enabled = false
@@ -828,10 +848,11 @@ const MyRoomScene = memo(() => {
           ) : undefined,
         },
       ]
-    : isMobile
+    : isMobile && gyroState !== 'active'
       ? [
-          // Touch-only: on desktop you orbit by dragging, so the arrows would be
-          // a control with nothing to do.
+          // Touch-only, and only while the phone is not doing the looking: on
+          // desktop you orbit by dragging, and with the sensor on the arrows would
+          // fight it for the same focus point.
           {
             id: 'tilt-left',
             label: t('aria.tilt_left'),

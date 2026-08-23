@@ -71,7 +71,12 @@
   background: var(--fab-tray-bg);
   backdrop-filter: blur(var(--dt-effect-blur-lg));
   -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
-  box-shadow: var(--dt-shadow-lg);
+  /* Not --dt-shadow-lg (0 12px 48px). The tray sits on the bottom edge, so a 48px
+     blur pushed 12px down paints a haze over the last 60px of the page: on a cream
+     page that darkens the strip Safari puts its bar against, and the mismatch reads
+     as the page being cut off short of the bar. Tight enough to stop above the
+     viewport edge. */
+  box-shadow: var(--fab-shadow, 0 4px 18px rgba(0, 0, 0, 0.12));
   transform-origin: bottom center;
 }
 

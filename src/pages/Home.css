@@ -30,35 +30,6 @@ body.match-page {
 
 /* Manifesto excerpt — a quiet bridge between About and Selected Work.
    Kept OUTSIDE WhoAmISection: its GSAP pan is calibrated on section height. */
-.home-manifesto {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: var(--home-gap-half) var(--dt-spacing-6);
-  text-align: center;
-}
-
-.home-manifesto-excerpt {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  font-size: clamp(20px, 3vw, 28px);
-  line-height: 1.4;
-  color: var(--dt-color-semantic-text-primary);
-  margin: 0 0 var(--dt-spacing-5);
-}
-
-.home-manifesto-link {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  font-size: var(--dt-typography-fontSize-lg);
-  color: var(--dt-color-semantic-text-primary);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.home-manifesto-link:hover {
-  opacity: 0.7;
-}
-
 /* Pricing band — last thing before the dark contacts section, because whoever
    scrolled this far is already warm. Three prices, no arguments: the arguments
    live on /services. */

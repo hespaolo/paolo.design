@@ -15,8 +15,9 @@ import Chip from '../components/ui/Chip'
 import ProjectHero from '../components/project/ProjectHero'
 import ProjectChapter from '../components/project/ProjectChapter'
 import ProjectGallery from '../components/project/ProjectGallery'
-import NextProjectLink from '../components/project/NextProjectLink'
 import FloatingActionBar from '../components/common/FloatingActionBar'
+import SiteChoicePopover from '../components/project/SiteChoicePopover'
+import { getProjectSiteLinks } from '../config/projectSiteLinks'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
 import { ExternalArrowIcon, MailIcon } from '../components/ui/icons'
 import './ProjectPage.css'
@@ -27,7 +28,6 @@ const matchItems = matchItemsData as MatchItemData[]
 const SERVICE_TIERS = [0, 1, 2] as const
 
 // Case-study reading order: websites carousel order, then the bento grid.
-const PROJECT_ORDER = [3, 16, 15, 13, 12, 14, 2, 4, 6, 7, 9, 10, 11]
 
 const ProjectPage = memo(() => {
   const { id } = useParams<{ id: string }>()
@@ -83,10 +83,10 @@ const ProjectPageContent = memo(
       )
     }, [chapters, images])
 
-    const nextId = useMemo(() => {
-      const i = PROJECT_ORDER.indexOf(item.id)
-      return i === -1 ? null : PROJECT_ORDER[(i + 1) % PROJECT_ORDER.length]
-    }, [item.id])
+    // The alternatives this case study shipped, when it shipped more than one.
+    const siteLinks = useMemo(() => getProjectSiteLinks(item.id), [item.id])
+    const [siteChoiceOpen, setSiteChoiceOpen] = useState(false)
+    const siteChoiceOrigin = useRef<{ x: number; y: number } | null>(null)
 
     const [lightbox, setLightbox] = useState<number | null>(null)
     const lightboxRef = useRef<HTMLDivElement>(null)
@@ -168,15 +168,31 @@ const ProjectPageContent = memo(
     const actionBarItems = useMemo<FloatingAction[]>(() => {
       const items: FloatingAction[] = []
       if (data.companyLink) {
-        items.push({
-          id: 'open-site',
-          label: t('project.cta.open_site'),
-          ariaLabel: `${t('project.cta.open_site')}: ${data.company}`,
-          href: data.companyLink,
-          external: true,
-          onClick: handleCtaClick,
-          icon: <ExternalArrowIcon />,
-        })
+        // A case study with more than one live delivery cannot have one button
+        // that silently picks a favourite: there the button opens the chooser.
+        items.push(
+          siteLinks
+            ? {
+                id: 'open-site',
+                label: t('project.cta.open_site'),
+                ariaLabel: t('project.site_choice.title'),
+                onClick: event => {
+                  handleCtaClick()
+                  siteChoiceOrigin.current = { x: event.clientX, y: event.clientY }
+                  setSiteChoiceOpen(open => !open)
+                },
+                icon: <ExternalArrowIcon />,
+              }
+            : {
+                id: 'open-site',
+                label: t('project.cta.open_site'),
+                ariaLabel: `${t('project.cta.open_site')}: ${data.company}`,
+                href: data.companyLink,
+                external: true,
+                onClick: handleCtaClick,
+                icon: <ExternalArrowIcon />,
+              },
+        )
       }
       items.push({
         id: 'contact',
@@ -187,7 +203,7 @@ const ProjectPageContent = memo(
         icon: <MailIcon />,
       })
       return items
-    }, [data.companyLink, data.company, t, handleCtaClick, handleContactClick])
+    }, [data.companyLink, data.company, siteLinks, t, handleCtaClick, handleContactClick])
 
     const { description, role, duration, technologies, achievements } = data.projectDetails ?? {}
 
@@ -281,15 +297,6 @@ const ProjectPageContent = memo(
         {/* ---- GALLERY — the full set, scroll-snap strip ---- */}
         {images.length > 1 && (
           <ProjectGallery images={images} projectTitle={data.title} onSelect={setLightbox} t={t} />
-        )}
-
-        {/* ---- NEXT PROJECT ---- */}
-        {nextId !== null && (
-          <NextProjectLink
-            nextId={nextId}
-            title={t(`match.items.${nextId}.title`)}
-            label={t('project.next')}
-          />
         )}
 
         {/* ---- SERVICES CTA ---- */}
@@ -396,6 +403,15 @@ const ProjectPageContent = memo(
         <Footer />
 
         {/* ---- PERSISTENT ACTION BAR — the page's only CTA surface ---- */}
+        {siteChoiceOpen && siteLinks && (
+          <SiteChoicePopover
+            links={siteLinks}
+            origin={siteChoiceOrigin.current}
+            projectId={item.id}
+            onClose={() => setSiteChoiceOpen(false)}
+          />
+        )}
+
         <FloatingActionBar
           actions={actionBarItems}
           hidden={lightbox !== null}

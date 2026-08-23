@@ -1,6 +1,7 @@
 import { memo, useMemo, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import Button from '../components/common/Button'
+import ButtonLink from '../components/common/ButtonLink'
 import type { ButtonSize, ButtonVariant } from '../components/common/Button'
 import BuzzerButton from '../components/common/BuzzerButton'
 import FloatingActionBar from '../components/common/FloatingActionBar'
@@ -185,7 +186,11 @@ const DesignSystem = memo(() => {
         </header>
 
         {/* ------------------------------- Button ------------------------------- */}
-        <Section id="buttons" title="Button" source="src/components/common/Button.tsx · Button.css">
+        <Section
+          id="buttons"
+          title="Button"
+          source="src/components/common/Button.tsx · ButtonLink.tsx · Button.css"
+        >
           <p className="ds-note">
             One component. Each variant sets six custom properties — <code>--btn-bg</code>,{' '}
             <code>--btn-fg</code>, <code>--btn-border</code>, <code>--btn-bg-hover</code>,{' '}
@@ -193,6 +198,27 @@ const DesignSystem = memo(() => {
             the base rule, so adding a variant is a colour decision and never a new block of
             behaviour.
           </p>
+          <p className="ds-note">
+            A call to action that navigates uses <code>ButtonLink</code>, same classes on an anchor.
+            Nothing draws its own capsule: <code>--dt-border-radius-button</code> (999px) is the
+            only pill, and <code>--dt-border-radius-circle</code> (50%) belongs on square elements
+            alone, because a percentage radius on a wide box paints an ellipse. The e2e spec{' '}
+            <code>design-system.spec.ts</code> fails the build if one shows up.
+          </p>
+
+          <h3 className="ds-h3">Link that is a button</h3>
+          <div className="ds-matrix ds-matrix--variants ds-matrix--plain">
+            <div className="ds-variant-cell" data-on="light">
+              <span className="ds-matrix-label">primary</span>
+              <ButtonLink to="/services">ButtonLink</ButtonLink>
+            </div>
+            <div className="ds-variant-cell" data-on="light">
+              <span className="ds-matrix-label">outline-dark</span>
+              <ButtonLink to="/services" variant="outline-dark">
+                ButtonLink
+              </ButtonLink>
+            </div>
+          </div>
 
           <h3 className="ds-h3">Variants</h3>
           <div className="ds-matrix ds-matrix--variants ds-matrix--plain">

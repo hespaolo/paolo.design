@@ -109,9 +109,22 @@ describe('getPageType', () => {
     expect(getPageType('/en/allarme-regio', '')).toBe('content-page')
     expect(getPageType('/en/queer', '')).toBe('content-page')
     expect(getPageType('/en/services', '')).toBe('content-page')
-    expect(getPageType('/en/about', '')).toBe('content-page')
-    expect(getPageType('/en/manifesto', '')).toBe('content-page')
     expect(getPageType('/en/project/3', '')).toBe('content-page')
+  })
+
+  // The two editorial pages wear the cream skin, so they take the same navbar as
+  // the home page: a light-on-dark bar would vanish into them.
+  it('returns home-page for every cream page', () => {
+    for (const path of [
+      '/home',
+      '/contemporary',
+      '/privacy',
+      '/cookie-policy',
+      '/about',
+      '/manifesto',
+    ]) {
+      expect(getPageType(`/en${path}`, '')).toBe('home-page')
+    }
   })
 })
 

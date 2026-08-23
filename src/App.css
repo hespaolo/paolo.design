@@ -45,3 +45,15 @@ canvas {
     animation: none;
   }
 }
+
+/* Full-bleed fixed layers (the hero scene, the sphere behind the home).
+   `dvh` was the wrong unit for these: it measures the viewport *between* the
+   browser chromes as they are right now, so on iOS 26, where the address bar
+   floats over the page, a fixed layer sized in dvh stops exactly at the bar and
+   the page reads as cut off there instead of running underneath it. `lvh` is
+   the viewport with the chrome collapsed, which is the whole area the layer has
+   to paint; vh stays as the fallback for engines without lvh. */
+.fixed-viewport-layer {
+  height: 100vh;
+  height: 100lvh;
+}

@@ -384,14 +384,12 @@ const ContactsSection = memo(
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.6, delay: 0.35, ease: 'easeOut' }}
             >
-              <motion.a
+              <a
                 href={CONTACT.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contacts-button-link"
                 aria-label="Instagram"
-                whileHover={reduce ? undefined : { y: -4 }}
-                whileTap={reduce ? undefined : { scale: 0.94 }}
               >
                 <Button
                   variant="circle"
@@ -426,16 +424,14 @@ const ContactsSection = memo(
                     <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" />
                   </svg>
                 </Button>
-              </motion.a>
+              </a>
 
-              <motion.a
+              <a
                 href={CONTACT.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contacts-button-link"
                 aria-label="LinkedIn"
-                whileHover={reduce ? undefined : { y: -4 }}
-                whileTap={reduce ? undefined : { scale: 0.94 }}
               >
                 <Button
                   variant="circle"
@@ -477,14 +473,12 @@ const ContactsSection = memo(
                     />
                   </svg>
                 </Button>
-              </motion.a>
+              </a>
 
-              <motion.a
+              <a
                 href="/cv-download/CV-PaoloFrassato-ENG.pdf"
                 download
                 className="contacts-button-link"
-                whileHover={reduce ? undefined : { y: -4 }}
-                whileTap={reduce ? undefined : { scale: 0.94 }}
               >
                 <Button variant="outline-light" size="sm" trackingLabel="contacts-download-cv">
                   <svg
@@ -519,7 +513,7 @@ const ContactsSection = memo(
                   </svg>
                   <span>{t('footer.misc.download_cv')}</span>
                 </Button>
-              </motion.a>
+              </a>
             </motion.div>
           </div>
         </div>
