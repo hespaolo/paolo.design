@@ -3,6 +3,7 @@ import { useI18n } from '../i18n'
 import LegalPageLayout, { LegalSection } from '../components/legal/LegalPageLayout'
 import { useCookieConsent } from '../hooks/useCookieConsent'
 import Seo from '../components/seo/Seo'
+import Button from '../components/common/Button'
 
 const SECTIONS = ['what', 'technical', 'analytics', 'third_party', 'browser'] as const
 
@@ -22,25 +23,17 @@ const CookiePolicy = memo(() => {
       <section className="legal-section">
         <h2 className="legal-section__title">{t('legal.cookie.manage.title')}</h2>
         <p className="legal-section__paragraph">{t('legal.cookie.manage.body')}</p>
-        <button
+        {/* Reopens the consent banner. The shared Button, not a hand-drawn
+            capsule: the old inline style carried its own hex fill and radius. */}
+        <Button
           type="button"
+          variant="primary"
+          size="sm"
           onClick={openBanner}
-          className="legal-section__paragraph"
-          style={{
-            display: 'inline-block',
-            marginTop: 8,
-            padding: '10px 22px',
-            borderRadius: 999,
-            border: '1px solid #111',
-            background: '#111',
-            color: '#fff',
-            cursor: 'pointer',
-            font: 'inherit',
-            fontWeight: 600,
-          }}
+          style={{ marginTop: 'var(--dt-spacing-2)' }}
         >
           {t('legal.cookie.manage.button')}
-        </button>
+        </Button>
       </section>
     </LegalPageLayout>
   )

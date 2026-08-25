@@ -98,7 +98,7 @@
   position: relative;
   z-index: 4;
   font-family: var(--font-sf-pro);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
   font-weight: var(--dt-typography-fontWeight-medium);
   color: var(--dt-color-base-white);
   text-shadow: rgba(0, 0, 0, 0.3) 0 0.04em 0.08em;

@@ -182,3 +182,22 @@
     transform: none;
   }
 }
+
+/* Solid fallbacks, same as the action bar underneath: ink instead of glass
+   when translucency is unwanted, plus a drawn edge when contrast is. */
+@media (prefers-reduced-transparency: reduce) {
+  .tv-controls {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .tv-controls {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--dt-color-base-white);
+  }
+}

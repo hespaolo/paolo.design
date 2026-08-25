@@ -608,6 +608,10 @@
       "gutter": "clamp(20px, 6vw, 64px)",
       "top": "clamp(88px, 12vh, 128px)",
       "bottom": "clamp(56px, 9vh, 96px)"
+    },
+    "section": {
+      "y": "clamp(56px, 8vh, 104px)",
+      "yLarge": "clamp(120px, 8vh, 180px)"
     }
   },
   "border": {
@@ -680,7 +684,7 @@
       "slower": "0.5s",
       "slowest": "0.6s",
       "reveal": "0.7s",
-      "menu": "2.05s"
+      "menu": "0.55s"
     },
     "easing": {
       "default": "ease",

@@ -239,7 +239,7 @@
   font-family: var(--font-sf-pro);
   font-size: var(--dt-typography-fontSize-base);
   font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
   transition: background var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
 }
 
@@ -329,7 +329,7 @@
 @media (min-width: 2560px) {
   .contacts-section {
     margin-top: var(--dt-spacing-24);
-    padding: clamp(120px, 8vh, 180px) 0 clamp(120px, 8vh, 180px);
+    padding: var(--dt-layout-section-yLarge) 0 var(--dt-layout-section-yLarge);
   }
 
   .contacts-container {

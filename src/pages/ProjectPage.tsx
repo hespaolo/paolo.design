@@ -20,6 +20,7 @@ import SiteChoicePopover from '../components/project/SiteChoicePopover'
 import { getProjectSiteLinks } from '../config/projectSiteLinks'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
 import { ExternalArrowIcon, MailIcon } from '../components/ui/icons'
+import Eyebrow from '../components/ui/Eyebrow'
 import './ProjectPage.css'
 
 const matchItems = matchItemsData as MatchItemData[]
@@ -313,7 +314,9 @@ const ProjectPageContent = memo(
               <ul className="pp-cta-prices">
                 {SERVICE_TIERS.map(i => (
                   <li key={i}>
-                    <span className="pp-cta-tier">{t(`home.services.${i}.name`)}</span>
+                    <Eyebrow as="span" variant="quiet" className="pp-cta-tier">
+                      {t(`home.services.${i}.name`)}
+                    </Eyebrow>
                     <span className="pp-cta-price">{t(`home.services.${i}.price`)}</span>
                   </li>
                 ))}

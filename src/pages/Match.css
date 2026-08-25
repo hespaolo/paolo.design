@@ -370,7 +370,7 @@ body.match-page,
   .swipe-card-badge {
     font-size: 0.875rem !important;
     padding: 4px 10px !important;
-    letter-spacing: 0.1em !important;
+    letter-spacing: var(--dt-typography-letterSpacing-wide) !important;
   }
 }
 
@@ -385,7 +385,7 @@ body.match-page,
   pointer-events: none;
   font-size: clamp(2.25rem, 10vw, 4rem);
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
   text-transform: uppercase;
   text-shadow: var(--dt-shadow-stickerOutline);
   transform-origin: center center;
@@ -565,10 +565,6 @@ body.match-page,
 /* Tutorial labels */
 .match-tutorial-label {
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: var(--dt-typography-letterSpacing-extraWide);
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--dt-color-semantic-text-primary);
 }
@@ -638,10 +634,6 @@ body.match-page,
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: var(--dt-typography-letterSpacing-wide);
-  text-transform: uppercase;
   color: var(--dt-color-semantic-text-primary);
   opacity: var(--dt-effect-opacity-medium);
   white-space: nowrap;
@@ -688,10 +680,6 @@ body.match-page,
   .match-tutorial-hand {
     width: 36px;
     height: 36px;
-  }
-
-  .match-tutorial-dismiss-hint {
-    font-size: var(--dt-typography-fontSize-xs);
   }
 }
 

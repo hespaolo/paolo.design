@@ -31,7 +31,8 @@ const Manifesto = memo(() => {
     <div className="manifesto-page">
       <Seo routeKey="manifesto" />
 
-      <main className="manifesto-inner">
+      {/* A div, not a second <main>: the app shell already provides the one main landmark. */}
+      <div className="manifesto-inner">
         <h1 className="manifesto-title">{t('manifesto.hero.title')}</h1>
         <p className="manifesto-lead">{t('manifesto.lead')}</p>
 
@@ -89,7 +90,7 @@ const Manifesto = memo(() => {
           </ul>
           <p className="manifesto-outside">{renderRichText(t('manifesto.stars.outside'))}</p>
         </section>
-      </main>
+      </div>
 
       <Footer />
     </div>

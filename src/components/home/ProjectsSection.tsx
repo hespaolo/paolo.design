@@ -8,6 +8,7 @@ import matchItemsData from '../../data/matchItems.json'
 import { trackClick } from '../../utils/analytics'
 import Eyebrow from '../ui/Eyebrow'
 import Chip from '../ui/Chip'
+import SegmentedControl from '../ui/SegmentedControl'
 import BentoCover from './BentoCover'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { ExternalArrowIcon } from '../ui/icons'
@@ -57,7 +58,6 @@ const ProjectsSection = memo(() => {
   const reduce = useReducedMotion()
   const sectionRef = useRef<HTMLDivElement>(null)
   const viewsRef = useRef<HTMLDivElement>(null)
-  const tablistRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   // Hover-capable (desktop) devices open a panel on hover/focus. Touch devices
   // have no hover, so nothing is pre-opened and a tap opens the panel it lands on.
@@ -140,27 +140,15 @@ const ProjectsSection = memo(() => {
     return () => window.clearInterval(id)
   }, [reduce, view, isVisible, docVisible])
 
+  // The segmented control hands back the option id; keyboard and focus live in it.
   const handleViewChange = useCallback(
-    (next: ProjectView) => {
+    (id: string) => {
+      const next = id as ProjectView
       setView(next)
       setOpenPanel(hoverCapable ? 0 : -1)
       trackClick('projects-view-toggle', { source: 'projects-section', view: next })
     },
     [hoverCapable],
-  )
-
-  // Roving arrow keys on the segmented control (tablist pattern).
-  const handleTablistKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-      e.preventDefault()
-      const current = VIEWS.indexOf(view)
-      const next =
-        VIEWS[(current + (e.key === 'ArrowRight' ? 1 : -1) + VIEWS.length) % VIEWS.length]
-      handleViewChange(next)
-      tablistRef.current?.querySelector<HTMLButtonElement>(`[data-view="${next}"]`)?.focus()
-    },
-    [view, handleViewChange],
   )
 
   // Navigation is the Link's job now — this only reports the click.
@@ -223,41 +211,20 @@ const ProjectsSection = memo(() => {
             )}
           </p>
 
-          {/* Segmented control */}
-          <div
-            ref={tablistRef}
-            className="seg-control"
-            role="tablist"
+          {/* Tabs: projects-tab-<view> controls projects-view-<view> below. */}
+          <SegmentedControl
+            className="projects-seg"
+            idPrefix="projects"
+            surface="light"
             aria-label={t('home.projects.title')}
-            onKeyDown={handleTablistKeyDown}
-          >
-            {VIEWS.map(v => (
-              <button
-                key={v}
-                type="button"
-                role="tab"
-                data-view={v}
-                id={`projects-tab-${v}`}
-                aria-selected={view === v}
-                aria-controls={`projects-view-${v}`}
-                tabIndex={view === v ? 0 : -1}
-                className={`seg-option${view === v ? ' is-active' : ''}`}
-                onClick={() => handleViewChange(v)}
-              >
-                {view === v && (
-                  <motion.span
-                    layoutId="projects-seg-thumb"
-                    className="seg-thumb"
-                    transition={
-                      reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }
-                    }
-                  />
-                )}
-                <span className="seg-label">{t(`home.projects.view.${v}`)}</span>
-                <span className="seg-count">{VIEW_COUNTS[v]}</span>
-              </button>
-            ))}
-          </div>
+            items={VIEWS.map(v => ({
+              id: v,
+              label: t(`home.projects.view.${v}`),
+              count: VIEW_COUNTS[v],
+            }))}
+            value={view}
+            onChange={handleViewChange}
+          />
         </motion.div>
 
         <div className="projects-views" ref={viewsRef}>

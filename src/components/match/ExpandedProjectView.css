@@ -1,4 +1,12 @@
 /* Expanded project view – design tokens for modal (desktop) */
+
+/* The hobbies heart is the one blue on the site and has no token yet; declared
+   once here so the value lives in a single place. */
+.expanded-modal-panel,
+.expanded-sheet {
+  --expanded-accent-blue: #3b82f6;
+}
+
 .expanded-backdrop {
   position: fixed;
   inset: 0;
@@ -86,13 +94,15 @@
   padding: var(--dt-spacing-8);
 }
 
-.expanded-modal-close {
-  position: absolute;
-  top: var(--dt-spacing-6);
-  right: var(--dt-spacing-6);
+/* ========================================
+   Close button — one recipe for the panel and the sheet; the modifiers only
+   say where each is pinned, its size and its shadow. Not `Button
+   variant="circle"`: that one is opaque white with a 2px border, no shadow
+   and a 1.02 hover scale, while this control sits translucent over imagery
+   with a 1px border, a shadow and a 1.1 hover scale.
+   ======================================== */
+.expanded-close {
   z-index: var(--dt-layout-zIndex-expandedClose);
-  width: 44px;
-  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,21 +111,44 @@
   border-radius: var(--dt-border-radius-circle);
   color: var(--dt-color-semantic-text-primary);
   cursor: pointer;
+}
+
+.expanded-close:hover {
+  background: var(--dt-color-base-white);
+  transform: scale(1.1);
+}
+
+.expanded-close:active {
+  transform: scale(0.95);
+}
+
+.expanded-modal-close {
+  position: absolute;
+  top: var(--dt-spacing-6);
+  right: var(--dt-spacing-6);
+  width: var(--dt-size-button-sm);
+  height: var(--dt-size-button-sm);
   transition:
     transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
     background var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
   box-shadow: var(--dt-shadow-button);
 }
 
-.expanded-modal-close:hover {
-  background: var(--dt-color-base-white);
-  transform: scale(1.1);
+.expanded-sheet-close {
+  position: fixed;
+  top: calc(1.5rem + var(--alpha-banner-height, 0px));
+  right: var(--dt-spacing-6);
+  width: 48px;
+  height: 48px;
+  transition:
+    transform var(--dt-transition-duration-normal),
+    background var(--dt-transition-duration-normal);
+  box-shadow: var(--dt-shadow-lg);
 }
 
-.expanded-modal-close:active {
-  transform: scale(0.95);
-}
-
+/* ========================================
+   Hero title block — pieces shared by the panel hero and the sheet hero.
+   ======================================== */
 .expanded-hero-title-overlay {
   position: absolute;
   bottom: 0;
@@ -140,6 +173,41 @@
   margin-left: auto;
 }
 
+.expanded-hero-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dt-spacing-4);
+  margin-bottom: var(--dt-spacing-2);
+}
+
+.expanded-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dt-spacing-2);
+  margin-bottom: var(--dt-spacing-2);
+  font-size: var(--dt-typography-fontSize-sm);
+  opacity: 0.9;
+}
+
+/* Not `Chip`: its variants carry paddings and weights that do not match this
+   uppercase, letter-spaced label, and its border tint is a literal. */
+.expanded-hero-context-chip {
+  padding: var(--dt-spacing-1) var(--dt-spacing-3);
+  border-radius: var(--dt-border-radius-button);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--dt-typography-fontSize-xs);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+}
+
+.expanded-hero-company {
+  font-size: var(--dt-typography-fontSize-lg);
+  opacity: 0.9;
+}
+
 .expanded-hero-visit-link {
   display: inline-flex;
   align-items: center;
@@ -162,6 +230,137 @@
 .expanded-hero-visit-link:hover {
   background: var(--dt-color-semantic-background-glassHover);
   transform: scale(1.05);
+}
+
+/* ========================================
+   Content column — description, role, steps, technologies, achievements,
+   hobbies. The same block renders in the panel and in the sheet.
+   ======================================== */
+.expanded-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-14);
+}
+
+.expanded-details__text {
+  color: var(--dt-color-semantic-text-secondary);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  white-space: pre-line;
+  margin: 0;
+}
+
+.expanded-details__text--lead {
+  font-size: var(--dt-typography-fontSize-lg);
+}
+
+.expanded-details__heading {
+  font-size: var(--dt-typography-fontSize-lg);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-primary);
+  margin-bottom: var(--dt-spacing-4);
+}
+
+.expanded-details__heading--steps {
+  margin-bottom: var(--dt-spacing-6);
+}
+
+.expanded-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-8);
+}
+
+.expanded-steps__item {
+  display: flex;
+  gap: var(--dt-spacing-4);
+}
+
+.expanded-steps__index {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--dt-border-radius-circle);
+  display: grid;
+  place-items: center;
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  background: var(--dt-color-semantic-background-secondary);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+.expanded-steps__title {
+  margin: 0;
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+.expanded-steps__text {
+  margin: var(--dt-spacing-1) 0 0;
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--dt-color-semantic-text-secondary);
+  white-space: pre-line;
+}
+
+.expanded-steps__link {
+  display: inline-block;
+  margin-top: var(--dt-spacing-2);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.expanded-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dt-spacing-2);
+}
+
+.expanded-tech__chip {
+  padding: var(--dt-spacing-2) var(--dt-spacing-4);
+  background: var(--dt-color-semantic-background-secondary);
+  border-radius: var(--dt-border-radius-button);
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-medium);
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+.expanded-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-4);
+}
+
+.expanded-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dt-spacing-4);
+}
+
+.expanded-list__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: var(--dt-spacing-1);
+}
+
+.expanded-list__icon--check {
+  color: var(--dt-color-semantic-text-accentGreen);
+}
+
+.expanded-list__icon--heart {
+  color: var(--expanded-accent-blue);
+}
+
+.expanded-list__text {
+  color: var(--dt-color-semantic-text-secondary);
+  line-height: var(--dt-typography-lineHeight-relaxed);
 }
 
 /* ========================================
@@ -236,6 +435,14 @@
   margin: 0 auto var(--dt-spacing-8);
 }
 
+.expanded-modal-cta__link {
+  text-decoration: none;
+}
+
+.expanded-modal-cta__icon {
+  margin-right: var(--dt-spacing-2);
+}
+
 @media (max-width: 1023px) {
   .expanded-modal-cta {
     padding: var(--dt-spacing-12) 0 var(--dt-spacing-12);
@@ -258,34 +465,106 @@
   background: var(--dt-color-base-white);
 }
 
-.expanded-sheet-close {
-  position: fixed;
-  top: calc(1.5rem + var(--alpha-banner-height, 0px));
-  right: var(--dt-spacing-6);
-  z-index: var(--dt-layout-zIndex-expandedClose);
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--dt-color-semantic-background-cardHover);
-  border: 1px solid var(--dt-color-semantic-border-instagram);
-  border-radius: var(--dt-border-radius-circle);
-  color: var(--dt-color-semantic-text-primary);
-  cursor: pointer;
-  transition:
-    transform var(--dt-transition-duration-normal),
-    background var(--dt-transition-duration-normal);
-  box-shadow: var(--dt-shadow-lg);
+/* The hero is the sheet's handle: touch-action none so the drag owns the
+   gesture there, while the copy below keeps native scrolling. */
+.expanded-sheet-handle {
+  touch-action: none;
+  cursor: grab;
 }
 
-.expanded-sheet-close:hover {
-  background: var(--dt-color-base-white);
-  transform: scale(1.1);
+.expanded-sheet-handle:active {
+  cursor: grabbing;
 }
 
-.expanded-sheet-close:active {
-  transform: scale(0.95);
+.expanded-sheet-grabber {
+  position: absolute;
+  top: var(--dt-spacing-3);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 5px;
+  border-radius: var(--dt-border-radius-button);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.expanded-sheet__hero {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.expanded-sheet__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Softer than the panel hero's scrim; its 0.2 stop has no overlay token, so
+   the gradient stays literal. */
+.expanded-sheet__hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    transparent 100%
+  );
+}
+
+.expanded-sheet__title-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--dt-spacing-8);
+  color: var(--dt-color-base-white);
+}
+
+.expanded-sheet__title {
+  font-size: var(--dt-typography-fontSize-4xl);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  margin: 0;
+  text-shadow: 0 2px 8px var(--dt-color-semantic-background-overlayLight);
+}
+
+.expanded-sheet__year {
+  font-size: var(--dt-typography-fontSize-2xl);
+  font-weight: var(--dt-typography-fontWeight-medium);
+  opacity: 0.9;
+}
+
+.expanded-sheet__body {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--dt-spacing-6) var(--dt-spacing-6) var(--dt-spacing-12);
+}
+
+/* Glass fallbacks: the scrim goes near-solid without blur, and gets a defined
+   edge under high contrast. */
+@media (prefers-reduced-transparency: reduce) {
+  .expanded-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 6, 10, 0.86);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .expanded-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.92);
+  }
+
+  .expanded-modal-panel,
+  .expanded-sheet-inner {
+    outline: 2px solid currentColor;
+  }
 }
 
 /* Narrow desktop: stack to single column so two-column doesn't feel cramped.

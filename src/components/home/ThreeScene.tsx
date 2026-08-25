@@ -223,6 +223,9 @@ const ThreeScene = memo(
           frameloop={trackScroll && idle ? 'never' : 'always'}
           gl={getRendererOptions(isMobile)}
           className={asBackground ? 'fixed-viewport-layer' : undefined}
+          // Decorative: keeps the canvas out of the landmark structure.
+          aria-hidden
+          role="presentation"
           style={{
             position: asBackground ? 'fixed' : 'absolute',
             top: 0,

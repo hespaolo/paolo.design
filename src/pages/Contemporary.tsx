@@ -1,8 +1,7 @@
 import { memo, lazy, Suspense, useEffect } from 'react'
 import { useI18n } from '../i18n'
 import HomeBottomBar from '../components/home/HomeBottomBar'
-import Button from '../components/common/Button'
-import LangLink from '../components/common/LangLink'
+import ButtonLink from '../components/common/ButtonLink'
 import Seo from '../components/seo/Seo'
 import { useDeferredMount } from '../hooks/useDeferredMount'
 import './Home.css'
@@ -66,24 +65,18 @@ const Contemporary = memo(() => {
             {t('contemporary.facet_below')}
           </p>
           <div className="hero-cta-group">
-            <LangLink
+            <ButtonLink
               to="/match?standalone=true"
+              showHighlight
+              variant="match"
+              size="lg"
               aria-label={t('home.cta_match')}
-              style={{ textDecoration: 'none', display: 'inline-block' }}
             >
-              <Button showHighlight variant="match" size="lg">
-                {t('home.cta_match')}
-              </Button>
-            </LangLink>
-            <LangLink
-              to="/queer"
-              aria-label="Queer?"
-              style={{ textDecoration: 'none', display: 'inline-block' }}
-            >
-              <Button variant="outline-light" size="lg">
-                Queer?
-              </Button>
-            </LangLink>
+              {t('home.cta_match')}
+            </ButtonLink>
+            <ButtonLink to="/queer" variant="outline-light" size="lg" aria-label="Queer?">
+              Queer?
+            </ButtonLink>
           </div>
         </div>
       </div>

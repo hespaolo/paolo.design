@@ -7,6 +7,7 @@ import { useI18n } from '../i18n'
 import { renderRichText } from '../utils/renderRichText'
 import { getMailtoUrl } from '../config/contact'
 import { SITE_ORIGIN } from '../utils/seo'
+import Eyebrow from '../components/ui/Eyebrow'
 import './About.css'
 
 /** Moments in the order they happened. The years are the structure: this is a
@@ -81,7 +82,8 @@ const About = memo(() => {
     <div className="about-page">
       <Seo routeKey="about" extraJsonLd={jsonLd} />
 
-      <main className="about-inner">
+      {/* A div, not a second <main>: the app shell already provides the one main landmark. */}
+      <div className="about-inner">
         <header className="about-hero">
           <h1 className="about-title">
             {t('about.hero.title')
@@ -116,7 +118,9 @@ const About = memo(() => {
                     cardRefs.current[index] = element
                   }}
                 >
-                  <span className="about-card-year">{t(`about.moments.${step}.year`)}</span>
+                  <Eyebrow as="span" variant="quiet" className="about-card-year">
+                    {t(`about.moments.${step}.year`)}
+                  </Eyebrow>
                   <h2 className="about-card-title">
                     {link ? (
                       <a
@@ -170,7 +174,7 @@ const About = memo(() => {
             </ButtonLink>
           </div>
         </div>
-      </main>
+      </div>
 
       <Footer />
     </div>

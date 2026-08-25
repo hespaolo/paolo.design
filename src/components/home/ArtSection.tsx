@@ -2,8 +2,7 @@ import { memo, useRef, useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import { renderRichText } from '../../utils/renderRichText'
-import Button from '../common/Button'
-import LangLink from '../common/LangLink'
+import ButtonLink from '../common/ButtonLink'
 import './ArtSection.css'
 
 const ArtSection = memo(() => {
@@ -60,11 +59,16 @@ const ArtSection = memo(() => {
             </span>
           </h2>
           <p className="art-subtitle section-subtitle">{renderRichText(t('home.art.subtitle'))}</p>
-          <LangLink to="/art" className="art-cta-link" aria-label={t('home.art.cta')}>
-            <Button variant="primary" size="md" showHighlight>
-              {t('home.art.cta')}
-            </Button>
-          </LangLink>
+          <ButtonLink
+            to="/art"
+            variant="primary"
+            size="md"
+            showHighlight
+            className="art-cta-link"
+            aria-label={t('home.art.cta')}
+          >
+            {t('home.art.cta')}
+          </ButtonLink>
         </motion.div>
       </div>
     </section>

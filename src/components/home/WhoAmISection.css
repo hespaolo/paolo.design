@@ -234,10 +234,6 @@
 .triptych-card-back-label {
   margin: 0;
   font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  letter-spacing: var(--dt-typography-letterSpacing-meta);
-  text-transform: uppercase;
   color: var(--card-fg);
   opacity: 0.5;
 }
@@ -566,7 +562,7 @@
 
 @media (min-width: 2560px) {
   .whoami-sticky {
-    padding: clamp(120px, 8vh, 180px) 0;
+    padding: var(--dt-layout-section-yLarge) 0;
   }
   .whoami-container {
     max-width: 1480px;

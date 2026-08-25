@@ -8,32 +8,43 @@ import './ManifestoTeaser.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** `**a phrase**` in the copy marks what carries the gradient. */
-const ACCENT = /(\*\*[^*]+\*\*)/g
+/**
+ * Two markers in the copy: `**a phrase**` carries the gradient, `[[a phrase]]`
+ * is set on one line and never broken (it shrinks on phones instead).
+ */
+const MARKERS = /(\*\*[^*]+\*\*|\[\[[^\]]+\]\])/g
 
 interface Word {
   text: string
   accent: boolean
+  /** Kept on a single line, whatever the width. */
+  solid?: boolean
   /** A newline in the copy: rendered as a break, not as a word. */
   br?: boolean
 }
 
 /**
- * Words with their accent flag, tokenised from the copy *after* the markers are
+ * Words with their flags, tokenised from the copy *after* the markers are
  * stripped rather than between them. Splitting each marked part on its own put
  * the full stop after "**bold minimalism**" in a token of its own, and a lone
  * full stop preceded by a space is a typographic error the reader sees before
- * they see the effect. Adjacent accented words come back as one token so the
- * gradient runs across the phrase instead of restarting on every word.
+ * they see the effect. Adjacent words sharing a flag come back as one token so
+ * the gradient runs across the phrase instead of restarting on every word, and
+ * a one-line phrase is one span the browser cannot break.
  */
 function toWords(copy: string): Word[] {
   let plain = ''
   const accented: boolean[] = []
-  for (const part of copy.split(ACCENT)) {
+  const solidified: boolean[] = []
+  for (const part of copy.split(MARKERS)) {
     const isAccent = /^\*\*[^*]+\*\*$/.test(part)
-    const text = isAccent ? part.slice(2, -2) : part
+    const isSolid = /^\[\[[^\]]+\]\]$/.test(part)
+    const text = isAccent || isSolid ? part.slice(2, -2) : part
     plain += text
-    for (let i = 0; i < text.length; i++) accented.push(isAccent)
+    for (let i = 0; i < text.length; i++) {
+      accented.push(isAccent)
+      solidified.push(isSolid)
+    }
   }
 
   const words: Word[] = []
@@ -47,10 +58,14 @@ function toWords(copy: string): Word[] {
       continue
     }
     const start = match.index
-    const accent = match[0].split('').some((_, i) => accented[start + i])
+    const chars = match[0].split('')
+    const accent = chars.some((_, i) => accented[start + i])
+    const solid = chars.some((_, i) => solidified[start + i])
     const previous = words[words.length - 1]
-    if (accent && previous?.accent) previous.text += ` ${match[0]}`
-    else words.push({ text: match[0], accent })
+    const joins =
+      previous && !previous.br && previous.accent === accent && !!previous.solid === solid
+    if (joins && (accent || solid)) previous.text += ` ${match[0]}`
+    else words.push({ text: match[0], accent, solid: solid || undefined })
   }
   return words
 }
@@ -102,7 +117,7 @@ const ManifestoTeaser = memo(() => {
           ) : (
             <span
               key={`${word.text}-${i}`}
-              className={`home-manifesto-word${word.accent ? ' is-accent' : ''}`}
+              className={`home-manifesto-word${word.accent ? ' is-accent' : ''}${word.solid ? ' is-solid' : ''}`}
             >
               {word.text}{' '}
             </span>

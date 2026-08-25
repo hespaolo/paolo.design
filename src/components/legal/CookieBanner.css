@@ -32,6 +32,33 @@
   }
 }
 
+/* It leaves the way it came: back down and out, and it stays put at the end
+   until CookieBanner.tsx unmounts it (hence the forwards fill). */
+.cookie-banner.is-closing {
+  animation: cookie-banner-out var(--dt-transition-duration-normal)
+    var(--dt-transition-easing-easeOut) forwards;
+  pointer-events: none;
+}
+
+@keyframes cookie-banner-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--dt-spacing-7));
+  }
+}
+
+/* The match deck is a full-height screen with its controls at the bottom:
+   there the banner docks under the navbar instead of on top of the like and
+   nope buttons, which is where it landed on every first visit. */
+body:has(#match-page-container) .cookie-banner {
+  bottom: auto;
+  top: calc(var(--dt-spacing-18) + env(safe-area-inset-top, 0px));
+}
+
 .cookie-banner__message {
   margin: 0;
   flex: 1;
@@ -96,5 +123,46 @@
     bottom: var(--dt-spacing-8);
     max-width: 640px;
     padding: var(--dt-spacing-5) var(--dt-spacing-8);
+  }
+}
+
+/* Reduced motion still gets feedback, only shorter: a cross-fade both ways
+   instead of no entrance at all. */
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner {
+    animation: cookie-banner-fade 150ms var(--dt-transition-easing-default);
+  }
+
+  .cookie-banner.is-closing {
+    animation: cookie-banner-fade 150ms var(--dt-transition-easing-default) reverse forwards;
+  }
+
+  @keyframes cookie-banner-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* The glass becomes a solid: same ink as the rest of the chrome, no blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .cookie-banner {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .cookie-banner {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+    border-color: var(--dt-color-base-white);
+  }
+
+  .cookie-banner__btn {
+    border-color: var(--dt-color-base-white);
   }
 }

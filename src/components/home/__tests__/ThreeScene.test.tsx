@@ -18,6 +18,10 @@ import { I18nProvider } from '../../../i18n'
 // ThreeScene reads i18n for its failed-state retry panel.
 const render = (ui: ReactNode) => rtlRender(<I18nProvider defaultLang="en">{ui}</I18nProvider>)
 
+// The R3F canvas wrapper is aria-hidden too (it is decorative); the fallback
+// is the aria-hidden div without a role.
+const FALLBACK = 'div[aria-hidden]:not([role="presentation"])'
+
 describe('ThreeScene', () => {
   beforeEach(() => {
     vi.mocked(probeWebGL).mockReturnValue(false)
@@ -30,7 +34,7 @@ describe('ThreeScene', () => {
       </ThreeScene>,
     )
 
-    const fallback = container.querySelector('div[aria-hidden]')
+    const fallback = container.querySelector(FALLBACK)
     expect(fallback).toBeInTheDocument()
     expect(container.querySelector('canvas')).not.toBeInTheDocument()
   })
@@ -42,7 +46,7 @@ describe('ThreeScene', () => {
       </ThreeScene>,
     )
 
-    const fallback = container.querySelector('div[aria-hidden]')
+    const fallback = container.querySelector(FALLBACK)
     const style = fallback?.getAttribute('style') ?? ''
     // jsdom may convert color formats, so just verify background is set
     expect(style).toContain('background')
@@ -56,7 +60,7 @@ describe('ThreeScene', () => {
     )
 
     // When asBackground + webgl unavailable, ThreeScene portals to document.body
-    const fallback = document.body.querySelector('div[aria-hidden]')
+    const fallback = document.body.querySelector(FALLBACK)
     expect(fallback).toBeInTheDocument()
     expect(fallback?.getAttribute('style')).toContain('fixed')
   })
@@ -68,7 +72,7 @@ describe('ThreeScene', () => {
       </ThreeScene>,
     )
 
-    const fallback = container.querySelector('div[aria-hidden]')
+    const fallback = container.querySelector(FALLBACK)
     expect(fallback).toBeInTheDocument()
     expect(fallback?.getAttribute('style')).toContain('absolute')
   })
@@ -82,7 +86,7 @@ describe('ThreeScene', () => {
       </ThreeScene>,
     )
 
-    const fallback = container.querySelector('div[aria-hidden]')
+    const fallback = container.querySelector(FALLBACK)
     expect(fallback).not.toBeInTheDocument()
   })
 })

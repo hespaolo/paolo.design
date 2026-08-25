@@ -23,9 +23,6 @@
 
 .site-choice-title {
   margin: 0;
-  font-size: var(--dt-typography-fontSize-xs);
-  letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
-  text-transform: uppercase;
   opacity: 0.72;
 }
 
@@ -107,6 +104,28 @@
     animation: siteChoiceReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* And back the same way: the circle closes on the press point and the blur
+     returns, a little faster, and it holds the end frame until
+     SiteChoicePopover.tsx has unmounted it. */
+  @keyframes siteChoiceDismiss {
+    from {
+      clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 100%));
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      filter: blur(0);
+    }
+    to {
+      clip-path: circle(0% at var(--reveal-x, 50%) var(--reveal-y, 100%));
+      opacity: 0;
+      transform: translateX(-50%) scale(0.94);
+      filter: blur(8px);
+    }
+  }
+
+  .site-choice.is-closing {
+    animation: siteChoiceDismiss 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
   .site-choice-option {
     /* Each option arrives just after the tray, in order. */
     animation: siteChoiceOption 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -148,4 +167,64 @@
 
 .site-choice[data-surface='light'] .site-choice-option:focus-visible {
   outline-color: var(--dt-color-semantic-text-primary);
+}
+
+.site-choice.is-closing {
+  pointer-events: none;
+}
+
+/* Reduced motion still gets feedback, only shorter: a cross-fade both ways. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes siteChoiceFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .site-choice {
+    animation: siteChoiceFade 150ms var(--dt-transition-easing-default);
+  }
+
+  .site-choice.is-closing {
+    animation: siteChoiceFade 150ms var(--dt-transition-easing-default) reverse forwards;
+  }
+}
+
+/* The glass becomes a solid: ink on the dark pages, the cream on the light
+   ones, and no blur to pay for. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-choice {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-choice[data-surface='light'] {
+    background: var(--dt-color-semantic-background-secondary);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .site-choice {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--dt-color-base-white);
+  }
+
+  .site-choice-option {
+    border-color: var(--dt-color-base-white);
+  }
+
+  .site-choice[data-surface='light'] {
+    background: var(--dt-color-semantic-background-secondary);
+    border-color: var(--dt-color-semantic-text-primary);
+  }
+
+  .site-choice[data-surface='light'] .site-choice-option {
+    border-color: var(--dt-color-semantic-text-primary);
+  }
 }

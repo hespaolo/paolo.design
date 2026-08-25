@@ -1,6 +1,15 @@
-import { memo, useEffect, useState, useRef, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import type { SwipeItem } from './types'
+import { memo, useEffect, useLayoutEffect, useState, useRef, useCallback } from 'react'
+import {
+  animate,
+  motion,
+  useDragControls,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type PanInfo,
+} from 'framer-motion'
+import type { ExpandOrigin, SwipeItem } from './types'
+import { project as projectMomentum, spring } from '../../utils/springs'
 import { useI18n } from '../../i18n'
 import Button from '../common/Button'
 import { getMailtoUrl } from '../../config/contact'
@@ -14,14 +23,205 @@ import './ExpandedProjectView.css'
 
 const DESKTOP_BREAKPOINT = 1024
 
+// Apple's drawer numbers: response around 0.3 with a little bounce, because a
+// sheet is something you pull. The desktop panel is not pulled, so no bounce.
+const SHEET_SPRING = spring(0.35, 0.85)
+const PANEL_SPRING = spring(0.3, 1)
+const BACKDROP_FADE = { duration: 0.25 }
+
+type ProjectDetails = NonNullable<SwipeItem['projectDetails']>
+
+// Static icons, built once: the same element can be rendered in both branches.
+const CLOSE_ICON = (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={2}
+    stroke="currentColor"
+    width={24}
+    height={24}
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+)
+
+const EXTERNAL_LINK_ICON = (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={2}
+    stroke="currentColor"
+    width={16}
+    height={16}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+    />
+  </svg>
+)
+
+const CHECK_ICON = (
+  <svg
+    className="expanded-list__icon expanded-list__icon--check"
+    fill="currentColor"
+    viewBox="0 0 20 20"
+  >
+    <path
+      fillRule="evenodd"
+      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+      clipRule="evenodd"
+    />
+  </svg>
+)
+
+const HEART_ICON = (
+  <svg
+    className="expanded-list__icon expanded-list__icon--heart"
+    fill="currentColor"
+    viewBox="0 0 20 20"
+  >
+    <path
+      fillRule="evenodd"
+      d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+      clipRule="evenodd"
+    />
+  </svg>
+)
+
+const MAIL_ICON = (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="expanded-modal-cta__icon"
+  >
+    <path
+      d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M22 6L12 13L2 6"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)
+
+/** Icon + text rows (achievements, hobbies): same list, different icon. */
+const IconList = ({ items, icon }: { items: string[]; icon: React.ReactNode }) => (
+  <ul className="expanded-list">
+    {items.map((item, index) => (
+      <li key={index} className="expanded-list__item">
+        {icon}
+        <span className="expanded-list__text">{item}</span>
+      </li>
+    ))}
+  </ul>
+)
+
+/**
+ * The content column: description, role, steps, technologies, achievements,
+ * hobbies. Rendered once in the desktop panel and once in the mobile sheet,
+ * so it lives here rather than in the two branches.
+ */
+const ProjectDetailsContent = ({ details }: { details: ProjectDetails }) => {
+  const { t } = useI18n()
+  return (
+    <div className="expanded-details">
+      {details.description && (
+        <p className="expanded-details__text expanded-details__text--lead">
+          {renderRichText(details.description)}
+        </p>
+      )}
+      {details.role && <p className="expanded-details__text">{renderRichText(details.role)}</p>}
+      {details.steps && details.steps.length > 0 && (
+        <div>
+          <h3 className="expanded-details__heading expanded-details__heading--steps">
+            {t('match.expanded.section.steps')}
+          </h3>
+          <ol className="expanded-steps">
+            {details.steps.map((step, index) => (
+              <li key={index} className="expanded-steps__item">
+                <span aria-hidden className="expanded-steps__index">
+                  {index + 1}
+                </span>
+                <div>
+                  <h4 className="expanded-steps__title">{step.title}</h4>
+                  <p className="expanded-steps__text">{renderRichText(step.content)}</p>
+                  {step.link && (
+                    <a
+                      href={step.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="expanded-steps__link"
+                    >
+                      {step.linkLabel ?? step.link} ↗
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {details.technologies && details.technologies.length > 0 && (
+        <div className="expanded-tech">
+          {details.technologies.map((tech, index) => (
+            <span key={index} className="expanded-tech__chip">
+              {tech}
+            </span>
+          ))}
+        </div>
+      )}
+      {details.achievements && details.achievements.length > 0 && (
+        <IconList items={details.achievements} icon={CHECK_ICON} />
+      )}
+      {details.hobbies && details.hobbies.length > 0 && (
+        <div>
+          <h3 className="expanded-details__heading">{t('match.expanded.section.hobbies')}</h3>
+          <IconList items={details.hobbies} icon={HEART_ICON} />
+        </div>
+      )}
+    </div>
+  )
+}
+
 interface ExpandedProjectViewProps {
-  project: SwipeItem | null
+  project: SwipeItem
+  /** Where the opening control was pressed; the panel grows out of it. */
+  origin?: ExpandOrigin | null
   onClose: () => void
 }
 
-const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps) => {
+const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectViewProps) => {
   const { t } = useI18n()
-  const [isDesktop, setIsDesktop] = useState(false)
+  // Resolved synchronously: this view only ever mounts client-side, after a
+  // tap. Starting at `false` and flipping in an effect rendered the mobile
+  // sheet for one frame on desktop; and because the sheet is a drag surface,
+  // its presence registration outlived that frame (framer's usePresence
+  // never unregisters on unmount) and the exit animation could never
+  // complete, so the closed panel stayed mounted, invisible, on top of the deck.
+  const [isDesktop, setIsDesktop] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`).matches,
+  )
+  const reduceMotion = useReducedMotion()
 
   // NOBS shipped three live things, so its one "visit" link opens a chooser
   // instead of picking one of them for you.
@@ -62,22 +262,20 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
     return () => mql.removeEventListener('change', handler)
   }, [])
 
+  // The view now mounts only while a project is open (the page wraps it in
+  // AnimatePresence), so the lock lives for exactly its lifetime.
   useEffect(() => {
-    if (project) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = ''
     }
-  }, [project])
+  }, [])
 
   const handleEscape = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && project) onClose()
+      if (e.key === 'Escape') onClose()
     },
-    [project, onClose],
+    [onClose],
   )
 
   useEffect(() => {
@@ -87,355 +285,141 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
   // Trap focus inside the dialog (desktop panel and mobile sheet alike) and
   // restore it to the trigger on close.
-  useFocusTrap(modalRef, !!project)
+  useFocusTrap(modalRef, true)
 
-  if (!project) return null
+  // Desktop panel: scale from the control that opened it, not from the centre
+  // of the screen, so the spatial link between button and content is visible.
+  // Set before first paint; a transform-origin applied after the first frame
+  // would make the panel visibly jump.
+  useLayoutEffect(() => {
+    const el = modalRef.current
+    if (!el || !isDesktop) return
+    if (!origin) {
+      el.style.transformOrigin = ''
+      return
+    }
+    const rect = el.getBoundingClientRect()
+    el.style.transformOrigin = `${origin.x - rect.left}px ${origin.y - rect.top}px`
+  }, [isDesktop, origin])
+
+  // Mobile sheet: dragged 1:1 from its hero, dismissed where a flick would
+  // land, sprung back with the finger's velocity otherwise.
+  const sheetY = useMotionValue(0)
+  const dragControls = useDragControls()
+  const [offscreenY] = useState(() => (typeof window !== 'undefined' ? window.innerHeight : 1000))
+  // The scrim thins as the sheet is pulled down, so the page underneath comes
+  // back gradually and the gesture reads as reversible the whole way.
+  const sheetBackdropOpacity = useTransform(sheetY, [0, offscreenY], [1, 0])
+  const dismissing = useRef(false)
+
+  const startSheetDrag = useCallback(
+    (event: React.PointerEvent) => {
+      if (reduceMotion) return
+      dragControls.start(event)
+    },
+    [dragControls, reduceMotion],
+  )
+
+  const onSheetDragEnd = useCallback(
+    (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+      const height = modalRef.current?.offsetHeight ?? offscreenY
+      const projected = sheetY.get() + projectMomentum(info.velocity.y)
+      if (projected > height * 0.4 && !dismissing.current) {
+        dismissing.current = true
+        // Leave along the path it came in on, at the speed the hand let go.
+        animate(sheetY, height, {
+          ...spring(0.35, 1, { velocity: info.velocity.y }),
+          onComplete: onClose,
+        })
+      } else {
+        animate(sheetY, 0, spring(0.35, 0.8, { velocity: info.velocity.y }))
+      }
+    },
+    [offscreenY, onClose, sheetY],
+  )
 
   const images = project.imageUrls || (project.imageUrl ? [project.imageUrl] : [])
 
-  const stepsContent = project.projectDetails?.steps?.length ? (
-    <div>
-      <h3
-        style={{
-          fontSize: 'var(--dt-typography-fontSize-lg)',
-          fontWeight: 600,
-          color: 'var(--dt-color-semantic-text-primary)',
-          marginBottom: 'var(--dt-spacing-6)',
-        }}
-      >
-        {t('match.expanded.section.steps')}
-      </h3>
-      <ol
-        style={{
-          listStyle: 'none',
-          padding: 0,
-          margin: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 'var(--dt-spacing-8)',
-        }}
-      >
-        {project.projectDetails.steps.map((step, index) => (
-          <li key={index} style={{ display: 'flex', gap: 'var(--dt-spacing-4)' }}>
-            <span
-              aria-hidden
-              style={{
-                flexShrink: 0,
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                display: 'grid',
-                placeItems: 'center',
-                fontSize: 'var(--dt-typography-fontSize-sm)',
-                fontWeight: 600,
-                background: 'var(--dt-color-semantic-background-secondary)',
-                color: 'var(--dt-color-semantic-text-primary)',
-              }}
-            >
-              {index + 1}
-            </span>
-            <div>
-              <h4
-                style={{
-                  margin: 0,
-                  fontWeight: 600,
-                  color: 'var(--dt-color-semantic-text-primary)',
-                }}
-              >
-                {step.title}
-              </h4>
-              <p
-                style={{
-                  margin: 'var(--dt-spacing-1) 0 0',
-                  lineHeight: 1.6,
-                  color: 'var(--dt-color-semantic-text-secondary)',
-                  whiteSpace: 'pre-line',
-                }}
-              >
-                {renderRichText(step.content)}
-              </p>
-              {step.link && (
-                <a
-                  href={step.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-block',
-                    marginTop: 'var(--dt-spacing-2)',
-                    fontWeight: 600,
-                    color: 'var(--dt-color-semantic-text-primary)',
-                    textDecoration: 'underline',
-                    textUnderlineOffset: 3,
-                  }}
-                >
-                  {step.linkLabel ?? step.link} ↗
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  ) : null
+  // The two close buttons share one recipe (.expanded-close); the modifier
+  // keeps what differs, which is only where each one is pinned.
+  const renderCloseButton = (modifier: string) => (
+    <button
+      type="button"
+      onClick={handleClose}
+      className={`expanded-close ${modifier}`}
+      aria-label={t('aria.close')}
+    >
+      {CLOSE_ICON}
+    </button>
+  )
 
-  const heroSection = (
-    <>
-      {images.length > 0 && (
-        <div className="expanded-modal-panel__hero">
-          <img src={images[0]} alt={project.title} decoding="async" />
-          <div className="expanded-hero-gradient" aria-hidden />
-          <div className="expanded-hero-title-overlay">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'baseline',
-                justifyContent: 'space-between',
-                gap: 'var(--dt-spacing-4)',
-                marginBottom: 'var(--dt-spacing-2)',
-              }}
-            >
-              <h1 id="expanded-project-title">{project.title}</h1>
-              {project.year && <span className="expanded-hero-year">{project.year}</span>}
-            </div>
-            {project.context && project.id !== 1 && (
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: 'var(--dt-spacing-2)',
-                  marginBottom: 'var(--dt-spacing-2)',
-                  fontSize: 'var(--dt-typography-fontSize-sm)',
-                  opacity: 0.9,
-                }}
-              >
-                <span
-                  style={{
-                    padding: 'var(--dt-spacing-1) var(--dt-spacing-3)',
-                    borderRadius: 'var(--dt-border-radius-button)',
-                    border: '1px solid rgba(255,255,255,0.4)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.04em',
-                    fontSize: 'var(--dt-typography-fontSize-xs)',
-                    fontWeight: 600,
-                  }}
-                >
-                  {t(`project.context.${project.context}`)}
-                </span>
-                <span>
-                  {[
-                    project.client,
-                    project.teamSize != null
-                      ? project.teamSize <= 1
-                        ? t('project.meta.team.solo')
-                        : t('project.meta.team.value').replace('{n}', String(project.teamSize))
-                      : null,
-                    project.projectDetails?.duration,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>
-              </div>
-            )}
-            {project.company && !project.companyLink && (
-              <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>
-                {project.company}
-              </div>
-            )}
-            {project.companyLink && (
-              <a
-                href={project.companyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={event => {
-                  handleCompanyLinkClick()
-                  if (siteLinks) openSiteChoice(event)
-                }}
-                className="expanded-hero-visit-link"
-              >
-                <span>{project.company || 'Visit Project'}</span>
-                <svg
-                  aria-hidden="true"
-                  focusable="false"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  width={16}
-                  height={16}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                  />
-                </svg>
-              </a>
-            )}
-          </div>
+  const companyLine = project.company && !project.companyLink && (
+    <div className="expanded-hero-company">{project.company}</div>
+  )
+
+  const visitLink = project.companyLink && (
+    <a
+      href={project.companyLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={event => {
+        handleCompanyLinkClick()
+        if (siteLinks) openSiteChoice(event)
+      }}
+      className="expanded-hero-visit-link"
+    >
+      <span>{project.company || 'Visit Project'}</span>
+      {EXTERNAL_LINK_ICON}
+    </a>
+  )
+
+  const siteChoice = siteChoiceOpen && siteLinks && (
+    <SiteChoicePopover
+      links={siteLinks}
+      origin={siteChoiceOrigin.current}
+      projectId={project.id}
+      onClose={() => setSiteChoiceOpen(false)}
+    />
+  )
+
+  const heroSection = images.length > 0 && (
+    <div className="expanded-modal-panel__hero">
+      <img src={images[0]} alt={project.title} decoding="async" />
+      <div className="expanded-hero-gradient" aria-hidden />
+      <div className="expanded-hero-title-overlay">
+        <div className="expanded-hero-title-row">
+          <h1 id="expanded-project-title">{project.title}</h1>
+          {project.year && <span className="expanded-hero-year">{project.year}</span>}
         </div>
-      )}
-    </>
+        {project.context && project.id !== 1 && (
+          <div className="expanded-hero-meta">
+            <span className="expanded-hero-context-chip">
+              {t(`project.context.${project.context}`)}
+            </span>
+            <span>
+              {[
+                project.client,
+                project.teamSize != null
+                  ? project.teamSize <= 1
+                    ? t('project.meta.team.solo')
+                    : t('project.meta.team.value').replace('{n}', String(project.teamSize))
+                  : null,
+                project.projectDetails?.duration,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </span>
+          </div>
+        )}
+        {companyLine}
+        {visitLink}
+      </div>
+    </div>
   )
 
   const contentSection = (
     <div className="expanded-modal-panel__content" id="expanded-project-content-section">
-      {project.projectDetails && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}>
-          {project.projectDetails.description && (
-            <p
-              style={{
-                color: 'var(--dt-color-semantic-text-secondary)',
-                lineHeight: 1.6,
-                fontSize: 'var(--dt-typography-fontSize-lg)',
-                whiteSpace: 'pre-line',
-                margin: 0,
-              }}
-            >
-              {renderRichText(project.projectDetails.description)}
-            </p>
-          )}
-          {project.projectDetails.role && (
-            <p
-              style={{
-                color: 'var(--dt-color-semantic-text-secondary)',
-                lineHeight: 1.6,
-                whiteSpace: 'pre-line',
-                margin: 0,
-              }}
-            >
-              {renderRichText(project.projectDetails.role)}
-            </p>
-          )}
-          {stepsContent}
-          {project.projectDetails.technologies &&
-            project.projectDetails.technologies.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
-                {project.projectDetails.technologies.map((tech, index) => (
-                  <span
-                    key={index}
-                    style={{
-                      padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
-                      background: 'var(--dt-color-semantic-background-secondary)',
-                      borderRadius: 'var(--dt-border-radius-button)',
-                      fontSize: 'var(--dt-typography-fontSize-sm)',
-                      fontWeight: 500,
-                      color: 'var(--dt-color-semantic-text-secondary)',
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            )}
-          {project.projectDetails.achievements &&
-            project.projectDetails.achievements.length > 0 && (
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: 0,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 'var(--dt-spacing-4)',
-                }}
-              >
-                {project.projectDetails.achievements.map((achievement, index) => (
-                  <li
-                    key={index}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: 'var(--dt-spacing-4)',
-                    }}
-                  >
-                    <svg
-                      style={{
-                        width: 20,
-                        height: 20,
-                        color: 'var(--dt-color-semantic-text-accentGreen)',
-                        flexShrink: 0,
-                        marginTop: 4,
-                      }}
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}
-                    >
-                      {achievement}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
-            <div>
-              <h3
-                style={{
-                  fontSize: 'var(--dt-typography-fontSize-lg)',
-                  fontWeight: 600,
-                  color: 'var(--dt-color-semantic-text-primary)',
-                  marginBottom: 'var(--dt-spacing-4)',
-                }}
-              >
-                {t('match.expanded.section.hobbies')}
-              </h3>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: 0,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 'var(--dt-spacing-4)',
-                }}
-              >
-                {project.projectDetails.hobbies.map((hobby, index) => (
-                  <li
-                    key={index}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: 'var(--dt-spacing-4)',
-                    }}
-                  >
-                    <svg
-                      style={{
-                        width: 20,
-                        height: 20,
-                        color: '#3b82f6',
-                        flexShrink: 0,
-                        marginTop: 4,
-                      }}
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      style={{ color: 'var(--dt-color-semantic-text-secondary)', lineHeight: 1.6 }}
-                    >
-                      {hobby}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
+      {project.projectDetails && <ProjectDetailsContent details={project.projectDetails} />}
     </div>
   )
 
@@ -461,31 +445,9 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
     <div id="expanded-project-cta-section" className="expanded-modal-cta">
       <h2 className="expanded-modal-cta-title">{t('match.expanded.cta.title')}</h2>
       <p className="expanded-modal-cta-description">{t('match.expanded.cta.description')}</p>
-      <a href={getMailtoUrl()} style={{ textDecoration: 'none' }}>
+      <a href={getMailtoUrl()} className="expanded-modal-cta__link">
         <Button variant="primary" size="md" trackingLabel="expanded-project-email">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            style={{ marginRight: '8px' }}
-          >
-            <path
-              d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M22 6L12 13L2 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          {MAIL_ICON}
           <span>{t('common.cta.email')}</span>
         </Button>
       </a>
@@ -494,12 +456,13 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
 
   if (isDesktop) {
     return (
-      <AnimatePresence>
+      <>
         <motion.div
           className="expanded-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={BACKDROP_FADE}
           onClick={onClose}
           aria-hidden
         />
@@ -511,32 +474,13 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
             aria-labelledby="expanded-project-title"
             id="expanded-project-view-container"
             className="expanded-modal-panel"
-            initial={{ scale: 0.95, opacity: 0 }}
+            initial={{ scale: 0.92, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.95, opacity: 0 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            exit={{ scale: 0.92, opacity: 0 }}
+            transition={reduceMotion ? BACKDROP_FADE : PANEL_SPRING}
             onClick={e => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={handleClose}
-              className="expanded-modal-close"
-              aria-label={t('aria.close')}
-            >
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                width={24}
-                height={24}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            {renderCloseButton('expanded-modal-close')}
             <div className="expanded-modal-scroller">
               <div className="expanded-modal-top-row">
                 {heroSection}
@@ -545,29 +489,25 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
               {gallerySection}
               {ctaSection}
             </div>
-            {siteChoiceOpen && siteLinks && (
-              <SiteChoicePopover
-                links={siteLinks}
-                origin={siteChoiceOrigin.current}
-                projectId={project.id}
-                onClose={() => setSiteChoiceOpen(false)}
-              />
-            )}
+            {siteChoice}
           </motion.div>
         </div>
-      </AnimatePresence>
+      </>
     )
   }
 
   return (
-    <AnimatePresence>
+    <>
       <motion.div
         className="expanded-backdrop"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        style={{ opacity: sheetBackdropOpacity }}
         exit={{ opacity: 0 }}
+        transition={BACKDROP_FADE}
         onClick={onClose}
       />
+      {/* In from the bottom, out to the bottom, and draggable along that same
+          path: the sheet is one object that moves on one axis. Content
+          scrolls inside it; the hero at the top is the handle. */}
       <motion.div
         ref={modalRef}
         role="dialog"
@@ -576,337 +516,52 @@ const ExpandedProjectView = memo(({ project, onClose }: ExpandedProjectViewProps
         id="expanded-project-view-container"
         data-scrollable="true"
         className="expanded-sheet"
-        initial={{ scale: 0.9, opacity: 0, y: 50 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.9, opacity: 0, y: 50 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        style={{ y: sheetY }}
+        initial={reduceMotion ? { opacity: 0 } : { y: offscreenY }}
+        animate={reduceMotion ? { opacity: 1 } : { y: 0 }}
+        exit={reduceMotion ? { opacity: 0 } : { y: offscreenY }}
+        transition={reduceMotion ? BACKDROP_FADE : SHEET_SPRING}
+        drag={reduceMotion ? false : 'y'}
+        dragListener={false}
+        dragControls={dragControls}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        // Pulling up past the top meets a stiff rubber band: there is nothing
+        // more up there. Pulling down follows the finger 1:1.
+        dragElastic={{ top: 0.08, bottom: 1 }}
+        dragMomentum={false}
+        onDragEnd={onSheetDragEnd}
         onClick={e => e.stopPropagation()}
       >
         <div id="expanded-project-view-content" className="expanded-sheet-inner">
-          <button
-            type="button"
-            onClick={handleClose}
-            className="expanded-sheet-close"
-            aria-label={t('aria.close')}
-          >
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              width={24}
-              height={24}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          {renderCloseButton('expanded-sheet-close')}
           {images.length > 0 && (
             <div
               id="expanded-project-hero-section"
-              style={{
-                position: 'relative',
-                width: '100%',
-                height: '60vh',
-                minHeight: 500,
-                overflow: 'hidden',
-              }}
+              className="expanded-sheet-handle expanded-sheet__hero"
+              onPointerDown={startSheetDrag}
             >
-              <img
-                src={images[0]}
-                alt={project.title}
-                decoding="async"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%)',
-                }}
-              />
-              <div
-                id="expanded-project-title-overlay"
-                style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  padding: 'var(--dt-spacing-8)',
-                  color: 'white',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    justifyContent: 'space-between',
-                    gap: 'var(--dt-spacing-4)',
-                    marginBottom: 'var(--dt-spacing-2)',
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: 'var(--dt-typography-fontSize-4xl)',
-                      fontWeight: 700,
-                      margin: 0,
-                      textShadow: '0 2px 8px rgba(0,0,0,0.4)',
-                    }}
-                  >
-                    {project.title}
-                  </h1>
-                  {project.year && (
-                    <span
-                      style={{
-                        fontSize: 'var(--dt-typography-fontSize-2xl)',
-                        fontWeight: 500,
-                        opacity: 0.9,
-                      }}
-                    >
-                      {project.year}
-                    </span>
-                  )}
+              <div className="expanded-sheet-grabber" aria-hidden="true" />
+              <img src={images[0]} alt={project.title} decoding="async" />
+              <div className="expanded-sheet__hero-gradient" />
+              <div id="expanded-project-title-overlay" className="expanded-sheet__title-overlay">
+                <div className="expanded-hero-title-row">
+                  <h1 className="expanded-sheet__title">{project.title}</h1>
+                  {project.year && <span className="expanded-sheet__year">{project.year}</span>}
                 </div>
-                {project.company && !project.companyLink && (
-                  <div style={{ fontSize: 'var(--dt-typography-fontSize-lg)', opacity: 0.9 }}>
-                    {project.company}
-                  </div>
-                )}
-                {project.companyLink && (
-                  <a
-                    href={project.companyLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 'var(--dt-spacing-2)',
-                      marginTop: 'var(--dt-spacing-4)',
-                      padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
-                      background: 'rgba(255,255,255,0.2)',
-                      backdropFilter: 'blur(var(--dt-effect-blur-sm))',
-                      borderRadius: 'var(--dt-border-radius-button)',
-                      border: '1px solid rgba(255,255,255,0.3)',
-                      color: 'white',
-                      fontSize: 'var(--dt-typography-fontSize-sm)',
-                      fontWeight: 500,
-                      textDecoration: 'none',
-                    }}
-                    onClick={event => {
-                      handleCompanyLinkClick()
-                      if (siteLinks) openSiteChoice(event)
-                    }}
-                  >
-                    {project.company || 'Visit Project'}
-                    <svg
-                      aria-hidden="true"
-                      focusable="false"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={2}
-                      stroke="currentColor"
-                      width={16}
-                      height={16}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                      />
-                    </svg>
-                  </a>
-                )}
+                {companyLine}
+                {visitLink}
               </div>
             </div>
           )}
-          <div
-            style={{
-              maxWidth: '56rem',
-              margin: '0 auto',
-              padding: 'var(--dt-spacing-6) var(--dt-spacing-6) var(--dt-spacing-12)',
-            }}
-          >
-            {project.projectDetails && (
-              <div
-                style={{ display: 'flex', flexDirection: 'column', gap: 'var(--dt-spacing-14)' }}
-              >
-                {project.projectDetails.description && (
-                  <p
-                    style={{
-                      color: 'var(--dt-color-semantic-text-secondary)',
-                      lineHeight: 1.6,
-                      fontSize: 'var(--dt-typography-fontSize-lg)',
-                      whiteSpace: 'pre-line',
-                      margin: 0,
-                    }}
-                  >
-                    {renderRichText(project.projectDetails.description)}
-                  </p>
-                )}
-                {project.projectDetails.role && (
-                  <p
-                    style={{
-                      color: 'var(--dt-color-semantic-text-secondary)',
-                      lineHeight: 1.6,
-                      whiteSpace: 'pre-line',
-                      margin: 0,
-                    }}
-                  >
-                    {renderRichText(project.projectDetails.role)}
-                  </p>
-                )}
-                {stepsContent}
-                {project.projectDetails.technologies &&
-                  project.projectDetails.technologies.length > 0 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dt-spacing-2)' }}>
-                      {project.projectDetails.technologies.map((tech, index) => (
-                        <span
-                          key={index}
-                          style={{
-                            padding: 'var(--dt-spacing-2) var(--dt-spacing-4)',
-                            background: 'var(--dt-color-semantic-background-secondary)',
-                            borderRadius: 'var(--dt-border-radius-button)',
-                            fontSize: 'var(--dt-typography-fontSize-sm)',
-                            fontWeight: 500,
-                            color: 'var(--dt-color-semantic-text-secondary)',
-                          }}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                {project.projectDetails.achievements &&
-                  project.projectDetails.achievements.length > 0 && (
-                    <ul
-                      style={{
-                        listStyle: 'none',
-                        padding: 0,
-                        margin: 0,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 'var(--dt-spacing-4)',
-                      }}
-                    >
-                      {project.projectDetails.achievements.map((achievement, index) => (
-                        <li
-                          key={index}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'flex-start',
-                            gap: 'var(--dt-spacing-4)',
-                          }}
-                        >
-                          <svg
-                            style={{
-                              width: 20,
-                              height: 20,
-                              color: 'var(--dt-color-semantic-text-accentGreen)',
-                              flexShrink: 0,
-                              marginTop: 4,
-                            }}
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                          <span
-                            style={{
-                              color: 'var(--dt-color-semantic-text-secondary)',
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {achievement}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                {project.projectDetails.hobbies && project.projectDetails.hobbies.length > 0 && (
-                  <div>
-                    <h3
-                      style={{
-                        fontSize: 'var(--dt-typography-fontSize-lg)',
-                        fontWeight: 600,
-                        color: 'var(--dt-color-semantic-text-primary)',
-                        marginBottom: 'var(--dt-spacing-4)',
-                      }}
-                    >
-                      {t('match.expanded.section.hobbies')}
-                    </h3>
-                    <ul
-                      style={{
-                        listStyle: 'none',
-                        padding: 0,
-                        margin: 0,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 'var(--dt-spacing-4)',
-                      }}
-                    >
-                      {project.projectDetails.hobbies.map((hobby, index) => (
-                        <li
-                          key={index}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'flex-start',
-                            gap: 'var(--dt-spacing-4)',
-                          }}
-                        >
-                          <svg
-                            style={{
-                              width: 20,
-                              height: 20,
-                              color: '#3b82f6',
-                              flexShrink: 0,
-                              marginTop: 4,
-                            }}
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                          <span
-                            style={{
-                              color: 'var(--dt-color-semantic-text-secondary)',
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {hobby}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            )}
+          <div className="expanded-sheet__body">
+            {project.projectDetails && <ProjectDetailsContent details={project.projectDetails} />}
             {gallerySection}
             {ctaSection}
           </div>
         </div>
-        {siteChoiceOpen && siteLinks && (
-          <SiteChoicePopover
-            links={siteLinks}
-            origin={siteChoiceOrigin.current}
-            projectId={project.id}
-            onClose={() => setSiteChoiceOpen(false)}
-          />
-        )}
+        {siteChoice}
       </motion.div>
-    </AnimatePresence>
+    </>
   )
 })
 

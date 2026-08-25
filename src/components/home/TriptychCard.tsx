@@ -1,6 +1,7 @@
 import { forwardRef, memo, Fragment, useId, useMemo, useState, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Chip from '../ui/Chip'
+import Eyebrow from '../ui/Eyebrow'
 import ButtonLink from '../common/ButtonLink'
 import { renderRichText } from '../../utils/renderRichText'
 import { getMidVariantUrl, getResponsiveImageProps } from '../../utils/imageVariants'
@@ -168,7 +169,9 @@ const TriptychCard = memo(
                 keyboard has no card to tap, and the front face is inert while
                 the back is showing. */}
             <div className="triptych-card-back-head">
-              <p className="triptych-card-back-label">{plainHeading}</p>
+              <Eyebrow variant="meta" className="triptych-card-back-label">
+                {plainHeading}
+              </Eyebrow>
               <button
                 type="button"
                 className="triptych-card-back-close tap-44"

@@ -129,14 +129,10 @@ body.match-page {
 }
 
 .home-byline {
-  font-size: var(--dt-typography-fontSize-sm);
-  letter-spacing: var(--dt-typography-letterSpacing-extraWide);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
   margin: var(--dt-spacing-3) 0 0 0;
   text-align: left;
   color: var(--dt-color-semantic-text-primary);
   padding-left: var(--dt-spacing-1);
-  text-transform: uppercase;
 }
 
 .home-subtitle {
@@ -222,7 +218,7 @@ body.match-page {
   .home-title {
     font-size: var(--dt-typography-fontSize-responsive-hero-clamp);
     text-align: center;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--dt-typography-letterSpacing-tighter);
   }
 
   .home-title-br {

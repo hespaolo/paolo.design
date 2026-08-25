@@ -1,8 +1,10 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { AnimationEvent } from 'react'
 import { useI18n } from '../../i18n'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { trackClick } from '../../utils/analytics'
 import type { ProjectSiteLink } from '../../config/projectSiteLinks'
+import Eyebrow from '../ui/Eyebrow'
 import './SiteChoicePopover.css'
 
 export interface SiteChoicePopoverProps {
@@ -14,6 +16,10 @@ export interface SiteChoicePopoverProps {
   projectId?: number | string
 }
 
+/* Longer than the exit animation, so `onClose` still fires when the animation
+   never runs (an old browser, a test runner). */
+const EXIT_FALLBACK_MS = 450
+
 /**
  * Three deliveries, one button.
  *
@@ -22,10 +28,16 @@ export interface SiteChoicePopoverProps {
  * every other project, the one button opens this: a small glass tray that grows
  * out of the point you pressed, in the same language as the panels on the
  * services page.
+ *
+ * The callers mount it while open and drop it on `onClose`, so the exit lives
+ * here: every close first shrinks the tray back into the press point, and only
+ * then hands over to `onClose`.
  */
 const SiteChoicePopover = memo(({ links, origin, onClose, projectId }: SiteChoicePopoverProps) => {
   const { t } = useI18n()
   const trayRef = useRef<HTMLDivElement>(null)
+  const [closing, setClosing] = useState(false)
+  const exitTimer = useRef<number | null>(null)
 
   useFocusTrap(trayRef, true)
 
@@ -44,12 +56,36 @@ const SiteChoicePopover = memo(({ links, origin, onClose, projectId }: SiteChoic
     trayRef.current?.querySelector<HTMLAnchorElement>('a')?.focus()
   }, [])
 
+  useEffect(
+    () => () => {
+      if (exitTimer.current !== null) window.clearTimeout(exitTimer.current)
+    },
+    [],
+  )
+
+  const requestClose = useCallback(() => {
+    if (exitTimer.current !== null) return
+    setClosing(true)
+    exitTimer.current = window.setTimeout(onClose, EXIT_FALLBACK_MS)
+  }, [onClose])
+
+  const handleAnimationEnd = useCallback(
+    (event: AnimationEvent<HTMLDivElement>) => {
+      // The options' entrance ends bubble up here too: only the tray's own
+      // exit hands over.
+      if (!closing || event.target !== event.currentTarget) return
+      if (exitTimer.current !== null) window.clearTimeout(exitTimer.current)
+      onClose()
+    },
+    [closing, onClose],
+  )
+
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
-      if (!trayRef.current?.contains(event.target as Node)) onClose()
+      if (!trayRef.current?.contains(event.target as Node)) requestClose()
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') requestClose()
     }
     // Pointer events on the document, not a scrim: a scrim over a tray this
     // small reads as a modal, and this is a choice, not a step.
@@ -59,7 +95,7 @@ const SiteChoicePopover = memo(({ links, origin, onClose, projectId }: SiteChoic
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [onClose])
+  }, [requestClose])
 
   const handlePick = useCallback(
     (link: ProjectSiteLink) => {
@@ -68,20 +104,23 @@ const SiteChoicePopover = memo(({ links, origin, onClose, projectId }: SiteChoic
         project_id: String(projectId ?? ''),
         destination: link.url,
       })
-      onClose()
+      requestClose()
     },
-    [onClose, projectId],
+    [requestClose, projectId],
   )
 
   return (
     <div
-      className="site-choice"
+      className={`site-choice${closing ? ' is-closing' : ''}`}
       role="dialog"
       aria-modal="false"
       aria-label={t('project.site_choice.title')}
       ref={trayRef}
+      onAnimationEnd={handleAnimationEnd}
     >
-      <p className="site-choice-title">{t('project.site_choice.title')}</p>
+      <Eyebrow variant="quiet" className="site-choice-title">
+        {t('project.site_choice.title')}
+      </Eyebrow>
       <ul className="site-choice-list">
         {links.map(link => (
           <li key={link.id}>

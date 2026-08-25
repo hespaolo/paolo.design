@@ -112,7 +112,7 @@
 /* ─────────────────── The one loud thing ─────────────────── */
 
 .manifesto-rule {
-  margin: clamp(56px, 9vh, 104px) 0;
+  margin: var(--dt-layout-section-y) 0;
   padding: clamp(32px, 6vw, 64px) clamp(24px, 5vw, 56px);
   border-radius: var(--dt-border-radius-cardXl, 20px);
   background: var(--dt-color-base-black);
@@ -132,7 +132,7 @@
 /* ─────────────────── North stars ─────────────────── */
 
 .manifesto-stars {
-  margin-top: clamp(56px, 9vh, 104px);
+  margin-top: var(--dt-layout-section-y);
 }
 
 .manifesto-stars-rail {

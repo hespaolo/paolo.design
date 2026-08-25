@@ -10,9 +10,9 @@
   --manifesto-ink: var(--dt-color-semantic-text-primary);
   max-width: 760px;
   margin: 0 auto;
-  /* Taller than the blocks around it on purpose: this is the one place on the
-     home page that asks to be read rather than scanned. */
-  padding: clamp(96px, 18vh, 200px) var(--dt-spacing-6);
+  /* The home rhythm, top and bottom: this is the one place on the home page
+     that asks to be read rather than scanned, and it gets the full step. */
+  padding: var(--dt-layout-section-yLarge) var(--dt-spacing-6);
   text-align: center;
 }
 
@@ -56,6 +56,18 @@
   color: transparent;
   /* Safari paints a clipped background one pixel short at some sizes. */
   padding-right: 0.02em;
+  /* The phrase sits on a line of its own (the copy breaks before it) and must
+     never be hyphenated across two: "mini-malism" split in half is not a pop. */
+  white-space: nowrap;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* A `[[phrase]]` in the copy: one line, never broken. */
+.home-manifesto-word.is-solid {
+  white-space: nowrap;
+  hyphens: manual;
+  -webkit-hyphens: manual;
 }
 
 /* Reduced motion, and the prerendered HTML before hydration: full ink. */
@@ -85,5 +97,14 @@
     text-align-last: center;
     hyphens: auto;
     -webkit-hyphens: auto;
+  }
+
+  /* The one-line phrase is wider than a phone at 22px («può farlo anche mio
+     cugino». measures 363px, the column 324 to 354). It gives up a point or
+     two of size rather than a line break: the slope is the measured width of
+     that phrase per px of font size against the column, which is the viewport
+     minus the two 18px gutters. */
+  .home-manifesto-word.is-solid {
+    font-size: min(1em, calc(6vw - 2.4px));
   }
 }

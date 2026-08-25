@@ -109,6 +109,11 @@
   .btn:active:not(:disabled) {
     transform: none;
   }
+
+  /* The press still answers without motion: the fill dims instead of shrinking. */
+  .btn:active:not(:disabled) {
+    opacity: 0.85;
+  }
 }
 
 /* ----------------------------------------------------------------- sizes -- */

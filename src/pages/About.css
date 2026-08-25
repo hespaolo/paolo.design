@@ -55,7 +55,7 @@
 
 .about-prose {
   max-width: var(--about-measure);
-  margin: clamp(48px, 8vh, 88px) 0 0;
+  margin: var(--dt-layout-section-y) 0 0;
   display: flex;
   flex-direction: column;
   gap: clamp(16px, 2.4vh, 24px);
@@ -69,13 +69,13 @@
 }
 
 .about-prose--outro {
-  margin-top: clamp(48px, 8vh, 88px);
+  margin-top: var(--dt-layout-section-y);
 }
 
 /* ─────────────────────────── The rail ─────────────────────────── */
 
 .about-rail-section {
-  margin-top: clamp(48px, 8vh, 88px);
+  margin-top: var(--dt-layout-section-y);
 }
 
 .about-rail {
@@ -120,9 +120,6 @@
 }
 
 .about-card-year {
-  font-size: var(--dt-typography-fontSize-xs);
-  letter-spacing: var(--dt-typography-letterSpacing-eyebrow);
-  text-transform: uppercase;
   color: var(--dt-color-semantic-text-secondary);
 }
 
@@ -193,9 +190,17 @@
     transform var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
 }
 
-/* The overlap. Each disc slides onto the one before it. */
+/* The overlap. Each disc slides onto the one before it. A disc is covered on
+   both sides, so 34px minus twice the overlap has to leave the 24px WCAG 2.5.8
+   asks for: 4px leaves 26. The hit area (.tap-44) is 44px tall but no wider
+   than the pitch, so a thumb aiming between two discs is not claimed by the
+   wrong one. */
 .about-dot + .about-dot {
-  margin-left: -10px;
+  margin-left: -4px;
+}
+
+.about-dot {
+  --tap-min: 30px;
 }
 
 .about-dot[aria-current] {
@@ -214,7 +219,7 @@
 /* ─────────────────────────── Close ─────────────────────────── */
 
 .about-cta {
-  margin-top: clamp(48px, 8vh, 88px);
+  margin-top: var(--dt-layout-section-y);
   padding-top: clamp(28px, 4vh, 40px);
   border-top: 1px solid var(--dt-color-semantic-border-ink);
   max-width: var(--about-measure);

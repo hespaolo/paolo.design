@@ -1,6 +1,7 @@
 import { memo, useEffect, useState, useCallback, Fragment } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useI18n } from '../../i18n'
+import Eyebrow from '../ui/Eyebrow'
 
 // Debug mode: set to true to keep tutorial always visible
 const DEBUG_MODE = false
@@ -59,20 +60,26 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
 
             {/* Open Project indicator - top */}
             <div className="match-tutorial-indicator match-tutorial-open-project">
-              <span className="match-tutorial-label">{t('match.tutorial.open_project')}</span>
+              <Eyebrow as="span" variant="meta" className="match-tutorial-label">
+                {t('match.tutorial.open_project')}
+              </Eyebrow>
               <img src={RIGHT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
             </div>
 
             {/* Last Photo indicator - left side */}
             <div className="match-tutorial-indicator match-tutorial-last-photo">
               <img src={LEFT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
-              <span className="match-tutorial-label">{t('match.tutorial.last_photo')}</span>
+              <Eyebrow as="span" variant="meta" className="match-tutorial-label">
+                {t('match.tutorial.last_photo')}
+              </Eyebrow>
             </div>
 
             {/* Next Photo indicator - right side */}
             <div className="match-tutorial-indicator match-tutorial-next-photo">
               <img src={RIGHT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
-              <span className="match-tutorial-label">{t('match.tutorial.next_photo')}</span>
+              <Eyebrow as="span" variant="meta" className="match-tutorial-label">
+                {t('match.tutorial.next_photo')}
+              </Eyebrow>
             </div>
           </div>
 
@@ -81,13 +88,15 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
             {/* Previous Project indicator - bottom left */}
             <div className="match-tutorial-indicator match-tutorial-previous-project">
               <img src={LEFT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
-              <span className="match-tutorial-label">{t('match.tutorial.previous_project')}</span>
+              <Eyebrow as="span" variant="meta" className="match-tutorial-label">
+                {t('match.tutorial.previous_project')}
+              </Eyebrow>
             </div>
 
             {/* Like Project indicator - bottom right */}
             <div className="match-tutorial-indicator match-tutorial-like-project">
               <img src={RIGHT_HAND_TUTORIAL} alt="" className="match-tutorial-hand" />
-              <span className="match-tutorial-label">
+              <Eyebrow as="span" variant="meta" className="match-tutorial-label">
                 {t('match.tutorial.like_project')
                   .split(' ')
                   .map((word, index, array) => (
@@ -96,12 +105,14 @@ const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
                       {index < array.length - 1 && <br />}
                     </Fragment>
                   ))}
-              </span>
+              </Eyebrow>
             </div>
           </div>
 
           {/* Tap to dismiss hint */}
-          <div className="match-tutorial-dismiss-hint">{t('match.tutorial.tap_to_dismiss')}</div>
+          <Eyebrow as="div" variant="tag" className="match-tutorial-dismiss-hint">
+            {t('match.tutorial.tap_to_dismiss')}
+          </Eyebrow>
         </motion.div>
       )}
     </AnimatePresence>

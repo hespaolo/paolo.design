@@ -39,7 +39,7 @@
 .ds-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 140px var(--dt-spacing-8) var(--dt-spacing-16);
+  padding: var(--dt-layout-page-top) var(--dt-spacing-8) var(--dt-layout-page-bottom);
 }
 
 /* -------------------------------- header -------------------------------- */
@@ -48,7 +48,7 @@
   margin: 0;
   font-family: var(--dt-typography-fontFamily-heading);
   font-size: clamp(40px, 7vw, 76px);
-  line-height: 0.95;
+  line-height: var(--dt-typography-lineHeight-tight);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
 }
 
@@ -76,7 +76,7 @@
 .ds-surface-switch {
   display: inline-flex;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: var(--dt-border-radius-button);
   border: 1px solid var(--ds-border);
   background: var(--ds-surface);
 }
@@ -90,7 +90,7 @@
   font-size: var(--dt-typography-fontSize-sm);
   min-height: 36px;
   padding: 0 var(--dt-spacing-5);
-  border-radius: 999px;
+  border-radius: var(--dt-border-radius-button);
   cursor: pointer;
   transition:
     background 180ms ease,
@@ -124,7 +124,7 @@
   text-decoration: none;
   color: var(--ds-muted);
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--dt-border-radius-sm);
   background: var(--ds-surface);
 }
 
@@ -136,8 +136,8 @@
 /* ------------------------------- sections ------------------------------- */
 
 .ds-section {
-  padding-top: var(--dt-spacing-16);
-  scroll-margin-top: 100px;
+  padding-top: var(--dt-layout-section-y);
+  scroll-margin-top: var(--dt-spacing-20);
 }
 
 .ds-section + .ds-section {
@@ -220,8 +220,8 @@
 .ds-key {
   display: block;
   font-family: monospace;
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: var(--dt-typography-fontSize-2xs);
+  line-height: var(--dt-typography-lineHeight-normal);
   word-break: break-word;
   color: var(--ds-fg);
 }
@@ -229,8 +229,8 @@
 .ds-val {
   display: block;
   font-family: monospace;
-  font-size: 10px;
-  line-height: 1.6;
+  font-size: var(--dt-typography-fontSize-2xs);
+  line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--ds-faint);
   word-break: break-word;
 }
@@ -329,15 +329,12 @@
 
 .ds-matrix-head {
   font-family: monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--dt-color-semantic-text-onDarkMuted);
 }
 
 .ds-matrix-label {
   font-family: monospace;
-  font-size: 11px;
+  font-size: var(--dt-typography-fontSize-2xs);
   color: var(--dt-color-semantic-text-onDarkSubtle);
 }
 
@@ -433,7 +430,7 @@
   appearance: none;
   min-height: 36px;
   padding: 0 var(--dt-spacing-4);
-  border-radius: 999px;
+  border-radius: var(--dt-border-radius-button);
   border: 1px solid var(--ds-border);
   background: var(--ds-surface);
   color: var(--ds-fg);
@@ -454,7 +451,7 @@
 
 @media (max-width: 768px) {
   .ds-inner {
-    padding: 110px var(--dt-spacing-5) var(--dt-spacing-12);
+    padding: var(--dt-layout-page-top) var(--dt-spacing-5) var(--dt-layout-page-bottom);
   }
 
   .ds-row {
@@ -496,7 +493,7 @@
   min-width: var(--dt-size-button-sm);
   min-height: var(--dt-size-button-sm);
   border: 1px dashed var(--dt-color-semantic-text-match);
-  border-radius: 6px;
+  border-radius: var(--dt-border-radius-sm);
 }
 
 .ds-tap-demo[data-capped]::after {
@@ -508,4 +505,112 @@
   color: var(--dt-color-base-white);
   background: var(--dt-color-semantic-background-glass);
   outline: 1px solid var(--dt-color-semantic-border-glass);
+}
+
+/* ---------------------------- chip and eyebrow ---------------------------- */
+
+/* The atoms carry no colour of their own, so the specimen lends them the dark
+   cell's palette; a page would hand them its own. */
+.ds-atom-chip {
+  border-color: var(--dt-color-semantic-border-glass);
+  background: var(--dt-color-semantic-background-glassSubtle);
+  color: var(--dt-color-base-white);
+}
+
+.ds-atom-eyebrow {
+  color: var(--dt-color-semantic-text-onDark);
+}
+
+.ds-variant-desc {
+  max-width: 30ch;
+  font-size: var(--dt-typography-fontSize-xs);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-semantic-text-onDarkSubtle);
+}
+
+/* ---------------------------- segmented control ---------------------------- */
+
+/* Two wide cells, not the variants grid: a segmented control is as wide as
+   its labels, and the 200px columns cut "Everything else" in half. */
+.ds-seg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: var(--dt-spacing-4);
+}
+
+/* the cell aligns its children to the start; a fill row wants the whole width */
+.ds-seg-fill {
+  align-self: stretch;
+}
+
+/* the panel each specimen tab controls: one line, in the cell's own colour */
+.ds-seg-panel {
+  font-size: var(--dt-typography-fontSize-xs);
+  line-height: var(--dt-typography-lineHeight-normal);
+  opacity: 0.7;
+}
+
+/* ----------------------------- editorial cage ----------------------------- */
+
+/* A schematic, not to scale: the inner box is the column every long page
+   pours its text into, the bands around it are the four page tokens. */
+.ds-cage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 var(--dt-spacing-8);
+  border: 1px dashed var(--ds-border);
+  border-radius: var(--dt-border-radius-chip, 12px);
+  background: var(--ds-surface);
+}
+
+.ds-cage-inner {
+  position: absolute;
+  inset: 22% 14% 16%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dt-color-semantic-text-match);
+  border-radius: var(--dt-border-radius-sm);
+}
+
+.ds-cage-tag {
+  position: absolute;
+  font-family: monospace;
+  font-size: var(--dt-typography-fontSize-2xs);
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.ds-cage-inner .ds-cage-tag {
+  position: static;
+  color: var(--dt-color-semantic-text-match);
+}
+
+.ds-cage-tag--top {
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ds-cage-tag--bottom {
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ds-cage-tag--left {
+  left: 2%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+}
+
+.ds-cage-tag--right {
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
 }

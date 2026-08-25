@@ -1,8 +1,9 @@
 import { memo, useEffect, useMemo, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import SwipeTinder from '../components/match/SwipeTinder'
 import ExpandedProjectView from '../components/match/ExpandedProjectView'
 import MatchTutorial from '../components/match/MatchTutorial'
-import type { SwipeItem } from '../components/match/types'
+import type { ExpandOrigin, SwipeItem } from '../components/match/types'
 import { useI18n } from '../i18n'
 import { useExpansion } from '../contexts/ExpansionContext'
 import { useMatchPageEffects } from '../hooks/useMatchPageEffects'
@@ -15,6 +16,7 @@ import './Match.css'
 
 const Match = memo(() => {
   const [expandedProject, setExpandedProject] = useState<SwipeItem | null>(null)
+  const [expandOrigin, setExpandOrigin] = useState<ExpandOrigin | null>(null)
   const { setIsExpanded } = useExpansion()
   const { t } = useI18n()
   const { location, standalone } = useRoutePageState()
@@ -52,9 +54,24 @@ const Match = memo(() => {
         items={items}
         onSwipeLeft={item => trackSwipe('left', item)}
         onSwipeRight={item => trackSwipe('right', item)}
-        onExpand={item => setExpandedProject(item)}
+        onExpand={(item, origin) => {
+          setExpandOrigin(origin)
+          setExpandedProject(item)
+        }}
       />
-      <ExpandedProjectView project={expandedProject} onClose={() => setExpandedProject(null)} />
+      {/* AnimatePresence has to sit here, around the conditional: inside the
+          component it never saw the child leave, so the exit path never ran
+          and the detail view just vanished. */}
+      <AnimatePresence>
+        {expandedProject && (
+          <ExpandedProjectView
+            key={expandedProject.id}
+            project={expandedProject}
+            origin={expandOrigin}
+            onClose={() => setExpandedProject(null)}
+          />
+        )}
+      </AnimatePresence>
       <MatchTutorial />
     </div>
   )

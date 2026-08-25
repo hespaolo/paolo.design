@@ -87,6 +87,36 @@
   }
 }
 
+/* With transparency reduced the blur goes and the tint carries the whole
+   separation, so it has to be nearly solid over the band the bar sits on. */
+@media (prefers-reduced-transparency: reduce) {
+  .navbar-scrim-layer {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .navbar-scrim-tint {
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--nav-scrim-rgb) / 0.96) 0%,
+      rgb(var(--nav-scrim-rgb) / 0.96) 55%,
+      rgb(var(--nav-scrim-rgb) / 0) 100%
+    );
+  }
+}
+
+@media (prefers-contrast: more) {
+  .navbar-scrim-layer {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .navbar-scrim-tint {
+    background: rgb(var(--nav-scrim-rgb) / 1);
+    border-bottom: 1px solid currentColor;
+  }
+}
+
 .navbar-scrim-layer,
 .navbar-scrim-tint {
   position: absolute;
@@ -469,6 +499,19 @@ body.navbar-menu-open .navigation {
   --nav-fg: var(--dt-color-semantic-text-white);
 }
 
+/* Gradient text has to clear 4.5:1 against whatever it sits on. The brand
+   stops do on black (5.4 to 7.8:1) but not on the cream, the match pink or
+   the menu's grey (2.5 to 3.6:1), so light grounds get the same hues pulled
+   darker until every stop passes on all three. Dark pages restore the tokens
+   below. Measured, not eyeballed: rgb(138 81 167) 5.1:1 on cream, 4.6:1 on
+   pink and on the menu grey; rgb(198 34 96) 5.2 / 4.6; rgb(170 76 58) 5.2 / 4.6. */
+.navbar {
+  --nav-grad-art-start: var(--dt-gradient-menu-start);
+  --nav-grad-art-end: rgb(138 81 167);
+  --nav-grad-match-start: rgb(198 34 96);
+  --nav-grad-match-end: rgb(170 76 58);
+}
+
 .navbar.home-page {
   --nav-fg: var(--dt-color-semantic-text-tertiary);
 }
@@ -480,6 +523,9 @@ body.navbar-menu-open .navigation {
 .navbar.art-page,
 .navbar.content-page {
   --nav-fg: var(--dt-color-semantic-text-art);
+  --nav-grad-art-end: var(--dt-gradient-menu-end);
+  --nav-grad-match-start: var(--dt-gradient-match-start);
+  --nav-grad-match-end: var(--dt-gradient-match-end);
 }
 
 body.navbar-menu-open .navbar {
@@ -618,11 +664,7 @@ body.navbar-menu-open .navbar-scrim {
   }
 
   .desktop-link-gradient-art {
-    background-image: linear-gradient(
-      90deg,
-      var(--dt-gradient-menu-start),
-      var(--dt-gradient-menu-end)
-    );
+    background-image: linear-gradient(90deg, var(--nav-grad-art-start), var(--nav-grad-art-end));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -631,14 +673,14 @@ body.navbar-menu-open .navbar-scrim {
   }
 
   .desktop-link-gradient-art::after {
-    background: var(--dt-gradient-menu-end);
+    background: var(--nav-grad-art-end);
   }
 
   .desktop-link-gradient-match {
     background-image: linear-gradient(
       90deg,
-      var(--dt-gradient-match-start),
-      var(--dt-gradient-match-end)
+      var(--nav-grad-match-start),
+      var(--nav-grad-match-end)
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -648,7 +690,7 @@ body.navbar-menu-open .navbar-scrim {
   }
 
   .desktop-link-gradient-match::after {
-    background: var(--dt-gradient-match-end);
+    background: var(--nav-grad-match-end);
   }
 
   /* Page-specific desktop link colors */
@@ -738,11 +780,14 @@ body.navbar-menu-open .navbar-scrim {
   color: var(--dt-color-semantic-text-tertiary);
   transform: translateY(-101%); /* Slightly more to prevent peek-through */
   /* visibility flips after the slide-up finishes so the closed menu is
-     unreachable by Tab / screen readers without breaking the animation */
+     unreachable by Tab / screen readers without breaking the animation.
+     The curve front-loads the motion and the token keeps it near a spring's
+     0.3-0.4s response: the old 2.05s left the curtain visibly creeping for
+     over a second after the tap, and the close felt like it had not taken. */
   visibility: hidden;
   transition:
-    transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1),
-    visibility 0s linear 2.05s;
+    transform var(--dt-transition-duration-menu) var(--dt-transition-easing-cubicBounce),
+    visibility 0s linear var(--dt-transition-duration-menu);
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
@@ -753,9 +798,29 @@ body.navbar-menu-open .navbar-scrim {
   transform: translateY(0);
   visibility: visible;
   transition:
-    transform 2.05s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform var(--dt-transition-duration-menu) var(--dt-transition-easing-cubicBounce),
     visibility 0s;
   pointer-events: auto;
+}
+
+/* Reduced motion: the curtain becomes a cross-fade in place. Still feedback,
+   just nothing sliding across the whole viewport. */
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .menu-overlay.open {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity var(--dt-transition-duration-normal) ease,
+      visibility 0s linear var(--dt-transition-duration-normal);
+  }
+
+  .menu-overlay.open {
+    opacity: 1;
+    transition:
+      opacity var(--dt-transition-duration-normal) ease,
+      visibility 0s;
+  }
 }
 
 /* The dialog takes focus on open (see useFocusTrap); it is a container, not a
@@ -800,12 +865,16 @@ body.navbar-menu-open .navbar-scrim {
   line-height: 1.15;
 }
 
+/* The overlay is the light grey on every page type, so it always takes the
+   AA-safe stops even when the bar above it is on a dark page. */
+.menu-overlay {
+  --nav-grad-art-end: rgb(138 81 167);
+  --nav-grad-match-start: rgb(198 34 96);
+  --nav-grad-match-end: rgb(170 76 58);
+}
+
 .menu-overlay-link.gradient-text {
-  background-image: linear-gradient(
-    90deg,
-    var(--dt-gradient-menu-start),
-    var(--dt-gradient-menu-end)
-  );
+  background-image: linear-gradient(90deg, var(--nav-grad-art-start), var(--nav-grad-art-end));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -813,11 +882,7 @@ body.navbar-menu-open .navbar-scrim {
 }
 
 .menu-overlay-link.gradient-text-match {
-  background-image: linear-gradient(
-    90deg,
-    var(--dt-gradient-match-start),
-    var(--dt-gradient-match-end)
-  );
+  background-image: linear-gradient(90deg, var(--nav-grad-match-start), var(--nav-grad-match-end));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

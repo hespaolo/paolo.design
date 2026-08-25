@@ -3,12 +3,12 @@ import { motion } from 'framer-motion'
 import { preloadImage } from '../../utils/preload'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { useI18n } from '../../i18n'
-import type { SwipeItem } from './types'
+import type { ExpandOrigin, SwipeItem } from './types'
 
 interface SwipeCardProps {
   item: SwipeItem
   onImageChange?: (index: number) => void
-  onExpand?: () => void
+  onExpand?: (origin: ExpandOrigin) => void
 }
 
 const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
@@ -166,17 +166,13 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
         >
           {images.map((_, index) => (
             <div key={index} className="flex-1 h-1 rounded-full overflow-hidden bg-white/30">
+              {/* scaleX from the left edge, not width: a transform stays on
+                  the compositor, width relayouts the row every frame. */}
               <motion.div
-                className="h-full bg-white rounded-full"
-                initial={{ width: index === 0 ? '100%' : '0%' }}
-                animate={{
-                  width:
-                    index === currentImageIndex
-                      ? '100%'
-                      : index < currentImageIndex
-                        ? '100%'
-                        : '0%',
-                }}
+                className="h-full w-full bg-white rounded-full"
+                style={{ originX: 0 }}
+                initial={{ scaleX: index === 0 ? 1 : 0 }}
+                animate={{ scaleX: index <= currentImageIndex ? 1 : 0 }}
                 transition={{ duration: 0.2 }}
               />
             </div>
@@ -204,7 +200,10 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
                     {...getResponsiveImageProps(imageUrl)}
                     alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
                     className="w-full h-full object-cover pointer-events-none"
-                    loading="lazy"
+                    // The first photo is the page's largest paint: lazy-loading it
+                    // pushed LCP out by seconds on mobile.
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : undefined}
                     draggable={false}
                     initial={{ opacity: isCurrent ? 1 : 0 }}
                     animate={{
@@ -286,7 +285,11 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
         <button
           onClick={event => {
             event.stopPropagation()
-            onExpand()
+            // The button's centre rather than the pointer: keyboard activation
+            // has no pointer, and the detail view should grow from the control
+            // either way.
+            const rect = event.currentTarget.getBoundingClientRect()
+            onExpand({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
           }}
           className="swipe-card-expand-button absolute bottom-24 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full px-3 py-2 shadow-lg border border-gray-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
           aria-label={t('aria.expand_project')}

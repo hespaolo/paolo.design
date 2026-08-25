@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import gsap from 'gsap'
+import Button from '../common/Button'
 import FloatingActionBar from '../common/FloatingActionBar'
 import type { FloatingAction } from '../common/FloatingActionBar'
 import { createVideoPlane, disposeVideo, playVideo, pauseVideo } from '../../utils/video'
@@ -911,8 +912,9 @@ const MyRoomScene = memo(() => {
                 : 'Loading Error'}
             </h2>
             <p className="art-error-message">{error}</p>
-            <button
-              className="art-error-btn"
+            <Button
+              variant="outline-light"
+              size="sm"
               onClick={() => {
                 setError(null)
                 setLoading(true)
@@ -925,7 +927,7 @@ const MyRoomScene = memo(() => {
               }}
             >
               {sceneRef.current ? 'Retry' : t('art.reload_page')}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -942,9 +944,9 @@ const MyRoomScene = memo(() => {
             <p className="art-error-hint">
               This can happen due to GPU driver issues, system sleep, or too many WebGL contexts.
             </p>
-            <button className="art-error-btn" onClick={() => window.location.reload()}>
+            <Button variant="outline-light" size="sm" onClick={() => window.location.reload()}>
               {t('art.reload_page')}
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -23,3 +23,10 @@ export interface SwipeItem {
     steps?: { title: string; content: string; link?: string; linkLabel?: string }[]
   }
 }
+
+/** Viewport point the "open project" control was pressed at, so the detail
+ *  view can grow out of it instead of out of the centre of the screen. */
+export interface ExpandOrigin {
+  x: number
+  y: number
+}

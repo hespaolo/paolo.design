@@ -1,7 +1,7 @@
 import { memo, lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
-import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
+import ButtonLink from '../components/common/ButtonLink'
 import FloatingActionBar from '../components/common/FloatingActionBar'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
 import WhoAmISection from '../components/home/WhoAmISection'
@@ -13,6 +13,7 @@ import Footer from '../components/home/Footer'
 import HeroTagline from '../components/home/HeroTagline'
 import Seo from '../components/seo/Seo'
 import { useDeferredMount } from '../hooks/useDeferredMount'
+import Eyebrow from '../components/ui/Eyebrow'
 import './Home.css'
 
 // Loads three.js off the critical path: the page paints first, the sphere
@@ -96,27 +97,26 @@ const Home = memo(() => {
             <br className="home-title-br" />
             DESIGN
           </h1>
-          <p className="home-byline">BY PAOLO FRASSATO</p>
+          <Eyebrow className="home-byline">BY PAOLO FRASSATO</Eyebrow>
           <HeroTagline />
           <div className="hero-cta-group">
-            <LangLink
+            <ButtonLink
               to="/match"
+              showHighlight
+              variant="match"
+              size="lg"
               aria-label={t('home.cta_match')}
-              style={{ textDecoration: 'none', display: 'inline-block' }}
             >
-              <Button showHighlight variant="match" size="lg">
-                {t('home.cta_match')}
-              </Button>
-            </LangLink>
-            <LangLink
+              {t('home.cta_match')}
+            </ButtonLink>
+            <ButtonLink
               to="/services"
+              variant="outline-light"
+              size="lg"
               aria-label={t('home.cta_services')}
-              style={{ textDecoration: 'none', display: 'inline-block' }}
             >
-              <Button variant="outline-light" size="lg">
-                {t('home.cta_services')}
-              </Button>
-            </LangLink>
+              {t('home.cta_services')}
+            </ButtonLink>
           </div>
         </div>
       </div>
