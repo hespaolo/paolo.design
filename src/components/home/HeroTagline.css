@@ -40,7 +40,7 @@ p.hero-tagline {
   left: 0;
   width: 100%;
   /* opaque so each copy hides the base glyphs inside its own band */
-  background: var(--dt-color-home-cream-warm);
+  background: var(--dt-color-home-white);
   overflow: hidden;
   pointer-events: none;
 }

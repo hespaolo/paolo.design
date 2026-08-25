@@ -1,0 +1,24 @@
+/* The stage: an absolute band at the top of the page the sticky canvas rides
+   inside. Absolute, so it never adds to the page height beyond what the page
+   already has (an absolute box still extends the scrollable overflow, which is
+   why Contemporary passes `100%` and Home a few viewports, never more than the
+   page). Under the hero (z-index base) and every section. */
+.sphere-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* lvh, not svh: with the iOS toolbar collapsed the viewport is the large one,
+   and a canvas sized to the small one would leave a strip of page background
+   under the sphere. Sized to the large viewport it simply runs under the bar
+   like the rest of the page when the bar is out. */
+.sphere-stage__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+}

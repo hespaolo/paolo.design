@@ -50,7 +50,7 @@
   --nav-scrim-height: 132px;
   --nav-scrim-blur: 6px;
   /* Channels, not a colour: the tint below fades the same value to transparent. */
-  --nav-scrim-rgb: 248 247 242; /* --dt-color-home-cream-warm */
+  --nav-scrim-rgb: 255 255 255; /* --dt-color-home-white */
   --nav-scrim-alpha: 0.72;
 }
 

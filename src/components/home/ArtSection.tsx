@@ -59,16 +59,19 @@ const ArtSection = memo(() => {
             </span>
           </h2>
           <p className="art-subtitle section-subtitle">{renderRichText(t('home.art.subtitle'))}</p>
-          <ButtonLink
-            to="/art"
-            variant="primary"
-            size="md"
-            showHighlight
-            className="art-cta-link"
-            aria-label={t('home.art.cta')}
-          >
-            {t('home.art.cta')}
-          </ButtonLink>
+          {/* The offset lives on a wrapper: on the anchor itself it pushed the
+              capsule down inside .btn-wrap while the halo stayed put. */}
+          <div className="art-cta-link">
+            <ButtonLink
+              to="/art"
+              variant="primary"
+              size="md"
+              showHighlight
+              aria-label={t('home.art.cta')}
+            >
+              {t('home.art.cta')}
+            </ButtonLink>
+          </div>
         </motion.div>
       </div>
     </section>

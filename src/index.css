@@ -116,8 +116,8 @@
   --dt-color-semantic-background-button-logo: rgba(248, 247, 243, 0.85);
   --dt-color-semantic-background-button-art: rgba(42, 42, 42, 0.8);
 
-  --dt-color-semantic-background-match-page: #ffe6f5;
-  --dt-color-semantic-background-match-pageTranslucent: rgba(255, 230, 245, 0.7);
+  --dt-color-semantic-background-match-page: #fff0f9;
+  --dt-color-semantic-background-match-pageTranslucent: rgba(255, 240, 249, 0.7);
   --dt-color-semantic-background-match-overlay: #ecd4d0;
   --dt-color-semantic-background-art-overlay: #250e30;
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
@@ -193,7 +193,7 @@
 
   /* Home page cream backgrounds */
   --dt-color-home-cream-light: #fcf9f8;
-  --dt-color-home-cream-warm: #f8f7f2;
+  --dt-color-home-white: #ffffff;
 
   --dt-color-semantic-border-default: #5b5a54;
   --dt-color-semantic-border-opacity: 0.7;

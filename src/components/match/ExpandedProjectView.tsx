@@ -11,7 +11,9 @@ import {
 import type { ExpandOrigin, SwipeItem } from './types'
 import { project as projectMomentum, spring } from '../../utils/springs'
 import { useI18n } from '../../i18n'
-import Button from '../common/Button'
+import FloatingActionBar from '../common/FloatingActionBar'
+import type { FloatingAction } from '../common/FloatingActionBar'
+import { ExternalArrowIcon, MailIcon } from '../ui/icons'
 import { getMailtoUrl } from '../../config/contact'
 import { trackClick } from '../../utils/analytics'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
@@ -48,26 +50,6 @@ const CLOSE_ICON = (
   </svg>
 )
 
-const EXTERNAL_LINK_ICON = (
-  <svg
-    aria-hidden="true"
-    focusable="false"
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    strokeWidth={2}
-    stroke="currentColor"
-    width={16}
-    height={16}
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-    />
-  </svg>
-)
-
 const CHECK_ICON = (
   <svg
     className="expanded-list__icon expanded-list__icon--check"
@@ -92,32 +74,6 @@ const HEART_ICON = (
       fillRule="evenodd"
       d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
       clipRule="evenodd"
-    />
-  </svg>
-)
-
-const MAIL_ICON = (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="expanded-modal-cta__icon"
-  >
-    <path
-      d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M22 6L12 13L2 6"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
     />
   </svg>
 )
@@ -357,20 +313,53 @@ const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectV
     <div className="expanded-hero-company">{project.company}</div>
   )
 
-  const visitLink = project.companyLink && (
-    <a
-      href={project.companyLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={event => {
-        handleCompanyLinkClick()
-        if (siteLinks) openSiteChoice(event)
-      }}
-      className="expanded-hero-visit-link"
-    >
-      <span>{project.company || 'Visit Project'}</span>
-      {EXTERNAL_LINK_ICON}
-    </a>
+  /* Same bar as a case study page: the live site (a chooser when the project
+     shipped more than one) and the mail. It used to be a glass pill inside the
+     hero, which put the one action that leaves the site in the one place a
+     thumb never goes. Rendered inside the dialog so the focus trap reaches it,
+     and because the panel and the sheet both carry a transform: a fixed child
+     resolves against them, so the bar sits on the panel's bottom edge and
+     rides the sheet as it is dragged. */
+  const actionBarItems: FloatingAction[] = []
+  if (project.companyLink) {
+    actionBarItems.push(
+      siteLinks
+        ? {
+            id: 'open-site',
+            label: t('project.cta.open_site'),
+            ariaLabel: t('project.site_choice.title'),
+            onClick: event => {
+              handleCompanyLinkClick()
+              openSiteChoice(event)
+            },
+            icon: <ExternalArrowIcon />,
+          }
+        : {
+            id: 'open-site',
+            label: t('project.cta.open_site'),
+            ariaLabel: `${t('project.cta.open_site')}: ${project.company ?? project.title}`,
+            href: project.companyLink,
+            external: true,
+            onClick: handleCompanyLinkClick,
+            icon: <ExternalArrowIcon />,
+          },
+    )
+  }
+  actionBarItems.push({
+    id: 'contact',
+    label: t('project.cta.contact'),
+    tone: 'primary',
+    href: getMailtoUrl(),
+    icon: <MailIcon />,
+  })
+
+  const actionBar = (
+    <FloatingActionBar
+      actions={actionBarItems}
+      surface="light"
+      className="expanded-fab"
+      ariaLabel={t('project.cta.contact')}
+    />
   )
 
   const siteChoice = siteChoiceOpen && siteLinks && (
@@ -412,7 +401,6 @@ const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectV
           </div>
         )}
         {companyLine}
-        {visitLink}
       </div>
     </div>
   )
@@ -444,13 +432,10 @@ const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectV
   const ctaSection = (
     <div id="expanded-project-cta-section" className="expanded-modal-cta">
       <h2 className="expanded-modal-cta-title">{t('match.expanded.cta.title')}</h2>
+      {/* No button of its own: the action bar below carries the same mail,
+          and two identical calls to action one on top of the other is not a
+          stronger invitation, it is a louder one. */}
       <p className="expanded-modal-cta-description">{t('match.expanded.cta.description')}</p>
-      <a href={getMailtoUrl()} className="expanded-modal-cta__link">
-        <Button variant="primary" size="md" trackingLabel="expanded-project-email">
-          {MAIL_ICON}
-          <span>{t('common.cta.email')}</span>
-        </Button>
-      </a>
     </div>
   )
 
@@ -481,13 +466,17 @@ const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectV
             onClick={e => e.stopPropagation()}
           >
             {renderCloseButton('expanded-modal-close')}
+            {/* Two panes, one scroller: the image holds still in the left cell
+                while the reading column scrolls on the right. Before this both
+                were rows of one scroller, so the hero stretched to the height
+                of the text (1800px in a panel showing 810) and opened on a
+                random crop with the title far below the fold. */}
+            {heroSection}
             <div className="expanded-modal-scroller">
-              <div className="expanded-modal-top-row">
-                {heroSection}
-                {contentSection}
-              </div>
+              {contentSection}
               {gallerySection}
               {ctaSection}
+              {actionBar}
             </div>
             {siteChoice}
           </motion.div>
@@ -549,7 +538,6 @@ const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectV
                   {project.year && <span className="expanded-sheet__year">{project.year}</span>}
                 </div>
                 {companyLine}
-                {visitLink}
               </div>
             </div>
           )}
@@ -559,6 +547,7 @@ const ExpandedProjectView = memo(({ project, origin, onClose }: ExpandedProjectV
             {ctaSection}
           </div>
         </div>
+        {actionBar}
         {siteChoice}
       </motion.div>
     </>

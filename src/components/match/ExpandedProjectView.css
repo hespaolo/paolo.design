@@ -32,11 +32,14 @@
 }
 
 .expanded-modal-panel {
+  /* A fixed height, not a max: the media pane fills its cell, so the panel has
+     to be the thing that decides how tall the picture is. 1200 rather than
+     1400 keeps the reading column near 60 characters. */
   width: 100%;
-  max-width: 1400px;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
+  max-width: min(1200px, 92vw);
+  height: min(86vh, 880px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 520px);
   background: var(--dt-color-base-white);
   border-radius: var(--dt-border-radius-lg);
   box-shadow: var(--dt-shadow-xl);
@@ -44,29 +47,24 @@
   position: relative;
 }
 
-/* Inner scroller — the whole modal scrolls (hero + content + gallery + CTA).
-   The close button stays pinned because it lives outside this scroller. */
+/* The reading pane, and the only scroller in the panel. Its first block clears
+   the close button, which is pinned to the panel over this column. */
 .expanded-modal-scroller {
-  flex: 1;
-  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  padding-top: var(--dt-spacing-16);
 }
 
-/* Top row: hero (left, 55%) + content (right, 45%) — only the layout container,
-   no internal scroll now that .expanded-modal-scroller is the single scroller. */
-.expanded-modal-top-row {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-}
-
+/* The media pane: the picture fills its cell and stays there. */
 .expanded-modal-panel__hero {
-  flex: 0 0 55%;
-  min-width: 0;
   position: relative;
-  min-height: 480px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .expanded-modal-panel__hero img {
@@ -89,9 +87,8 @@
 }
 
 .expanded-modal-panel__content {
-  flex: 1;
   min-width: 0;
-  padding: var(--dt-spacing-8);
+  padding: 0 var(--dt-spacing-8) var(--dt-spacing-10);
 }
 
 /* ========================================
@@ -159,7 +156,8 @@
 }
 
 .expanded-hero-title-overlay h1 {
-  font-size: var(--dt-typography-fontSize-3xl);
+  font-size: clamp(28px, 2.6vw, 40px);
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
   font-weight: var(--dt-typography-fontWeight-bold);
   line-height: var(--dt-typography-lineHeight-snug);
   margin: 0 0 var(--dt-spacing-2) 0;
@@ -206,30 +204,6 @@
 .expanded-hero-company {
   font-size: var(--dt-typography-fontSize-lg);
   opacity: 0.9;
-}
-
-.expanded-hero-visit-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dt-spacing-2);
-  margin-top: var(--dt-spacing-4);
-  padding: var(--dt-spacing-2) var(--dt-spacing-4);
-  background: var(--dt-color-semantic-background-glassStrong);
-  backdrop-filter: blur(var(--dt-effect-blur-sm));
-  border-radius: var(--dt-border-radius-button);
-  border: 1px solid var(--dt-color-semantic-border-glass);
-  color: var(--dt-color-base-white);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-medium);
-  text-decoration: none;
-  transition:
-    background var(--dt-transition-duration-normal),
-    transform var(--dt-transition-duration-fast);
-}
-
-.expanded-hero-visit-link:hover {
-  background: var(--dt-color-semantic-background-glassHover);
-  transform: scale(1.05);
 }
 
 /* ========================================
@@ -373,6 +347,32 @@
   background: var(--dt-color-base-white);
 }
 
+/* In the panel the gallery lives inside the reading column: a two-up grid of
+   crops, not the masonry of full-width plates that used to run under it. */
+.expanded-modal-panel .expanded-modal-gallery {
+  padding: 0 var(--dt-spacing-8) var(--dt-spacing-10);
+}
+
+.expanded-modal-panel .expanded-modal-gallery-title {
+  font-size: var(--dt-typography-fontSize-xl);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.expanded-modal-panel .expanded-modal-gallery-grid {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dt-spacing-3);
+}
+
+.expanded-modal-panel .expanded-modal-gallery-img {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--dt-border-radius-image);
+  box-shadow: none;
+}
+
 .expanded-modal-gallery-title {
   font-size: var(--dt-typography-fontSize-2xl);
   font-weight: var(--dt-typography-fontWeight-semibold);
@@ -422,6 +422,24 @@
   text-align: center;
 }
 
+/* In the panel it closes the reading column, so it reads left to right like
+   everything above it and stops competing with the bar underneath. */
+.expanded-modal-panel .expanded-modal-cta {
+  margin: 0 var(--dt-spacing-8);
+  padding: var(--dt-spacing-8) 0 var(--dt-spacing-6);
+  text-align: left;
+}
+
+.expanded-modal-panel .expanded-modal-cta-title {
+  font-size: var(--dt-typography-fontSize-2xl);
+}
+
+.expanded-modal-panel .expanded-modal-cta-description {
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: var(--dt-spacing-6);
+}
+
 .expanded-modal-cta-title {
   font-size: var(--dt-typography-fontSize-3xl);
   font-weight: var(--dt-typography-fontWeight-semibold);
@@ -433,14 +451,6 @@
   color: var(--dt-color-semantic-text-secondary);
   max-width: 42rem;
   margin: 0 auto var(--dt-spacing-8);
-}
-
-.expanded-modal-cta__link {
-  text-decoration: none;
-}
-
-.expanded-modal-cta__icon {
-  margin-right: var(--dt-spacing-2);
 }
 
 @media (max-width: 1023px) {
@@ -570,19 +580,38 @@
 /* Narrow desktop: stack to single column so two-column doesn't feel cramped.
    Now the new modal is 1400px so we need a wider fallback band — anything
    between desktop breakpoint (1024) and ~1199px collapses to single column. */
+/* Narrow desktops keep the two panes; only the reading column gives ground,
+   because a stacked layout inside a fixed-height panel leaves the picture
+   nowhere to go. */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .expanded-modal-top-row {
-    flex-direction: column;
+  .expanded-modal-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
   }
+}
 
-  .expanded-modal-panel__hero {
-    flex: 0 0 auto;
-    min-height: 280px;
-    max-height: 40vh;
-  }
+/* ===================== Action bar =====================
+   The shared dock, on the light surface (the panel and the sheet are white,
+   same as the home page). Both containers carry a transform, so `position:
+   fixed` inside them resolves against the container: on desktop the bar sits
+   on the panel's bottom edge, on the sheet it stays at the bottom of the
+   screen and follows the drag. */
+.expanded-fab {
+  --fab-z: 2; /* above the scroller, below the close button */
+}
 
-  .expanded-modal-panel__content {
-    flex: 1;
-    min-height: 0;
-  }
+/* In the panel the bar belongs to the reading column, not to the viewport:
+   sticky as the last block of the scroller, so it sits on the column's bottom
+   edge and the text passes under it. */
+.expanded-modal-panel .expanded-fab {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding-bottom: var(--dt-spacing-5);
+}
+
+/* Room for the bar so the last line of the CTA is never behind it. */
+.expanded-sheet__body {
+  padding-bottom: calc(
+    var(--fab-action-height, 48px) + var(--dt-spacing-10) + env(safe-area-inset-bottom, 0px)
+  );
 }

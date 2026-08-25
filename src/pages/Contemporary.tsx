@@ -25,7 +25,7 @@ const Contemporary = memo(() => {
       <Seo routeKey="contemporary" />
       {mountSphere && (
         <Suspense fallback={null}>
-          <SphereBackground />
+          <SphereBackground stageHeight="100%" />
         </Suspense>
       )}
 

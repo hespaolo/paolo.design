@@ -121,7 +121,7 @@ const Tagline3DWord = memo(({ text }: Tagline3DWordProps) => {
         return new THREE.Color().setStyle(value || fallback)
       }
       const front = readToken('--dt-color-semantic-text-primary', '#121212')
-      const back = front.clone().lerp(readToken('--dt-color-home-cream-warm', '#f8f7f2'), 0.62)
+      const back = front.clone().lerp(readToken('--dt-color-home-white', '#ffffff'), 0.62)
       const face = front
 
       for (let i = 0; i < LAYERS; i++) {

@@ -6,7 +6,7 @@
 .about-page {
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--dt-color-home-cream-warm);
+  background: var(--dt-color-home-white);
   color: var(--dt-color-semantic-text-primary);
 }
 

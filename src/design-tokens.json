@@ -32,8 +32,8 @@
           "art": "rgba(42, 42, 42, 0.8)"
         },
         "match": {
-          "page": "#ffe6f5",
-          "pageTranslucent": "rgba(255, 230, 245, 0.7)",
+          "page": "#fff0f9",
+          "pageTranslucent": "rgba(255, 240, 249, 0.7)",
           "overlay": "#ecd4d0"
         },
         "art": {
@@ -180,9 +180,9 @@
     },
     "home": {
       "cream": {
-        "light": "#fcf9f8",
-        "warm": "#f8f7f2"
-      }
+        "light": "#fcf9f8"
+      },
+      "white": "#ffffff"
     }
   },
   "typography": {

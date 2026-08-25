@@ -52,17 +52,19 @@ describe('ThreeScene', () => {
     expect(style).toContain('background')
   })
 
-  it('applies fixed position when asBackground is true', () => {
+  it('fills its stage inline when asBackground is true', () => {
     const { container } = render(
       <ThreeScene backgroundColor="#000" asBackground>
         <mesh />
       </ThreeScene>,
     )
 
-    // When asBackground + webgl unavailable, ThreeScene portals to document.body
-    const fallback = document.body.querySelector(FALLBACK)
+    // Never a fixed layer and never portaled: the background lives inside the
+    // sticky stage of SphereBackground so iOS treats it as scrolling content.
+    const fallback = container.querySelector(FALLBACK)
     expect(fallback).toBeInTheDocument()
-    expect(fallback?.getAttribute('style')).toContain('fixed')
+    expect(fallback?.getAttribute('style')).not.toContain('fixed')
+    expect(fallback?.getAttribute('style')).toContain('height: 100%')
   })
 
   it('applies absolute position when asBackground is false', () => {

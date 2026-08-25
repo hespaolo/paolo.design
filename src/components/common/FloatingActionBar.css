@@ -49,13 +49,25 @@
   pointer-events: none; /* only the tray itself is clickable */
   transition:
     opacity var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
-    transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default);
+    transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    visibility 0s linear 0s;
 }
 
+/* Hidden means not painted, not just transparent. A fixed, full-width layer
+   parked below the viewport at opacity 0 is still a fixed layer touching the
+   bottom edge, and Safari on iOS extends those under its toolbar in front of
+   the page: the strip behind the bar showed the dock's backing instead of the
+   section scrolling underneath. `visibility` flips after the slide so the exit
+   still plays. */
 .fab-dock.is-hidden {
   opacity: 0;
   transform: translateY(140%);
   pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    transform var(--dt-transition-duration-normal) var(--dt-transition-easing-default),
+    visibility 0s linear var(--dt-transition-duration-normal);
 }
 
 .fab-tray {
