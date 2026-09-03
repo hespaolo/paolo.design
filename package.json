@@ -29,6 +29,7 @@
     "llms:build": "node scripts/build-llms.mjs",
     "llms:check": "node scripts/build-llms.mjs --check",
     "indexnow": "node scripts/indexnow-submit.mjs --force",
+    "seo:check": "node scripts/seo-check.mjs",
     "prepare": "husky",
     "test": "node scripts/run-tests.mjs",
     "test:run": "node scripts/run-tests.mjs run",
