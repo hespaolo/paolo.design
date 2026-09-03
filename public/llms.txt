@@ -1,27 +1,50 @@
 # Paolo Frassato, paolo.design
 
-> UI designer and creative developer based in Italy. I design interfaces and build them, with a passion for 3D on the web. Portfolio of interactive websites, 3D experiences, brand work, and creative direction.
+> Design engineer and UI designer based in Italy. I design interfaces and build them, with a passion for 3D on the web. Portfolio of interactive websites, 3D experiences, brand work, and creative direction.
 
 This is the official portfolio website of Paolo Frassato. The site is a React + Three.js single-page app available in English, Italian, and Danish. Routes follow the pattern `/{lang}/{section}` where `lang ∈ {en, it, dk}`.
 
 ## Primary pages
 
-- [Home](https://www.paolo.design/en/home): Hero with a live 3D scene, about, projects, contacts, and an interactive hobbies section. Italian: /it/home, Danish: /dk/home.
-- [Match](https://www.paolo.design/en/match): A Tinder-style swipe through Paolo's projects, with the full case studies behind each card.
-- [My World](https://www.paolo.design/en/world): A draggable, explorable 3D room with interactive objects representing personal hobbies and projects.
-- [Manifesto](https://www.paolo.design/en/manifesto): How Paolo thinks about design: design as problem solving, his real method (including "I let it settle"), bold minimalism and his north stars.
-- [Services & Pricing](https://www.paolo.design/en/services): Packages and pricing — branding from €1,500, simple site from €2,500, advanced website from €5,000 (VAT excluded, starting prices). Full terms: payment split, revision counts, the 48-hour response window, delivery times and what technical support does and does not cover. Italian: /it/services, Danish: /dk/services.
-- [About](https://www.paolo.design/en/about): How Paolo got here — five years of computer science at a technical high school, a design degree at IAAD graded 110/110, a hackathon win, six months full-stack on NPRI via Neosyn/Reply, six months UI/UX at NOBS Tattoo Club, and the emotional-design direction he is working on now.
+- [Home](https://www.paolo.design/en/home): Paolo Frassato, design engineer and UI designer. I design interfaces and build them, with a passion for 3D on the web. Explore the portfolio.
+- [Projects — swipe & match](https://www.paolo.design/en/match): Swipe through Paolo Frassato's portfolio Tinder style. UI/UX, 3D design, brand identity, and interactive web projects, with full case studies behind every card.
+- [Manifesto](https://www.paolo.design/en/manifesto): Design isn't art. It's the discipline that solves problems. Paolo Frassato's method, style and north stars, proven on the projects of this site.
+- [Services & pricing](https://www.paolo.design/en/services): Branding from €1,500, website + web design from €2,500, advanced website from €5,000. Prices, timelines, revisions and terms written down before we start. VAT excluded.
+- [About](https://www.paolo.design/en/about): From computer technician to a design degree graded 110/110: how Paolo Frassato became a design engineer, someone who designs an interface and then builds it.
 
 ## Project case studies
 
-- [Allarme Regio](https://www.paolo.design/en/allarme-regio): A class meme turned into a real tool: one button that alerts the whole IAAD class when the lesson is at the Regio Parco campus.
-- [Contemporary](https://www.paolo.design/en/contemporary): Visual essay on identity, "Is Paolo's persona just one? Are you just one?", exploring multiplicity in the digital age.
-- [Queer](https://www.paolo.design/en/queer): Personal visual project on identity and self-expression.
+Every case study also exists at `/it/project/{id}` and `/dk/project/{id}`.
+
+- [Teeth Portrait](https://www.paolo.design/en/project/2): Andy Warhol meets Paolo, a journey into our insecurities.
+- [NOBS TATTOO CLUB](https://www.paolo.design/en/project/3): Six months as a UI/UX design intern: an entrance kiosk, a 3D thank-you page, and the NOBS corner inside the One club, modelled in Blender
+- [B-wave](https://www.paolo.design/en/project/4): Blood donation app, made easy
+- [The Void Left Behind](https://www.paolo.design/en/project/6): A photographic journey into a possible future
+- [AquaNexus](https://www.paolo.design/en/project/7): AR application concept for aquarium hobbyists
+- [The Usual](https://www.paolo.design/en/project/9): Visual storytelling about Gen Z's decision fatigue
+- [No more pain](https://www.paolo.design/en/project/10): Visual storytelling about mental health
+- [The Space Race: Nike](https://www.paolo.design/en/project/11): 360° Advertising Campaign, not affiliated with Nike
+- [My Contemporary](https://www.paolo.design/en/project/12): Your infinite canvas of contemporary art, explained simply
+- [CHESS-O](https://www.paolo.design/en/project/13): Interactive 3D chess with a cheeky toilet mode
+- [Orologiaio e Orafa](https://www.paolo.design/en/project/14): Website for a watchmaker and goldsmith shop
+- [Aurora](https://www.paolo.design/en/project/15): Touch the music, touch your soul.
+- [paolo.design](https://www.paolo.design/en/project/16): The site you're looking at, designed and built from scratch
+- [Corners Torino](https://www.paolo.design/en/project/17): Corporate catering, with menus the client updates from a CMS.
+- [NANA](https://www.paolo.design/en/project/18): Grandparents for rent, grandchildren for rent.
+- [NUCLEO x Club Silencio](https://www.paolo.design/en/project/19): Visuals for two museums in Turin, MRSN and Camera
+
+## Experimental pages
+
+Reachable and readable, but marked `noindex`: they are visual experiments, not case studies.
+
+- [My art — 3D room](https://www.paolo.design/en/art): Step into Paolo Frassato's 3D gallery: contemporary art creations in an explorable, draggable room full of surprises.
+- [Allarme Regio](https://www.paolo.design/en/allarme-regio): Allarme Regio: a class meme turned into a real tool. One button that alerts the whole IAAD class when the lesson is at the Regio Parco campus. By Paolo Frassato.
+- [Contemporary](https://www.paolo.design/en/contemporary): Is Paolo's persona just one? Are you? A visual essay on identity, multiplicity, and the masks we wear in the digital age.
+- [Queer](https://www.paolo.design/en/queer): A personal visual project by Paolo Frassato exploring identity, self-expression, and the visual language of being seen.
 
 ## About Paolo
 
-Paolo Frassato is a digital design professional combining technical rigor (web development background), UI/UX practice, and a growing 3D practice (Blender, Three.js). He spent six months as a full-stack developer (Angular) on NPRI, the management platform for Lombardy's health authorities and hospitals, consulting through Neosyn (Reply group) for Regione Lombardia, and six months as a UI/UX designer at NOBS Tattoo Club in Turin. Core skills: UI/UX design, 3D design, brand identity, visual design, typography, color theory, prototyping, React, Three.js, TypeScript, frontend architecture.
+Paolo Frassato is a design engineer: he designs interfaces and then builds them, combining technical rigor (web development background), UI/UX practice, and a growing 3D practice (Blender, Three.js). He spent six months as a full-stack developer (Angular) on NPRI, the management platform for Lombardy's health authorities and hospitals, consulting through Neosyn (Reply group) for Regione Lombardia, and six months as a UI/UX designer at NOBS Tattoo Club in Turin. Core skills: design engineering, UI/UX design, web design, app design, 3D design, design systems, brand identity, visual design, typography, color theory, prototyping, React, Three.js, TypeScript, frontend architecture.
 
 ## Legal
 

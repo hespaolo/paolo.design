@@ -227,6 +227,11 @@ const RootRedirect = memo(() => {
 RootRedirect.displayName = 'RootRedirect'
 
 const SCROLL_KEY_PREFIX = 'scroll:'
+/* Same positions, keyed by route instead of by history entry: a pushed
+   navigation creates a brand new key, so a link that wants to land where you
+   left a page (the project page's "all projects") has nothing to look up
+   under the key store. */
+const SCROLL_PATH_PREFIX = 'scroll:path:'
 
 /* Reloading the home page starts you at the top.
 
@@ -253,17 +258,21 @@ const RESTORE_WINDOW_MS = 2500
  * changes, and on POP re-assert the saved position until the incoming page is
  * tall enough to honour it — the route fade unmounts the old page first,
  * which collapses the document and clamps scroll to 0. Pushed navigations
- * keep the existing per-page scroll-to-top behaviour. Any user input cancels
- * the restore.
+ * keep the existing per-page scroll-to-top behaviour, unless the link asks for
+ * the position back with `state={{ restoreScroll: true }}` — then the route's
+ * last known position is used. Any user input cancels the restore.
  */
 const ScrollMemory = memo(() => {
   const location = useLocation()
   const navType = useNavigationType()
   const prevKeyRef = useRef(location.key)
+  const prevPathRef = useRef(stripLangPrefix(location.pathname))
 
-  const save = (key: string) => {
+  const save = (key: string, path: string) => {
     try {
-      sessionStorage.setItem(SCROLL_KEY_PREFIX + key, String(Math.round(window.scrollY)))
+      const y = String(Math.round(window.scrollY))
+      sessionStorage.setItem(SCROLL_KEY_PREFIX + key, y)
+      sessionStorage.setItem(SCROLL_PATH_PREFIX + path, y)
     } catch {
       // storage full or blocked — restoration just won't happen
     }
@@ -272,7 +281,7 @@ const ScrollMemory = memo(() => {
   // Reload safety: persist the current entry's position as the page unloads,
   // so a reload (which react-router reports as POP) restores too.
   useEffect(() => {
-    const onPageHide = () => save(prevKeyRef.current)
+    const onPageHide = () => save(prevKeyRef.current, prevPathRef.current)
     window.addEventListener('pagehide', onPageHide)
     return () => window.removeEventListener('pagehide', onPageHide)
   }, [])
@@ -282,13 +291,16 @@ const ScrollMemory = memo(() => {
     if (prevKey !== location.key) {
       // The old page is still mounted at this point (the exit fade runs
       // after), so window.scrollY is still the outgoing entry's position.
-      save(prevKey)
+      save(prevKey, prevPathRef.current)
       prevKeyRef.current = location.key
+      prevPathRef.current = stripLangPrefix(location.pathname)
     }
 
-    if (navType !== 'POP') return
+    const askedForRestore =
+      (location.state as { restoreScroll?: boolean } | null)?.restoreScroll === true
+    if (navType !== 'POP' && !askedForRestore) return
 
-    if (pendingReload) {
+    if (navType === 'POP' && pendingReload) {
       pendingReload = false
       if (stripLangPrefix(location.pathname) === '/home') {
         window.scrollTo(0, 0)
@@ -298,7 +310,11 @@ const ScrollMemory = memo(() => {
 
     let raw: string | null = null
     try {
-      raw = sessionStorage.getItem(SCROLL_KEY_PREFIX + location.key)
+      raw = sessionStorage.getItem(
+        navType === 'POP'
+          ? SCROLL_KEY_PREFIX + location.key
+          : SCROLL_PATH_PREFIX + stripLangPrefix(location.pathname),
+      )
     } catch {
       return
     }
@@ -343,7 +359,7 @@ const ScrollMemory = memo(() => {
     }
     raf = requestAnimationFrame(tick)
     return stop
-  }, [location.key, navType])
+  }, [location.key, location.pathname, location.state, navType])
 
   return null
 })

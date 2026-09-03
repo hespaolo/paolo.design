@@ -15,6 +15,15 @@ p.hero-tagline {
   overflow: visible;
 }
 
+/* The break before "for 3D on the web" is a mobile measure: from 1024px up the
+   whole second sentence fits on one line and the extra break just leaves a
+   short orphan line under it. */
+@media (min-width: 1024px) {
+  p.hero-tagline .hero-tagline-br-mobile {
+    display: none;
+  }
+}
+
 /* The 3D word lives in Tagline3DWord.tsx / .css: it is a canvas now. */
 
 /* ----------------------------- glitch word ------------------------------ */

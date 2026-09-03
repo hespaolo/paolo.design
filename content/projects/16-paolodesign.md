@@ -36,7 +36,7 @@ If a client could see only one of my projects, it would be **this site**: strate
 
 ## Role
 
-Everything is mine: strategy, branding, design, copy in three languages, and the React, TypeScript and Three.js build. My method with AI, in my own words: *"I have an idea and I expand it with AI; I try to never delegate the reasoning to AI."*
+Design engineer end to end, and everything here is mine: strategy, branding, design, copy in three languages, and the React, TypeScript and Three.js build. My method with AI, in my own words: *"I have an idea and I expand it with AI; I try to never delegate the reasoning to AI."*
 
 ## Duration
 
@@ -109,7 +109,7 @@ Se un cliente potesse vedere un solo mio progetto, sarebbe **questo sito**: stra
 
 ## Role
 
-Tutto mio: strategia, branding, design, copy in tre lingue e la build in React, TypeScript e Three.js. Il mio metodo con l'AI, con le mie parole: *"ho un'idea e la amplio con l'AI, cerco di non delegare mai all'AI il ragionamento"*.
+Design engineer dall'inizio alla fine, e qui è tutto mio: strategia, branding, design, copy in tre lingue e la build in React, TypeScript e Three.js. Il mio metodo con l'AI, con le mie parole: *"ho un'idea e la amplio con l'AI, cerco di non delegare mai all'AI il ragionamento"*.
 
 ## Duration
 
@@ -182,7 +182,7 @@ Hvis en kunde kun kunne se ét af mine projekter, ville det være **dette site**
 
 ## Role
 
-Alt er mit: strategi, branding, design, tekst på tre sprog og bygget i React, TypeScript og Three.js. Min metode med AI, med mine egne ord: *"jeg har en idé og udvider den med AI; jeg prøver aldrig at uddelegere selve tænkningen til AI"*.
+Design engineer hele vejen, og her er alt mit: strategi, branding, design, tekst på tre sprog og bygget i React, TypeScript og Three.js. Min metode med AI, med mine egne ord: *"jeg har en idé og udvider den med AI; jeg prøver aldrig at uddelegere selve tænkningen til AI"*.
 
 ## Duration
 

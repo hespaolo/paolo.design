@@ -46,7 +46,9 @@ const ProjectHero = ({
   return (
     <header className="pp-hero">
       <div className="pp-hero-inner">
-        <LangLink to="/home" className="pp-back reveal">
+        {/* Ask ScrollMemory (App.tsx) to put the home page back where it was
+            when the project was opened, instead of landing on the hero. */}
+        <LangLink to="/home" state={{ restoreScroll: true }} className="pp-back reveal">
           ← {t('project.back')}
         </LangLink>
         <div className="glow" aria-hidden="true" />

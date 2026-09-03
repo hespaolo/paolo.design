@@ -30,7 +30,7 @@ A site where **craftsmanship heritage** meets the modern web.
 
 ## Role
 
-Everything is mine: design, development and the conversations with the shop to translate its heritage online.
+Everything is mine, as a design engineer: design, development and the conversations with the shop to translate its heritage online.
 
 ## Duration
 
@@ -81,7 +81,7 @@ Un sito dove la **tradizione artigianale** incontra il web moderno.
 
 ## Role
 
-Tutto mio: design, sviluppo e le conversazioni con il negozio per tradurre online la sua tradizione.
+Tutto mio, da design engineer: design, sviluppo e le conversazioni con il negozio per tradurre online la sua tradizione.
 
 ## Duration
 
@@ -132,7 +132,7 @@ Et site, hvor **håndværkstradition** møder det moderne web.
 
 ## Role
 
-Alt er mit: design, udvikling og samtalerne med butikken om at oversætte dens håndværkstradition til nettet.
+Alt er mit, som design engineer: design, udvikling og samtalerne med butikken om at oversætte dens håndværkstradition til nettet.
 
 ## Duration
 

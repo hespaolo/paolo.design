@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { Fragment, memo } from 'react'
 import { useI18n } from '../../i18n'
 import Tagline3DWord from './Tagline3DWord'
 import './HeroTagline.css'
@@ -14,14 +14,35 @@ import './HeroTagline.css'
  *
  * Both are additive: the sentence is plain text in the prerendered HTML, which
  * matters because this is the LCP element on mobile.
+ *
+ * The authored newlines in the prefix become real <br>s instead of relying on
+ * `white-space: pre-line`, because the last one — the break before "for 3D on
+ * the web" — has to hold on mobile and disappear on desktop, where the second
+ * sentence fits on one line. CSS cannot drop a single newline; it can hide a
+ * <br>.
  */
 const HeroTagline = memo(() => {
   const { t } = useI18n()
   const web = t('home.tagline.web')
+  const prefixLines = t('home.tagline.prefix').split('\n')
 
   return (
     <p className="home-subtitle hero-tagline">
-      {t('home.tagline.prefix')}
+      {prefixLines.map((line, i) => (
+        <Fragment key={i}>
+          {line}
+          {i < prefixLines.length - 1 && (
+            <>
+              {/* A break the prefix ends on is the one before "for 3D…": mobile
+                  only, and on desktop it has to leave a space behind, since the
+                  newline was the only thing separating the two words. Breaks
+                  between two pieces of copy are sentence breaks: they hold. */}
+              {prefixLines[i + 1] === '' && ' '}
+              <br className={prefixLines[i + 1] === '' ? 'hero-tagline-br-mobile' : undefined} />
+            </>
+          )}
+        </Fragment>
+      ))}
       {t('home.tagline.before_3d')}
       <Tagline3DWord text={t('home.tagline.3d')} />
       {t('home.tagline.between')}

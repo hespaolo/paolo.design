@@ -6,7 +6,9 @@ This is the long-form, crawler-friendly text dump of the paolo.design portfolio.
 
 ## Who is Paolo Frassato?
 
-Paolo Frassato is a UI designer and creative developer based in Italy. He works at the intersection of design, technology, and communication, with a style that values order, precision, and mature use of form. The tagline of his work is: **"I design interfaces and build them. With a passion for 3D on the web."**
+Paolo Frassato is a design engineer and UI designer based in Italy. He works at the intersection of design, technology, and communication, with a style that values order, precision, and mature use of form. The tagline of his work is: **"I design interfaces and build them. With a passion for 3D on the web."**
+
+**What is a design engineer?** Someone who designs an interface and then builds it. Not a designer who hands over a file and waits, and not a developer who executes someone else's: one person decides how a thing should work and takes it all the way to production. For Paolo that means going from concept to code with no handoff, from research, interface and design system to React, TypeScript and Three.js. When a project needs a backend he works with whoever writes it, and closes the rest himself.
 
 Paolo describes himself as "half nerd, half designer. 100% into creating stories."
 
@@ -20,7 +22,7 @@ Over the last year he has been growing a 3D practice with **Blender**, used to i
 
 ### Skills
 
-**Design**: UI/UX design, 3D design, brand identity, visual design, typography, color theory, layout design, prototyping.
+**Design**: design engineering, UI/UX design, web design, app design, 3D design, design systems, brand identity, visual design, typography, color theory, layout design, prototyping.
 
 **Technology (IT)**: Web development, React, Three.js, TypeScript, frontend architecture, performance optimization, API integration, code quality.
 
@@ -53,224 +55,770 @@ Over the last year he has been growing a 3D practice with **Blender**, used to i
 
 The site is available in three languages: English (en), Italian (it), and Danish (dk). All routes are language-prefixed: `https://www.paolo.design/{lang}/{path}`.
 
-- `/home`: landing page with 3D hero, about, projects, contacts, hobbies
-- `/match`: Tinder-style project gallery
-- `/manifesto`: how Paolo thinks about design (design as problem solving, his method, bold minimalism, his north stars)
-- `/services`: packages, pricing and full commercial terms
-- `/about`: the full path, as a vertical timeline
-- `/world`: interactive 3D room exploration
-- `/allarme-regio`: a class meme turned into a real tool — one button alerts the whole IAAD class when the lesson is at the Regio Parco campus
-- `/contemporary`: visual essay on identity
-- `/queer`: personal visual project
-- `/privacy`: privacy policy
-- `/cookie-policy`: cookie policy
+- `/home`: Paolo Frassato, design engineer and UI designer. I design interfaces and build them, with a passion for 3D on the web. Explore the portfolio.
+- `/match`: Swipe through Paolo Frassato's portfolio Tinder style. UI/UX, 3D design, brand identity, and interactive web projects, with full case studies behind every card.
+- `/manifesto`: Design isn't art. It's the discipline that solves problems. Paolo Frassato's method, style and north stars, proven on the projects of this site.
+- `/services`: Branding from €1,500, website + web design from €2,500, advanced website from €5,000. Prices, timelines, revisions and terms written down before we start. VAT excluded.
+- `/about`: From computer technician to a design degree graded 110/110: how Paolo Frassato became a design engineer, someone who designs an interface and then builds it.
+
+Not indexed, but public:
+
+- `/art`: Step into Paolo Frassato's 3D gallery: contemporary art creations in an explorable, draggable room full of surprises.
+- `/allarme-regio`: Allarme Regio: a class meme turned into a real tool. One button that alerts the whole IAAD class when the lesson is at the Regio Parco campus. By Paolo Frassato.
+- `/contemporary`: Is Paolo's persona just one? Are you? A visual essay on identity, multiplicity, and the masks we wear in the digital age.
+- `/queer`: A personal visual project by Paolo Frassato exploring identity, self-expression, and the visual language of being seen.
+
+Legal:
+
+- `/privacy`: How paolo.design handles personal data: GDPR-compliant privacy notice, including Google Analytics consent and data subject rights.
+- `/cookie-policy`: Cookie usage at paolo.design: technical and analytics cookies, retention, and how to change your consent.
+
+Case studies live at `/{lang}/project/{id}`.
 
 ---
 
 ## Project: Teeth Portrait
 
-**Subtitle**: Andy Warhol meets Paolo, a journey on our insecurities.
+**URL**: https://www.paolo.design/en/project/2
+**Subtitle**: Andy Warhol meets Paolo, a journey into our insecurities.
+**Year**: 2024 · **Type**: Photography · **Context**: Academic · **Team**: Team of 2
+**Live**: Go to full research (ITA only) — https://speakerdeck.com/baolo7/autoritratto-pf-ita
 
-The portrait replaces the eyes with a series of teeth, transforming Paolo's most hated flaw, crooked teeth, into the focal point of the image. What he has always tried to hide becomes impossible to ignore, exposed in the place where people normally direct their gaze.
+My most hated flaw, **crooked teeth**, becomes the center of the image.
 
-The work stems from the desire to directly confront a part of himself that has always caused discomfort: he hopes one day to be able to correct it but chooses, in the present, to give it a central role.
+**Role**: Art direction and creative direction in a team of two: the concept, the reference research and the final look were mine, from the first sketch to the silkscreen-like finish.
 
-The reference to Andy Warhol is intentional: just as Warhol transformed his physical insecurities, his nose and hair, into part of his artistic identity, this portrait attempts to do the same. The flaw is not celebrated, but recognized, looked at, and transformed into visual language.
+### The idea
 
-**Tools**: Lightroom, Figma, Photoshop, Nikon D3200.
+A portrait where the eyes are replaced by a row of teeth. *What I've always hidden* becomes impossible to ignore, right where the gaze usually lands.
+
+### The why
+
+It comes from wanting to confront the part of me that makes me most uneasy. Instead of hiding it one more time, I hand it the **leading role**. The discomfort doesn't disappear; it just stops being in charge.
+
+### The reference
+
+Just as Andy Warhol turned his nose and hair into an artistic identity, the flaw here isn't celebrated, it's recognized and turned into visual language. Pop's old lesson: exposure drains shame of its power.
+
+### The craft
+
+A deliberately simple setup: my **Nikon D3200** and patience. Then Lightroom and Photoshop to pull the portrait toward the flat, *silkscreen-like* finish the reference demanded.
+
+### What it left me
+
+More than a portfolio piece. Putting my insecurity at the center taught me that **vulnerability composes better than perfection**, a lesson I keep reusing in my visual work.
+
+**Tools and disciplines**: Lightroom, Figma, Photoshop, Nikon D3200.
+
+**Highlights**:
+- A lifelong flaw turned into the image's centerpiece
+- Vulnerability folded into my visual language
+- Aesthetic standards questioned, Warhol style
+- A self-portrait that anchors my personal narrative
 
 ---
 
-## Project: NOBS Tattoo Club
+## Project: NOBS TATTOO CLUB
 
-**Subtitle**: What happens when a tattoo club lets you touch all of its digital.
+**URL**: https://www.paolo.design/en/project/3
+**Subtitle**: Six months as a UI/UX design intern: an entrance kiosk, a 3D thank-you page, and the NOBS corner inside the One club, modelled in Blender
+**Year**: 2025 · **Context**: Internship · **Client**: NOBS Tattoo Club · **Team**: Solo
+**Live**: NOBS TATTOO CLUB — https://teal-english-661720.framer.app/
 
-A six-month internship as a UI/UX designer at NOBS Tattoo Club in central Turin: one client, three deliverables, three disciplines.
+Six months of internship at **NOBS Tattoo Club** in Turin: a kiosk, a 3D thank-you page and 3D renders for the One club. One client, three disciplines, growing trust.
 
-**Chapter 1: the kiosk.** An interactive "touch-first" digital display installed on a 17-inch vertical monitor at the entrance of the club. Designed through a co-design process with Alice Bava, Paolo's counterpart at NOBS; built with paper sketches, Figma and finally Framer, chosen so non-technical people could edit content autonomously. Extremely efficient engineering at near-zero cost: no custom domain, an optimized local architecture, dedicated shortcuts launching the interface in fullscreen, and a custom-built Chrome extension handling automatic refresh and return to home after inactivity.
+**Role**: All development was mine, across the three deliverables: the kiosk built in Framer with a custom Chrome extension, the Three.js thank-you page, and the 3D renders for the One club. The kiosk's design was a co-design with Alice Bava, my counterpart at NOBS and the client's voice inside the process.
 
-**Chapter 2: the 3D thank-you.** A custom 3D website (Three.js) included via QR code in every order on the NOBS store. The displayed name can be customized directly from the URL bar (/?name=paolo), personalization without a CMS.
+### The context
 
-**Chapter 3: NOBS inside club One.** 3D renders with custom type visualizing the NOBS barber corner inside the One club, modeled and rendered in Blender. Published on Instagram: https://www.instagram.com/p/DSYOr3OCPo5
+A six-month internship as a UI/UX designer at NOBS Tattoo Club, in central Turin. The brief kept growing. What started as a screen at the entrance became **the club's whole digital presence**.
 
-**Real use**: the kiosk gets about 10 interactions a day from the crew of 7-10 artists and the first ambassador. The owner, Vanni, would love to replicate the idea for NOBS Barber Club.
+### The kiosk
 
-**Tools**: Figma, Framer, Chrome extension, Three.js, Blender, Photoshop.
+A shoulder height touch screen at the entrance. The hardware was *already installed*; the content was a handful of old pages nobody loved. Through a **co-design process with Alice Bava**, my counterpart at NOBS, we decided what actually earned its place on that screen. Then paper sketches, Figma, and finally **Framer**, chosen so *non-technical people* could edit content without calling me.
+
+### Near-zero-cost engineering
+
+No custom domain: an optimized local setup, dedicated shortcuts opening the interface in fullscreen, and a **custom Chrome extension** handling refresh and return to home after inactivity. Maximum impact, near zero cost.
+
+### The 3D thank-you
+
+After every purchase on the NOBS store, customers get a tiny **3D thank-you built in Three.js**. Personalization without a CMS. Add a name to the URL, **/?name=paolo**, and the thank-you becomes yours.
+
+### NOBS inside the One club
+
+The third deliverable was a set of **3D renders with custom type** visualizing the NOBS barber corner inside the One club. Modeled and rendered in Blender.
+
+See the renders on Instagram: https://www.instagram.com/p/DSYOr3OCPo5
+
+### The real use
+
+The kiosk gets used **about 10 times a day** by the crew of 7-10 artists and the first ambassador. Vanni, the owner, is enthusiastic enough that he would love to **replicate the idea** for NOBS Barber Club.
+
+**Tools and disciplines**: Figma, Framer, Chrome extension, Three.js, Blender, Photoshop.
+
+**Highlights**:
+- Three deliverables shipped for one real client: UI, web and 3D
+- Kiosk in daily use: ~10 interactions a day
+- Built and shipped at near zero cost
+- True to the NOBS tone of voice, down to the type
 
 ---
 
 ## Project: B-wave
 
-**Subtitle**: Blood donation app, made easy.
+**URL**: https://www.paolo.design/en/project/4
+**Subtitle**: Blood donation app, made easy
+**Year**: 2025 · **Type**: App · **Context**: Academic · **Team**: Team of 5
+**Live**: OPEN WORKING PROTOTYPE — https://www.figma.com/proto/hOQzKvbpfCj6VPO7wS7N8N/B-wave-GLOBO-DIG2.2-App-donazione-Sangue-Mila?node-id=18-12&p=f&viewport=8152%2C-9571%2C0.61&t=rF1sBXkIasZTcQJG-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=599%3A6108&show-proto-sidebar=1
 
-B-wave is an app that aims to revolutionize the blood donation experience, making it simple, smooth, and human. Thanks to an intuitive interface and the guidance of Emi, the friendly mascot and personal assistant, B-wave accompanies the user through every phase of the journey, from discovering awareness events in the area to instant booking at the most convenient hospital center.
+Blood donation made **simple, smooth and human**.
 
-B-wave is not just a booking tool, but a travel companion that brings people closer to the world of solidarity, transforming an important gesture into a serene and stress-free habit.
+**Role**: UI and UX in a team of five, folding AI into my process: prototype explorations generated with ChatGPT Images sat alongside the classic Design Diamond work.
 
-**Tools**: Figma, Figjam, brainstorming, Design Diamond methodology.
+### The problem
 
-**Achievements**: Design refined through structured critiques with peers and professor; early prototype directions explored with ChatGPT Images; working prototype.
+Donating blood saves lives, yet the path there is *bureaucracy and uncertainty*: where do I go, am I eligible, what happens next? B-wave exists to **break down every barrier to entry**.
 
----
+### Understanding donors
 
-## Project: Wunderkammer
+Before a single screen was drawn, the **Design Diamond** shaped the work: brainstorming, mapping a first-time donor's journey, finding the exact moments where good intentions give up.
 
-**Subtitle**: Exploring my own visual language.
+### Emi, the guide
 
-"Carnet Wunderkammer" is a visual and conceptual exploration that transposes the ancient charm of medieval and twentieth-century wonder rooms into a contemporary editorial format. The juxtaposition of seemingly unrelated objects, fragments, and symbols generates new dreamlike meanings.
+An intuitive interface and *Emi*, the mascot assistant, walk you through **every step of the journey**, from the first eligibility doubt to the appointment reminder. Warm, never childish.
 
-Through an instinctive curation of personal imagery, Paolo created an "archive of the absurd" by combining digital collage techniques in Photoshop, iconographic research through open-access archives, and a layout structure curated with InDesign.
+### From discovery to booking
 
-**Tools**: Adobe Photoshop, Adobe InDesign, open-access archives.
+From local awareness events to **instant booking** at the most convenient center. An important gesture becomes *a stress-free habit*.
+
+### Sharpened by critique
+
+The flow was sharpened through **structured design critiques** with classmates and our professor. Each round reshaped it. In parallel I explored early prototype directions with **ChatGPT Images**, folding AI into my UI/UX process. What's left is a working prototype where giving blood feels as simple as ordering a coffee.
+
+**Tools and disciplines**: Figma, Figjam, Brainstorming, Design Diamond.
+
+**Highlights**:
+- Design refined through structured critiques with peers and our professor
+- A working, clickable prototype
+- A donation journey with zero dead ends
 
 ---
 
 ## Project: The Void Left Behind
 
-**Subtitle**: A photographic journey into a possible future.
+**URL**: https://www.paolo.design/en/project/6
+**Subtitle**: A photographic journey into a possible future
+**Year**: 2024 · **Type**: Photography · **Context**: Academic · **Team**: Team of 2
+**Live**: Go to full research (ITA only) — https://speakerdeck.com/baolo7/esame-fotografia-il-vuoto-dietro-di-me-ita
 
-The Void Left Behind investigates the emotional impact of moving abroad, focusing not on the act of departure but on the altered atmosphere experienced by those who remain. Through a visual language of subtraction (empty rooms, residual traces, suspended moments), the series challenges the invisibility of absence, portraying it instead as a tangible force that reshapes daily routines and relationships.
+The emotional impact of leaving, told from the point of view of **those who stay**.
 
-**Tools**: Photoshop, Figjam, Lightroom.
+**Role**: Art direction and creative direction in a team of two: the theme, the visual language of subtraction and the print decisions were mine.
+
+### The theme
+
+Not the act of leaving, but **the altered atmosphere** left behind for those who stay: routines, rooms and relationships that quietly change shape.
+
+### The language
+
+A visual language of *subtraction*: empty rooms, residual traces, suspended moments. Absence isn't represented, it becomes **a tangible force** inside the frame.
+
+### The craft
+
+Refined in Lightroom and Photoshop, then **printed**. Working on paper forced choices the screen forgives, and taught me more about tone and contrast than any preset ever did.
+
+### The meaning
+
+The void isn't only loss; it's an *ambiguous space of growth*. A personal departure becomes a universal reflection on change.
+
+**Tools and disciplines**: Photoshop, Figjam & Notebook for ideas, Lightroom.
+
+**Highlights**:
+- A compelling, coherent photographic story
+- Real progress in my printing craft
+- A personal theme made universal
 
 ---
 
 ## Project: AquaNexus
 
-**Subtitle**: AR application concept for aquarium hobbyists.
+**URL**: https://www.paolo.design/en/project/7
+**Subtitle**: AR application concept for aquarium hobbyists
+**Year**: 2024 · **Type**: AR Concept · **Context**: Academic · **Team**: Solo
+**Live**: Open Full Research (ITA only) — https://speakerdeck.com/baolo7/aquanexus-ita
 
-AquaNexus positions itself as the ultimate hub for every aquarist: a digital ecosystem where experts and beginners can finally find their own "Panthalassa." The technological heart of the project is the AR Builder Tool, which allows users to design their ideal aquarium and preview it in their home environment with instant cost calculation.
+The ultimate hub for every **aquarist**, from design to maintenance.
 
-Alongside this are assisted and mixed-reality solutions: an AR app guides users through daily maintenance, while an MR app dedicated to professional builders allows them to project and sell complex custom aquariums at real scale.
+**Role**: Everything is mine: concept, AR flows, visual design and the final Keynote pitch.
 
-**Tools**: Generative AI, Apple Keynote, paper brainstorming.
+### The spark
+
+I'm an aquarist. Years of trial, error and forum folklore convinced me the hobby deserved better tools, so I used **my own fish tanks** as the design catalyst.
+
+### AR Builder Tool
+
+Design your ideal aquarium and preview it *in your own living room* in augmented reality, with **instant cost calculation**. No surprises at checkout, no surprises at home.
+
+### Assisted maintenance
+
+Daily care is where aquariums die. An AR overlay guides you through it with targeted advice, step by step, turning anxiety into routine.
+
+### For professionals
+
+An MR app for builders lets them **design and sell custom aquariums at real scale**, changing how technical design is approached and sold.
+
+### The pitch
+
+The concept shipped with a brief communication strategy and future developments, presented in a **Keynote** that captivated the room.
+
+**Tools and disciplines**: Generative AI, Apple Keynote, Paper brainstorming.
+
+**Highlights**:
+- A pitch that captivated the room
+- My hobby turned into a design catalyst
+- A clear roadmap for future development
 
 ---
 
 ## Project: The Usual
 
-**Subtitle**: Visual storytelling about Gen Z decision fatigue.
+**URL**: https://www.paolo.design/en/project/9
+**Subtitle**: Visual storytelling about Gen Z's decision fatigue
+**Year**: 2025 · **Type**: Video · **Context**: Academic · **Team**: Team of 2
+**Live**: Go to Video (YT) — https://youtu.be/6d_tfjXAKLg
 
-"The Usual" is a short film exploring the phenomenon of decision fatigue in contemporary society. In an increasingly frantic world, saturated with stimuli and endless possibilities, we face hundreds of micro-decisions daily that erode our capacity to choose. The result: we take refuge in the familiar, in what we already know, in "the usual."
+A short film on Gen Z's **decision fatigue**.
 
-The project investigates a generational paradox: the more options we have, the less capable we are of deciding. Through a hypnotic visual language and fragmented narrative, the video captures the sensation of overload that pushes us toward the safest choice.
+**Role**: Digital art direction in a team of two: I set the concept and the visual language, and directed the videomaker from moodboards to final cut.
 
-**Tools**: Adobe Premiere Pro, After Effects, Figjam, Midjourney.
+### The paradox
+
+In a world saturated with stimuli we face *hundreds of micro decisions* a day. The more options we have, **the less able we are to choose**.
+
+### The comfort zone
+
+So we retreat into *"the usual"*: the same order, the same route, the same playlist. The comfort zone becomes a **cognitive refuge**, not laziness, but mental survival.
+
+### From a vague brief
+
+The brief was deliberately vague. I turned that into freedom: concept maps in **Figjam**, *Midjourney* boards to pre-visualize the mood before shooting a single frame.
+
+### The visual language
+
+Cut in Premiere Pro and finished in After Effects, for a *hypnotic, fragmented* rhythm that reproduces the overload pushing us toward the safest choice.
+
+**Tools and disciplines**: Adobe Premiere Pro, After Effects, Figjam & Midjourney for visualizations.
+
+**Highlights**:
+- A sharp concept born from a vague brief
+- Edit-level attention to detail
+- A feeling Gen Z knows too well, given a name
 
 ---
 
 ## Project: No more pain
 
-**Subtitle**: Visual storytelling about mental health.
+**URL**: https://www.paolo.design/en/project/10
+**Subtitle**: Visual storytelling about mental health
+**Year**: 2024 · **Type**: Video · **Context**: Academic · **Team**: Team of 2
+**Live**: Go to Video (YT) — https://youtu.be/DlpegI2CmoA
 
-A video that sheds light on the invisible: depression after a love that ends is real, and the pain is strong. Don't stay alone: it's okay not to be okay. Ask for help and surround yourself with support.
+Shedding light on the invisible: **mental health** after a love ends.
 
-**Tools**: Adobe Premiere Pro, After Effects, Figjam.
+**Role**: Digital art direction in a team of two: message, storyboard and pacing were mine, directing the videomaker through the shoot and the edit.
+
+### The message
+
+Depression after a love that ends is *real*, and the pain is strong. This video exists to **shed light on what stays invisible** behind closed doors.
+
+### The invitation
+
+Don't stay alone: **ask for help** and surround yourself with people who hold you up. It's okay not to be okay.
+
+### The craft
+
+Storyboarded in Figjam, cut in **Premiere Pro**, finished in After Effects. Every cut and every silence is timed to let the discomfort breathe instead of explaining it away.
+
+### The outcome
+
+Two weeks, a team of two, and my first real test of **digital art direction**: briefing and directing the videomaker, keeping the message intact from storyboard to final cut.
+
+**Tools and disciplines**: Adobe Premiere Pro, After Effects, Figjam for storyboarding.
+
+**Highlights**:
+- High emotional impact
+- Digital art direction in a team of two
+- Directed the videomaker from brief to final cut
 
 ---
 
 ## Project: The Space Race: Nike
 
-**Subtitle**: 360° advertising campaign (academic, not affiliated with Nike).
+**URL**: https://www.paolo.design/en/project/11
+**Subtitle**: 360° Advertising Campaign, not affiliated with Nike
+**Year**: 2024 · **Type**: Campaign · **Context**: Academic · **Team**: Team of 2
+**Live**: Go to full research (ITA only) — https://speakerdeck.com/baolo7/nike-the-space-race-ita
 
-A 360-degree advertising campaign designed with a colleague, spanning various touchpoints and guerrilla marketing.
+A **360° advertising** campaign, not affiliated with Nike.
 
-**Tools**: Photoshop, Adobe InDesign, Poincaré method, copy strategy, Adobe Audition.
+**Role**: Art direction in a team of two: copy strategy first, then a visual system able to survive every touchpoint, from print to guerrilla.
+
+### The brief
+
+With a colleague, I imagined a *360-degree* advertising campaign for Nike, designed to live across **multiple touchpoints**, from print to street. (Not affiliated with Nike.)
+
+### The strategy
+
+Before the visuals came the **copy strategy**: tone, promise and proof, structured with the *Poincaré method* so every artifact pulled in the same direction.
+
+### The execution
+
+From classic channels to **guerrilla marketing**, every format was designed to *surprise and engage*, including audio spots produced in Adobe Audition.
+
+### The presentation
+
+We packaged it all as an **interactive presentation** that let the audience explore the campaign instead of just watching it. One idea, traceable across every touchpoint.
+
+**Tools and disciplines**: Photoshop, Adobe InDesign, Poincaré Method, Copy Strategy, Adobe Audition.
+
+**Highlights**:
+- A stunning interactive presentation
+- Art direction in a team of two
+- One idea, coherent across every touchpoint
 
 ---
 
 ## Project: My Contemporary
 
-**Subtitle**: Your infinite canvas of contemporary art, explained simply.
+**URL**: https://www.paolo.design/en/project/12
+**Subtitle**: Your infinite canvas of contemporary art, explained simply
+**Year**: 2025 · **Context**: Academic · **Team**: Solo
+**Live**: My Contemporary — https://mycontemporary.onrender.com/
 
-My Contemporary is an infinite, pannable canvas of contemporary art with a search engine: for every work, the meaning, without the big words. It starts from a common question — why is contemporary art so hard to understand? The art isn't the obstacle, the language around it is.
+Contemporary art finally **explained simply**.
 
-**Tools**: React, Three.js, TypeScript.
+**Role**: Everything is mine: concept, design, and the React, Three.js and TypeScript build. Still evolving.
+
+### The problem
+
+It all starts with a common question: *why is contemporary art so hard to understand?* The art isn't the obstacle, the language around it is.
+
+### The solution
+
+My Contemporary is your **infinite canvas** of contemporary art, with a search engine. For every work, the meaning, *without big words*.
+
+### The build
+
+I built it myself in **React, Three.js and TypeScript**. The canvas pans and zooms like a map, so wandering, the way you'd drift through a museum, becomes the interface.
+
+### The manifesto
+
+Art should *unite us, not divide us*. No more highbrow gibberish, more connection.
+
+**Tools and disciplines**: React, Three.js, TypeScript.
+
+**Highlights**:
+- A creative space that's fully mine
+- An experimental approach to an art archive
+- Art explained without the gibberish
 
 ---
 
 ## Project: CHESS-O
 
-**Subtitle**: Interactive 3D chess with a cheeky toilet mode.
+**URL**: https://www.paolo.design/en/project/13
+**Subtitle**: Interactive 3D chess with a cheeky toilet mode
+**Year**: 2024 · **Context**: Academic · **Team**: Solo
+**Live**: Chess 3D — https://chess-3d-deploy.onrender.com/
 
-An immersive, playable 3D chess scene running in the browser, built with Blender, glTF optimization and Three.js. The name plays on the assonance between CHESS-O and *cesso*, Italian slang for toilet: in toilet mode every piece becomes a bathroom object. It is where Paolo's 3D practice on the web started.
+3D chess where **CHESS-O** rhymes with *cesso* (Italian for toilet).
 
-**Tools**: Blender, Three.js, React, TypeScript.
+**Role**: Everything is mine: the Blender models, the glTF optimization and the Three.js scene, all running in the browser.
 
----
+### The start of my 3D journey
 
-## Project: Corners Torino
+CHESS-O is where my career as a **3D web designer** begins, among my first experiments with *Blender*, *Three.js* and glTF optimization, all running in the browser.
 
-**Subtitle**: Corporate catering, with menus the client updates from a CMS.
+### The wordplay
 
-A website for Corners, a catering and banqueting company in Turin working with corporate clients — twenty years of coffee breaks, lunches and gala dinners for companies, business schools and museums. The visual system is built out of the logo's own brackets (*frame your event*): content sits in rounded, gradient-filled cards on a near-black ground, with magenta and acid green separating catering from banqueting. The distinguishing feature is the CMS: menus change per event, per season and per client, so dishes, descriptions, prices and dietary variants are edited by the client rather than hardcoded. Live at https://www.cornerstorino.it
+The project plays on the assonance between **CHESS-O** and *cesso*, Italian slang for toilet. That pun isn't a detail; it's the whole concept.
 
-**Tools**: Web design, art direction, CMS.
+### Toilet mode
+
+In toilet mode every piece is chosen with intent: the **toilet brush** as the pawn, all the way up to the urinal and the bowl as King and Queen. Chess has never been this solemn.
+
+### Why it matters
+
+Beyond the joke there's real engineering: optimized models, smooth interaction, a playable scene. It's the project that convinced me **3D on the web** was my path.
+
+**Tools and disciplines**: Three.js, React, TypeScript.
+
+**Highlights**:
+- An immersive, playable 3D scene in the browser
+- Optimized glTF models that load fast
+- The project that started my 3D web path
 
 ---
 
 ## Project: Orologiaio e Orafa
 
-**Subtitle**: Website for a watchmaker and goldsmith shop.
+**URL**: https://www.paolo.design/en/project/14
+**Subtitle**: Website for a watchmaker and goldsmith shop
+**Year**: 2024 · **Context**: Client work · **Client**: Orologiaio e Orafa · **Team**: Solo
+**Live**: Orologiaio e Orafa — https://www.orologiaioeorafa.com/
 
-A website designed for a traditional watchmaker and goldsmith shop, combining craftsmanship heritage with modern web design.
+A site where **craftsmanship heritage** meets the modern web.
+
+**Role**: Everything is mine, as a design engineer: design, development and the conversations with the shop to translate its heritage online.
+
+### The client
+
+A traditional *watchmaker and goldsmith* shop, with a story to tell, a loyal audience, and no home online for either.
+
+### The challenge
+
+Heritage is easy to flatten with a template. The real task was keeping the shop's **artisan soul** intact while making it feel current, trustworthy and easy to browse.
+
+### The approach
+
+I paired the shop's **artisan elegance** with a *clean, modern* layout: generous whitespace, calm typography, and the craft itself doing the talking.
+
+### The result
+
+An identity that finally exists online without losing its warmth, **tradition, translated** rather than replaced.
+
+**Tools and disciplines**: Web Design, UI/UX.
+
+**Highlights**:
+- Traditional craftsmanship meets modern design
+- An identity translated online, not replaced
+- Calm, trustworthy and easy to browse
 
 ---
 
 ## Project: Aurora
 
+**URL**: https://www.paolo.design/en/project/15
 **Subtitle**: Touch the music, touch your soul.
+**Year**: 2025 · **Context**: Hackathon · **Team**: Team of 5
+**Live**: Aurora by Muv — https://aurora-0uer.onrender.com
 
-Aurora is a concept device that transforms emotions into sound. An emotion-to-sound interactive experience. Born at an IAAD hackathon in October 2025: a team of five took first prize out of seven teams. Paolo owned communication, videos with a hybrid AI workflow, branding from scratch and the web page.
+The project that launched me into the world of **startups**.
+
+**Role**: Website and branding in a team of five: communication, videos with a hybrid AI workflow, branding from scratch and the web page.
+
+### More than a project
+
+Aurora isn't just any project. It's **the one that launched me** into the world of startups. The device hasn't seen the light of day yet, but it remains one of my *best works* anyway.
+
+### Born at a hackathon
+
+It all started at an **IAAD hackathon** in October 2025: one week, serious sweat, a team of five hungry to win… who took **first prize**.
+
+### From prize to mentor
+
+We stayed in touch with one of the judges, who became our **mentor** and opened the door to *venture capital*. The project is on hold today, but it could return in a new form.
+
+### The team
+
+**Ruben & Alessandro**: product and renders. **Simone & Paolo T.**: target, form and fabric research. **Paolo Frassato**: communication, videos with a hybrid AI workflow, branding from scratch and the web page.
+
+### The communication hit the mark
+
+The most common feedback was *"Where can I buy it?"*, for a product that doesn't exist yet. That's how you know the communication **hit the mark**.
+
+**Tools and disciplines**: Interactive experience, Sound design.
+
+**Highlights**:
+- First prize at the IAAD hackathon
+- A mentor, and a first taste of venture capital
+- Branding, video and web built from scratch
 
 ---
 
-## Project: paolo.design (this site)
+## Project: paolo.design
 
-**Subtitle**: The site you're looking at, designed and built from scratch.
+**URL**: https://www.paolo.design/en/project/16
+**Subtitle**: The site you're looking at, designed and built from scratch
+**Year**: 2026 · **Context**: Personal · **Team**: Solo
+**Live**: PAOLO.DESIGN — https://www.paolo.design
 
-If a client could see only one of Paolo's projects, it would be this site: strategy, design and code, all his, in three languages (en/it/dk). Highlights: the deliberate choice of "paolo.design" over his legal name (keeping personal reputation and brand on separate tracks); the Match page story (started as an all-in Tinder-style swipe, reshaped by the process into swipe + a working home); the explorable 3D room at /world (the technically hardest piece); generated design tokens, accessibility, Vitest + Playwright suites, per-route SEO with prerendering, GDPR-compliant consent. His method with AI, in his own words: "I have an idea and I expand it with AI; I try to never delegate the reasoning to AI."
+If a client could see only one of my projects, it would be **this site**: strategy, design and code, all mine, in three languages.
 
-**Tools**: React, TypeScript, Three.js, Vite, GSAP, Framer Motion, Vitest + Playwright.
+**Role**: Design engineer end to end, and everything here is mine: strategy, branding, design, copy in three languages, and the React, TypeScript and Three.js build. My method with AI, in my own words: *"I have an idea and I expand it with AI; I try to never delegate the reasoning to AI."*
+
+### Where I started: v1
+
+paolo.design was born during the web development exam at IAD. I already knew HTML, CSS, vanilla JavaScript and Angular, so I decided to jump into **React**, with AI as a coding partner and never as the pilot. The v1 was one static page: a sphere of faces spinning in the background and a single big invitation, *Come into my world*. More an exercise in style than a portfolio. It is still online, because it shows where I started from.
+
+See the v1: https://paolofrassato.onrender.com
+
+### Choosing the name
+
+paolo.design instead of my legal name, on purpose. It keeps my personal reputation and my brand on **separate tracks**. Brand strategy applied to myself, before any client. The .design extension was free, and I wanted to be the only Paolo in the world with paolo.design, and build the whole branding on top of it.
+
+### Three pages, three ways to look at me
+
+The v2 split into three. The **home** does the standard job and goes straight to the point for whoever is hiring: projects, role, contacts, all in 2D and accessible. The **match** page puts emotion back into a digital product, through the gamification of the swipe. The **art** section is where I have no external constraint and let every creative impulse out. Bold minimalism and emotional design, applied to three different audiences without betraying any of them.
+
+### The Match page story
+
+I set out to bet everything on the **Tinder-style swipe**. Letting the idea settle, I understood that one page of wow can't carry a portfolio, and that a **home doing its job** was needed too. The starting idea was graphic; the process took it apart.
+
+### The 3D room
+
+The technically hardest thing I've solved is an explorable room in **Three.js**, with interactions, movements and objects telling my hobbies. It's the piece I'm proudest of.
+
+Enter the room: https://www.paolo.design/en/art
+
+### Three languages, three reasons
+
+Italian because it's my mother tongue, English because I hold a **C1**, Danish because I'm aiming at **Copenhagen**. Every string of the site exists in all three.
+
+### The invisible craft
+
+Generated design tokens, accessibility (skip links, route announcer, reduced motion), **Vitest and Playwright** suites, per-route SEO with prerendering, GDPR-compliant cookie consent. The part you only see if you open DevTools, but it's there anyway.
+
+**Tools and disciplines**: React, TypeScript, Three.js, Vite, GSAP, Framer Motion, Vitest + Playwright.
+
+**Highlights**:
+- Live in three languages, with every key aligned across them
+- Design system with generated tokens, documented on /design-system
+- Accessibility and performance treated as features, not afterthoughts
+- Zero templates: every page designed and coded from scratch
+
+---
+
+## Project: Corners Torino
+
+**URL**: https://www.paolo.design/en/project/17
+**Subtitle**: Corporate catering, with menus the client updates from a CMS.
+**Year**: 2026 · **Context**: Client work · **Client**: Corners Torino · **Team**: Solo
+**Live**: CORNERSTORINO.IT — https://www.cornerstorino.it
+
+A site for **Corners**, a catering and banqueting company in Turin working with corporate clients. Twenty years of business that needed a site as dependable as the service, and menus that change without touching the code.
+
+**Role**: Design engineer on the whole project: web design and build, with content and menus managed through a CMS.
+
+### The client
+
+Twenty years of corporate catering in Turin: coffee breaks, lunches and gala dinners for companies, business schools and museums. The service was already solid. The site had to look like it, and carry a client and partner strip that speaks for itself.
+
+### The visual system
+
+The logo is a pair of brackets around the word, *frame your event*. That framing became the whole layout. Content sits inside rounded, gradient-filled cards on a near-black ground. A **display serif** for the headlines, a grotesque for everything else, and two accents, magenta and acid green, that separate **catering** from **banqueting** without a single extra word.
+
+### The CMS is the point
+
+Menus are the part of a catering site that changes most: per event, per season, per client. Hardcoding them would have meant a phone call to me every time. They live in a CMS instead, with dishes, descriptions, prices and dietary variants edited by the client.
+
+See the live menu: https://www.cornerstorino.it/menu
+
+### The process, and one way out
+
+*Strategy, production, setup, direction*: the four steps of the service, as a card each, so a prospect can see how the job actually runs. Everything then funnels into a single form, with the promise of **an answer within 24 working hours** printed next to it.
+
+**Tools and disciplines**: Web design, Art direction, CMS.
+
+**Highlights**:
+- A visual system built out of the logo's own brackets
+- Menus edited in a CMS instead of hardcoded
+- Catering and banqueting told apart without doubling the site
+- One action on the page: request a quote
+
+---
+
+## Project: NANA
+
+**URL**: https://www.paolo.design/en/project/18
+**Subtitle**: Grandparents for rent, grandchildren for rent.
+**Year**: 2026 · **Context**: Academic · **Team**: Team of 4
+**Live**: NANA.APP — https://def-nana-app-and-landing.onrender.com/
+
+**NANA** (*Nonni in Affitto, Nipoti in Affitto*) is a service design project connecting two generations that both have something the other is missing: time on one side, someone to learn from on the other.
+
+**Role**: Moodboards and style tile, and the full app: a working prototype anyone can open in a browser, plus the landing page around it.
+
+### The service
+
+Two groups, one gap. Older people with more time than ever; younger people who want to learn something hands-on, from someone who has done it. NANA puts them in the same room, and turns abandoned spaces into the place where that happens.
+
+### Design direction
+
+Moodboards first, then a style tile: colour, type, tone and components fixed before a single screen. It is the step that makes everything downstream faster, and the one people skip.
+
+### Built, not mocked up
+
+The app is not a clickable mockup. It is a real interface running online, so the service can be tried instead of explained.
+
+Open the app: https://def-nana-app-and-landing.onrender.com/app/
+
+### AI inside the process
+
+I used **Claude Design** as a design tool throughout, exploring its new features on a real brief. AI integration in my own workflow is something I keep pushing: not to generate the work, but to move faster between idea and something you can look at.
+
+See the landing page: https://def-nana-app-and-landing.onrender.com/
+
+**Tools and disciplines**: Claude Design, Figma, Web app, Service design.
+
+**Highlights**:
+- A prototype you can actually use, not a slide deck
+- One visual system carried from moodboard to shipped screen
+- AI pushed all the way through the design process
+
+---
+
+## Project: NUCLEO x Club Silencio
+
+**URL**: https://www.paolo.design/en/project/19
+**Subtitle**: Visuals for two museums in Turin, MRSN and Camera
+**Year**: 2026 · **Type**: New Media Art · **Context**: Client work · **Client**: Club Silencio · **Team**: Solo
+**Live**: CLUB SILENCIO — https://clubsilencio.it/
+
+Two pieces built for the rooms of two museums: **3D, realtime and a lot of light**. NUCLEO is where my design left the screen and went into a space with people inside it.
+
+**Role**: Visual design, 3D and realtime, on my own: concept, production and delivery of both pieces, inside Club Silencio's NUCLEO programme.
+
+### The context
+
+NUCLEO is the Club Silencio programme I took part in. Weeks of workshop between **light, machines and visuals**: DMX nodes, moving heads, haze and a room full of people testing what a beam does to a wall. Coming from web design, this was the first time my output had a physical space instead of a viewport.
+
+Club Silencio: https://clubsilencio.it/
+
+### Camera: all these images are stolen
+
+For **Camera**, Turin's photography museum, I wanted to use the photographs from their website. I was explicitly told I could not. So I went around the block: I had AI describe to me how those photographs were built, then I **regenerated them from scratch from a text description alone**. The result is images very close to the originals that are not the originals. Hence the line running through the piece: *all these images are stolen, except for the fact that they are not*.
+
+### MRSN: four insects on a pedestal
+
+For the **MRSN**, the natural history museum, I went in and photographed the insects of their collection, then rebuilt them in 3D from those photos: meshes through Meshy AI, scene in Blender. There are **four** of them, rotating inside a generative, ethereal environment that behaves like a museum, taking each insect and placing it on a pedestal. The format is ultrawide, **3840x1200**, made for the screen it was shown on and not cropped down from something else.
+
+### Alone on the work, inside a collective
+
+I made both pieces on my own, but the programme was a collective: people testing, breaking and fixing things next to me. The photos in this project are that part, the process nobody usually shows.
+
+### What I took home
+
+Bold minimalism and emotional design also work when the medium is a beam of light. Realtime taught me something the browser had not: **the audience is in the room, and reacts while you are still building**.
+
+See the two videos on the TV of my room: https://www.paolo.design/en/art
+
+**Tools and disciplines**: TouchDesigner, Blender, Meshy AI.
+
+**Highlights**:
+- Visuals delivered for two Turin museums, MRSN and Camera
+- Ultrawide 3840x1200 format, built for the museum screen
+- 3D pipeline with Blender and Meshy AI, composition and realtime in TouchDesigner
+- From the workshop to the actual staging, following the piece all the way through
 
 ---
 
 ## Services and pricing
 
-Paolo works on three packages. All prices are starting prices and exclude VAT; the list is calibrated for the Italian market, and international projects get a dedicated quote.
+Starting prices, VAT excluded. The final quote depends on the size of the project. For work outside Italy there is a dedicated rate.
 
-### Branding — from EUR 1,500
+### Branding — from €1,500
 
-For people starting from scratch, or with an identity that no longer represents them. Includes an initial moodboard approved together, logo and mark system, color palette and type selection, core applications of the identity, and final files ready to use. Does not include the website, copywriting, or print production. Delivery 2-3 weeks, 1 revision, roughly 2 hours of the client's time, no technical support included.
-Optional add-on: a basic design system for EUR 300 — the agreed components (buttons, cards, essential atomic design), each with its states, delivered as a library and a documentation page.
+For those starting from scratch, or with an identity that no longer represents them.
 
-### Simple site — from EUR 2,500
+**Included**:
+- Initial moodboard, approved together
+- Logo and mark system
+- Color palette and type selection
+- Core applications of the identity
+- Final files, delivered ready to use
 
-The most chosen package. For people who need a website that works and looks like nobody else's. Includes custom web design (not a template), development and launch, legal pages and GDPR compliance, responsive layout, baseline performance and accessibility, and 3 months of technical support and bugfixing. Does not include SEO, Google Business Profile, copy, photos, content, domain, hosting or GDPR services. Delivery 4-6 weeks, 1 revision, roughly 3 hours of the client's time.
-Optional add-on: technical and local SEO plus a configured Google Business Profile for EUR 500.
+**Not included**:
+- The website
+- Copy and copywriting
+- Print and production of materials
 
-### Advanced website — from EUR 5,000
+Delivery: 2-3 weeks (+1 with the design system) · Revisions: 1 revision · Your time: ~2 hours in total · Technical support: Not included
 
-For people who want to be found, measured, and to manage the content themselves. Includes everything in the previous package plus a full design system, advanced SEO, GEO (Generative Engine Optimization — being cited by AI assistants, not only found on Google), Google Business Profile, Google Analytics, and 6 months of technical support and bugfixing. Delivery 8-12 weeks, 2 revisions, roughly 5 hours of the client's time.
+**Optional add-on — Basic design system (+€300)**: Buttons, cards and essential atomic design: the agreed components, each with its states (default, hover, focus, disabled), delivered as a library and as a documentation page.
+It's the bridge to the website: if you already have an identity and components, half the work is done.
 
-Projects that do not fit any of the three — branding and website together, e-commerce, anything larger — get a custom quote.
+### Simple site — from €2,500
+
+For those who need a website that works and looks like nobody else's.
+
+**Included**:
+- Custom web design, not a template
+- Development and going live
+- Legal pages and GDPR compliance
+- Responsive on mobile, tablet and desktop
+- Baseline performance and accessibility
+- 3 months of technical support and bugfixing
+
+**Not included**:
+- SEO and Google Business Profile (you add them below)
+- Copy, photos and content
+- Domain, hosting and GDPR services
+
+Delivery: 4-6 weeks · Revisions: 1 revision · Your time: ~3 hours in total · Technical support: 3 months
+
+**Optional add-on — Get found on Google (+€500)**: Technical and local SEO, plus a Google Business Profile set up properly.
+
+### Advanced website — from €5,000
+
+For those who want to be found, to measure the results and to manage the content themselves.
+
+**Included**:
+- Everything in Website + web design
+- Full design system (buttons, cards, atomic design)
+- Advanced SEO
+- GEO: get cited by AI, not just found on Google
+- Google Business Profile and Google Analytics
+- 6 months of technical support and bugfixing
+
+**Not included**:
+- Copy, photos and content
+- Domain, hosting and GDPR services
+
+Delivery: 8-12 weeks · Revisions: 2 revisions · Your time: ~5 hours in total · Technical support: 6 months
+
+**Optional add-on — A custom 3D scene (+€1,000)**: An object, a scene or a 3D animation built for your site, modelled in **Blender** and optimised for the web with **Three.js**.
+One scene, with the interactions agreed up front. Anything beyond that is a new quote.
 
 ### Commercial terms
 
-- Payment: 45% on signature of the quote, 55% on completion before going live. No work starts before the first payment.
-- Revisions: the client has 48 hours to respond to each delivery. After 48 hours the revision counts as used. Exception on branding: if the client does not respond to the initial moodboard, the revision is not lost, but the project slips and the delay is the client's, since work cannot start without an approved moodboard.
-- Delivery times hold as long as revisions stay inside the 48-hour window.
-- Technical support covers fixing malfunctions in the delivered work, measured against the quote. It does not cover new features, pages or sections; content, copy or image changes; failures caused by hosting, domain, CMS, plugins or third-party services; problems caused by changes made by others; adjustments required by new regulations or external service updates; training, ongoing consulting, editorial management or campaigns; or restoring data not lost through a defect in the delivered work. Anything not covered remains possible with a new quote.
-- GDPR: Paolo implements the cookie banner, the policies and the consent configuration. Any subscription to an external service (Iubenda, Cookiebot and similar) is the client's cost.
-- The client provides domain, hosting, any GDPR services and the CMS; they stay in the client's name.
-- Further work is always possible with a new quote.
+**How many revisions are included?**
+One for Branding, one for Website, two for Advanced website.
+**You have 48 hours to reply to each delivery.** After that the revision counts as used. I send a reminder at 24 hours.
+
+**How long does it take?**
+2 to 3 weeks for branding, 4 to 6 for a website, 8 to 12 for an advanced one.
+Those hold if revisions stay inside the 48 hours. Your own time is 2 to 5 hours in total.
+
+**What does support cover?**
+Fixing what breaks in the work I delivered, measured against the quote.
+**Not covered:** new pages or features, content changes, anything caused by hosting, CMS, plugins or edits made by other people, and adjustments to new rules or external services.
+All of it is still possible with a new quote.
+
+**Who handles GDPR?**
+I set up the cookie banner, the policies and the consent configuration. Subscriptions to external services (Iubenda, Cookiebot) stay with you.
+This site is the proof.
+
+**Who owns the domain, hosting and access?**
+Nothing stays in my name. My solutions are always turnkey: everything is registered to you, and I keep every credential organised for offboarding or support.
+
+### Glossary
+
+**What are SEO and GEO?**
+**SEO** gets you found on Google: structure, speed, structured data, your area. **GEO** gets you cited when someone asks ChatGPT, Perplexity or Google’s AI answers.
+The Website package adds technical and local SEO. The advanced one adds content strategy, monitoring over time and GEO.
+
+**What is a design system?**
+A written list of components (buttons, cards, whatever we agree), each with its states, delivered as a library and as a documentation page.
+Anything outside the list comes with a new quote.
 
 ### Process
 
-1. Intro call, thirty minutes, free.
-2. Signed proposal and 45% up front.
-3. Design and the revisions the package includes.
-4. Balance, launch, file handoff, and the support period begins.
+1. **Intro call** Thirty minutes, free.
+2. **Proposal and 45% deposit to start** Scope, timeline and a fixed price.
+3. **Design and revisions** The revisions your package includes. 48 hours to reply.
+4. **Balance, launch, handoff** Launch, file handoff, support starts.
 
 ---
 

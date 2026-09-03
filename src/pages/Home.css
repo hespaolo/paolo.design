@@ -335,6 +335,10 @@ body.match-page {
     font-size: var(--dt-typography-fontSize-responsive-heroSubtitle-4k-clamp);
     margin-top: var(--dt-spacing-16);
     line-height: 1.7;
+    /* 32px type needs a wider cage than the 780px the 1440 block sets, or the
+       two authored lines wrap into four. Sized on the longest of the three
+       languages (the Danish first line). */
+    max-width: 960px;
   }
 
   .hero-cta-group {
