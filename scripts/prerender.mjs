@@ -190,8 +190,35 @@ async function prerenderOne(browser, baseUrl, lang, route) {
   }
 }
 
+/* Render serves dist/404.html, with a 404 status, for any path that matches no
+   file. Without it an unknown URL gets the host's bare "Not Found" text.
+
+   The file is a copy of the SPA shell rather than a prerendered page, on
+   purpose: the shell boots the router, which reads the language off the URL, so
+   a bad link under /dk/ shows the Danish NotFound. A prerendered 404 would be
+   frozen in one language. Nothing is lost by having no content in the HTML,
+   because a 404 is not indexed anyway — but the robots tag is flipped to
+   noindex here, since the shell's default says index and a 404 should never
+   invite one.
+
+   Written before Chromium is launched so that a machine without the browser
+   still ships a working 404. */
+async function write404() {
+  const shell = await fs.readFile(path.join(DIST, 'index.html'), 'utf8')
+  const noindexed = shell.replace(
+    /(<meta\s+data-static-default\s+name="robots"\s+content=")[^"]*(")/,
+    '$1noindex, follow$2',
+  )
+  if (noindexed === shell) {
+    console.warn('[prerender] ⚠️  could not flip the robots tag in 404.html — check index.html')
+  }
+  await fs.writeFile(path.join(DIST, '404.html'), noindexed, 'utf8')
+  console.log('[prerender] wrote dist/404.html')
+}
+
 async function main() {
   const t0 = Date.now()
+  await write404()
   console.log('[prerender] starting static server on dist/…')
   const { server, port } = await startStaticServer(DIST)
   const baseUrl = `http://127.0.0.1:${port}`
