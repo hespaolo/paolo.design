@@ -68,8 +68,108 @@
   color: var(--dt-color-semantic-text-secondary);
 }
 
-.about-prose--outro {
+/* ───────────────────── Away from the screen ───────────────────── */
+
+/* Four photos and one paragraph. Two bands wrap the text so the phone layout is
+   simply band, paragraph, band; on desktop the grid folds both bands into one
+   column next to the paragraph and they read as a single pile.
+   Placement inside a band is absolute over a box with a fixed ratio, which is
+   what keeps the scatter identical at every width instead of re-tuning itself
+   at each breakpoint. */
+.about-hobbies {
   margin-top: var(--dt-layout-section-y);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about-prose--outro {
+  margin-top: 0;
+}
+
+.about-hobbies-band {
+  position: relative;
+  /* Absolutely placed children, so the ratio is the only thing giving the band
+     a height and the width has to be stated: an auto-width grid item with
+     nothing in flow measures zero. Pulled out to the gutter, so on a phone the
+     photos run past both edges while the paragraph between them keeps the
+     reading measure. */
+  width: calc(100% + 2 * var(--about-gutter));
+  margin-inline: calc(-1 * var(--about-gutter));
+}
+
+/* The band ratios are cut to the photos they hold: a band taller than its
+   tallest photo is dead space between the pictures and the paragraph. */
+.about-hobbies-band--a {
+  aspect-ratio: 390 / 145;
+  margin-bottom: clamp(28px, 6vw, 44px);
+}
+
+.about-hobbies-band--b {
+  aspect-ratio: 390 / 125;
+  margin-top: clamp(28px, 6vw, 44px);
+}
+
+.about-hobby {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--dt-border-radius-sm);
+  box-shadow: var(--dt-shadow-md);
+  /* The scatter. Each photo sets its own three values below; keeping them in
+     custom properties means one rule paints all four. */
+  left: var(--hobby-x);
+  top: var(--hobby-y);
+  width: var(--hobby-w);
+  transform: rotate(var(--hobby-tilt, 0deg));
+}
+
+.about-hobby img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Phone: the aquarium runs off the left edge and the cube off the right, the
+   paragraph sits in the clear between them, and the two games close it below. */
+.about-hobby[data-hobby='aquarium'] {
+  --hobby-x: -2%;
+  --hobby-y: 0%;
+  --hobby-w: 44%;
+  --hobby-tilt: -1.5deg;
+}
+
+.about-hobby[data-hobby='rubik'] {
+  --hobby-x: 76%;
+  --hobby-y: 14%;
+  --hobby-w: 28%;
+  --hobby-tilt: 2.5deg;
+}
+
+.about-hobby[data-hobby='finals'] {
+  --hobby-x: 5%;
+  --hobby-y: 18%;
+  --hobby-w: 36%;
+  --hobby-tilt: -3deg;
+}
+
+.about-hobby[data-hobby='overwatch'] {
+  --hobby-x: 60%;
+  --hobby-y: 0%;
+  --hobby-w: 42%;
+  --hobby-tilt: -2deg;
+}
+
+/* Tablet, still on the phone's sandwich. Capping the band shrinks the whole
+   composition at once, which is why the scatter is expressed in percentages:
+   at 768px the same percentages of the full viewport gave photos wider than
+   the paragraph they belong to. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .about-hobbies-band {
+    width: min(100%, 560px);
+    margin-inline: auto;
+    justify-self: center;
+  }
 }
 
 /* ─────────────────────────── The rail ─────────────────────────── */
@@ -287,6 +387,67 @@
 @media (min-width: 900px) {
   .about-card {
     flex-basis: 320px;
+  }
+
+  /* Desktop: paragraph left, the pile right. The two bands stack in the second
+     column and overlap slightly, so the four photos read as one cluster
+     instead of two rows. */
+  .about-hobbies {
+    /* Narrower than the reading measure above: the paragraph is four lines and
+       the pile needs the room more than the text does. */
+    grid-template-columns: minmax(0, 46ch) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .about-hobbies-band {
+    grid-column: 2;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .about-hobbies-band--a {
+    grid-row: 1;
+    aspect-ratio: 440 / 200;
+    margin-bottom: 0;
+  }
+
+  .about-hobbies-band--b {
+    grid-row: 2;
+    aspect-ratio: 440 / 175;
+    /* The overlap that turns two bands into one pile. */
+    margin-top: -3%;
+  }
+
+  .about-prose--outro {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .about-hobby[data-hobby='aquarium'] {
+    --hobby-x: 0%;
+    --hobby-y: 2%;
+    --hobby-w: 50%;
+  }
+
+  .about-hobby[data-hobby='rubik'] {
+    --hobby-x: 55%;
+    --hobby-y: 32%;
+    --hobby-w: 31%;
+  }
+
+  .about-hobby[data-hobby='overwatch'] {
+    --hobby-x: 9%;
+    --hobby-y: 0%;
+    --hobby-w: 43%;
+  }
+
+  .about-hobby[data-hobby='finals'] {
+    --hobby-x: 56%;
+    --hobby-y: 33%;
+    --hobby-w: 43%;
   }
 }
 

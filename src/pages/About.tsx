@@ -8,6 +8,7 @@ import { renderRichText } from '../utils/renderRichText'
 import { getMailtoUrl } from '../config/contact'
 import { SITE_ORIGIN } from '../utils/seo'
 import Eyebrow from '../components/ui/Eyebrow'
+import { getResponsiveImageProps } from '../utils/imageVariants'
 import './About.css'
 
 /** Moments in the order they happened. The years are the structure: this is a
@@ -24,6 +25,35 @@ const MOMENT_LINKS: Partial<Record<number, string>> = {
 
 /** The last card is the present one and is styled as the arrival, not as history. */
 const CURRENT = MOMENTS[MOMENTS.length - 1]
+
+/** The four photos under the outro, in the order the paragraph names them.
+ *  The first two live in the band above the text, the last two in the band
+ *  below it; everything else about their placement is CSS. */
+const HOBBIES = [
+  { key: 'aquarium', src: '/about/hobby-aquarium.webp', ratio: '1600 / 1156' },
+  { key: 'rubik', src: '/about/hobby-rubik.webp', ratio: '1 / 1' },
+  { key: 'finals', src: '/about/hobby-the-finals.webp', ratio: '16 / 9' },
+  { key: 'overwatch', src: '/about/hobby-overwatch.webp', ratio: '16 / 9' },
+].map(hobby => ({ ...hobby, altKey: `about.hobbies.${hobby.key}.alt` }))
+
+type Hobby = (typeof HOBBIES)[number]
+
+/** A photo never wider than a third of the viewport, so the narrow candidates
+ *  are the ones the browser picks. */
+const HOBBY_SIZES = '(max-width: 899px) 45vw, 260px'
+
+function HobbyPhoto({ hobby, alt }: { hobby: Hobby; alt: string }) {
+  return (
+    <figure className="about-hobby" data-hobby={hobby.key} style={{ aspectRatio: hobby.ratio }}>
+      <img
+        {...getResponsiveImageProps(hobby.src, { sizes: HOBBY_SIZES })}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  )
+}
 
 const About = memo(() => {
   const { t, lang } = useI18n()
@@ -177,9 +207,29 @@ const About = memo(() => {
           </div>
         </section>
 
-        <div className="about-prose about-prose--outro">
-          <p>{renderRichText(t('about.outro'))}</p>
-        </div>
+        {/* Away from the screen. The four photos are one scattered pile, not a
+            grid: on desktop they cluster beside the paragraph, on a phone they
+            split into a band above and a band below it and bleed past the
+            gutter, so the text still gets the full measure. Placement is
+            absolute inside each band, which is why the DOM order here is the
+            reading order and not the visual one. */}
+        <section className="about-hobbies" aria-label={t('about.hobbies.aria')}>
+          <div className="about-hobbies-band about-hobbies-band--a">
+            {HOBBIES.slice(0, 2).map(hobby => (
+              <HobbyPhoto key={hobby.key} hobby={hobby} alt={t(hobby.altKey)} />
+            ))}
+          </div>
+
+          <div className="about-prose about-prose--outro">
+            <p>{renderRichText(t('about.outro'))}</p>
+          </div>
+
+          <div className="about-hobbies-band about-hobbies-band--b">
+            {HOBBIES.slice(2).map(hobby => (
+              <HobbyPhoto key={hobby.key} hobby={hobby} alt={t(hobby.altKey)} />
+            ))}
+          </div>
+        </section>
 
         <div className="about-cta">
           <p className="about-cta-line">{t('about.cta.line')}</p>
