@@ -33,13 +33,16 @@ describe('ProjectPage', () => {
     expect(document.body.textContent).not.toContain('**')
   })
 
-  it('shows the full gallery set and a next-project link', () => {
+  it('shows the full gallery set', () => {
     renderProject('/en/project/3')
     // 10 images for id 3 (kiosk + absorbed 3D thanks) → all in the gallery strip.
     expect(screen.getAllByRole('button', { name: /NOBS TATTOO CLUB \d/ })).toHaveLength(10)
-    // Next after 3 in the case-study order is 16 (paolo.design).
-    expect(screen.getByText('Next project')).toBeInTheDocument()
-    expect(screen.getByText('paolo.design')).toBeInTheDocument()
+  })
+
+  it('ends on the services CTA, with no link on to the next case study', () => {
+    renderProject('/en/project/3')
+    expect(screen.getByText(/Want something like this/i)).toBeInTheDocument()
+    expect(screen.queryByText('Next project')).not.toBeInTheDocument()
   })
 
   it('renders no gallery for single-image projects (id 15)', () => {

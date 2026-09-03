@@ -1,14 +1,16 @@
-import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigationType } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import Footer from '../components/home/Footer'
 import LangLink from '../components/common/LangLink'
 import Button from '../components/common/Button'
 import PriceRoll from '../components/ui/PriceRoll'
+import SegmentedControl from '../components/ui/SegmentedControl'
 import { useI18n } from '../i18n'
 import { renderRichText } from '../utils/renderRichText'
 import { getMailtoUrl } from '../config/contact'
 import { SITE_ORIGIN } from '../utils/seo'
+import Eyebrow from '../components/ui/Eyebrow'
 import './Services.css'
 
 const PACKAGES = [0, 1, 2] as const
@@ -22,6 +24,9 @@ const TERMS = [0, 1, 2, 3, 4] as const
 const GLOSSARY = [0, 1] as const
 /** The GDPR answer is the one that earns a link to the privacy policy. */
 const GDPR_TERM = 3
+/* Longer than the panel's exit animation, so a panel still lets go of its
+   <details> when the animation never runs (an old browser, a test runner). */
+const PANEL_EXIT_FALLBACK_MS = 450
 
 /** Per-package copy shape. Kept as literal index lists so `t()` never probes a missing key. */
 const INCLUDES = { 0: [0, 1, 2, 3, 4], 1: [0, 1, 2, 3, 4, 5], 2: [0, 1, 2, 3, 4, 5] } as const
@@ -62,35 +67,140 @@ const Services = memo(() => {
   const [withUpsell, setWithUpsell] = useState<Record<number, boolean>>({})
   // Only one add-on explanation open at a time — they are one line apart.
   const [openInfo, setOpenInfo] = useState<number | null>(null)
-  const tablistRef = useRef<HTMLDivElement>(null)
+  // Same rule for the two panels on each card, and across all three of them.
+  // On desktop those panels float over the grid: two open at once sat on top of
+  // each other, and the one underneath was unreadable and unclosable.
+  const [openPanel, setOpenPanel] = useState<string | null>(null)
+  // The panel on its way back into its press point. Its <details> stays open
+  // while it is here, so the exit can play on a panel that is still in the
+  // DOM; it lets go on animationend, or on the fallback timer.
+  const [closingPanel, setClosingPanel] = useState<string | null>(null)
+  const exitTimer = useRef<number | null>(null)
+  // Where the finger or the cursor landed, so the panel can grow out of it.
+  const originRef = useRef<{ x: number; y: number } | null>(null)
 
-  // On desktop the card detail floats above its summary, so when the card sits
-  // high on screen the panel can open past the top edge. Pull it back in.
-  const handleDetailToggle = useCallback((e: React.SyntheticEvent<HTMLDetailsElement>) => {
-    if (!e.currentTarget.open) return
-    const panel = e.currentTarget.querySelector('.services-disclosure-body')
-    if (panel && panel.getBoundingClientRect().top < 0) {
-      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  const finishClose = useCallback(() => {
+    if (exitTimer.current !== null) {
+      window.clearTimeout(exitTimer.current)
+      exitTimer.current = null
     }
+    setClosingPanel(null)
   }, [])
 
-  const handleTabsKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
-      if (!keys.includes(e.key)) return
-      e.preventDefault()
-      const last = PACKAGES.length - 1
-      const next =
-        e.key === 'Home'
-          ? 0
-          : e.key === 'End'
-            ? last
-            : (activeTier + (e.key === 'ArrowRight' ? 1 : -1) + PACKAGES.length) % PACKAGES.length
-      setActiveTier(next)
-      tablistRef.current?.querySelector<HTMLButtonElement>(`[data-tier="${next}"]`)?.focus()
+  useEffect(
+    () => () => {
+      if (exitTimer.current !== null) window.clearTimeout(exitTimer.current)
     },
-    [activeTier],
+    [],
   )
+
+  const closePanel = useCallback(
+    (id: string) => {
+      setOpenPanel(null)
+      // Below 1024px the panel is inline and folds with the height transition:
+      // the mirrored exit only exists where the entrance does.
+      if (!window.matchMedia('(min-width: 1024px)').matches) return
+      finishClose()
+      setClosingPanel(id)
+      exitTimer.current = window.setTimeout(finishClose, PANEL_EXIT_FALLBACK_MS)
+    },
+    [finishClose],
+  )
+
+  // Controlled, not native: a <details> left to itself has no idea the other
+  // five exist. preventDefault keeps the browser from toggling it as well,
+  // which would fight the state on the next click.
+  const togglePanel = useCallback(
+    (id: string, event: React.MouseEvent) => {
+      event.preventDefault()
+      originRef.current = { x: event.clientX, y: event.clientY }
+      if (openPanel === id) {
+        closePanel(id)
+      } else {
+        if (openPanel) closePanel(openPanel)
+        // Caught on its way out: it just stays.
+        if (closingPanel === id) finishClose()
+        setOpenPanel(id)
+      }
+      setOpenInfo(null)
+    },
+    [openPanel, closingPanel, closePanel, finishClose],
+  )
+
+  const handlePanelAnimationEnd = useCallback(
+    (id: string, event: React.AnimationEvent) => {
+      // Only the panel's own exit, not the nested ones bubbling up.
+      if (closingPanel === id && event.target === event.currentTarget) finishClose()
+    },
+    [closingPanel, finishClose],
+  )
+
+  // The panel grows out of the point that opened it. Measured after layout,
+  // because the panel is centred on its summary and is wider than the card:
+  // the click's share of the summary is not its share of the panel.
+  useLayoutEffect(() => {
+    if (!openPanel) return
+    const panel = document.querySelector<HTMLElement>(`[data-panel="${openPanel}"]`)
+    const origin = originRef.current
+    if (!panel) return
+
+    if (origin) {
+      const rect = panel.getBoundingClientRect()
+      const clamp = (value: number) => Math.max(0, Math.min(100, value))
+      panel.style.setProperty(
+        '--reveal-x',
+        `${clamp(((origin.x - rect.left) / rect.width) * 100)}%`,
+      )
+      panel.style.setProperty(
+        '--reveal-y',
+        `${clamp(((origin.y - rect.top) / rect.height) * 100)}%`,
+      )
+    }
+
+    // On desktop the panel floats above its summary, so a card high on screen
+    // can open it past the top edge. Pull it back in.
+    if (panel.getBoundingClientRect().top < 0) {
+      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+  }, [openPanel])
+
+  // Anywhere else, or Escape: a floating panel that only closes from its own
+  // summary is a panel you have to hunt for.
+  useEffect(() => {
+    if (!openPanel && openInfo === null) return
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as HTMLElement
+      if (openPanel && !target.closest('.services-disclosure')) closePanel(openPanel)
+      // The note lives inside the add-on row, so a press anywhere else closes it
+      // too. It used to stay open until you pressed its own button again.
+      if (!target.closest('.services-upsell')) setOpenInfo(null)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      if (openPanel) closePanel(openPanel)
+      setOpenInfo(null)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [openPanel, openInfo, closePanel])
+
+  // The tier switcher is the shared <SegmentedControl>; it owns the arrow keys
+  // and the roving focus, this only maps its string ids back to the index.
+  const tierItems = useMemo(
+    () =>
+      PACKAGES.map(i => ({
+        id: String(i),
+        label: t(`services.packages.${i}.name`),
+        badge: i === FEATURED ? t(`services.packages.${i}.badge`) : undefined,
+        accent: i === FEATURED,
+      })),
+    [t],
+  )
+  const handleTierChange = useCallback((id: string) => setActiveTier(Number(id)), [])
 
   const jsonLd = useMemo(
     () => ({
@@ -120,7 +230,8 @@ const Services = memo(() => {
   return (
     <div className="services-page">
       <Seo routeKey="services" extraJsonLd={jsonLd} />
-      <main className="services-inner">
+      {/* A div, not a second <main>: the app shell already provides the one main landmark. */}
+      <div className="services-inner">
         <header className="services-hero">
           <h1>{t('services.hero.title')}</h1>
           <p className="services-promise">
@@ -141,33 +252,19 @@ const Services = memo(() => {
             {t('services.packages.title')}
           </h2>
 
-          <div
-            ref={tablistRef}
+          {/* services-tab-<i> controls services-panel-<i>; hidden from 1024px up
+              (Services.css), where the three cards sit side by side. */}
+          <SegmentedControl
             className="services-tabs"
-            role="tablist"
+            idPrefix="services"
+            panelId={id => `services-panel-${id}`}
+            surface="dark"
+            fill
             aria-label={t('services.tabs.aria')}
-            onKeyDown={handleTabsKeyDown}
-          >
-            {PACKAGES.map(i => (
-              <button
-                key={i}
-                type="button"
-                role="tab"
-                data-tier={i}
-                id={`services-tab-${i}`}
-                aria-selected={i === activeTier}
-                aria-controls={`services-panel-${i}`}
-                tabIndex={i === activeTier ? 0 : -1}
-                className={`services-tab${i === activeTier ? ' is-active' : ''}`}
-                onClick={() => setActiveTier(i)}
-              >
-                {t(`services.packages.${i}.name`)}
-                {i === FEATURED && (
-                  <span className="services-tab-badge">{t(`services.packages.${i}.badge`)}</span>
-                )}
-              </button>
-            ))}
-          </div>
+            items={tierItems}
+            value={String(activeTier)}
+            onChange={handleTierChange}
+          />
 
           <div className="services-packages">
             {PACKAGES.map(i => {
@@ -268,19 +365,29 @@ const Services = memo(() => {
                       case study that backs the price. */}
                   <details
                     className="services-disclosure services-disclosure--inline"
-                    onToggle={handleDetailToggle}
+                    open={openPanel === `more-${i}` || closingPanel === `more-${i}`}
+                    data-closing={closingPanel === `more-${i}` || undefined}
                   >
-                    <summary className="services-disclosure-summary">
+                    <summary
+                      className="services-disclosure-summary"
+                      onClick={event => togglePanel(`more-${i}`, event)}
+                    >
                       <span className="services-disclosure-label">{t('services.card_more')}</span>
                       <span className="services-disclosure-icon" aria-hidden="true" />
                     </summary>
-                    <div className="services-disclosure-body">
+                    <div
+                      className="services-disclosure-body"
+                      data-panel={`more-${i}`}
+                      onAnimationEnd={event => handlePanelAnimationEnd(`more-${i}`, event)}
+                    >
                       {/* Side by side, because the two lists only mean something
                           against each other: read alone, "cosa non include"
                           sounds like a warning instead of a boundary. */}
                       <div className="services-scope">
                         <div className="services-scope-col">
-                          <p className="services-scope-title">{t('services.scope_included')}</p>
+                          <Eyebrow variant="meta" className="services-scope-title">
+                            {t('services.scope_included')}
+                          </Eyebrow>
                           <ul className="services-card-list">
                             {INCLUDES[i].map(n => (
                               <li key={n}>
@@ -290,7 +397,9 @@ const Services = memo(() => {
                           </ul>
                         </div>
                         <div className="services-scope-col services-scope-col--out">
-                          <p className="services-scope-title">{t('services.scope_excluded')}</p>
+                          <Eyebrow variant="meta" className="services-scope-title">
+                            {t('services.scope_excluded')}
+                          </Eyebrow>
                           <ul className="services-card-list services-card-list--minus">
                             {EXCLUDES[i].map(n => (
                               <li key={n}>{t(`services.packages.${i}.excludes.${n}`)}</li>
@@ -311,30 +420,46 @@ const Services = memo(() => {
                       answered by scrolling past what. Their own summary. */}
                   <details
                     className="services-disclosure services-disclosure--inline"
-                    onToggle={handleDetailToggle}
+                    open={openPanel === `timings-${i}` || closingPanel === `timings-${i}`}
+                    data-closing={closingPanel === `timings-${i}` || undefined}
                   >
-                    <summary className="services-disclosure-summary">
+                    <summary
+                      className="services-disclosure-summary"
+                      onClick={event => togglePanel(`timings-${i}`, event)}
+                    >
                       <span className="services-disclosure-label">
                         {t('services.card_timings')}
                       </span>
                       <span className="services-disclosure-icon" aria-hidden="true" />
                     </summary>
-                    <div className="services-disclosure-body">
+                    <div
+                      className="services-disclosure-body"
+                      data-panel={`timings-${i}`}
+                      onAnimationEnd={event => handlePanelAnimationEnd(`timings-${i}`, event)}
+                    >
                       <dl className="services-card-facts">
                         <div>
-                          <dt>{t(`services.packages.${i}.timeline_label`)}</dt>
+                          <Eyebrow as="dt" variant="quiet">
+                            {t(`services.packages.${i}.timeline_label`)}
+                          </Eyebrow>
                           <dd>{t(`services.packages.${i}.timeline_value`)}</dd>
                         </div>
                         <div>
-                          <dt>{t(`services.packages.${i}.revisions_label`)}</dt>
+                          <Eyebrow as="dt" variant="quiet">
+                            {t(`services.packages.${i}.revisions_label`)}
+                          </Eyebrow>
                           <dd>{t(`services.packages.${i}.revisions_value`)}</dd>
                         </div>
                         <div>
-                          <dt>{t(`services.packages.${i}.effort_label`)}</dt>
+                          <Eyebrow as="dt" variant="quiet">
+                            {t(`services.packages.${i}.effort_label`)}
+                          </Eyebrow>
                           <dd>{t(`services.packages.${i}.effort_value`)}</dd>
                         </div>
                         <div>
-                          <dt>{t(`services.packages.${i}.support_label`)}</dt>
+                          <Eyebrow as="dt" variant="quiet">
+                            {t(`services.packages.${i}.support_label`)}
+                          </Eyebrow>
                           <dd>{t(`services.packages.${i}.support_value`)}</dd>
                         </div>
                       </dl>
@@ -380,7 +505,10 @@ const Services = memo(() => {
 
         {/* Terms and glossary were separate sections with their own headings
             and type treatments. One section, one treatment, one rhythm. */}
-        <section className="services-section" aria-labelledby="services-details-title">
+        <section
+          className="services-section services-section--faq"
+          aria-labelledby="services-details-title"
+        >
           <h2 id="services-details-title">{t('services.details.title')}</h2>
           <div className="services-accordion">
             {TERMS.map(i => (
@@ -414,7 +542,7 @@ const Services = memo(() => {
             ))}
           </div>
         </section>
-      </main>
+      </div>
       <Footer />
     </div>
   )

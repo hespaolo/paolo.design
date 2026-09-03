@@ -1,164 +1,215 @@
-/* Manifesto — sober base on purpose: the page itself follows the rule it
-   states ("the wow concentrates, it doesn't spread"). One accent: the links. */
+/* Manifesto. One column, one argument, no section headings: the reader is meant
+   to go top to bottom, not to skim a table of contents. The page also has to
+   obey what it says, so exactly one element on it is loud. */
 
 .manifesto-page {
   min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--dt-color-home-white);
+  color: var(--dt-color-semantic-text-primary);
+}
+
+.manifesto-inner {
+  --manifesto-measure: 60ch;
+  max-width: var(--dt-layout-page-maxWidth);
+  margin: 0 auto;
+  padding: var(--dt-layout-page-top) var(--dt-layout-page-gutter) var(--dt-layout-page-bottom);
+}
+
+.manifesto-title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-futurbol);
+  font-size: var(--dt-typography-fontSize-responsive-pageTitle-clamp);
+  line-height: 0.94;
+  letter-spacing: var(--dt-typography-letterSpacing-tightest);
+  text-transform: uppercase;
+}
+
+.manifesto-lead {
+  margin: clamp(24px, 3.5vh, 40px) 0 0;
+  max-width: 44ch;
+  font-size: clamp(19px, 2.6vw, 26px);
+  line-height: 1.4;
+}
+
+.manifesto-flow {
+  max-width: var(--manifesto-measure);
+  margin: clamp(40px, 6vh, 72px) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vh, 26px);
+}
+
+.manifesto-flow p {
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.62;
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+/* The four steps are a sequence, so they carry their numbers. Everything else on
+   the page refuses one. */
+.manifesto-method {
+  margin: clamp(8px, 1.5vh, 16px) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 10px;
+}
+
+.manifesto-step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.4ch 1fr;
+  gap: 14px;
+  align-items: baseline;
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.35;
+  color: var(--dt-color-semantic-text-primary);
+}
+
+.manifesto-step::before {
+  content: counter(step);
+  font-family: var(--font-futurbol);
+  font-size: var(--dt-typography-fontSize-sm);
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+/* Step two is the one nobody writes down, and the sentence after it explains
+   why. It reads as the weight of the list. */
+.manifesto-step:nth-child(2) {
+  font-weight: var(--dt-typography-fontWeight-semibold);
+}
+
+.manifesto-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 1.7vw, 19px);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-primary);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 10px);
+  background-size: 100% 1px;
+  transition: background-size var(--dt-transition-duration-medium)
+    var(--dt-transition-easing-default);
+}
+
+.manifesto-link::after {
+  content: ' →';
+  white-space: pre;
+}
+
+.manifesto-link:hover,
+.manifesto-link:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* ─────────────────── The one loud thing ─────────────────── */
+
+.manifesto-rule {
+  margin: var(--dt-layout-section-y) 0;
+  padding: clamp(32px, 6vw, 64px) clamp(24px, 5vw, 56px);
+  border-radius: var(--dt-border-radius-cardXl, 20px);
   background: var(--dt-color-base-black);
   color: var(--dt-color-base-white);
 }
 
-.manifesto-inner {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: calc(var(--dt-spacing-20, 80px) + 40px) var(--dt-spacing-6) var(--dt-spacing-16);
+.manifesto-rule blockquote {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-futurbol);
+  font-size: clamp(32px, 6.4vw, 76px);
+  line-height: 0.98;
+  letter-spacing: var(--dt-typography-letterSpacing-tightest);
+  text-transform: uppercase;
 }
 
-.manifesto-hero h1 {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(48px, 8vw, 96px);
-  letter-spacing: var(--dt-typography-letterSpacing-wide);
-  margin: 0 0 var(--dt-spacing-12);
-}
-
-.manifesto-block {
-  margin-bottom: var(--dt-spacing-16);
-}
-
-.manifesto-block h2 {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(26px, 4vw, 40px);
-  line-height: 1.1;
-  margin: 0 0 var(--dt-spacing-6);
-}
-
-.manifesto-block p {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-lg);
-  line-height: var(--dt-typography-lineHeight-relaxed);
-  color: rgba(255, 255, 255, 0.82);
-  white-space: pre-line;
-  margin: 0 0 var(--dt-spacing-4);
-  max-width: 62ch;
-}
-
-.manifesto-block p strong {
-  color: var(--dt-color-base-white);
-}
-
-.manifesto-aside {
-  border-left: 2px solid rgba(255, 255, 255, 0.35);
-  padding-left: var(--dt-spacing-4);
-  color: rgba(255, 255, 255, 0.6);
-  font-size: var(--dt-typography-fontSize-base);
-}
-
-.manifesto-method {
-  list-style: none;
-  counter-reset: manifesto-step;
-  padding: 0;
-  margin: 0 0 var(--dt-spacing-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--dt-spacing-3);
-}
-
-.manifesto-method li {
-  counter-increment: manifesto-step;
-  font-size: var(--dt-typography-fontSize-lg);
-  line-height: var(--dt-typography-lineHeight-relaxed);
-  color: rgba(255, 255, 255, 0.82);
-  display: flex;
-  gap: var(--dt-spacing-4);
-}
-
-.manifesto-method li::before {
-  content: counter(manifesto-step);
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  color: rgba(255, 255, 255, 0.4);
-  min-width: 1.4em;
-}
-
-.manifesto-method li strong {
-  color: var(--dt-color-base-white);
-}
-
-.manifesto-rule strong {
-  font-size: clamp(20px, 3vw, 26px);
-  line-height: 1.35;
-  display: block;
-}
-
-.manifesto-link {
-  display: inline-block;
-  margin-top: var(--dt-spacing-2);
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  font-size: var(--dt-typography-fontSize-lg);
-  color: var(--dt-color-base-white);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.manifesto-link:hover {
-  opacity: 0.75;
-}
+/* ─────────────────── North stars ─────────────────── */
 
 .manifesto-stars {
+  margin-top: var(--dt-layout-section-y);
+}
+
+.manifesto-stars-rail {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--dt-spacing-6);
-  margin-bottom: var(--dt-spacing-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manifesto-stars-rail:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-primary);
+  outline-offset: 6px;
+  border-radius: var(--dt-border-radius-cardLarge, 18px);
 }
 
 .manifesto-star {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--dt-border-radius-card, 16px);
-  padding: var(--dt-spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--dt-color-semantic-border-ink);
+  border-radius: var(--dt-border-radius-cardLarge, 18px);
+  background: var(--dt-color-home-cream-light);
 }
 
-.manifesto-star h3 {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  font-size: var(--dt-typography-fontSize-xl);
-  margin: 0 0 var(--dt-spacing-3);
-}
-
-.manifesto-star p {
-  font-size: var(--dt-typography-fontSize-base);
+.manifesto-star-name {
   margin: 0;
+  font-family: var(--font-futurbol);
+  font-size: clamp(20px, 2.6vw, 26px);
+  line-height: 1.05;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
 }
 
-.manifesto-closing {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  color: var(--dt-color-base-white);
-  font-size: var(--dt-typography-fontSize-xl);
+.manifesto-star-take {
+  margin: 0;
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: 1.55;
+  color: var(--dt-color-semantic-text-secondary);
 }
 
-.manifesto-cta {
-  margin-top: var(--dt-spacing-12);
-  padding-top: var(--dt-spacing-8);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+.manifesto-outside {
+  max-width: var(--manifesto-measure);
+  margin: clamp(28px, 4vh, 40px) 0 0;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.62;
+  color: var(--dt-color-semantic-text-secondary);
 }
 
-.manifesto-cta-link {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(24px, 4vw, 36px);
-  color: var(--dt-color-base-white);
-  text-decoration: none;
+/* Phones: the four cards become a rail with the same magnet as the home page,
+   so the grid does not turn into four full width blocks to scroll past. */
+@media (max-width: 719px) {
+  .manifesto-stars-rail {
+    display: flex;
+    gap: 12px;
+    padding: 4px var(--dt-layout-page-gutter) 8px;
+    margin-inline: calc(-1 * var(--dt-layout-page-gutter));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--dt-layout-page-gutter);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .manifesto-stars-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .manifesto-star {
+    flex: 0 0 min(78vw, 340px);
+    scroll-snap-align: center;
+  }
 }
 
-.manifesto-cta-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-
-@media (max-width: 640px) {
-  .manifesto-stars {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-link {
+    transition: none;
   }
 }

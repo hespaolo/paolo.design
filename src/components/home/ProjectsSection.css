@@ -45,71 +45,10 @@
   white-space: pre-line;
 }
 
-/* ===== Segmented control (websites / everything else) ===== */
-.seg-control {
-  display: inline-flex;
-  gap: 3px;
+/* The websites / everything-else switch is the shared <SegmentedControl>
+   (src/components/ui): only its distance from the subtitle is set here. */
+.projects-header .projects-seg {
   margin-top: var(--dt-spacing-5);
-  padding: 5px;
-  border-radius: var(--dt-border-radius-button);
-  background: var(--dt-color-semantic-background-ink08);
-  border: var(--dt-border-width-thin) solid var(--dt-color-semantic-background-inkSubtle);
-}
-
-.seg-option {
-  position: relative;
-  appearance: none;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dt-spacing-2);
-  /* 44px stays: it is the touch-target floor, and the control reads smaller
-     because it stopped being full-width, not because it got harder to hit. */
-  min-height: var(--dt-size-button-sm);
-  padding: 0 var(--dt-spacing-9);
-  border-radius: var(--dt-border-radius-button);
-  font-family: var(--font-sf-pro);
-  font-size: var(--dt-typography-fontSize-sm);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  color: var(--dt-color-semantic-text-secondary);
-  transition: color var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.seg-option.is-active {
-  color: var(--dt-color-base-white);
-}
-
-/* sliding thumb (framer layoutId) */
-.seg-thumb {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: var(--dt-color-base-ink);
-  box-shadow: var(--dt-shadow-sm);
-}
-
-.seg-label,
-.seg-count {
-  position: relative;
-  z-index: 1;
-}
-
-.seg-count {
-  font-size: var(--dt-typography-fontSize-2xs);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  line-height: 1;
-  padding: 3px 7px;
-  border-radius: var(--dt-border-radius-button);
-  background: var(--dt-color-semantic-background-ink08);
-  transition: background var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
-}
-
-.seg-option.is-active .seg-count {
-  background: rgba(255, 255, 255, 0.18);
 }
 
 /* the two tab panels swap in place */
@@ -168,7 +107,7 @@
 @media (min-width: 2560px) {
   .projects-section {
     margin-top: var(--dt-spacing-24);
-    padding: clamp(120px, 8vh, 180px) 0;
+    padding: var(--dt-layout-section-yLarge) 0;
   }
 
   .projects-header {
@@ -296,7 +235,7 @@
   font-weight: var(--dt-typography-fontWeight-extrabold);
   font-size: var(--dt-typography-fontSize-lg);
   color: var(--dt-color-base-white);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
   opacity: 1;
   transition: opacity 0.3s ease;
 }
@@ -637,24 +576,6 @@
 
   .projects-header-other {
     margin-top: 80px;
-  }
-
-  /* Was `width: 100%`, which made the control the widest element on the
-     screen. Sized by its labels now, centred with the rest of the header. */
-  .seg-control {
-    display: inline-flex;
-    width: auto;
-    max-width: 100%;
-  }
-
-  .seg-option {
-    justify-content: center;
-    padding: 0 var(--dt-spacing-7);
-    font-size: var(--dt-typography-fontSize-sm);
-  }
-
-  .seg-label {
-    white-space: nowrap;
   }
 
   .ws-panel-title {

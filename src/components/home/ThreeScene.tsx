@@ -9,7 +9,6 @@ import React, {
   useState,
   useCallback,
 } from 'react'
-import { createPortal } from 'react-dom'
 import * as THREE from 'three'
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
 // Deep imports (not the `@react-three/drei` barrel): importing from the barrel
@@ -52,8 +51,12 @@ const STABLE_RESET_MS = 30000
 
 /* Scroll progress past which the Home sphere is invisible (PaoloSfera fades out
    at 0.15) — safe to stop the render loop. Hysteresis avoids flapping. */
-const IDLE_ENTER = 0.32
-const IDLE_EXIT = 0.28
+// PaoloSfera fades its planes out between progress 0.05 and 0.15, so past
+// 0.18 the loop was drawing an invisible sphere on every frame through the
+// whole "three sides" section. The exit sits just above the end of the fade:
+// scrolling back up, rendering resumes before any plane becomes visible again.
+const IDLE_ENTER = 0.18
+const IDLE_EXIT = 0.155
 
 /** Catches synchronous Canvas/context-creation failures so a GPU-less remount
     shows the local retry panel instead of the app-level crash screen. */
@@ -150,9 +153,11 @@ const ThreeScene = memo(
 
     const overlayStyle: React.CSSProperties = {
       width: '100%',
-      height: '100dvh',
+      // As a background it fills the sticky stage (SphereBackground.css);
+      // standalone it is a viewport-tall block of its own.
+      height: asBackground ? '100%' : '100dvh',
       background: backgroundColor,
-      position: asBackground ? 'fixed' : 'absolute',
+      position: 'absolute',
       top: 0,
       left: 0,
       zIndex: asBackground ? 0 : 1,
@@ -161,8 +166,7 @@ const ThreeScene = memo(
     // WebGL unavailable on this device/browser — render a plain background so the
     // page still looks intentional instead of crashing with repeated retries.
     if (!webglAvailable) {
-      const el = <div style={overlayStyle} aria-hidden />
-      return asBackground ? createPortal(el, document.body) : el
+      return <div style={overlayStyle} aria-hidden />
     }
 
     // Recovery attempts exhausted (or context creation failed) — quiet panel with
@@ -200,26 +204,38 @@ const ThreeScene = memo(
     )
 
     if (failed) {
-      return asBackground ? createPortal(failedPanel, document.body) : failedPanel
+      return failedPanel
     }
 
     const content = (
-      <CanvasErrorBoundary
-        key={canvasKey}
-        fallback={asBackground ? createPortal(failedPanel, document.body) : failedPanel}
-      >
+      <CanvasErrorBoundary key={canvasKey} fallback={failedPanel}>
         <Canvas
           camera={{ position: cameraPosition, fov }}
-          dpr={isMobile ? [1, 1.5] : [1, 2]}
+          dpr={[1, 2]}
           performance={{ min: 0.5 }}
           frameloop={trackScroll && idle ? 'never' : 'always'}
-          gl={getRendererOptions(isMobile)}
+          // As a background the canvas is transparent and draws only the
+          // sphere; the page paints the cream underneath. An opaque canvas was
+          // what Safari on iOS put in the strip behind its toolbar, in front of
+          // the section scrolling under it, sticky or fixed alike: with nothing
+          // opaque in the layer there is nothing for it to cover.
+          gl={
+            asBackground
+              ? { ...getRendererOptions(isMobile), alpha: true }
+              : getRendererOptions(isMobile)
+          }
+          // Decorative: keeps the canvas out of the landmark structure.
+          aria-hidden
+          role="presentation"
+          // Never `fixed`: as a background the canvas fills the sticky stage
+          // in SphereBackground and scrolls like content, which is what lets
+          // it pass under the iOS toolbar instead of being extended over it.
           style={{
-            position: asBackground ? 'fixed' : 'absolute',
+            position: 'absolute',
             top: 0,
             left: 0,
             width: '100%',
-            height: '100dvh',
+            height: asBackground ? '100%' : '100dvh',
             zIndex: asBackground ? 0 : 1,
             pointerEvents: asBackground ? 'none' : 'auto',
           }}
@@ -266,7 +282,7 @@ const ThreeScene = memo(
           }}
         >
           {/* Set scene background color */}
-          <color attach="background" args={[backgroundColor]} />
+          {!asBackground && <color attach="background" args={[backgroundColor]} />}
           <AdaptiveDpr />
           <ScrollContext.Provider value={scrollValue}>
             {trackScroll && <ScrollCameraController />}
@@ -291,10 +307,6 @@ const ThreeScene = memo(
         </Canvas>
       </CanvasErrorBoundary>
     )
-
-    if (asBackground) {
-      return createPortal(content, document.body)
-    }
 
     return content
   },

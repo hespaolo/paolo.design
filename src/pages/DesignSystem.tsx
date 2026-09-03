@@ -1,11 +1,18 @@
 import { memo, useMemo, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import Button from '../components/common/Button'
+import ButtonLink from '../components/common/ButtonLink'
 import type { ButtonSize, ButtonVariant } from '../components/common/Button'
 import BuzzerButton from '../components/common/BuzzerButton'
 import FloatingActionBar from '../components/common/FloatingActionBar'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
 import LogoButton from '../components/navigation/LogoButton'
+import Chip from '../components/ui/Chip'
+import type { ChipVariant } from '../components/ui/Chip'
+import Eyebrow from '../components/ui/Eyebrow'
+import type { EyebrowVariant } from '../components/ui/Eyebrow'
+import SegmentedControl from '../components/ui/SegmentedControl'
+import type { SegmentedItem } from '../components/ui/SegmentedControl'
 import Footer from '../components/home/Footer'
 import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
@@ -71,8 +78,76 @@ const SECTIONS = [
   { id: 'shape', label: 'Radius & border' },
   { id: 'depth', label: 'Shadow & blur' },
   { id: 'motion', label: 'Motion' },
+  { id: 'atoms', label: 'Chip & Eyebrow' },
+  { id: 'segmented', label: 'Segmented control' },
+  { id: 'cage', label: 'Editorial cage' },
   { id: 'components', label: 'Components' },
 ] as const
+
+/* The two Tailwind atoms. Each owns geometry and type only; the caller brings
+   the colours, so the descriptions name the size and tracking tokens they use
+   and where on the site that variant lives. */
+const { fontSize, letterSpacing } = tokens.typography
+
+const CHIPS: { name: ChipVariant; sample: string; desc: string }[] = [
+  {
+    name: 'card',
+    sample: 'Branding',
+    desc: `Compact bordered capsule, ${fontSize.xs} bold. The tag row on the triptych cards.`,
+  },
+  {
+    name: 'tech',
+    sample: 'React',
+    desc: `Roomy glass capsule, ${fontSize.sm} semibold with a backdrop blur. The tech stack on a project page.`,
+  },
+  {
+    name: 'tag',
+    sample: 'Web',
+    desc: `Soft tag on the ${tokens.border.radius.chip} chip radius, ${fontSize.xs} medium. The type and context labels on the bento cards.`,
+  },
+]
+
+const EYEBROWS: { name: EyebrowVariant; sample: string; desc: string }[] = [
+  {
+    name: 'default',
+    sample: 'Selected work',
+    desc: `The canonical overline, ${fontSize.eyebrow} bold, ${letterSpacing.eyebrow} tracking.`,
+  },
+  {
+    name: 'card',
+    sample: 'Case study',
+    desc: `Compact ${fontSize['2xs']} extrabold at the same tracking. The overline on a triptych card.`,
+  },
+  {
+    name: 'meta',
+    sample: 'Client',
+    desc: `${fontSize.xs} bold, ${letterSpacing.meta} tracking. The metadata keys on a project hero.`,
+  },
+  {
+    name: 'tag',
+    sample: '2024',
+    desc: `${fontSize.xs} semibold with a looser 0.08em tracking. The year on a bento card.`,
+  },
+  {
+    name: 'quiet',
+    sample: 'Timeline',
+    desc: `${fontSize.xs} regular, ${letterSpacing.meta} tracking. The key of a facts list, the year on an About card, the title of a small tray.`,
+  },
+]
+
+/* The two live uses of the segmented control, as specimens: the inline pill on
+   the cream home (a count per option) and the full-width tier row on the dark
+   services page (a badge on the rim, the accent ring on the featured tier). */
+const SEG_LIGHT: SegmentedItem[] = [
+  { id: 'websites', label: 'Websites', count: 8 },
+  { id: 'other', label: 'Everything else', count: 8 },
+]
+
+const SEG_DARK: SegmentedItem[] = [
+  { id: '0', label: 'Branding' },
+  { id: '1', label: 'Simple site', badge: 'Most chosen', accent: true },
+  { id: '2', label: 'Advanced website' },
+]
 
 const COLOUR_GROUPS = [
   { key: 'base', title: 'Base', node: tokens.color.base },
@@ -112,6 +187,8 @@ const Row = ({ path, value, children }: { path: string; value: string; children:
 const DesignSystem = memo(() => {
   const [surface, setSurface] = useState<'dark' | 'light'>('dark')
   const [fabExtra, setFabExtra] = useState(false)
+  const [segLight, setSegLight] = useState('websites')
+  const [segDark, setSegDark] = useState('1')
 
   const fontSizes = useMemo(() => leaves(tokens.typography.fontSize), [])
   const fontWeights = useMemo(() => leaves(tokens.typography.fontWeight), [])
@@ -129,6 +206,7 @@ const DesignSystem = memo(() => {
   const durations = useMemo(() => leaves(tokens.transition.duration), [])
   const easings = useMemo(() => leaves(tokens.transition.easing), [])
   const buttonSizes = useMemo(() => leaves(tokens.size), [])
+  const pageLayout = useMemo(() => leaves(tokens.layout.page), [])
 
   // Two actions or three, on demand: the tray animates its own width, so the
   // add/remove transition is the thing worth showing rather than describing.
@@ -185,7 +263,11 @@ const DesignSystem = memo(() => {
         </header>
 
         {/* ------------------------------- Button ------------------------------- */}
-        <Section id="buttons" title="Button" source="src/components/common/Button.tsx · Button.css">
+        <Section
+          id="buttons"
+          title="Button"
+          source="src/components/common/Button.tsx · ButtonLink.tsx · Button.css"
+        >
           <p className="ds-note">
             One component. Each variant sets six custom properties — <code>--btn-bg</code>,{' '}
             <code>--btn-fg</code>, <code>--btn-border</code>, <code>--btn-bg-hover</code>,{' '}
@@ -193,6 +275,27 @@ const DesignSystem = memo(() => {
             the base rule, so adding a variant is a colour decision and never a new block of
             behaviour.
           </p>
+          <p className="ds-note">
+            A call to action that navigates uses <code>ButtonLink</code>, same classes on an anchor.
+            Nothing draws its own capsule: <code>--dt-border-radius-button</code> (999px) is the
+            only pill, and <code>--dt-border-radius-circle</code> (50%) belongs on square elements
+            alone, because a percentage radius on a wide box paints an ellipse. The e2e spec{' '}
+            <code>design-system.spec.ts</code> fails the build if one shows up.
+          </p>
+
+          <h3 className="ds-h3">Link that is a button</h3>
+          <div className="ds-matrix ds-matrix--variants ds-matrix--plain">
+            <div className="ds-variant-cell" data-on="light">
+              <span className="ds-matrix-label">primary</span>
+              <ButtonLink to="/services">ButtonLink</ButtonLink>
+            </div>
+            <div className="ds-variant-cell" data-on="light">
+              <span className="ds-matrix-label">outline-dark</span>
+              <ButtonLink to="/services" variant="outline-dark">
+                ButtonLink
+              </ButtonLink>
+            </div>
+          </div>
 
           <h3 className="ds-h3">Variants</h3>
           <div className="ds-matrix ds-matrix--variants ds-matrix--plain">
@@ -223,11 +326,13 @@ const DesignSystem = memo(() => {
 
           <h3 className="ds-h3">Sizes</h3>
           <div className="ds-matrix ds-matrix--sizes">
-            <span className="ds-matrix-head">variant</span>
+            <Eyebrow as="span" variant="tag" className="ds-matrix-head">
+              variant
+            </Eyebrow>
             {SIZES.map(s => (
-              <span className="ds-matrix-head" key={s}>
+              <Eyebrow as="span" variant="tag" className="ds-matrix-head" key={s}>
                 {s} · {tokens.size.button[s]}
-              </span>
+              </Eyebrow>
             ))}
             {(['primary', 'outline-light', 'accent'] as ButtonVariant[]).map(v => (
               <SizeRow key={v} variant={v} />
@@ -241,11 +346,13 @@ const DesignSystem = memo(() => {
             stale. Disabled is the real attribute.
           </p>
           <div className="ds-matrix ds-matrix--states">
-            <span className="ds-matrix-head">variant</span>
+            <Eyebrow as="span" variant="tag" className="ds-matrix-head">
+              variant
+            </Eyebrow>
             {STATES.map(s => (
-              <span className="ds-matrix-head" key={s.key}>
+              <Eyebrow as="span" variant="tag" className="ds-matrix-head" key={s.key}>
                 {s.key}
-              </span>
+              </Eyebrow>
             ))}
             {(['primary', 'match-light', 'outline-light'] as ButtonVariant[]).map(v => (
               <StateRow key={v} variant={v} />
@@ -485,6 +592,140 @@ const DesignSystem = memo(() => {
             {buttonSizes.map(({ path, value }) => (
               <Row key={path} path={path} value={value}>
                 <div className="ds-bar" style={{ width: '120px', height: value }} />
+              </Row>
+            ))}
+          </div>
+        </Section>
+
+        {/* ---------------------------- Chip & Eyebrow ---------------------------- */}
+        <Section
+          id="atoms"
+          title="Chip & Eyebrow"
+          source="src/components/ui/Chip.tsx · Eyebrow.tsx"
+        >
+          <p className="ds-note">
+            Two Tailwind atoms. Each owns its geometry and type only: fill, border colour and text
+            colour stay on the caller, so one chip can sit on a triptych card, a bento tile or the
+            project page without a variant per palette. The specimens below borrow the dark surface
+            for those three colours.
+          </p>
+
+          <h3 className="ds-h3">Chip</h3>
+          <div className="ds-matrix ds-matrix--variants ds-matrix--plain">
+            {CHIPS.map(c => (
+              <div className="ds-variant-cell" key={c.name} data-on="dark">
+                <span className="ds-matrix-label">{c.name}</span>
+                <Chip variant={c.name} className="ds-atom-chip">
+                  {c.sample}
+                </Chip>
+                <span className="ds-variant-desc">{c.desc}</span>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="ds-h3">Eyebrow</h3>
+          <div className="ds-matrix ds-matrix--variants ds-matrix--plain">
+            {EYEBROWS.map(e => (
+              <div className="ds-variant-cell" key={e.name} data-on="dark">
+                <span className="ds-matrix-label">{e.name}</span>
+                <Eyebrow as="span" variant={e.name} className="ds-atom-eyebrow">
+                  {e.sample}
+                </Eyebrow>
+                <span className="ds-variant-desc">{e.desc}</span>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* --------------------------- Segmented control --------------------------- */}
+        <Section
+          id="segmented"
+          title="Segmented control"
+          source="src/components/ui/SegmentedControl.tsx · SegmentedControl.css"
+        >
+          <p className="ds-note">
+            One tablist for the two places that used to draw their own. The selected option is a
+            thumb that slides between the labels on a <code>spring(0.35)</code>; the surface sets
+            the colours through custom properties on the root, <code>fill</code> spreads the options
+            across the full width, and every option can carry a count pill or a badge on its rim.
+            Arrow keys wrap, Home and End jump, and focus follows the selection: the caller only
+            receives the id it should show.
+          </p>
+
+          <div className="ds-seg-grid">
+            <div className="ds-variant-cell" data-on="light">
+              <span className="ds-matrix-label">light · inline · count</span>
+              <SegmentedControl
+                idPrefix="ds-seg-light"
+                surface="light"
+                aria-label="Light specimen"
+                items={SEG_LIGHT}
+                value={segLight}
+                onChange={setSegLight}
+              />
+              {SEG_LIGHT.map(item => (
+                <div
+                  key={item.id}
+                  id={`ds-seg-light-view-${item.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`ds-seg-light-tab-${item.id}`}
+                  hidden={item.id !== segLight}
+                  className="ds-seg-panel"
+                >
+                  Showing: {item.label}
+                </div>
+              ))}
+            </div>
+            <div className="ds-variant-cell" data-on="dark">
+              <span className="ds-matrix-label">dark · fill · badge · accent</span>
+              <SegmentedControl
+                className="ds-seg-fill"
+                idPrefix="ds-seg-dark"
+                surface="dark"
+                fill
+                aria-label="Dark specimen"
+                items={SEG_DARK}
+                value={segDark}
+                onChange={setSegDark}
+              />
+              {SEG_DARK.map(item => (
+                <div
+                  key={item.id}
+                  id={`ds-seg-dark-view-${item.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`ds-seg-dark-tab-${item.id}`}
+                  hidden={item.id !== segDark}
+                  className="ds-seg-panel"
+                >
+                  Showing: {item.label}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* ---------------------------- Editorial cage ---------------------------- */}
+        <Section id="cage" title="Editorial cage" source="tokens.layout.page · --dt-layout-page-*">
+          <p className="ds-note">
+            The shared grid every long page sits in. Manifesto, about and the case studies read the
+            same four values, so their titles start on the same line and their text runs between the
+            same gutters: one max width, one fluid gutter, one top and one bottom offset. The three
+            clamps scale on the viewport, so a phone and a desktop get the same proportion rather
+            than the same pixels.
+          </p>
+          <div className="ds-cage" aria-hidden="true">
+            <span className="ds-cage-tag ds-cage-tag--top">top</span>
+            <span className="ds-cage-tag ds-cage-tag--left">gutter</span>
+            <span className="ds-cage-tag ds-cage-tag--right">gutter</span>
+            <span className="ds-cage-tag ds-cage-tag--bottom">bottom</span>
+            <div className="ds-cage-inner">
+              <span className="ds-cage-tag">maxWidth</span>
+            </div>
+          </div>
+          <div className="ds-rows">
+            {pageLayout.map(({ path, value }) => (
+              <Row key={path} path={path} value={value}>
+                <span className="ds-sample">{value}</span>
               </Row>
             ))}
           </div>

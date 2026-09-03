@@ -29,7 +29,8 @@ const BuzzerButton = memo(({ onPress }: BuzzerButtonProps) => {
       className={`buzzer-button${pressed ? ' buzzer-button--pressed' : ''}`}
       onPointerDown={handlePointerDown}
     >
-      <span className="button-outer" aria-hidden>
+      {/* The visible label is the accessible name: hiding this span left the button nameless. */}
+      <span className="button-outer">
         <span className="button-inner">
           <span>suona l'allarme</span>
         </span>

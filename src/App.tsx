@@ -20,6 +20,7 @@ import tokens from './utils/designTokens'
 import './App.css'
 import { useI18n } from './i18n'
 import { useRoutePageState } from './hooks/useRoutePageState'
+import { usePageCanvasColor } from './hooks/usePageCanvasColor'
 import { isValidLang, stripLangPrefix } from './utils/routeState'
 import { trackPageview } from './utils/analytics'
 
@@ -368,6 +369,7 @@ ScrollMemory.displayName = 'ScrollMemory'
 
 const AnimatedRoutes = memo(() => {
   const { location } = useRoutePageState()
+  usePageCanvasColor()
 
   useEffect(() => {
     trackPageview(location.pathname + location.search, document.title)

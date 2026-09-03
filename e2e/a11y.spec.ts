@@ -3,11 +3,29 @@ import AxeBuilder from '@axe-core/playwright'
 
 const PAGES = [
   '/en/home',
+  '/en/match',
   '/en/services',
   '/en/about',
+  '/en/manifesto',
   '/en/queer',
   '/en/contemporary',
+  '/en/allarme-regio',
+  '/en/design-system',
   '/en/project/3',
+]
+
+// Structural rules axe files as "moderate", which the serious/critical gate
+// above lets through. Each of these shipped at least once: a second <main>
+// inside the app shell's, an <h3> straight under the <h1>, a canvas layer
+// outside every landmark, a nameless button.
+const STRUCTURAL_RULES = [
+  'landmark-no-duplicate-main',
+  'landmark-main-is-top-level',
+  'landmark-contentinfo-is-top-level',
+  'heading-order',
+  'region',
+  'button-name',
+  'target-size',
 ]
 
 for (const path of PAGES) {
@@ -20,6 +38,23 @@ for (const path of PAGES) {
     const severe = results.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
     expect(
       severe.map(
+        v =>
+          `${v.id}: ${v.nodes
+            .map(n => n.target)
+            .slice(0, 3)
+            .join(' | ')}`,
+      ),
+    ).toEqual([])
+  })
+}
+
+for (const path of PAGES) {
+  test(`axe: no structural violations on ${path}`, async ({ page }) => {
+    await page.goto(path)
+    await page.waitForTimeout(1500)
+    const results = await new AxeBuilder({ page }).withRules(STRUCTURAL_RULES).analyze()
+    expect(
+      results.violations.map(
         v =>
           `${v.id}: ${v.nodes
             .map(n => n.target)

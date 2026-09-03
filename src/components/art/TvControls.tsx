@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import {
   getVideoState,
@@ -29,10 +29,19 @@ const formatTime = (seconds: number) => {
 const TvControls = memo(() => {
   const { t } = useI18n()
   const [state, setState] = useState<VideoState>(() => getVideoState())
+  // Position held while the thumb is being dragged. Without it the slider is a
+  // controlled input fed by `timeupdate`, so four times a second the playhead
+  // overwrites the value under the pointer and the thumb snaps back to the video
+  // instead of following the hand.
+  const [scrubTime, setScrubTime] = useState<number | null>(null)
+  // A ref, not the state above: `change` arrives as its own native event, and the
+  // handler must know the pointer is down without waiting for a re-render.
+  const isDragging = useRef(false)
 
   useEffect(() => subscribeVideo(setState), [])
 
   const { index, label, isPlaying, currentTime, duration } = state
+  const displayTime = scrubTime ?? currentTime
 
   return (
     <div className="tv-controls" id="tv-controls">
@@ -77,23 +86,48 @@ const TvControls = memo(() => {
         </button>
 
         <span className="tv-controls-time" aria-hidden="true">
-          {formatTime(currentTime)} / {formatTime(duration)}
+          {formatTime(displayTime)} / {formatTime(duration)}
         </span>
 
         <input
           type="range"
           className="tv-controls-seek"
+          /* The Art page runs useScrollLock, whose capture-phase touchmove listener
+             cancels every move that does not start inside [data-scrollable]. That
+             cancellation also kills the native drag of a range input, which left the
+             seek bar tappable but not draggable on touch. */
+          data-scrollable="true"
           min={0}
           max={duration || 0}
           step={0.1}
-          value={Math.min(currentTime, duration || 0)}
-          onChange={event => seekVideo(Number(event.target.value))}
+          value={Math.min(displayTime, duration || 0)}
+          onChange={event => {
+            const time = Number(event.target.value)
+            if (isDragging.current) setScrubTime(time)
+            seekVideo(time)
+          }}
+          onPointerDown={() => {
+            isDragging.current = true
+            setScrubTime(Math.min(currentTime, duration || 0))
+          }}
+          onLostPointerCapture={() => {
+            isDragging.current = false
+            setScrubTime(null)
+          }}
+          onPointerUp={() => {
+            isDragging.current = false
+            setScrubTime(null)
+          }}
+          onPointerCancel={() => {
+            isDragging.current = false
+            setScrubTime(null)
+          }}
           aria-label={t('aria.video_seek')}
-          aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
+          aria-valuetext={`${formatTime(displayTime)} / ${formatTime(duration)}`}
           disabled={!duration}
           style={
             {
-              '--tv-progress': `${duration ? (currentTime / duration) * 100 : 0}%`,
+              '--tv-progress': `${duration ? (displayTime / duration) * 100 : 0}%`,
             } as CSSProperties
           }
         />

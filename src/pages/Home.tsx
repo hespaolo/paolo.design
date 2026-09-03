@@ -1,11 +1,11 @@
 import { memo, lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
-import Button from '../components/common/Button'
 import LangLink from '../components/common/LangLink'
+import ButtonLink from '../components/common/ButtonLink'
 import FloatingActionBar from '../components/common/FloatingActionBar'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
-import { MailIcon } from '../components/ui/icons'
 import WhoAmISection from '../components/home/WhoAmISection'
+import ManifestoTeaser from '../components/home/ManifestoTeaser'
 import ProjectsSection from '../components/home/ProjectsSection'
 import ContactsSection from '../components/home/ContactsSection'
 import ArtSection from '../components/home/ArtSection'
@@ -13,6 +13,7 @@ import Footer from '../components/home/Footer'
 import HeroTagline from '../components/home/HeroTagline'
 import Seo from '../components/seo/Seo'
 import { useDeferredMount } from '../hooks/useDeferredMount'
+import Eyebrow from '../components/ui/Eyebrow'
 import './Home.css'
 
 // Loads three.js off the critical path: the page paints first, the sphere
@@ -43,11 +44,13 @@ const Home = memo(() => {
   const heroActions = useMemo<FloatingAction[]>(
     () => [
       {
-        id: 'contact',
-        label: t('home.cta_contact'),
+        // Named after where it goes, not after what it used to do: the label
+        // said "write to me" and the envelope agreed with it, while the tap
+        // landed on the price list.
+        id: 'packages',
+        label: t('home.cta_services'),
         to: '/services',
         tone: 'secondary',
-        icon: <MailIcon />,
       },
       { id: 'match', label: t('home.cta_match'), to: '/match', tone: 'primary' },
     ],
@@ -94,27 +97,26 @@ const Home = memo(() => {
             <br className="home-title-br" />
             DESIGN
           </h1>
-          <p className="home-byline">BY PAOLO FRASSATO</p>
+          <Eyebrow className="home-byline">BY PAOLO FRASSATO</Eyebrow>
           <HeroTagline />
           <div className="hero-cta-group">
-            <LangLink
+            <ButtonLink
               to="/match"
+              showHighlight
+              variant="match"
+              size="lg"
               aria-label={t('home.cta_match')}
-              style={{ textDecoration: 'none', display: 'inline-block' }}
             >
-              <Button showHighlight variant="match" size="lg">
-                {t('home.cta_match')}
-              </Button>
-            </LangLink>
-            <LangLink
+              {t('home.cta_match')}
+            </ButtonLink>
+            <ButtonLink
               to="/services"
+              variant="outline-light"
+              size="lg"
               aria-label={t('home.cta_services')}
-              style={{ textDecoration: 'none', display: 'inline-block' }}
             >
-              <Button variant="outline-light" size="lg">
-                {t('home.cta_services')}
-              </Button>
-            </LangLink>
+              {t('home.cta_services')}
+            </ButtonLink>
           </div>
         </div>
       </div>
@@ -126,12 +128,7 @@ const Home = memo(() => {
         ariaLabel={t('home.actions_aria')}
       />
       <WhoAmISection />
-      <section className="home-manifesto" aria-labelledby="home-manifesto-link">
-        <p className="home-manifesto-excerpt">{t('home.manifesto.excerpt')}</p>
-        <LangLink to="/manifesto" id="home-manifesto-link" className="home-manifesto-link">
-          {t('home.manifesto.link')} →
-        </LangLink>
-      </section>
+      <ManifestoTeaser />
       <ProjectsSection />
       <section className="home-services" aria-labelledby="home-services-title">
         <h2 id="home-services-title" className="home-services-title">

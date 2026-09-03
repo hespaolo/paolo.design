@@ -1,15 +1,15 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { preloadImage } from '../../utils/preload'
 import SwipeControls from './SwipeControls'
-import SwipeDraggableCard from './SwipeDraggableCard'
+import SwipeDraggableCard, { type SwipeDeckHandle } from './SwipeDraggableCard'
 import MatchFinale from './MatchFinale'
-import type { SwipeItem } from './types'
+import type { ExpandOrigin, SwipeItem } from './types'
 
 interface SwipeTinderProps {
   items: SwipeItem[]
   onSwipeLeft?: (item: SwipeItem) => void
   onSwipeRight?: (item: SwipeItem) => void
-  onExpand?: (item: SwipeItem) => void
+  onExpand?: (item: SwipeItem, origin: ExpandOrigin) => void
   threshold?: number
   stackSize?: number
   className?: string
@@ -32,6 +32,9 @@ const SwipeTinder = memo(
     const canSwipe = index < items.length
     const stack = useMemo(() => items.slice(index, index + stackSize), [index, items, stackSize])
     const containerRef = useRef<HTMLDivElement | null>(null)
+    // The buttons and the arrow keys throw the card the same way a flick
+    // does, instead of swapping it out with no motion at all.
+    const deckRef = useRef<SwipeDeckHandle | null>(null)
 
     useEffect(() => {
       const preloadCardImages = async () => {
@@ -95,17 +98,26 @@ const SwipeTinder = memo(
       }
     }, [index])
 
+    const throwCard = useCallback(
+      (direction: 'left' | 'right') => {
+        if (!canSwipe) return
+        if (deckRef.current) deckRef.current.swipe(direction)
+        else handleSwipe(direction)
+      },
+      [canSwipe, handleSwipe],
+    )
+
     useEffect(() => {
       const onKey = (event: KeyboardEvent) => {
         if (!canSwipe) return
 
-        if (event.key === 'ArrowRight') handleSwipe('right')
-        if (event.key === 'ArrowLeft') handleSwipe('left')
+        if (event.key === 'ArrowRight') throwCard('right')
+        if (event.key === 'ArrowLeft') throwCard('left')
       }
 
       window.addEventListener('keydown', onKey)
       return () => window.removeEventListener('keydown', onKey)
-    }, [canSwipe, handleSwipe])
+    }, [canSwipe, throwCard])
 
     return (
       <div
@@ -141,10 +153,11 @@ const SwipeTinder = memo(
             {stack.slice(0, 1).map(item => (
               <SwipeDraggableCard
                 key={item.id}
+                ref={deckRef}
                 item={item}
                 onSwipeLeft={() => handleSwipe('left')}
                 onSwipeRight={() => handleSwipe('right')}
-                onExpand={() => onExpand?.(item)}
+                onExpand={origin => onExpand?.(item, origin)}
                 effectiveThreshold={effectiveThreshold}
               />
             ))}
@@ -155,8 +168,8 @@ const SwipeTinder = memo(
           <SwipeControls
             canGoBack={index > 0}
             onGoBack={handleGoBack}
-            onSwipeLeft={() => handleSwipe('left')}
-            onSwipeRight={() => handleSwipe('right')}
+            onSwipeLeft={() => throwCard('left')}
+            onSwipeRight={() => throwCard('right')}
           />
         ) : (
           <MatchFinale

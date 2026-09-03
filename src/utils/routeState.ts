@@ -34,11 +34,14 @@ export function getPageType(pathname: string, search: string): PageType {
     return 'match-page'
   }
 
+  // Every page with the cream skin: the navbar has to go dark on all of them.
   if (
     path === '/home' ||
     path === '/contemporary' ||
     path === '/privacy' ||
-    path === '/cookie-policy'
+    path === '/cookie-policy' ||
+    path === '/about' ||
+    path === '/manifesto'
   ) {
     return 'home-page'
   }

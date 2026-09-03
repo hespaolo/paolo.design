@@ -1,276 +1,301 @@
-/* About — the long version of the three cards on the home page.
-   Same sober base as the manifesto: prose measure, one accent, no decoration
-   that doesn't carry information. The only visual device is the timeline rail,
-   which exists to say "these things happened in this order". */
+/* Chi sono. Cream like the home page, one column of prose, and the path as a
+   horizontal rail. The rail is the only structural device on the page: ten
+   moments stacked vertically read as a CV, dragged sideways they read as a
+   story that goes somewhere. */
 
 .about-page {
   min-height: 100vh;
-  background: var(--dt-color-base-black);
-  color: var(--dt-color-base-white);
+  min-height: 100dvh;
+  background: var(--dt-color-home-white);
+  color: var(--dt-color-semantic-text-primary);
 }
 
 .about-inner {
-  max-width: 760px;
+  --about-gutter: var(--dt-layout-page-gutter);
+  --about-measure: 62ch;
+  max-width: var(--dt-layout-page-maxWidth);
   margin: 0 auto;
-  padding: calc(var(--dt-spacing-20, 80px) + 40px) var(--dt-spacing-6) var(--dt-spacing-16);
+  padding: var(--dt-layout-page-top) var(--about-gutter) var(--dt-layout-page-bottom);
 }
 
-/* ===== Hero ===== */
+/* ─────────────────────────── Hero ─────────────────────────── */
 
-.about-eyebrow {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-eyebrow);
-  letter-spacing: var(--dt-typography-letterSpacing-extraWide);
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  margin: 0 0 var(--dt-spacing-5);
+.about-hero {
+  max-width: var(--about-measure);
 }
 
-.about-hero h1 {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(44px, 7.5vw, 88px);
-  letter-spacing: var(--dt-typography-letterSpacing-wide);
-  line-height: var(--dt-typography-lineHeight-snug);
-  margin: 0 0 var(--dt-spacing-8);
-}
-
-.about-intro {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: clamp(18px, 2.4vw, 24px);
-  line-height: var(--dt-typography-lineHeight-relaxed);
-  color: rgba(255, 255, 255, 0.82);
-  white-space: pre-line;
-  max-width: 46ch;
+.about-title {
   margin: 0;
+  font-family: var(--font-futurbol);
+  /* Two lines at every width: the second line is the turn of the sentence and
+     must never wrap into a third. */
+  font-size: var(--dt-typography-fontSize-responsive-pageTitle-clamp);
+  line-height: 0.98;
+  letter-spacing: var(--dt-typography-letterSpacing-tightest);
+  text-transform: uppercase;
 }
 
-/* ===== Sections ===== */
-
-.about-section {
-  margin-top: var(--dt-spacing-20);
+.about-title-line {
+  display: block;
 }
 
-.about-section > h2 {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(24px, 4vw, 36px);
-  line-height: var(--dt-typography-lineHeight-snug);
-  margin: 0 0 var(--dt-spacing-10);
+.about-title-line:last-child {
+  /* The half of the sentence the page is actually about. */
+  color: var(--dt-color-semantic-text-secondary);
 }
+
+.about-lead {
+  margin: clamp(20px, 3vh, 32px) 0 0;
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+/* ─────────────────────────── Prose ─────────────────────────── */
 
 .about-prose {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-lg);
-  line-height: var(--dt-typography-lineHeight-relaxed);
-  color: rgba(255, 255, 255, 0.82);
-  white-space: pre-line;
-  max-width: 62ch;
-  margin: 0;
-}
-
-/* ===== Vertical timeline ===== */
-
-.about-timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-}
-
-/* the rail: one continuous line behind the dots, drawn on the list itself so
-   it never breaks between items */
-.about-timeline::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 7px;
-  width: 1px;
-  background: var(--dt-color-semantic-border-divider);
-}
-
-.about-step {
-  position: relative;
-  padding-left: var(--dt-spacing-10);
-  padding-bottom: var(--dt-spacing-12);
-}
-
-.about-step:last-child {
-  padding-bottom: 0;
-}
-
-.about-step::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 5px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: var(--dt-color-base-black);
-}
-
-/* the present is the only filled dot: the eye lands on "now" first */
-.about-step[data-current='true']::before {
-  border-color: var(--dt-color-semantic-text-match);
-  background: var(--dt-color-semantic-text-match);
-}
-
-.about-step-when {
-  display: block;
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  letter-spacing: var(--dt-typography-letterSpacing-meta);
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: var(--dt-spacing-2);
-}
-
-.about-step[data-current='true'] .about-step-when {
-  color: var(--dt-color-semantic-text-match);
-}
-
-.about-step-what {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  font-size: var(--dt-typography-fontSize-xl);
-  line-height: var(--dt-typography-lineHeight-snug);
-  margin: 0 0 var(--dt-spacing-3);
-}
-
-/* The three employers link out to their sites. The arrow is part of the link so
-   it can't be read as a separate control, and it stays on the same line as the
-   last word so the label never breaks away from its own affordance. */
-.about-step-link {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid var(--dt-color-semantic-border-divider);
-  transition:
-    color 180ms var(--dt-transition-easing-default),
-    border-color 180ms var(--dt-transition-easing-default);
-}
-
-.about-step-link svg {
-  /* inline-block, explicitly: the global reset sets svg to display: block, so
-     the arrow dropped onto a line of its own under the company name */
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  margin-left: 0.28em;
-  vertical-align: baseline;
-}
-
-.about-step-link:hover,
-.about-step-link:focus-visible {
-  color: var(--dt-color-semantic-text-match);
-  border-color: var(--dt-color-semantic-text-match);
-}
-
-.about-step-link:focus-visible {
-  outline: 2px solid var(--dt-color-semantic-text-match);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-.about-step-body {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-base);
-  line-height: var(--dt-typography-lineHeight-relaxed);
-  color: rgba(255, 255, 255, 0.72);
-  max-width: 62ch;
-  margin: 0;
-}
-
-.about-step-body strong {
-  color: var(--dt-color-base-white);
-}
-
-/* ===== Closing CTA ===== */
-
-.about-cta {
-  margin-top: var(--dt-spacing-20);
-  padding-top: var(--dt-spacing-8);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.about-cta h2 {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(24px, 4vw, 36px);
-  margin: 0 0 var(--dt-spacing-6);
-}
-
-.about-cta-actions {
+  max-width: var(--about-measure);
+  margin: var(--dt-layout-section-y) 0 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--dt-spacing-8);
+  flex-direction: column;
+  gap: clamp(16px, 2.4vh, 24px);
 }
 
-.about-cta-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  font-size: var(--dt-typography-fontSize-lg);
+.about-prose p {
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.6;
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+.about-prose--outro {
+  margin-top: var(--dt-layout-section-y);
+}
+
+/* ─────────────────────────── The rail ─────────────────────────── */
+
+/* ===== The one definition on the page =====
+   Sits between the intro and the path: the intro says what he does, this says
+   what the job is called. Deliberately not a card — the rail is the story, and
+   this is an aside to it — but on the same measure as the prose above it. */
+
+.about-define {
+  max-width: var(--about-measure);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.about-define-title {
+  margin: 0 0 var(--dt-spacing-4);
+  font-family: var(--font-futurbol);
+  /* Between the card titles and the prose: it is a heading, but a quieter one
+     than the moments on the rail. */
+  font-size: clamp(20px, 2.6vw, 26px);
+  line-height: 1.15;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
+}
+
+/* Same type and the same rhythm as .about-prose: one column, one gap. */
+.about-define-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vh, 24px);
+}
+
+.about-define-body p {
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.6;
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+.about-rail-section {
+  margin-top: var(--dt-layout-section-y);
+}
+
+.about-rail {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0;
+  padding: 4px var(--about-gutter) 8px;
+  /* Pulled out to the gutter so a card can peek in from either edge. */
+  margin-inline: calc(-1 * var(--about-gutter));
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--about-gutter);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.about-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.about-card {
+  flex: 0 0 min(78vw, 340px);
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--dt-color-semantic-border-ink);
+  border-radius: var(--dt-border-radius-cardLarge, 18px);
+  background: var(--dt-color-home-cream-light);
+}
+
+/* The present. One card is the arrival and says so by inverting, which is also
+   the only heavy block on the page. */
+.about-card[data-current] {
+  background: var(--dt-color-base-black);
+  border-color: var(--dt-color-base-black);
   color: var(--dt-color-base-white);
-  text-decoration: underline;
-  text-underline-offset: 5px;
 }
 
-.about-cta-link:hover {
+.about-card-year {
+  color: var(--dt-color-semantic-text-secondary);
+}
+
+.about-card[data-current] .about-card-year {
+  color: var(--dt-color-base-white);
   opacity: 0.75;
 }
 
-/* ===== Breakpoints ===== */
+.about-card-title {
+  margin: 0;
+  font-family: var(--font-futurbol);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.05;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
+}
 
-@media (min-width: 1024px) {
-  .about-inner {
-    max-width: 820px;
-  }
+.about-card-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size var(--dt-transition-duration-medium)
+    var(--dt-transition-easing-default);
+}
 
-  /* the "when" column moves out to the left of the rail, so the eye can scan
-     the chronology without reading the entries */
-  .about-timeline::before {
-    left: 127px;
-  }
+.about-card-link:hover,
+.about-card-link:focus-visible {
+  background-size: 100% 2px;
+}
 
-  .about-step {
-    padding-left: 160px;
-  }
+.about-card-body {
+  margin: 0;
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: 1.55;
+  color: var(--dt-color-semantic-text-secondary);
+}
 
-  .about-step::before {
-    left: 120px;
-  }
+.about-card[data-current] .about-card-body {
+  color: var(--dt-color-base-white);
+  opacity: 0.86;
+}
 
-  .about-step-when {
-    position: absolute;
-    left: 0;
-    top: 4px;
-    width: 104px;
-    text-align: right;
-    margin-bottom: 0;
+/* No gap: the discs are meant to touch and overlap, and a gap here would just
+   cancel the negative margin below. */
+.about-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(16px, 2.5vh, 24px);
+}
+
+/* Overlapping discs, not a row of dots. Ten moments in a rail need ten markers,
+   and ten separate dots read as a scattered line: overlapped they read as one
+   object, and the current one lights up inside it. Square, so the percentage
+   radius is the right token here. */
+.about-dot {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dt-border-radius-circle);
+  background: var(--dt-color-semantic-text-primary);
+  opacity: 0.22;
+  cursor: pointer;
+  transition:
+    opacity var(--dt-transition-duration-medium) var(--dt-transition-easing-default),
+    transform var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+}
+
+/* The overlap. Each disc slides onto the one before it. A disc is covered on
+   both sides, so 34px minus twice the overlap has to leave the 24px WCAG 2.5.8
+   asks for: 4px leaves 26. The hit area (.tap-44) is 44px tall but no wider
+   than the pitch, so a thumb aiming between two discs is not claimed by the
+   wrong one. */
+.about-dot + .about-dot {
+  margin-left: -4px;
+}
+
+.about-dot {
+  --tap-min: 30px;
+}
+
+.about-dot[aria-current] {
+  opacity: 1;
+  /* Above its neighbours, so the lit one is a whole circle and not a crescent. */
+  position: relative;
+  z-index: 1;
+  transform: scale(1.06);
+}
+
+.about-dot:focus-visible {
+  outline: 2px solid var(--dt-color-semantic-text-primary);
+  outline-offset: 3px;
+}
+
+/* ─────────────────────────── Close ─────────────────────────── */
+
+.about-cta {
+  margin-top: var(--dt-layout-section-y);
+  padding-top: clamp(28px, 4vh, 40px);
+  border-top: 1px solid var(--dt-color-semantic-border-ink);
+  max-width: var(--about-measure);
+}
+
+.about-cta-line {
+  margin: 0 0 clamp(20px, 3vh, 28px);
+  font-family: var(--font-futurbol);
+  font-size: clamp(22px, 3.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
+}
+
+/* One row, always. The two actions are a pair and read as a choice; stacked they
+   read as two separate offers. The system's own padding variable is what gives
+   at 390px, not the layout. */
+.about-cta-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 430px) {
+  .about-cta-actions .btn {
+    --btn-padding-x: var(--dt-spacing-5);
+    --btn-font-size: var(--dt-typography-fontSize-sm);
   }
 }
 
-@media (max-width: 768px) {
-  .about-inner {
-    padding-top: calc(var(--dt-spacing-18) + 24px);
+@media (min-width: 900px) {
+  .about-card {
+    flex-basis: 320px;
   }
+}
 
-  .about-section {
-    margin-top: var(--dt-spacing-16);
+@media (prefers-reduced-motion: reduce) {
+  .about-rail {
+    scroll-behavior: auto;
   }
-
-  .about-cta {
-    margin-top: var(--dt-spacing-16);
-  }
-
-  .about-cta-actions {
-    flex-direction: column;
-    gap: var(--dt-spacing-3);
+  .about-dot,
+  .about-card-link {
+    transition: none;
   }
 }

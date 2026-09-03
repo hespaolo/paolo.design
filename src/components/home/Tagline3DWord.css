@@ -18,7 +18,7 @@
   display: inline-block;
   font-weight: var(--dt-typography-fontWeight-extrabold);
   color: var(--dt-color-semantic-text-primary);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
   padding-inline: 0.1em;
   /* CSS fallback extrusion, in em so it scales with the subtitle */
   text-shadow:

@@ -120,21 +120,6 @@
   font-size: 0.85rem;
 }
 
-.art-error-btn {
-  padding: 0.75rem 1.5rem;
-  background: var(--dt-color-semantic-background-glassPill);
-  border: var(--dt-border-width-thin) solid rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
-  color: var(--dt-color-base-white);
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: all var(--dt-transition-duration-normal);
-}
-
-.art-error-btn:hover {
-  background: var(--dt-color-semantic-background-glassHover);
-}
-
 /* The bottom controls are a shared <FloatingActionBar>; only the stacking
    context is a World concern — it has to clear the 3D canvas but stay under
    the navigation overlay. */
@@ -222,7 +207,7 @@
 
 /* Hamburger menu open: fade out the fixed bottom controls so they don't
    overlap the full-screen overlay. Fade-in is delayed to roughly match the
-   overlay's 2.05s slide-out, so they don't reappear on top of it. */
+   overlay's slide-out (--dt-transition-duration-menu), so they don't reappear on top of it. */
 .art-fab {
   transition: opacity var(--dt-transition-duration-medium, 0.3s) ease 1.7s;
 }

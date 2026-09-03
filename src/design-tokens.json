@@ -32,8 +32,8 @@
           "art": "rgba(42, 42, 42, 0.8)"
         },
         "match": {
-          "page": "#ffe6f5",
-          "pageTranslucent": "rgba(255, 230, 245, 0.7)",
+          "page": "#fff0f9",
+          "pageTranslucent": "rgba(255, 240, 249, 0.7)",
           "overlay": "#ecd4d0"
         },
         "art": {
@@ -180,9 +180,9 @@
     },
     "home": {
       "cream": {
-        "light": "#fcf9f8",
-        "warm": "#f8f7f2"
-      }
+        "light": "#fcf9f8"
+      },
+      "white": "#ffffff"
     }
   },
   "typography": {
@@ -237,6 +237,11 @@
           "max": "30px"
         },
         "verticalTitle": "5rem",
+        "pageTitle": {
+          "clamp": "clamp(38px, 8.2vw, 92px)",
+          "min": "38px",
+          "max": "92px"
+        },
         "hero": {
           "clamp": "clamp(77px, 6.4vw, 112px)",
           "min": "77px",
@@ -597,6 +602,16 @@
       "maxWidth": "1400px",
       "maxWidthMenu": "1440px",
       "maxWidth4k": "2000px"
+    },
+    "page": {
+      "maxWidth": "1200px",
+      "gutter": "clamp(20px, 6vw, 64px)",
+      "top": "clamp(88px, 12vh, 128px)",
+      "bottom": "clamp(56px, 9vh, 96px)"
+    },
+    "section": {
+      "y": "clamp(56px, 8vh, 104px)",
+      "yLarge": "clamp(120px, 8vh, 180px)"
     }
   },
   "border": {
@@ -609,11 +624,8 @@
       "cardLarge": "18px",
       "cardXl": "20px",
       "focusRing": "24px",
-      "md": "50px",
       "lg": "50px",
-      "full": "50%",
       "button": "999px",
-      "pill": "50px",
       "circle": "50%"
     },
     "width": {
@@ -672,7 +684,7 @@
       "slower": "0.5s",
       "slowest": "0.6s",
       "reveal": "0.7s",
-      "menu": "2.05s"
+      "menu": "0.55s"
     },
     "easing": {
       "default": "ease",

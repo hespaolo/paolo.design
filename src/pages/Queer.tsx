@@ -159,7 +159,7 @@ const Queer = memo(() => {
 
         <div className="queer-track-info">
           <div className="queer-track-text">
-            <h3 className="queer-track-title">MI PIACE</h3>
+            <h2 className="queer-track-title">MI PIACE</h2>
             <div className="queer-track-artist-row">
               <span className="queer-explicit-badge">E</span>
               <p className="queer-track-artist">FUCKYOURCLIQUE</p>

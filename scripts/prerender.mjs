@@ -147,6 +147,36 @@ async function prerenderOne(browser, baseUrl, lang, route) {
       document.querySelectorAll('head link[rel="modulepreload"]').forEach(el => {
         if (/\/assets\/three-/.test(el.getAttribute('href') || '')) el.remove()
       })
+      // Every lazy route's stylesheet ends up in the captured <head>: the idle
+      // prefetch in App.tsx imports all page chunks during the prerender run
+      // and Vite injects a <link rel="stylesheet"> for each. Shipped as is they
+      // are render-blocking on every page (about 1.3s on a throttled phone for
+      // eleven files the page does not use). Keep the entry sheet and any sheet
+      // with at least one rule that matches this document; drop the rest. The
+      // runtime adds a dropped sheet back the moment its chunk is imported
+      // (__vitePreload checks for the link before it runs the chunk).
+      const matchesDocument = rule => {
+        if (rule instanceof CSSStyleRule) {
+          try {
+            return !!document.querySelector(rule.selectorText)
+          } catch {
+            return false
+          }
+        }
+        return rule.cssRules ? Array.from(rule.cssRules).some(matchesDocument) : false
+      }
+      const sheetIsUsed = sheet => {
+        try {
+          return Array.from(sheet.cssRules).some(matchesDocument)
+        } catch {
+          return true // unreadable: keep it
+        }
+      }
+      document.querySelectorAll('head link[rel="stylesheet"]').forEach(link => {
+        const href = link.getAttribute('href') || ''
+        if (!/\/assets\//.test(href) || /\/assets\/index-/.test(href)) return
+        if (link.sheet && !sheetIsUsed(link.sheet)) link.remove()
+      })
       return '<!doctype html>\n' + document.documentElement.outerHTML
     })
     const outDir = path.join(DIST, lang, route)

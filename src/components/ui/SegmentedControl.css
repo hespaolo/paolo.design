@@ -1,0 +1,177 @@
+/* ===== Segmented control =====
+   Geometry and behaviour once; the two surfaces only swap the custom
+   properties below. `light` is the cream home page (ink thumb), `dark` the
+   services page (glass thumb). */
+
+.seg-control {
+  --seg-track-bg: var(--dt-color-semantic-background-ink08);
+  --seg-border: transparent;
+  --seg-fg: var(--dt-color-semantic-text-secondary);
+  --seg-fg-active: var(--dt-color-base-white);
+  --seg-thumb-bg: var(--dt-color-base-ink);
+  --seg-thumb-shadow: var(--dt-shadow-sm);
+  --seg-count-bg: var(--dt-color-semantic-background-ink08);
+  --seg-count-bg-active: rgba(255, 255, 255, 0.18);
+  --seg-focus: var(--dt-color-base-ink);
+
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--dt-border-radius-button);
+  background: var(--seg-track-bg);
+  border: var(--dt-border-width-thin) solid var(--seg-border);
+}
+
+.seg-control[data-surface='dark'] {
+  --seg-track-bg: var(--dt-color-semantic-background-glassSubtle);
+  --seg-border: var(--dt-color-semantic-border-glass);
+  --seg-fg: var(--dt-color-semantic-text-onDarkMuted);
+  --seg-fg-active: var(--dt-color-base-white);
+  --seg-thumb-bg: var(--dt-color-semantic-background-glassStrong);
+  /* a valid, empty shadow rather than `none`: it is joined to the accent ring below */
+  --seg-thumb-shadow: 0 0 0 0 transparent;
+  --seg-count-bg: var(--dt-color-semantic-background-glassSubtle);
+  --seg-count-bg-active: var(--dt-color-semantic-background-glassStrong);
+  --seg-focus: var(--dt-color-base-white);
+}
+
+/* full-width row: every option the same width */
+.seg-control--fill {
+  display: flex;
+  width: 100%;
+}
+
+.seg-option {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dt-spacing-2);
+  /* 44px stays: it is the touch-target floor. */
+  min-height: var(--dt-size-button-sm);
+  padding: 0 var(--dt-spacing-9);
+  border-radius: var(--dt-border-radius-button);
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  line-height: var(--dt-typography-lineHeight-loose);
+  text-align: center;
+  color: var(--seg-fg);
+  transition: color var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seg-control--fill .seg-option {
+  flex: 1;
+  min-width: 0;
+  padding: var(--dt-spacing-3);
+}
+
+.seg-option.is-active {
+  color: var(--seg-fg-active);
+}
+
+.seg-option:focus-visible {
+  outline: 2px solid var(--seg-focus);
+  outline-offset: 2px;
+}
+
+/* sliding thumb (framer layoutId) */
+.seg-thumb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--seg-thumb-bg);
+  box-shadow: var(--seg-thumb-shadow);
+}
+
+/* the accent ring travels with the thumb, so it lands with it */
+.seg-option--accent.is-active .seg-thumb {
+  box-shadow:
+    inset 0 0 0 1px var(--dt-color-semantic-text-match),
+    var(--seg-thumb-shadow);
+}
+
+.seg-label,
+.seg-count {
+  position: relative;
+  z-index: 1;
+}
+
+.seg-label {
+  white-space: nowrap;
+}
+
+.seg-control--fill .seg-label {
+  white-space: normal;
+}
+
+.seg-count {
+  font-size: var(--dt-typography-fontSize-2xs);
+  font-weight: var(--dt-typography-fontWeight-bold);
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: var(--dt-border-radius-button);
+  background: var(--seg-count-bg);
+  transition: background var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
+}
+
+.seg-option.is-active .seg-count {
+  background: var(--seg-count-bg-active);
+}
+
+/* Badge on the rim of an option ("Most chosen"). The gradient is the site's
+   match pair, so it belongs to the same family as the CTAs. The tilt lives in
+   the keyframes: a static transform here would be overwritten by the animation
+   the moment it starts. */
+.seg-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 2;
+  padding: 2px var(--dt-spacing-3);
+  white-space: nowrap;
+  border-radius: var(--dt-border-radius-button);
+  background: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
+  color: var(--dt-color-base-white);
+  font-size: 10px;
+  font-weight: var(--dt-typography-fontWeight-bold);
+  letter-spacing: var(--dt-typography-letterSpacing-meta);
+  text-transform: uppercase;
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  box-shadow: 0 6px 18px rgba(252, 69, 109, 0.32);
+  animation: seg-badge-idle 4.5s ease-in-out infinite;
+}
+
+@keyframes seg-badge-idle {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) rotate(-1.5deg) translateY(-2px);
+  }
+}
+
+@media (max-width: 768px) {
+  .seg-option {
+    padding: 0 var(--dt-spacing-7);
+  }
+
+  .seg-control--fill .seg-option {
+    padding: var(--dt-spacing-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-badge {
+    animation: none;
+    transform: translateX(-50%) rotate(-4deg);
+  }
+}

@@ -674,7 +674,7 @@ See the landing page: https://def-nana-app-and-landing.onrender.com/
 **URL**: https://www.paolo.design/en/project/19
 **Subtitle**: Visuals for two museums in Turin, MRSN and Camera
 **Year**: 2026 · **Type**: New Media Art · **Context**: Client work · **Client**: Club Silencio · **Team**: Solo
-**Live**: CLUB SILENCIO — https://clubsilencio.it/
+**Live**: CLUB SILENCIO — https://www.instagram.com/p/DRNIL93jR2Q/
 
 Two pieces built for the rooms of two museums: **3D, realtime and a lot of light**. NUCLEO is where my design left the screen and went into a space with people inside it.
 
@@ -736,8 +736,7 @@ For those starting from scratch, or with an identity that no longer represents t
 
 Delivery: 2-3 weeks (+1 with the design system) · Revisions: 1 revision · Your time: ~2 hours in total · Technical support: Not included
 
-**Optional add-on — Basic design system (+€300)**: Buttons, cards and essential atomic design: the agreed components, each with its states (default, hover, focus, disabled), delivered as a library and as a documentation page.
-It's the bridge to the website: if you already have an identity and components, half the work is done.
+**Optional add-on — Basic design system (+€300)**: Buttons, cards and an essential atomic design system: every component with its states (default, hover, focus, disabled), delivered as Figma design tokens.
 
 ### Simple site — from €2,500
 
@@ -815,10 +814,10 @@ Anything outside the list comes with a new quote.
 
 ### Process
 
-1. **Intro call** Thirty minutes, free.
-2. **Proposal and 45% deposit to start** Scope, timeline and a fixed price.
+1. **Intro call** Thirty minutes on a free call to understand what the client needs and to get to know each other.
+2. **45% deposit to start the work** Scope, timeline and a fixed price.
 3. **Design and revisions** The revisions your package includes. 48 hours to reply.
-4. **Balance, launch, handoff** Launch, file handoff, support starts.
+4. **Balance, launch, handover** You pay the balance and the site goes live. You get the support files and the access credentials, and the support period starts here if your package includes one.
 
 ---
 

@@ -70,6 +70,9 @@
 
 /* ---------------------------------------------------------------- states -- */
 
+/* Hover is a scale, never a lift: a button that jumps up on hover moves out from
+   under the cursor and makes a row of them bob. Pages must not add their own
+   translate on top — the state belongs to the component. */
 .btn:hover:not(:disabled) {
   background: var(--btn-bg-hover);
   border-color: var(--btn-border-hover);
@@ -105,6 +108,11 @@
   .btn:hover:not(:disabled),
   .btn:active:not(:disabled) {
     transform: none;
+  }
+
+  /* The press still answers without motion: the fill dims instead of shrinking. */
+  .btn:active:not(:disabled) {
+    opacity: 0.85;
   }
 }
 

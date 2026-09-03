@@ -34,7 +34,7 @@
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: var(--dt-typography-fontWeight-bold);
   margin: 0 0 var(--dt-spacing-2);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--dt-typography-letterSpacing-tighter);
 }
 
 .legal-page__updated {

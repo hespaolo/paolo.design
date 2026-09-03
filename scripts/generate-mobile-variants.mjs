@@ -2,11 +2,18 @@ import fs from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
 
-// Generates `<name>-mobile.webp` (max 600px wide) next to every .webp under public/matchprojects/.
-// Paired with the srcset in SwipeCard so phones download the small variant.
+// Generates two narrow siblings of every .webp under the target dirs:
+// `<name>-mobile.webp` (600px) and `<name>-md.webp` (1200px). Paired with the
+// srcset in utils/imageVariants.ts.
 //
-// Idempotent: skips files that already end with `-mobile.webp` and skips outputs that
-// already exist on disk (delete them first if you want to regenerate).
+// Why two. A phone slot is small in CSS pixels but a modern screen is 3x, so a
+// gallery image 340px wide asks the browser for 1020px: with 600 as the only
+// small candidate it was never picked and every phone downloaded the full file.
+// 1200 covers the widest phone slot at 3x, 600 still wins for the half-width
+// tiles, which ask for about 530.
+//
+// Idempotent: skips variants as sources and skips outputs already on disk
+// (delete them first if you want to regenerate).
 
 const ROOT_DIR = process.cwd()
 const TARGET_DIRS = [
@@ -16,7 +23,11 @@ const TARGET_DIRS = [
   path.join(ROOT_DIR, 'public', 'about'),
 ]
 const MOBILE_SUFFIX = '-mobile'
-const MAX_WIDTH = 600
+const MID_SUFFIX = '-md'
+const VARIANTS = [
+  { suffix: MOBILE_SUFFIX, width: 600 },
+  { suffix: MID_SUFFIX, width: 1200 },
+]
 const WEBP_QUALITY = 75
 
 async function* walk(dir) {
@@ -34,31 +45,41 @@ async function* walk(dir) {
 function isSourceWebp(filePath) {
   if (path.extname(filePath).toLowerCase() !== '.webp') return false
   const base = path.basename(filePath, '.webp')
-  return !base.endsWith(MOBILE_SUFFIX)
+  return VARIANTS.every(v => !base.endsWith(v.suffix))
 }
 
-function mobileVariantPath(filePath) {
+function variantPath(filePath, suffix) {
   const dir = path.dirname(filePath)
   const base = path.basename(filePath, '.webp')
-  return path.join(dir, `${base}${MOBILE_SUFFIX}.webp`)
+  return path.join(dir, `${base}${suffix}.webp`)
 }
 
 async function generateOne(filePath) {
-  const target = mobileVariantPath(filePath)
-  if (fs.existsSync(target)) return { status: 'skipped' }
-
   const meta = await sharp(filePath).metadata()
-  if (!meta.width || meta.width <= MAX_WIDTH) {
-    // Source already smaller than the mobile target — copy it so the srcset still resolves.
-    await fs.promises.copyFile(filePath, target)
-    return { status: 'copied' }
+  let generated = 0
+  let copied = 0
+  let skipped = 0
+
+  for (const { suffix, width } of VARIANTS) {
+    const target = variantPath(filePath, suffix)
+    if (fs.existsSync(target)) {
+      skipped += 1
+      continue
+    }
+    if (!meta.width || meta.width <= width) {
+      // Source already narrower than this step — copy it so the srcset still resolves.
+      await fs.promises.copyFile(filePath, target)
+      copied += 1
+      continue
+    }
+    await sharp(filePath)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: WEBP_QUALITY })
+      .toFile(target)
+    generated += 1
   }
 
-  await sharp(filePath)
-    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-    .webp({ quality: WEBP_QUALITY })
-    .toFile(target)
-  return { status: 'generated' }
+  return { generated, copied, skipped }
 }
 
 async function main() {
@@ -79,15 +100,10 @@ async function main() {
       try {
         const result = await generateOne(file)
         const rel = path.relative(ROOT_DIR, file)
-        if (result.status === 'generated') {
-          generated += 1
-          console.log(`mobile: ${rel}`)
-        } else if (result.status === 'copied') {
-          copied += 1
-          console.log(`copied (small source): ${rel}`)
-        } else {
-          skipped += 1
-        }
+        generated += result.generated
+        copied += result.copied
+        skipped += result.skipped
+        if (result.generated || result.copied) console.log(`variants: ${rel}`)
       } catch (error) {
         console.error(`Failed for ${file}:`, error)
       }

@@ -1,5 +1,15 @@
+/* The cream is the page's, not the body's: the page container paints its own
+   ground and the body goes transparent, so the safe-area band above it shows
+   the html canvas (cream on this route, see usePageCanvasColor) instead of the
+   site-wide black. A body painted cream was one more full-page layer for
+   Safari to extend under its toolbar. Scoped to main because the navbar's
+   .nav-container carries the same class. */
+main .home-page {
+  background-color: var(--dt-color-home-white);
+}
+
 body.home-page {
-  background-color: var(--dt-color-home-cream-warm);
+  background: transparent;
 }
 
 /* One rhythm for the whole page: every block after the hero carries half the
@@ -12,6 +22,12 @@ body.home-page {
   --home-gap-half: calc(var(--home-gap) / 2);
 }
 
+/* The page is the containing block of the sphere stage (see
+   SphereBackground.css). Scoped to main: body and the navbar share the class. */
+main .home-page {
+  position: relative;
+}
+
 body.match-page {
   background-color: var(--dt-color-home-cream-light);
 }
@@ -20,45 +36,20 @@ body.match-page {
   position: relative;
   z-index: var(--dt-layout-zIndex-base);
   width: 100%;
-  height: 170dvh;
+  /* svh, not dvh. dvh follows the iOS toolbar as it collapses and expands, so
+     a block sized in dvh changes height on every scroll and the whole document
+     reflows under the finger: that is the stutter. svh is the viewport with
+     the chrome expanded and never moves. */
+  height: 170svh;
   display: flex;
   align-items: flex-start;
   justify-content: center;
   pointer-events: none;
-  padding-top: calc(clamp(100px, 12dvh, 160px) + env(safe-area-inset-top, 0px));
+  padding-top: calc(clamp(100px, 12svh, 160px) + env(safe-area-inset-top, 0px));
 }
 
 /* Manifesto excerpt — a quiet bridge between About and Selected Work.
    Kept OUTSIDE WhoAmISection: its GSAP pan is calibrated on section height. */
-.home-manifesto {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: var(--home-gap-half) var(--dt-spacing-6);
-  text-align: center;
-}
-
-.home-manifesto-excerpt {
-  font-family: var(--dt-typography-fontFamily-heading);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  font-size: clamp(20px, 3vw, 28px);
-  line-height: 1.4;
-  color: var(--dt-color-semantic-text-primary);
-  margin: 0 0 var(--dt-spacing-5);
-}
-
-.home-manifesto-link {
-  font-family: var(--dt-typography-fontFamily-primary);
-  font-weight: var(--dt-typography-fontWeight-semibold);
-  font-size: var(--dt-typography-fontSize-lg);
-  color: var(--dt-color-semantic-text-primary);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.home-manifesto-link:hover {
-  opacity: 0.7;
-}
-
 /* Pricing band — last thing before the dark contacts section, because whoever
    scrolled this far is already warm. Three prices, no arguments: the arguments
    live on /services. */
@@ -158,14 +149,10 @@ body.match-page {
 }
 
 .home-byline {
-  font-size: var(--dt-typography-fontSize-sm);
-  letter-spacing: var(--dt-typography-letterSpacing-extraWide);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
   margin: var(--dt-spacing-3) 0 0 0;
   text-align: left;
   color: var(--dt-color-semantic-text-primary);
   padding-left: var(--dt-spacing-1);
-  text-transform: uppercase;
 }
 
 .home-subtitle {
@@ -238,7 +225,7 @@ body.match-page {
 
 @media (min-width: 1024px) {
   .home-overlay {
-    height: 100dvh;
+    height: 100svh;
     align-items: center;
     padding-top: 0;
   }
@@ -251,7 +238,7 @@ body.match-page {
   .home-title {
     font-size: var(--dt-typography-fontSize-responsive-hero-clamp);
     text-align: center;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--dt-typography-letterSpacing-tighter);
   }
 
   .home-title-br {

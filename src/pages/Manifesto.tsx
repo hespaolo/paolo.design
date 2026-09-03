@@ -11,9 +11,11 @@ const METHOD_STEPS = [0, 1, 2, 3] as const
 const STARS = [0, 1, 2, 3] as const
 
 /**
- * The manifesto: thesis → method → style → the "no" → north stars.
- * Blocks 1-4 read in sequence (single column); the stars can sit in cards.
- * Every claim is anchored to something visible on this site (/match, /world).
+ * One argument read top to bottom, with no section headings to break it into
+ * chapters: the page states a position, and a position is a single stretch of
+ * reasoning. The four method steps keep their numbers because they are a real
+ * sequence, and the page obeys the rule it states, so the pull quote is the one
+ * loud thing on it.
  */
 const Manifesto = memo(() => {
   const { t } = useI18n()
@@ -28,67 +30,68 @@ const Manifesto = memo(() => {
   return (
     <div className="manifesto-page">
       <Seo routeKey="manifesto" />
-      <main className="manifesto-inner">
-        <header className="manifesto-hero">
-          <h1>{t('manifesto.hero.title')}</h1>
-        </header>
 
-        <section className="manifesto-block">
-          <h2>{t('manifesto.thesis.title')}</h2>
-          <p>{renderRichText(t('manifesto.thesis.body'))}</p>
-          <p>{t('manifesto.thesis.consequence')}</p>
-          <p className="manifesto-aside">{t('manifesto.thesis.bridge')}</p>
-        </section>
+      {/* A div, not a second <main>: the app shell already provides the one main landmark. */}
+      <div className="manifesto-inner">
+        <h1 className="manifesto-title">{t('manifesto.hero.title')}</h1>
+        <p className="manifesto-lead">{t('manifesto.lead')}</p>
 
-        <section className="manifesto-block">
-          <h2>{t('manifesto.method.title')}</h2>
-          <ol className="manifesto-method">
-            {METHOD_STEPS.map(i => (
-              <li key={i}>{renderRichText(t(`manifesto.method.${i}`))}</li>
+        <div className="manifesto-flow">
+          <p>{renderRichText(t('manifesto.body.0'))}</p>
+
+          <ol className="manifesto-method" aria-label={t('manifesto.method.aria')}>
+            {METHOD_STEPS.map(step => (
+              <li key={step} className="manifesto-step">
+                {t(`manifesto.method.${step}`)}
+              </li>
             ))}
           </ol>
-          <p className="manifesto-aside">{t('manifesto.method.note')}</p>
-          <p>{renderRichText(t('manifesto.method.proof'))}</p>
-          <LangLink to="/match" className="manifesto-link">
-            {t('manifesto.method.proofLink')} →
-          </LangLink>
-        </section>
 
-        <section className="manifesto-block">
-          <h2>{t('manifesto.style.title')}</h2>
-          <p>{t('manifesto.style.body')}</p>
-          <p className="manifesto-rule">{renderRichText(t('manifesto.style.rule'))}</p>
-          <p>{t('manifesto.style.anchor')}</p>
-          <LangLink to="/art" className="manifesto-link">
-            {t('manifesto.style.anchorLink')} →
-          </LangLink>
-        </section>
+          <p>{renderRichText(t('manifesto.method.note'))}</p>
+          <p>{renderRichText(t('manifesto.proof'))}</p>
+          <p>
+            <LangLink to="/match" className="manifesto-link">
+              {t('manifesto.proofLink')}
+            </LangLink>
+          </p>
 
-        <section className="manifesto-block">
-          <h2>{t('manifesto.no.title')}</h2>
-          <p>{renderRichText(t('manifesto.no.body'))}</p>
-        </section>
-
-        <section className="manifesto-block">
-          <h2>{t('manifesto.stars.title')}</h2>
-          <div className="manifesto-stars">
-            {STARS.map(i => (
-              <article key={i} className="manifesto-star">
-                <h3>{t(`manifesto.stars.${i}.name`)}</h3>
-                <p>{renderRichText(t(`manifesto.stars.${i}.take`))}</p>
-              </article>
-            ))}
-          </div>
-          <p>{renderRichText(t('manifesto.stars.outside'))}</p>
-          <p className="manifesto-closing">{t('manifesto.stars.closing')}</p>
-        </section>
-
-        <div className="manifesto-cta">
-          <LangLink to="/services" className="manifesto-cta-link">
-            {t('manifesto.cta.label')} →
-          </LangLink>
+          <p>{t('manifesto.style')}</p>
         </div>
-      </main>
+
+        {/* The one loud moment on the page, and the page's own argument for why
+            it is the only one. */}
+        <figure className="manifesto-rule">
+          <blockquote>{t('manifesto.rule')}</blockquote>
+        </figure>
+
+        <div className="manifesto-flow">
+          <p>{renderRichText(t('manifesto.rule.body'))}</p>
+          <p>
+            <LangLink to="/art" className="manifesto-link">
+              {t('manifesto.artLink')}
+            </LangLink>
+          </p>
+        </div>
+
+        <section className="manifesto-stars" aria-label={t('manifesto.stars.aria')}>
+          {/* Tabbable because on phones this becomes a scrolling rail with no
+              focusable children inside it: a region you can only reach with a
+              finger is a region a keyboard cannot read. */}
+          {/* No role override: it stays a list, so its items stay list items. */}
+          <ul className="manifesto-stars-rail" tabIndex={0} aria-label={t('manifesto.stars.aria')}>
+            {STARS.map(star => (
+              <li key={star} className="manifesto-star">
+                <h2 className="manifesto-star-name">{t(`manifesto.stars.${star}.name`)}</h2>
+                <p className="manifesto-star-take">
+                  {renderRichText(t(`manifesto.stars.${star}.take`))}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="manifesto-outside">{renderRichText(t('manifesto.stars.outside'))}</p>
+        </section>
+      </div>
+
       <Footer />
     </div>
   )

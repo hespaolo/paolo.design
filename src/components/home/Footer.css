@@ -142,7 +142,7 @@
 
 @media (min-width: 2560px) {
   .footer {
-    padding: clamp(120px, 8vh, 180px) clamp(48px, 4vw, 80px) clamp(60px, 6vh, 100px);
+    padding: var(--dt-layout-section-yLarge) clamp(48px, 4vw, 80px) clamp(60px, 6vh, 100px);
   }
 
   .footer-container {

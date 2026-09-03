@@ -32,17 +32,17 @@
   --pp-dur-slow: var(--dt-transition-duration-slow);
   --pp-dur-slower: var(--dt-transition-duration-slower);
   --pp-dur-slowest: var(--dt-transition-duration-slowest);
-  /* layout cages */
-  --pp-max: 1200px;
+  /* layout cages — the same editorial grid as the manifesto and chi sono pages */
+  --pp-max: var(--dt-layout-page-maxWidth);
   --pp-prose: 900px;
   --pp-measure: 66ch; /* readable line length for body copy */
   /* vertical rhythm — every section breathes on the same three-step scale */
-  --pp-sec-y: clamp(56px, 8vw, 104px);
+  --pp-sec-y: var(--dt-layout-section-y);
   --pp-sec-y-sm: clamp(32px, 5vw, 64px);
   --pp-block-y: clamp(20px, 2.6vw, 32px);
-  --pp-gutter: var(--dt-spacing-8);
+  --pp-gutter: var(--dt-layout-page-gutter);
   /* one type scale for the whole case study */
-  --pp-fs-display: clamp(44px, 9vw, 128px);
+  --pp-fs-display: var(--dt-typography-fontSize-responsive-pageTitle-clamp);
   --pp-fs-lead: clamp(22px, 2.4vw, 30px);
   --pp-fs-h2: clamp(30px, 3.4vw, 48px);
   --pp-fs-h3: clamp(24px, 2.4vw, 34px);
@@ -131,7 +131,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  z-index: 60;
+  z-index: var(--dt-layout-zIndex-expandedClose);
   pointer-events: none;
   background: var(--pp-grad-primary);
   transform-origin: 0 50%;
@@ -140,16 +140,17 @@
 /* ===================== HERO =============================== */
 .project-page .pp-hero {
   position: relative;
-  padding-top: 120px;
+  padding-top: var(--dt-layout-page-top);
 }
+/* The title block starts where the manifesto and chi sono titles start. It used
+   to be bottom-aligned inside a 78vh box, which on a desktop screen left half a
+   viewport of nothing between the back link and the title. */
 .project-page .pp-hero-inner {
-  min-height: 78vh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   max-width: var(--pp-max);
   margin: 0 auto;
-  padding: 20px var(--dt-spacing-8) 56px;
+  padding: 0 var(--pp-gutter) 56px;
   position: relative;
 }
 .project-page .pp-hero .glow {
@@ -158,7 +159,7 @@
   right: 6%;
   width: 480px;
   height: 480px;
-  border-radius: 50%;
+  border-radius: var(--dt-border-radius-circle);
   background: radial-gradient(circle, var(--dt-color-highlight-primary-alpha50), transparent 65%);
   filter: blur(40px);
   z-index: 0;
@@ -168,11 +169,11 @@
   position: relative;
   z-index: 1;
 }
-/* back link — same plain-text treatment as .legal-page__back; pinned to the top
-   of the hero while the title block stays bottom-aligned (margin-bottom:auto). */
+/* back link — same plain-text treatment as .legal-page__back; sits above the
+   title with a fixed step under it at every width. */
 .project-page .pp-back {
   align-self: flex-start;
-  margin-bottom: auto;
+  margin-bottom: clamp(32px, 5vh, 56px);
   position: relative;
   z-index: 2;
   display: inline-block;
@@ -239,7 +240,7 @@
   overflow: hidden;
   padding: 0;
   border: 1px solid var(--pp-border-glass);
-  border-radius: 24px;
+  border-radius: var(--dt-border-radius-focusRing);
   background: var(--dt-color-semantic-background-mediaCard);
   box-shadow: var(--dt-shadow-mediaHero);
   cursor: zoom-in;
@@ -361,7 +362,7 @@
   position: relative;
   margin: 0;
   aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  border-radius: var(--dt-border-radius-focusRing);
   overflow: hidden;
   border: 1px solid var(--pp-border-glass);
   background: var(--dt-color-semantic-background-mediaCard);
@@ -413,7 +414,7 @@
   max-width: var(--pp-prose);
   margin: var(--pp-sec-y) auto 0;
   padding: clamp(32px, 4vw, 56px);
-  border-radius: 24px;
+  border-radius: var(--dt-border-radius-focusRing);
   border: 1px solid var(--pp-border-glass-subtle);
   background: var(--pp-glass);
   backdrop-filter: blur(var(--dt-effect-blur-md));
@@ -492,7 +493,7 @@
   top: 12px;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--dt-border-radius-circle);
   background: var(--pp-grad-primary);
 }
 .project-page .l3-list.is-cols {
@@ -559,7 +560,7 @@
   margin-right: 16px;
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--dt-border-radius-cardXl);
   cursor: zoom-in;
   padding: 0;
   border: 1px solid var(--pp-border-glass);
@@ -612,50 +613,6 @@
   opacity: 0;
 }
 
-/* ===================== NEXT PROJECT ======================= */
-.project-page .pp-next {
-  display: block;
-  max-width: var(--pp-max);
-  margin: 0 auto;
-  padding: var(--pp-sec-y) var(--pp-gutter) var(--pp-sec-y-sm);
-  text-decoration: none;
-}
-.project-page .pp-next-k {
-  color: var(--pp-on-dark-subtle);
-  margin-bottom: 14px;
-}
-.project-page .pp-next-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  font-family: var(--pp-font-display);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(40px, 6vw, 88px);
-  line-height: 1;
-  letter-spacing: var(--dt-typography-letterSpacing-tightest);
-  color: var(--pp-fg-inverse);
-  /* gradient underline grows from 0 → 100% on hover */
-  background-image: var(--pp-grad-primary);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 4px;
-  padding-bottom: 10px;
-  transition: background-size var(--pp-dur-slow) var(--pp-ease-cubic);
-}
-.project-page .pp-next:hover .pp-next-title,
-.project-page .pp-next:focus-visible .pp-next-title {
-  background-size: 100% 4px;
-}
-.project-page .pp-next-title svg {
-  width: 0.62em;
-  height: 0.62em;
-  flex: 0 0 auto;
-  transition: transform var(--pp-dur-medium) var(--pp-ease-cubic);
-}
-.project-page .pp-next:hover .pp-next-title svg {
-  transform: translateX(8px);
-}
-
 /* ===================== LIGHTBOX ========================== */
 .project-page .pp-lightbox {
   position: fixed;
@@ -676,7 +633,7 @@
 }
 .project-page .pp-lightbox .lb-btn {
   position: absolute;
-  border-radius: 50%;
+  border-radius: var(--dt-border-radius-circle);
   cursor: pointer;
   color: var(--dt-color-base-white);
   border: 1px solid var(--pp-border-glass);
@@ -708,22 +665,15 @@
 
 /* ===================== MOBILE ============================ */
 @media (max-width: 860px) {
-  .project-page .pp-hero {
-    padding-top: 100px;
-  }
   .project-page .pp-hero-inner {
-    min-height: 0;
-    padding: 8px var(--dt-spacing-8) 40px;
-  }
-  .project-page .pp-back {
-    margin-bottom: 48px;
+    padding-bottom: 40px;
   }
   .project-page .pp-metarow {
     gap: 24px;
   }
   .project-page .pp-heroimg .pp-figure-btn {
     aspect-ratio: 4 / 3;
-    border-radius: 18px;
+    border-radius: var(--dt-border-radius-cardLarge);
   }
   .project-page .pp-intro {
     max-width: none;
@@ -741,7 +691,7 @@
   }
   .project-page .pp-figure {
     aspect-ratio: 4 / 3;
-    border-radius: 18px;
+    border-radius: var(--dt-border-radius-cardLarge);
   }
   .project-page .pp-craft {
     margin: var(--pp-sec-y) var(--pp-gutter) 0;
@@ -760,9 +710,6 @@
     transition: none;
   }
   .project-page .pp-shot:hover img {
-    transform: none;
-  }
-  .project-page .pp-next:hover .pp-next-title svg {
     transform: none;
   }
 }
@@ -807,8 +754,8 @@
 .project-page .pp-services-cta {
   max-width: var(--pp-prose);
   margin: 0 auto;
-  /* Bottom matches the top of the section: it is the last block before the
-     footer, and flush against it the halo bleeds straight into the footer. */
+  /* Bottom padding matches the top one: the card is the last thing on the page and
+     the footer used to start right against it. */
   padding: var(--pp-sec-y) var(--pp-gutter);
 }
 
@@ -874,9 +821,6 @@
 
 .project-page .pp-cta-tier {
   font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-2xs);
-  letter-spacing: var(--dt-typography-letterSpacing-meta);
-  text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -908,5 +852,41 @@
   .project-page .pp-cta-halo {
     animation: none;
     opacity: 0.4;
+  }
+}
+
+/* ===================== SOLID FALLBACKS ==================== */
+/* Every blurred surface on the page: the captions and tags on the media, the
+   craft card, the drag hint, the lightbox and its buttons. Reduced
+   transparency turns the glass into ink (or the overlay nearly opaque) and
+   drops the blur; more contrast does the same and draws the edges. */
+@media (prefers-reduced-transparency: reduce) {
+  .project-page .pp-figure .cap,
+  .project-page .pp-shot .tag,
+  .project-page .pp-drag-hint,
+  .project-page .pp-craft,
+  .project-page .pp-lightbox .lb-btn {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+  }
+  .project-page .pp-lightbox {
+    background: rgba(8, 6, 10, 0.96);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .project-page .pp-figure .cap,
+  .project-page .pp-shot .tag,
+  .project-page .pp-drag-hint,
+  .project-page .pp-craft,
+  .project-page .pp-lightbox .lb-btn {
+    background: var(--dt-color-base-ink);
+    backdrop-filter: none;
+    border: 1px solid var(--dt-color-base-white);
+  }
+  .project-page .pp-lightbox {
+    background: rgba(8, 6, 10, 0.96);
+    backdrop-filter: none;
   }
 }

@@ -6,7 +6,7 @@ import type { ElementType, ReactNode } from 'react'
  * caller's className so variant-driven palettes (e.g. --card-eyebrow-fg)
  * keep working.
  */
-export type EyebrowVariant = 'default' | 'card' | 'meta' | 'tag'
+export type EyebrowVariant = 'default' | 'card' | 'meta' | 'tag' | 'quiet'
 
 const VARIANT_CLASSES: Record<EyebrowVariant, string> = {
   /** canonical 13px eyebrow */
@@ -17,6 +17,8 @@ const VARIANT_CLASSES: Record<EyebrowVariant, string> = {
   meta: 'text-dt-xs font-bold tracking-dt-meta',
   /** 12px soft tag (bento year) */
   tag: 'text-dt-xs font-semibold tracking-[0.08em]',
+  /** 12px regular at meta tracking: the quiet key of a facts list, a card year, a tray title */
+  quiet: 'text-dt-xs font-normal tracking-dt-meta',
 }
 
 export interface EyebrowProps {

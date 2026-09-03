@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Button from '../common/Button'
-import LangLink from '../common/LangLink'
+import ButtonLink from '../common/ButtonLink'
 import './HomeBottomBar.css'
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline-dark' | 'outline-light' | 'match'
@@ -44,7 +44,9 @@ const HomeBottomBar = memo(
         animate={{ scale: 1, opacity: 1 }}
         transition={{
           duration: 0.4,
-          ease: [0.34, 1.56, 0.64, 1],
+          // No gesture precedes this, so no overshoot: the same ease-out as the
+          // rest of the chrome (--dt-transition-easing-cubic).
+          ease: [0.16, 1, 0.3, 1],
         }}
         style={{ display: 'inline-block' }}
       >
@@ -58,15 +60,15 @@ const HomeBottomBar = memo(
             {buttonLabel}
           </Button>
         ) : (
-          <LangLink
+          <ButtonLink
             to={buttonTo}
+            showHighlight={buttonHighlight}
+            variant={buttonVariant}
+            size="lg"
             aria-label={buttonLabel}
-            style={{ textDecoration: 'none', display: 'inline-block' }}
           >
-            <Button showHighlight={buttonHighlight} variant={buttonVariant} size="lg">
-              {buttonLabel}
-            </Button>
-          </LangLink>
+            {buttonLabel}
+          </ButtonLink>
         )}
       </motion.div>
     )
@@ -76,27 +78,27 @@ const HomeBottomBar = memo(
         key={secondaryButtonLabel}
         initial={{ scale: 0.85, opacity: 0.8 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         style={{ display: 'inline-block' }}
       >
-        <LangLink
+        <ButtonLink
           to={secondaryButtonTo!}
+          variant={secondaryButtonVariant}
+          size="lg"
           aria-label={secondaryButtonLabel}
-          style={{ textDecoration: 'none', display: 'inline-block' }}
         >
-          <Button variant={secondaryButtonVariant} size="lg">
-            {secondaryButtonLabel}
-          </Button>
-        </LangLink>
+          {secondaryButtonLabel}
+        </ButtonLink>
       </motion.div>
     )
 
     return (
       <AnimatePresence>
         {isVisible && (
+          // No landmark role: this bar lives inside <main>, and axe flags a
+          // contentinfo that is not top-level (landmark-contentinfo-is-top-level).
           <motion.div
             className="home-bottom-bar"
-            role="contentinfo"
             initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}

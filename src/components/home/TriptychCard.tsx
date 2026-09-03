@@ -1,9 +1,10 @@
 import { forwardRef, memo, Fragment, useId, useMemo, useState, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Chip from '../ui/Chip'
-import LangLink from '../common/LangLink'
+import Eyebrow from '../ui/Eyebrow'
+import ButtonLink from '../common/ButtonLink'
 import { renderRichText } from '../../utils/renderRichText'
-import { getResponsiveImageProps } from '../../utils/imageVariants'
+import { getMidVariantUrl, getResponsiveImageProps } from '../../utils/imageVariants'
 
 export type TriptychVariant = 'designer' | 'nerd' | 'storyteller'
 
@@ -118,7 +119,10 @@ const TriptychCard = memo(
                 so mid-flip you saw it through the back copy. */}
             <div
               className="triptych-card-cover"
-              style={{ backgroundImage: `url(${imageSrc})` }}
+              /* The 1200px sibling, not the source: a background-image takes no
+                 srcset, so this decorative layer was pulling the full portrait
+                 on every phone for a card at most 380px wide. */
+              style={{ backgroundImage: `url(${getMidVariantUrl(imageSrc)})` }}
               aria-hidden="true"
             />
             <h3 className="triptych-card-heading">
@@ -160,18 +164,40 @@ const TriptychCard = memo(
             onClick={toggle}
           >
             {/* Flipped, the front label is gone: without this you can swipe to
-                another card and not know which side you're reading. */}
-            <p className="triptych-card-back-label">{plainHeading}</p>
-            <p className="triptych-card-back-copy">{renderRichText(back)}</p>
-            {/* The link and the button do their own thing: stop the click here
-                so it doesn't also bubble up and flip the card underneath. */}
-            <div className="triptych-card-back-actions" onClick={e => e.stopPropagation()}>
-              <LangLink to="/about" className="triptych-card-back-link tap-44">
-                {moreLabel} →
-              </LangLink>
-              <button type="button" className="triptych-card-back-close tap-44" onClick={toggle}>
-                {backLabel}
+                another card and not know which side you're reading. The close
+                sits on the same line: tapping the card flips it back too, but a
+                keyboard has no card to tap, and the front face is inert while
+                the back is showing. */}
+            <div className="triptych-card-back-head">
+              <Eyebrow variant="meta" className="triptych-card-back-label">
+                {plainHeading}
+              </Eyebrow>
+              <button
+                type="button"
+                className="triptych-card-back-close tap-44"
+                onClick={event => {
+                  event.stopPropagation()
+                  toggle()
+                }}
+                aria-label={backLabel}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6 6 18 18M18 6 6 18" />
+                </svg>
               </button>
+            </div>
+            <p className="triptych-card-back-copy">{renderRichText(back)}</p>
+            {/* The link does its own thing: stop the click here so it does not
+                also bubble up and flip the card underneath. */}
+            <div className="triptych-card-back-actions" onClick={e => e.stopPropagation()}>
+              <ButtonLink
+                to="/about"
+                variant="ghost"
+                className="triptych-card-back-cta"
+                trackingLabel="triptych-about"
+              >
+                {moreLabel}
+              </ButtonLink>
             </div>
           </div>
         </div>

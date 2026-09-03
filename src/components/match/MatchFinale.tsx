@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { getMailtoUrl } from '../../config/contact'
 import { useI18n } from '../../i18n'
-import { useLangNavigate } from '../../hooks/useLangNavigate'
+import ButtonLink from '../common/ButtonLink'
 
 interface MatchFinaleProps {
   likedCount: number
@@ -41,7 +41,6 @@ function buildConfetti(): ConfettiParticle[] {
 
 const MatchFinale = memo(({ likedCount, totalCount }: MatchFinaleProps) => {
   const { t } = useI18n()
-  const navigate = useLangNavigate()
   const reducedMotion = useReducedMotion()
   const confetti = useMemo(buildConfetti, [])
 
@@ -120,26 +119,19 @@ const MatchFinale = memo(({ likedCount, totalCount }: MatchFinaleProps) => {
         transition={{ type: 'spring', damping: 25, stiffness: 300, delay: ctaDelay }}
       >
         <div className="flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              window.location.href = getMailtoUrl()
-            }}
-            className="w-full py-3 px-6 rounded-full font-medium text-white transition-all hover:opacity-90 active:scale-95 flex items-center justify-center gap-2"
-            style={{ backgroundColor: 'rgba(36, 36, 36, 0.95)' }}
-          >
+          {/* Both actions navigate (a mailto and a route), so they are ButtonLinks
+              rather than Tailwind pills with their own fill: same capsule as the
+              rest of the site, and the pink guard in design-system.spec.ts can see
+              them. */}
+          <ButtonLink to={getMailtoUrl()} variant="primary" size="md" className="w-full">
             <img src="/icons-match/email-icon.svg" alt="" className="w-5 h-5" />
             {t('match.finale.cta')}
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/home')}
-            className="w-full py-3 px-6 rounded-full font-medium transition-all hover:opacity-90 active:scale-95 flex items-center justify-center gap-2 border-2"
-            style={{
-              backgroundColor: 'white',
-              color: 'rgba(36, 36, 36, 0.95)',
-              borderColor: 'rgba(36, 36, 36, 0.95)',
-            }}
+          </ButtonLink>
+          <ButtonLink
+            to="/home"
+            variant="light"
+            size="md"
+            className="w-full"
             aria-label={t('aria.go_to_homepage')}
           >
             <svg
@@ -157,7 +149,7 @@ const MatchFinale = memo(({ likedCount, totalCount }: MatchFinaleProps) => {
               />
             </svg>
             {t('match.finale.go_home')}
-          </button>
+          </ButtonLink>
         </div>
       </motion.div>
     </div>

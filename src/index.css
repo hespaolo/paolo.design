@@ -22,7 +22,10 @@
   .section-title {
     font-size: var(--dt-typography-fontSize-responsive-title-clamp);
     font-weight: var(--dt-typography-fontWeight-extrabold);
-    letter-spacing: var(--dt-typography-letterSpacing-tight);
+    /* Tracking follows size: at 48-96px letters read too far apart, so
+       display type is tracked in, the same -0.02em the page titles use.
+       `tight` is the positive value meant for body-size labels. */
+    letter-spacing: var(--dt-typography-letterSpacing-tighter);
     color: var(--dt-color-semantic-text-primary);
     margin-bottom: var(--dt-spacing-8);
     line-height: var(--dt-typography-lineHeight-snug);
@@ -35,58 +38,6 @@
     font-weight: var(--dt-typography-fontWeight-normal);
     white-space: pre-line;
     margin: 0;
-  }
-
-  .card-glass {
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    background: var(--dt-color-semantic-background-glass);
-    border: var(--dt-border-width-thin) solid var(--dt-color-semantic-border-glass);
-    backdrop-filter: blur(var(--dt-effect-blur-md));
-  }
-
-  .card-glass-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    transition: transform var(--dt-transition-duration-slower) var(--dt-transition-easing-default);
-  }
-
-  .card-glass:hover .card-glass-image {
-    transform: scale(1.05);
-  }
-
-  .card-glass-content {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 2;
-  }
-
-  .card-glass-link-indicator {
-    position: absolute;
-    top: var(--dt-spacing-4);
-    right: var(--dt-spacing-4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--dt-color-semantic-background-glassPillStrong);
-    border-radius: var(--dt-border-radius-circle);
-    color: var(--dt-color-base-white);
-    opacity: 0;
-    transition: all var(--dt-transition-duration-medium) var(--dt-transition-easing-default);
-    backdrop-filter: blur(var(--dt-effect-blur-sm));
-  }
-
-  .card-glass:hover .card-glass-link-indicator {
-    opacity: 1;
-    transform: translate(0, 0);
   }
 
   @media (min-width: 1024px) {
@@ -165,8 +116,8 @@
   --dt-color-semantic-background-button-logo: rgba(248, 247, 243, 0.85);
   --dt-color-semantic-background-button-art: rgba(42, 42, 42, 0.8);
 
-  --dt-color-semantic-background-match-page: #ffe6f5;
-  --dt-color-semantic-background-match-pageTranslucent: rgba(255, 230, 245, 0.7);
+  --dt-color-semantic-background-match-page: #fff0f9;
+  --dt-color-semantic-background-match-pageTranslucent: rgba(255, 240, 249, 0.7);
   --dt-color-semantic-background-match-overlay: #ecd4d0;
   --dt-color-semantic-background-art-overlay: #250e30;
   --dt-color-semantic-background-loading: rgba(0, 0, 0, 0.8);
@@ -242,7 +193,7 @@
 
   /* Home page cream backgrounds */
   --dt-color-home-cream-light: #fcf9f8;
-  --dt-color-home-cream-warm: #f8f7f2;
+  --dt-color-home-white: #ffffff;
 
   --dt-color-semantic-border-default: #5b5a54;
   --dt-color-semantic-border-opacity: 0.7;
@@ -298,6 +249,10 @@
   --dt-typography-fontSize-responsive-tagline-clamp: clamp(18px, 2.5vw, 24px);
   --dt-typography-fontSize-responsive-menu-clamp: clamp(22px, 5vw, 30px);
   --dt-typography-fontSize-responsive-verticalTitle: 5rem;
+
+  /* Reading pages (project detail, manifesto, chi sono) share one hero size:
+     three different scales made the same kind of page look like three sites. */
+  --dt-typography-fontSize-responsive-pageTitle-clamp: clamp(38px, 8.2vw, 92px);
 
   /* Home hero — explicit token scale per breakpoint so the hero stays inside the design system */
   --dt-typography-fontSize-responsive-hero-clamp: clamp(77px, 6.4vw, 112px);
@@ -381,6 +336,20 @@
   --dt-layout-container-maxWidthMenu: 1440px;
   --dt-layout-container-maxWidth-4k: 2000px;
 
+  /* Editorial cage: the reading pages (project detail, manifesto, chi sono)
+     use the same width, the same gutter and the same offset under the navbar,
+     so the text column does not move when you navigate between them. */
+  --dt-layout-page-maxWidth: 1200px;
+  --dt-layout-page-gutter: clamp(20px, 6vw, 64px);
+  --dt-layout-page-top: clamp(88px, 12vh, 128px);
+  --dt-layout-page-bottom: clamp(56px, 9vh, 96px);
+  /* Vertical rhythm between the sections of a page. Two steps, not nine: the
+     reading pages (about, manifesto, case studies, design system) breathe on
+     `y`, the home and the services page on `yLarge`. Both scale on the
+     viewport height like the cage above. */
+  --dt-layout-section-y: clamp(56px, 8vh, 104px);
+  --dt-layout-section-yLarge: clamp(120px, 8vh, 180px);
+
   /* Design Tokens - Border */
   --dt-border-radius-none: 0;
   --dt-border-radius-sm: 8px;
@@ -390,11 +359,15 @@
   --dt-border-radius-cardLarge: 18px;
   --dt-border-radius-cardXl: 20px;
   --dt-border-radius-focusRing: 24px;
-  --dt-border-radius-md: 50px;
   --dt-border-radius-lg: 50px;
-  --dt-border-radius-full: 50%;
+  /* Two shape tokens, and the difference between them is not a matter of taste.
+     `button` is the capsule: any control wider than it is tall (a button, a link
+     that looks like one, a pill) takes this one and stays a capsule at any width.
+     `circle` is a percentage, so it only ever goes on an element that is square:
+     put it on a 200x44 button and you get an ellipse, which is the bug that kept
+     coming back. There used to be md, pill and full too, all duplicates of these
+     two at different names, which is how the wrong one kept getting picked. */
   --dt-border-radius-button: 999px;
-  --dt-border-radius-pill: 50px;
   --dt-border-radius-circle: 50%;
 
   --dt-border-width-thin: 1px;
@@ -460,7 +433,7 @@
   --dt-transition-duration-slower: 0.5s;
   --dt-transition-duration-slowest: 0.6s;
   --dt-transition-duration-reveal: 0.7s;
-  --dt-transition-duration-menu: 2.05s;
+  --dt-transition-duration-menu: 0.55s;
 
   --dt-transition-easing-default: ease;
   --dt-transition-easing-easeOut: ease-out;
@@ -500,7 +473,10 @@ html {
   -webkit-overflow-scrolling: touch;
   /* Prevent iOS text size adjustment */
   -webkit-text-size-adjust: 100%;
-  /* Background color shows through iOS liquid glass */
+  /* What shows through the iOS liquid glass bar and in the overscroll rubber
+     band. Black for every route drew a hard line under a cream page, so
+     usePageCanvasColor overwrites this with the page's own background as soon
+     as the route mounts; this value is only what is painted before that. */
   background-color: #000;
 
   /* Hide scrollbar for IE, Edge and Firefox */
