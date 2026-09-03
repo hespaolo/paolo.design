@@ -675,4 +675,34 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/project/18"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/project/18"/>
   </url>
+  <url>
+    <loc>https://www.paolo.design/en/project/19</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/project/19"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/project/19"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/project/19"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/project/19"/>
+  </url>
+  <url>
+    <loc>https://www.paolo.design/it/project/19</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/project/19"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/project/19"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/project/19"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/project/19"/>
+  </url>
+  <url>
+    <loc>https://www.paolo.design/dk/project/19</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.paolo.design/en/project/19"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.paolo.design/it/project/19"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.paolo.design/dk/project/19"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.paolo.design/en/project/19"/>
+  </url>
 </urlset>

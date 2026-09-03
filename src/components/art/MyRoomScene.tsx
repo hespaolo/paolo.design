@@ -7,6 +7,7 @@ import gsap from 'gsap'
 import FloatingActionBar from '../common/FloatingActionBar'
 import type { FloatingAction } from '../common/FloatingActionBar'
 import { createVideoPlane, disposeVideo, playVideo, pauseVideo } from '../../utils/video'
+import TvControls from './TvControls'
 import orbsData from '../../data/orbs.json'
 import { useI18n } from '../../i18n'
 import { getRendererOptions } from '../../utils/webgl'
@@ -357,7 +358,7 @@ const MyRoomScene = memo(() => {
       })
 
       // Add video plane
-      const videoPlane = createVideoPlane('/room/tempvideo.mp4')
+      const videoPlane = createVideoPlane()
       scene.add(videoPlane)
       videoPlaneRef.current = videoPlane
 
@@ -931,6 +932,10 @@ const MyRoomScene = memo(() => {
           the orb's own actions once you zoom in. Handing the same
           FloatingActionBar two different action lists is what makes the glass
           morph between them instead of one bar swapping for another. */}
+      {/* TV playback controls: only while the TV orb is zoomed in, stacked on
+          top of the tray so both stay reachable. */}
+      {zoomedOrb?.id === 'tv' && <TvControls />}
+
       <FloatingActionBar actions={artActions} className="art-fab" ariaLabel={t('art.go_back')} />
     </div>
   )

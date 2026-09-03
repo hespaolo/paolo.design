@@ -34,7 +34,7 @@ A site for **Corners**, a catering and banqueting company in Turin working with 
 
 ## Role
 
-Web design and build, with content and menus managed through a CMS.
+Design engineer on the whole project: web design and build, with content and menus managed through a CMS.
 
 ## Technologies
 
@@ -85,7 +85,7 @@ Un sito per **Corners**, azienda torinese di catering e banqueting che lavora co
 
 ## Role
 
-Web design e realizzazione del sito, con contenuti e menu gestiti da CMS.
+Design engineer su tutto il progetto: web design e realizzazione del sito, con contenuti e menu gestiti da CMS.
 
 ## Technologies
 
@@ -136,7 +136,7 @@ Et website for **Corners**, et catering- og banqueting-firma i Torino, der arbej
 
 ## Role
 
-Webdesign og udvikling af sitet, med indhold og menuer styret gennem et CMS.
+Design engineer på hele projektet: webdesign og udvikling af sitet, med indhold og menuer styret gennem et CMS.
 
 ## Technologies
 

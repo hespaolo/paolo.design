@@ -807,7 +807,9 @@
 .project-page .pp-services-cta {
   max-width: var(--pp-prose);
   margin: 0 auto;
-  padding: var(--pp-sec-y) var(--pp-gutter) 0;
+  /* Bottom matches the top of the section: it is the last block before the
+     footer, and flush against it the halo bleeds straight into the footer. */
+  padding: var(--pp-sec-y) var(--pp-gutter);
 }
 
 .project-page .pp-cta-card {

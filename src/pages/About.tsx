@@ -95,6 +95,15 @@ const About = memo(() => {
           </ol>
         </section>
 
+        {/* The timeline says how he got here; this says what it made him. It sits
+            between the two on purpose, and it is written as a question with the
+            answer right under it: that shape is what search engines lift into a
+            snippet and what assistants quote. */}
+        <section className="about-section" aria-labelledby="about-design-engineer-title">
+          <h2 id="about-design-engineer-title">{t('about.design_engineer.title')}</h2>
+          <p className="about-prose">{renderRichText(t('about.design_engineer.body'))}</p>
+        </section>
+
         <section className="about-section" aria-labelledby="about-now-title">
           <h2 id="about-now-title">{t('about.now.title')}</h2>
           <p className="about-prose">{renderRichText(t('about.now.body'))}</p>
