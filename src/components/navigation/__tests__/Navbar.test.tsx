@@ -94,7 +94,7 @@ describe('Navbar', () => {
     expect(within(overlay).getByText('Services')).toBeInTheDocument()
     expect(within(overlay).getByText('Discover my art')).toBeInTheDocument()
     expect(within(overlay).getByText('Do We Match?')).toBeInTheDocument()
-    expect(within(overlay).getAllByRole('button')).toHaveLength(7)
+    expect(within(overlay).getAllByRole('link')).toHaveLength(7)
   })
 
   it('parks focus on the dialog itself, not on the first menu entry', async () => {
@@ -135,13 +135,32 @@ describe('Navbar', () => {
     expect(screen.getByRole('button', { name: 'Go to home' })).toBeInTheDocument()
   })
 
-  it('marks the active language button', () => {
+  it('marks the active language option', () => {
     renderWithProviders(<Navbar />, {
       lang: 'en',
       routerProps: { initialEntries: ['/en/home'] },
     })
-    const enBtn = screen.getByText('en').closest('button')
-    expect(enBtn?.className).toContain('active')
+    const enLink = screen.getByText('en').closest('a')
+    expect(enLink?.className).toContain('active')
+  })
+
+  // The language options are links to the same page in each language, so a
+  // crawler can follow them; hreflang says dk is Danish ("da"). The href is the
+  // clean URL: the prerender loads pages with ?prerender=1, and a query taken
+  // from the location would be baked into the static HTML.
+  it('points each language option at the clean URL of this page', () => {
+    renderNavbarWithLocation('/en/project/17?prerender=1')
+    expect(screen.getByText('it').closest('a')).toHaveAttribute('href', '/it/project/17')
+    const dk = screen.getByText('dk').closest('a')
+    expect(dk).toHaveAttribute('href', '/dk/project/17')
+    expect(dk).toHaveAttribute('hreflang', 'da')
+  })
+
+  it('switches language in place on a plain click, keeping the query', async () => {
+    const user = userEvent.setup()
+    renderNavbarWithLocation('/en/services?ref=x')
+    await user.click(screen.getByText('it'))
+    expect(screen.getByTestId('location-display')).toHaveTextContent('/it/services?ref=x')
   })
 })
 
@@ -160,6 +179,34 @@ describe('Desktop navbar – nav link clicks', () => {
     const container = document.querySelector('.desktop-nav-links')!
     return within(container as HTMLElement)
   }
+
+  // Links, not buttons: search engines follow hrefs and never click. A home
+  // section has no page of its own, so its href is the home plus the anchor.
+  it('gives every desktop entry a real href', () => {
+    renderNavbarWithLocation('/en/project/17')
+    const hrefs = [...document.querySelectorAll('.desktop-nav-link')].map(a =>
+      a.getAttribute('href'),
+    )
+    expect(hrefs).toEqual([
+      '/en/home',
+      '/en/about',
+      '/en/home#websites-section',
+      '/en/home#contacts-section',
+      '/en/services',
+      '/en/art',
+      '/en/match',
+    ])
+  })
+
+  it('leaves a modified click to the browser (open in new tab)', async () => {
+    const user = setupUser()
+    renderNavbarWithLocation('/en/art')
+    await user.keyboard('{Meta>}')
+    await user.click(getDesktopLinks().getByText('About'))
+    await user.keyboard('{/Meta}')
+    // The in-app handler stood aside, so the router did not move.
+    expect(screen.getByTestId('location-display')).toHaveTextContent('/en/art')
+  })
 
   it('renders all seven desktop nav links', () => {
     renderNavbarWithLocation('/en/home')
@@ -315,8 +362,13 @@ describe('Desktop navbar – logo button click', () => {
   })
 
   function getLogoButton() {
-    return screen.getByRole('img', { name: /logo/i }).closest('button')!
+    return screen.getByRole('img', { name: /logo/i }).closest('a')!
   }
+
+  it('links the logo to the home page in the current language', () => {
+    renderNavbarWithLocation('/it/art', 'it')
+    expect(getLogoButton()).toHaveAttribute('href', '/it/home')
+  })
 
   it('clicking logo from /art navigates to /en/home', async () => {
     const user = userEvent.setup()

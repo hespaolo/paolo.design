@@ -427,6 +427,8 @@ body.navbar-menu-open .navigation {
   position: relative;
   transition: all 0.3s ease;
   width: 22px;
+  /* It is a link now; this is what it inherited from <button>. */
+  text-align: center;
 }
 
 .language-option:not(:last-child) {
@@ -855,6 +857,9 @@ body.navbar-menu-open .navbar-scrim {
 }
 
 .menu-overlay-link {
+  /* A link now: inline-block is what it inherited from <button>, and without it
+     the line box grows 1.5px and every entry drops a pixel. */
+  display: inline-block;
   background: none;
   border: none;
   color: inherit;

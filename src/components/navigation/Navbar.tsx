@@ -1,5 +1,6 @@
 import { useState, useCallback, memo, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import type { MouseEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import './Navbar.css'
 import { useI18n } from '../../i18n'
 import { useExpansion } from '../../contexts/ExpansionContext'
@@ -8,6 +9,7 @@ import { useRoutePageState } from '../../hooks/useRoutePageState'
 import { stripLangPrefix, isValidLang } from '../../utils/routeState'
 import { trackClick } from '../../utils/analytics'
 import { smoothScrollTo } from '../../utils/smoothScroll'
+import { isPlainLeftClick } from '../../utils/linkClick'
 import LogoButton from './LogoButton'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 
@@ -18,6 +20,19 @@ const HOME_SECTION_IDS = ['about-section', 'websites-section', 'contacts-section
 
 /** Vertical offset (px) from top of viewport: section containing this line is considered active. */
 const ACTIVE_SECTION_THRESHOLD = 120
+
+/* Every entry in the bar and the menu is an <a href>, not a <button>.
+
+   As buttons they were invisible to search engines, which follow links and
+   never click: /about had a single inbound link on the whole site, and nothing
+   in the navigation counted as one. The click handlers are unchanged. A plain
+   left click is taken over (smooth scroll to a home section, the menu closing,
+   the language switch) and the default navigation is cancelled; a click with a
+   modifier, or a middle click, falls through to the browser, so "open in a new
+   tab" works as it does on any link. */
+
+/** `hreflang` of a language option: the URLs say dk, the language code is da. */
+const hrefLangFor = (code: string) => (code === 'dk' ? 'da' : code)
 
 const Navbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -323,6 +338,18 @@ const Navbar = memo(() => {
     [strippedPath, navigate, scrollToSection, lang],
   )
 
+  // Home sections have no page of their own: their link is the home page plus
+  // the section's anchor.
+  const hrefFor = (item: (typeof menuItems)[number]) =>
+    item.path ? `/${lang}${item.path}` : `/${lang}/home#${item.sectionId}`
+
+  const onMenuLinkClick =
+    (item: (typeof menuItems)[number]) => (event: MouseEvent<HTMLAnchorElement>) => {
+      if (!isPlainLeftClick(event)) return
+      event.preventDefault()
+      handleMenuItemClick(item)
+    }
+
   // Single source of truth for active desktop nav link: at most one underlined at a time
   const getIsActive = useCallback(
     (item: (typeof menuItems)[number]) => {
@@ -387,14 +414,15 @@ const Navbar = memo(() => {
                   ? 'desktop-link-gradient-match'
                   : ''
             return (
-              <button
+              <Link
                 key={item.key}
+                to={hrefFor(item)}
                 className={`desktop-nav-link ${gradientClass} ${isActive ? 'active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => handleMenuItemClick(item)}
+                onClick={onMenuLinkClick(item)}
               >
                 {t(item.key)}
-              </button>
+              </Link>
             )
           })}
         </div>
@@ -428,17 +456,27 @@ const Navbar = memo(() => {
         <div className="language-selector" role="group" aria-label={t('aria.language_selector')}>
           <div className="language-options">
             {languages.map(lang => (
-              <button
+              <Link
                 key={lang.code}
+                /* The clean URL, as in the canonical and hreflang tags. Not
+                   location.search: the prerender loads every page with
+                   ?prerender=1 and would bake it into the static HTML. A click
+                   still keeps the query (handleLanguageChange). */
+                to={`/${lang.code}${strippedPath}`}
+                hrefLang={hrefLangFor(lang.code)}
                 className={`language-option tap-44 ${selectedLanguage === lang.code ? 'active' : ''}`}
-                onClick={() => handleLanguageChange(lang.code)}
+                onClick={event => {
+                  if (!isPlainLeftClick(event)) return
+                  event.preventDefault()
+                  handleLanguageChange(lang.code)
+                }}
                 // Include the visible code ("dk") so the accessible name matches
                 // the label text (WCAG 2.5.3 label-content-name-mismatch).
                 aria-label={`${t('aria.select_language').replace('{language}', lang.name)} (${lang.code.toLowerCase()})`}
               >
                 <span className="lang-text">{lang.code.toLowerCase()}</span>
                 <span className="underline"></span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -467,13 +505,14 @@ const Navbar = memo(() => {
                     : ''
               return (
                 <li key={item.key} className="menu-overlay-item">
-                  <button
+                  <Link
+                    to={hrefFor(item)}
                     className={`menu-overlay-link tap-44 ${gradientClass} ${isActive ? 'active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => handleMenuItemClick(item)}
+                    onClick={onMenuLinkClick(item)}
                   >
                     {t(item.key)}
-                  </button>
+                  </Link>
                 </li>
               )
             })}

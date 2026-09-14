@@ -5,11 +5,11 @@ import LogoButton from '../LogoButton'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 
 describe('LogoButton', () => {
-  it('renders a button with the logo image', () => {
+  it('renders a link to home with the logo image', () => {
     renderWithProviders(<LogoButton />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
-    expect(screen.getByRole('button')).toBeInTheDocument()
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/en/home')
     expect(screen.getByRole('img')).toBeInTheDocument()
   })
 
@@ -17,9 +17,9 @@ describe('LogoButton', () => {
     renderWithProviders(<LogoButton />, {
       routerProps: { initialEntries: ['/en/home'] },
     })
-    const button = screen.getByRole('button')
-    expect(button).toHaveAttribute('aria-label')
-    expect(button.getAttribute('aria-label')).toBeTruthy()
+    const link = screen.getByRole('link')
+    expect(link).toHaveAttribute('aria-label')
+    expect(link.getAttribute('aria-label')).toBeTruthy()
   })
 
   it('navigates to home on click', async () => {
@@ -27,7 +27,7 @@ describe('LogoButton', () => {
     renderWithProviders(<LogoButton />, {
       routerProps: { initialEntries: ['/en/art'] },
     })
-    await user.click(screen.getByRole('button'))
+    await user.click(screen.getByRole('link'))
     // useLangNavigate prepends /en, so it navigates to /en/home
     // We can't easily assert URL in MemoryRouter, but we verify no errors
   })

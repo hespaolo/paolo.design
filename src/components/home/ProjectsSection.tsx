@@ -1,7 +1,8 @@
 import { memo, useRef, useState, useEffect, useCallback } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import type { Variants } from 'framer-motion'
 import { gsap } from '../../utils/gsapScroll'
 import { useI18n } from '../../i18n'
 import matchItemsData from '../../data/matchItems.json'
@@ -38,6 +39,33 @@ const VIEW_COUNTS: Record<ProjectView, number> = {
   other: otherProjects.length,
 }
 
+/* Both panels stay mounted; the one off screen carries `hidden`.
+
+   They used to be swapped through AnimatePresence, so the second tab only
+   existed after a click, and the prerendered home linked to eight of the
+   sixteen case studies. The other eight had no <a href> anywhere on the site.
+   Now the swap is two steps of state: `view` is the tab the user picked, `shown`
+   is the panel on screen. The old panel plays `out`, and when that finishes
+   `shown` catches up and the new one plays `in` from its parked `idle` pose:
+   the same exit-then-enter AnimatePresence mode="wait" gave, with both panels
+   in the DOM the whole time. */
+const PANEL_VARIANTS: Variants = {
+  in: { opacity: 1, y: 0 },
+  out: { opacity: 0, y: -16 },
+  idle: { opacity: 0, y: 24, transition: { duration: 0 } },
+}
+
+/* The bento cards inherit the panel's label, so their staggered entrance still
+   plays every time the tab opens rather than once, invisibly, at mount. */
+const BENTO_CARD_VARIANTS: Variants = {
+  in: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: index * 0.06, ease: 'easeOut' },
+  }),
+  idle: { opacity: 0, y: 20, transition: { duration: 0 } },
+}
+
 /* Bento cross-fade timing.
 
    One interval for the whole grid (see the tick effect below), one CSS
@@ -66,6 +94,7 @@ const ProjectsSection = memo(() => {
   )
   const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
   const [view, setView] = useState<ProjectView>('websites')
+  const [shown, setShown] = useState<ProjectView>('websites')
   // Shared counter driving every bento cover's cross-fade.
   const [tick, setTick] = useState(0)
   const [docVisible, setDocVisible] = useState(
@@ -145,11 +174,18 @@ const ProjectsSection = memo(() => {
     (id: string) => {
       const next = id as ProjectView
       setView(next)
+      // No exit to wait for under reduced motion: the panels swap at once.
+      if (reduce) setShown(next)
       setOpenPanel(hoverCapable ? 0 : -1)
       trackClick('projects-view-toggle', { source: 'projects-section', view: next })
     },
-    [hoverCapable],
+    [hoverCapable, reduce],
   )
+
+  const panelState = (id: ProjectView) => (shown !== id ? 'idle' : view === id ? 'in' : 'out')
+  const handlePanelAnimationComplete = (id: ProjectView) => (definition: unknown) => {
+    if (definition === 'out' && view !== id) setShown(view)
+  }
 
   // Navigation is the Link's job now — this only reports the click.
   const trackProjectClick = useCallback(
@@ -228,137 +264,126 @@ const ProjectsSection = memo(() => {
         </motion.div>
 
         <div className="projects-views" ref={viewsRef}>
-          <AnimatePresence mode="wait" initial={false}>
-            {view === 'websites' ? (
-              <motion.div
-                key="websites"
-                id="projects-view-websites"
-                role="tabpanel"
-                aria-labelledby="projects-tab-websites"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={viewTransition}
-              >
-                <div className="ws-panels">
-                  {websiteMatchProjects.map((project, index) => (
-                    <Link
-                      key={project.id}
-                      to={`/${lang}/project/${project.id}`}
-                      className={`ws-panel ${index === openPanel ? 'open' : ''}`}
-                      /* Explicit, not derived from the content: the spine that
+          <motion.div
+            id="projects-view-websites"
+            role="tabpanel"
+            aria-labelledby="projects-tab-websites"
+            hidden={shown !== 'websites'}
+            variants={PANEL_VARIANTS}
+            initial={false}
+            animate={panelState('websites')}
+            transition={viewTransition}
+            onAnimationComplete={handlePanelAnimationComplete('websites')}
+          >
+            <div className="ws-panels">
+              {websiteMatchProjects.map((project, index) => (
+                <Link
+                  key={project.id}
+                  to={`/${lang}/project/${project.id}`}
+                  className={`ws-panel ${index === openPanel ? 'open' : ''}`}
+                  /* Explicit, not derived from the content: the spine that
                          shows the title on a closed panel is aria-hidden (it
                          would say the name twice on an open one), and the block
                          that holds the real title sits at opacity 0 until the
                          panel opens — which axe, correctly, reads as a link
                          with no accessible text. */
-                      aria-label={t(`match.items.${project.id}.title`)}
-                      onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
-                      onFocus={hoverCapable ? () => setOpenPanel(index) : undefined}
-                      onClick={() => handlePanelClick(project, index)}
-                    >
-                      {/* A real <img>, not a CSS background: a background can
+                  aria-label={t(`match.items.${project.id}.title`)}
+                  onMouseEnter={hoverCapable ? () => setOpenPanel(index) : undefined}
+                  onFocus={hoverCapable ? () => setOpenPanel(index) : undefined}
+                  onClick={() => handlePanelClick(project, index)}
+                >
+                  {/* A real <img>, not a CSS background: a background can
                           neither be lazy-loaded nor carry a srcset, so all eight
                           covers were fetched at full size the moment the home
                           page loaded — around 1MB of screenshots for a strip
                           that sits well below the fold. */}
-                      <img
-                        className="ws-panel-image"
-                        {...getResponsiveImageProps(project.imageUrls[0], {
-                          sizes: '(max-width: 767px) 100vw, 720px',
-                        })}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                        draggable={false}
-                      />
-                      <div className="ws-panel-overlay" />
-                      {/* The spine repeats the title for the collapsed state, so
+                  <img
+                    className="ws-panel-image"
+                    {...getResponsiveImageProps(project.imageUrls[0], {
+                      sizes: '(max-width: 767px) 100vw, 720px',
+                    })}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                  <div className="ws-panel-overlay" />
+                  {/* The spine repeats the title for the collapsed state, so
                           it is hidden from assistive tech: the link would
                           otherwise announce the project name twice. */}
-                      <span className="ws-panel-spine" aria-hidden="true">
-                        {t(`match.items.${project.id}.title`)}
-                      </span>
-                      <div className="ws-panel-reveal">
-                        <span className="ws-panel-year">{project.year}</span>
-                        <span className="ws-panel-year ws-panel-context">
-                          {t(`project.context.${project.context}`)}
-                        </span>
-                        <h3 className="ws-panel-title">{t(`match.items.${project.id}.title`)}</h3>
-                        <p className="ws-panel-subtitle">
-                          {t(`match.items.${project.id}.subtitle`)}
-                        </p>
-                      </div>
-                      <div className="ws-panel-indicator">
-                        <ExternalArrowIcon />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="other"
-                id="projects-view-other"
-                role="tabpanel"
-                aria-labelledby="projects-tab-other"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={viewTransition}
-              >
-                <div
-                  className="bento-grid"
-                  style={{ '--bento-cover-fade': `${BENTO_FADE_MS}ms` } as CSSProperties}
+                  <span className="ws-panel-spine" aria-hidden="true">
+                    {t(`match.items.${project.id}.title`)}
+                  </span>
+                  <div className="ws-panel-reveal">
+                    <span className="ws-panel-year">{project.year}</span>
+                    <span className="ws-panel-year ws-panel-context">
+                      {t(`project.context.${project.context}`)}
+                    </span>
+                    <h3 className="ws-panel-title">{t(`match.items.${project.id}.title`)}</h3>
+                    <p className="ws-panel-subtitle">{t(`match.items.${project.id}.subtitle`)}</p>
+                  </div>
+                  <div className="ws-panel-indicator">
+                    <ExternalArrowIcon />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            id="projects-view-other"
+            role="tabpanel"
+            aria-labelledby="projects-tab-other"
+            hidden={shown !== 'other'}
+            variants={PANEL_VARIANTS}
+            initial={false}
+            animate={panelState('other')}
+            transition={viewTransition}
+            onAnimationComplete={handlePanelAnimationComplete('other')}
+          >
+            <div
+              className="bento-grid"
+              style={{ '--bento-cover-fade': `${BENTO_FADE_MS}ms` } as CSSProperties}
+            >
+              {otherProjects.map((project, index) => (
+                <MotionLink
+                  key={project.id}
+                  to={`/${lang}/project/${project.id}`}
+                  className="bento-card"
+                  variants={reduce ? undefined : BENTO_CARD_VARIANTS}
+                  custom={index}
+                  onClick={() => trackProjectClick(project, 'projects-bento')}
                 >
-                  {otherProjects.map((project, index) => (
-                    <MotionLink
-                      key={project.id}
-                      to={`/${lang}/project/${project.id}`}
-                      className="bento-card"
-                      initial={reduce ? false : { opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.5,
-                        delay: reduce ? 0 : index * 0.06,
-                        ease: 'easeOut',
-                      }}
-                      onClick={() => trackProjectClick(project, 'projects-bento')}
-                    >
-                      <BentoCover
-                        images={project.imageUrls}
-                        tick={tick}
-                        cardIndex={index}
-                        staggerMs={BENTO_STAGGER_MS}
-                      />
-                      <div className="bento-card-overlay" />
-                      <div className="bento-card-content">
-                        <div className="bento-card-meta">
-                          <Eyebrow as="span" variant="tag" className="bento-card-year">
-                            {project.year}
-                          </Eyebrow>
-                          <Chip variant="tag" className="bento-card-type">
-                            {project.category || 'Project'}
-                          </Chip>
-                          <Chip variant="tag" className="bento-card-context">
-                            {t(`project.context.${project.context}`)}
-                          </Chip>
-                        </div>
-                        <h3 className="bento-card-title">{t(`match.items.${project.id}.title`)}</h3>
-                        <p className="bento-card-subtitle">
-                          {t(`match.items.${project.id}.subtitle`)}
-                        </p>
-                      </div>
-                      <div className="bento-card-link-indicator">
-                        <ExternalArrowIcon />
-                      </div>
-                    </MotionLink>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                  <BentoCover
+                    images={project.imageUrls}
+                    tick={tick}
+                    cardIndex={index}
+                    staggerMs={BENTO_STAGGER_MS}
+                  />
+                  <div className="bento-card-overlay" />
+                  <div className="bento-card-content">
+                    <div className="bento-card-meta">
+                      <Eyebrow as="span" variant="tag" className="bento-card-year">
+                        {project.year}
+                      </Eyebrow>
+                      <Chip variant="tag" className="bento-card-type">
+                        {project.category || 'Project'}
+                      </Chip>
+                      <Chip variant="tag" className="bento-card-context">
+                        {t(`project.context.${project.context}`)}
+                      </Chip>
+                    </div>
+                    <h3 className="bento-card-title">{t(`match.items.${project.id}.title`)}</h3>
+                    <p className="bento-card-subtitle">{t(`match.items.${project.id}.subtitle`)}</p>
+                  </div>
+                  <div className="bento-card-link-indicator">
+                    <ExternalArrowIcon />
+                  </div>
+                </MotionLink>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
