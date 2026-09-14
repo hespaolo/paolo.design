@@ -7,6 +7,7 @@ export interface ProjectChapterProps {
   content: string
   /** Raw image URL; chapters without one render as a centered text block. */
   image?: string
+  imageAlt?: string
   /** Alternates the media side on desktop (media-left when true). */
   flip?: boolean
   caption?: string
@@ -26,6 +27,7 @@ const ProjectChapter = ({
   title,
   content,
   image,
+  imageAlt,
   flip,
   caption,
   onOpenImage,
@@ -59,6 +61,7 @@ const ProjectChapter = ({
       <ProjectFigure
         src={image}
         caption={caption ?? title}
+        alt={imageAlt}
         onOpen={onOpenImage}
         className="reveal"
         sizes="(max-width: 860px) 92vw, 46vw"

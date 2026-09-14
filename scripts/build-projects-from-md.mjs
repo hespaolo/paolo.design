@@ -14,6 +14,7 @@ import {
   HOME_SECTIONS,
   MAX_LIST_ITEMS,
   MAX_STEPS,
+  META_DESCRIPTION_RANGE,
   parseProject,
   localeToI18nPairs,
 } from './lib/projects-md.mjs'
@@ -103,12 +104,23 @@ for (const { file, meta, locales } of projects) {
       errors.push(
         `${file} [${lang}]: missing Title (every project needs one, ProjectPage can render any id)`,
       )
+    // The search-result snippet. Without one the page falls back to the subtitle,
+    // a card hook of 30 to 60 characters that Google replaces with whatever it
+    // finds on the page.
+    const [min, max] = META_DESCRIPTION_RANGE
+    const metaLength = locale.metaDescription?.length ?? 0
+    if (meta.showInHome && !locale.metaDescription)
+      warnings.push(`${file} [${lang}]: no "## Meta description" (falls back to the subtitle)`)
+    else if (locale.metaDescription && (metaLength < min || metaLength > max))
+      warnings.push(
+        `${file} [${lang}]: Meta description is ${metaLength} characters (aim for ${min} to ${max})`,
+      )
   }
 }
 
 function structureOf(locale) {
   return JSON.stringify({
-    fields: ['title', 'subtitle', 'description', 'role', 'duration'].filter(
+    fields: ['title', 'subtitle', 'metaDescription', 'description', 'role', 'duration'].filter(
       field => locale[field] !== undefined,
     ),
     lists: Object.fromEntries(

@@ -58,7 +58,7 @@ The site is available in three languages: English (en), Italian (it), and Danish
 - `/home`: Paolo Frassato, design engineer and UI designer. I design interfaces and build them, with a passion for 3D on the web. Explore the portfolio.
 - `/match`: Swipe through Paolo Frassato's portfolio Tinder style. UI/UX, 3D design, brand identity, and interactive web projects, with full case studies behind every card.
 - `/manifesto`: Design isn't art. It's the discipline that solves problems. Paolo Frassato's method, style and north stars, proven on the projects of this site.
-- `/services`: Branding from €1,500, website + web design from €2,500, advanced website from €5,000. Prices, timelines, revisions and terms written down before we start. VAT excluded.
+- `/services`: Branding from €1,500, website + web design from €2,500, advanced website from €5,000, VAT excluded. Prices, timelines, revisions and terms in writing upfront.
 - `/about`: From computer technician to a design degree graded 110/110: how Paolo Frassato became a design engineer, someone who designs an interface and then builds it.
 
 Not indexed, but public:

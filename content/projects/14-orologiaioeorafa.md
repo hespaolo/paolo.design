@@ -24,6 +24,10 @@ Orologiaio e Orafa
 
 Website for a watchmaker and goldsmith shop
 
+## Meta description
+
+Website for a traditional watchmaker and goldsmith shop: its artisan heritage translated online with a calm, modern layout. Design and development.
+
 ## Description
 
 A site where **craftsmanship heritage** meets the modern web.
@@ -75,6 +79,10 @@ Orologiaio e Orafa
 
 Sito web per un negozio di orologiaio e orafa
 
+## Meta description
+
+Sito per un negozio tradizionale di orologiaio e orafa: la sua anima artigiana tradotta online con un layout pulito e moderno. Design e sviluppo.
+
 ## Description
 
 Un sito dove la **tradizione artigianale** incontra il web moderno.
@@ -125,6 +133,10 @@ Orologiaio e Orafa
 ## Subtitle
 
 Website til en urmager- og guldsmedebutik
+
+## Meta description
+
+Website til en traditionel urmager- og guldsmedebutik: dens håndværkstradition oversat til nettet med et roligt, moderne layout. Design og udvikling.
 
 ## Description
 

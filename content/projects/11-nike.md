@@ -27,6 +27,10 @@ The Space Race: Nike
 
 360° Advertising Campaign, not affiliated with Nike
 
+## Meta description
+
+A 360° advertising campaign imagined for Nike, from copy strategy to print, audio spots and guerrilla, shown as an interactive deck. Not affiliated with Nike.
+
 ## Description
 
 A **360° advertising** campaign, not affiliated with Nike.
@@ -81,6 +85,10 @@ The Space Race: Nike
 
 Campagna adv a 360°, non affiliata a Nike
 
+## Meta description
+
+Una campagna adv a 360° immaginata per Nike, dalla copy strategy a stampa, spot audio e guerrilla, in una presentazione interattiva. Non affiliata a Nike.
+
 ## Description
 
 Una campagna adv **a 360°**, non affiliata a Nike.
@@ -134,6 +142,10 @@ The Space Race: Nike
 ## Subtitle
 
 360° Reklamekampagne, ikke tilknyttet Nike
+
+## Meta description
+
+En 360° reklamekampagne tænkt for Nike, fra copy-strategi til print, lydspots og guerrilla, præsenteret interaktivt. Ikke tilknyttet Nike.
 
 ## Description
 

@@ -24,6 +24,10 @@ CHESS-O
 
 Interactive 3D chess with a cheeky toilet mode
 
+## Meta description
+
+CHESS-O, playable 3D chess in the browser with a toilet mode, where the pun on cesso is the whole concept. Blender models, optimized glTF and Three.js.
+
 ## Description
 
 3D chess where **CHESS-O** rhymes with *cesso* (Italian for toilet).
@@ -76,6 +80,10 @@ CHESS-O
 
 Scacchi 3D interattivi con una toilet mode tutta da ridere
 
+## Meta description
+
+CHESS-O, scacchi 3D giocabili nel browser con una toilet mode: il gioco di parole con cesso è tutto il concept. Modelli Blender, glTF ottimizzati e Three.js.
+
 ## Description
 
 Scacchi 3D dove **CHESS-O** fa rima con *cesso*.
@@ -127,6 +135,10 @@ CHESS-O
 ## Subtitle
 
 Interaktiv 3D-skak med en fræk toilet mode
+
+## Meta description
+
+CHESS-O, spilbar 3D-skak i browseren med en toilet mode, hvor ordspillet med cesso er hele konceptet. Blender-modeller, optimeret glTF og Three.js.
 
 ## Description
 

@@ -18,6 +18,7 @@ import ProjectGallery from '../components/project/ProjectGallery'
 import FloatingActionBar from '../components/common/FloatingActionBar'
 import SiteChoicePopover from '../components/project/SiteChoicePopover'
 import { getProjectSiteLinks } from '../config/projectSiteLinks'
+import { projectOgImage } from '../utils/seo'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
 import { ExternalArrowIcon, MailIcon } from '../components/ui/icons'
 import Eyebrow from '../components/ui/Eyebrow'
@@ -83,6 +84,22 @@ const ProjectPageContent = memo(
         pool[i] ? { src: pool[i], lightboxIndex: i + 1, flip: mediaCount++ % 2 === 1 } : null,
       )
     }, [chapters, images])
+
+    // What each image shows, as far as the page knows: the cover is the project,
+    // image n illustrates chapter n-1 (the pairing chapterMedia uses), anything
+    // past the chapters is numbered. These are the case study's own pictures, so
+    // an empty alt, as they all had, left image search nothing to index.
+    const imageAlts = useMemo(
+      () =>
+        images.map((_, i) => {
+          if (i === 0) return data.title
+          const chapter = chapters[i - 1]
+          return chapter
+            ? `${data.title}, ${chapter.title}`
+            : `${data.title} ${String(i + 1).padStart(2, '0')}`
+        }),
+      [images, chapters, data.title],
+    )
 
     // The alternatives this case study shipped, when it shipped more than one.
     const siteLinks = useMemo(() => getProjectSiteLinks(item.id), [item.id])
@@ -208,12 +225,21 @@ const ProjectPageContent = memo(
 
     const { description, role, duration, technologies, achievements } = data.projectDetails ?? {}
 
+    // Authored in the project's "## Meta description"; t() hands back the key
+    // itself when a project has none, and then the subtitle stands in.
+    const metaKey = `match.items.${item.id}.metaDescription`
+    const metaDescription = t(metaKey) === metaKey ? data.subtitle : t(metaKey)
+
     return (
       <div className="project-page">
         <Seo
           routeKey="project"
-          titleOverride={`${data.title} | PAOLO.DESIGN`}
-          descriptionOverride={data.subtitle}
+          /* "NANA | PAOLO.DESIGN" said neither what the page is nor whose it
+             is: the name people search for is Paolo Frassato. */
+          titleOverride={t('seo.project.title_named').replace('{name}', data.title)}
+          descriptionOverride={metaDescription}
+          workName={data.title}
+          image={projectOgImage(item.id)}
           /* Without this every case study claimed /:lang/project as its
              canonical — one URL, which does not exist, for eighteen pages. */
           pathOverride={`project/${item.id}`}
@@ -255,6 +281,7 @@ const ProjectPageContent = memo(
               title={chapter.title}
               content={chapter.content}
               image={chapterMedia[i]?.src}
+              imageAlt={chapterMedia[i] ? imageAlts[chapterMedia[i]!.lightboxIndex] : undefined}
               flip={chapterMedia[i]?.flip}
               caption={`${String(i + 1).padStart(2, '0')} · ${data.title}`}
               onOpenImage={
@@ -297,7 +324,13 @@ const ProjectPageContent = memo(
 
         {/* ---- GALLERY — the full set, scroll-snap strip ---- */}
         {images.length > 1 && (
-          <ProjectGallery images={images} projectTitle={data.title} onSelect={setLightbox} t={t} />
+          <ProjectGallery
+            images={images}
+            alts={imageAlts}
+            projectTitle={data.title}
+            onSelect={setLightbox}
+            t={t}
+          />
         )}
 
         {/* ---- SERVICES CTA ---- */}
@@ -392,7 +425,7 @@ const ProjectPageContent = memo(
               )}
               <motion.img
                 src={images[lightbox]}
-                alt=""
+                alt={imageAlts[lightbox]}
                 onClick={e => e.stopPropagation()}
                 initial={{ scale: 0.97 }}
                 animate={{ scale: 1 }}

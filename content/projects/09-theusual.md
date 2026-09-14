@@ -27,6 +27,10 @@ The Usual
 
 Visual storytelling about Gen Z's decision fatigue
 
+## Meta description
+
+The Usual, a short film on Gen Z's decision fatigue: why too many choices push us back to the same order and the same route. Digital art direction.
+
 ## Description
 
 A short film on Gen Z's **decision fatigue**.
@@ -79,6 +83,10 @@ Alla fine ha preso il solito
 
 Storytelling visivo sulla decision fatigue della Gen Z
 
+## Meta description
+
+Alla fine ha preso il solito, un corto sulla decision fatigue della Gen Z: perché troppe scelte ci riportano alla stessa ordinazione e alla stessa strada.
+
 ## Description
 
 Un corto sulla **decision fatigue** della Gen Z.
@@ -130,6 +138,10 @@ Alla fine ha preso il solito
 ## Subtitle
 
 Visuel storytelling om Gen Z's beslutningstræthed
+
+## Meta description
+
+Alla fine ha preso il solito, en kortfilm om Gen Z's beslutningstræthed: hvorfor for mange valg sender os tilbage til den samme bestilling og rute.
 
 ## Description
 

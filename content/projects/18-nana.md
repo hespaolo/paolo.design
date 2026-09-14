@@ -27,6 +27,10 @@ NANA
 
 Grandparents for rent, grandchildren for rent.
 
+## Meta description
+
+NANA, a service design project connecting two generations, one with time and one eager to learn: a working web app prototype and its landing page.
+
 ## Description
 
 **NANA** (*Nonni in Affitto, Nipoti in Affitto*) is a service design project connecting two generations that both have something the other is missing: __time on one side, someone to learn from on the other__.
@@ -80,6 +84,10 @@ NANA
 
 Nonni in affitto, nipoti in affitto.
 
+## Meta description
+
+NANA, nonni in affitto e nipoti in affitto: un progetto di service design tra due generazioni, con un prototipo di web app funzionante e la sua landing page.
+
 ## Description
 
 **NANA** (*Nonni in Affitto, Nipoti in Affitto*) è un progetto di service design che mette in contatto due generazioni che hanno ciascuna quello che manca all'altra: __tempo da una parte, qualcuno da cui imparare dall'altra__.
@@ -132,6 +140,10 @@ NANA
 ## Subtitle
 
 Bedsteforældre til leje, børnebørn til leje.
+
+## Meta description
+
+NANA, bedsteforældre og børnebørn til leje: et service design-projekt mellem to generationer, med en fungerende web app-prototype og dens landingsside.
 
 ## Description
 

@@ -26,6 +26,10 @@ B-wave
 
 Blood donation app, made easy
 
+## Meta description
+
+B-wave, a blood donation app that removes every barrier to entry, with Emi, a mascot that guides first-time donors. UI and UX in a team of five.
+
 ## Description
 
 Blood donation made **simple, smooth and human**.
@@ -83,6 +87,10 @@ B-wave
 
 App di donazione di sangue, semplice
 
+## Meta description
+
+B-wave, un'app per donare il sangue senza barriere, con Emi, la mascotte che guida chi dona per la prima volta. UI e UX in un team di cinque.
+
 ## Description
 
 Donare il sangue reso **semplice, fluido e umano**.
@@ -139,6 +147,10 @@ B-wave
 ## Subtitle
 
 Bloddonationsapp, gjort nem
+
+## Meta description
+
+B-wave, en bloddonationsapp uden barrierer, med maskotten Emi, der guider førstegangsdonorer hele vejen. UI og UX i et team på fem.
 
 ## Description
 

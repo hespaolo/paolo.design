@@ -29,6 +29,10 @@ Teeth Portrait
 
 Andy Warhol meets Paolo, a journey into our insecurities.
 
+## Meta description
+
+A self-portrait where a row of crooked teeth replaces the eyes. Art direction for a photography project on insecurity, in the spirit of Andy Warhol.
+
 ## Description
 
 My most hated flaw, **crooked teeth**, becomes the center of the image.
@@ -87,6 +91,10 @@ Autoritratto
 
 Andy Warhol incontra Paolo, un viaggio nelle nostre insicurezze.
 
+## Meta description
+
+Un autoritratto in cui una fila di denti storti prende il posto degli occhi. Art direction per un progetto fotografico sull'insicurezza, alla Andy Warhol.
+
 ## Description
 
 Il mio difetto più odiato, i **denti storti**, diventa il centro dell'immagine.
@@ -144,6 +152,10 @@ Teeth Portrait
 ## Subtitle
 
 Andy Warhol møder Paolo, en rejse ind i vores usikkerheder.
+
+## Meta description
+
+Et selvportræt, hvor en række skæve tænder erstatter øjnene. Art direction på et fotoprojekt om usikkerhed, i Andy Warhols ånd.
 
 ## Description
 

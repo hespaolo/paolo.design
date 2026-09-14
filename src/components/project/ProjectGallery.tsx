@@ -4,6 +4,8 @@ import { getResponsiveImageProps } from '../../utils/imageVariants'
 export interface ProjectGalleryProps {
   /** Raw URLs — the full image set, not leftovers. */
   images: string[]
+  /** One per image, same order: what each shows (see imageAlts in ProjectPage). */
+  alts: string[]
   projectTitle: string
   onSelect: (index: number) => void
   t: (key: string) => string
@@ -13,7 +15,7 @@ export interface ProjectGalleryProps {
  * Full-bleed scroll-snap strip over the complete image set, with a "drag"
  * hint pill that fades out after the first scroll.
  */
-const ProjectGallery = ({ images, projectTitle, onSelect, t }: ProjectGalleryProps) => {
+const ProjectGallery = ({ images, alts, projectTitle, onSelect, t }: ProjectGalleryProps) => {
   const [scrolled, setScrolled] = useState(false)
 
   return (
@@ -36,7 +38,9 @@ const ProjectGallery = ({ images, projectTitle, onSelect, t }: ProjectGalleryPro
                 <span className="tag">{String(i + 1).padStart(2, '0')}</span>
                 <img
                   {...getResponsiveImageProps(src, { sizes: '(max-width: 860px) 80vw, 600px' })}
-                  alt=""
+                  /* The button's aria-label already names the shot for assistive
+                     tech, which ignores this alt; image search reads it. */
+                  alt={alts[i] ?? ''}
                   loading="lazy"
                   decoding="async"
                 />

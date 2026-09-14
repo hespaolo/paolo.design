@@ -18,6 +18,7 @@
     "images:webp": "node scripts/convert-images-to-webp.mjs",
     "images:cleanup": "node scripts/remove-original-images-after-webp.mjs",
     "images:mobile": "node scripts/generate-mobile-variants.mjs",
+    "images:og": "node scripts/generate-og-images.mjs",
     "fonts:subset": "node scripts/subset-fonts.mjs",
     "tokens:generate": "node scripts/generate-design-tokens.mjs",
     "tokens:check": "node scripts/generate-design-tokens.mjs --check",

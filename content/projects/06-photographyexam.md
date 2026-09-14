@@ -28,6 +28,10 @@ The Void Left Behind
 
 A photographic journey into a possible future
 
+## Meta description
+
+A photography project on leaving, seen by those who stay: empty rooms, residual traces, a visual language of subtraction. Art direction, printed on paper.
+
 ## Description
 
 The emotional impact of leaving, told from the point of view of **those who stay**.
@@ -80,6 +84,10 @@ Il vuoto dietro di me
 
 Un viaggio fotografico in un possibile futuro
 
+## Meta description
+
+Un progetto fotografico sul partire, visto da chi resta: stanze vuote, tracce residue, un linguaggio visivo per sottrazione. Art direction e stampa.
+
 ## Description
 
 L'impatto emotivo del partire, raccontato dal punto di vista di **chi resta**.
@@ -131,6 +139,10 @@ The Void Behind Me
 ## Subtitle
 
 En fotografisk rejse ind i en mulig fremtid
+
+## Meta description
+
+Et fotoprojekt om at rejse, set fra dem, der bliver: tomme rum, efterladte spor, et subtraktivt visuelt sprog. Art direction og print.
 
 ## Description
 

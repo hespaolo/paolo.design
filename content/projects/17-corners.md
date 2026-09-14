@@ -28,6 +28,10 @@ Corners Torino
 
 Corporate catering, with menus the client updates from a CMS.
 
+## Meta description
+
+A website for Corners, corporate catering and banqueting in Turin: a visual system built on the logo's brackets, and menus the client edits in a CMS.
+
 ## Description
 
 A site for **Corners**, a catering and banqueting company in Turin working with corporate clients. Twenty years of business that needed a site as dependable as the service, and __menus that change without touching the code__.
@@ -79,6 +83,10 @@ Corners Torino
 
 Catering aziendale, con i menu che il cliente aggiorna da CMS.
 
+## Meta description
+
+Il sito di Corners, catering e banqueting aziendale a Torino: un sistema visivo costruito sulle parentesi del logo e menu che il cliente modifica da CMS.
+
 ## Description
 
 Un sito per **Corners**, azienda torinese di catering e banqueting che lavora con clienti corporate. Vent'anni di attività che avevano bisogno di un sito affidabile quanto il servizio, e di __menu che cambiano senza toccare il codice__.
@@ -129,6 +137,10 @@ Corners Torino
 ## Subtitle
 
 Firmacatering, med menuer kunden selv opdaterer i et CMS.
+
+## Meta description
+
+Website for Corners, firmacatering og banqueting i Torino: et visuelt system bygget på logoets parenteser og menuer, kunden selv redigerer i et CMS.
 
 ## Description
 

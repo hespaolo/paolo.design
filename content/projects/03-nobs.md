@@ -33,6 +33,10 @@ NOBS TATTOO CLUB
 
 Six months as a UI/UX design intern: an entrance kiosk, a 3D thank-you page, and the NOBS corner inside the One club, modelled in Blender
 
+## Meta description
+
+Six months as a UI/UX design intern at NOBS Tattoo Club in Turin: an entrance kiosk in daily use, a 3D thank-you page in Three.js and renders in Blender.
+
 ## Description
 
 Six months of internship at **NOBS Tattoo Club** in Turin: a kiosk, a 3D thank-you page and 3D renders for the One club. One client, three disciplines, growing trust.
@@ -99,6 +103,10 @@ NOBS TATTOO CLUB
 
 Sei mesi di stage da UI/UX designer: un kiosk all'ingresso, una pagina di ringraziamento in 3D e il corner NOBS dentro il One club, modellato in Blender
 
+## Meta description
+
+Sei mesi di stage da UI/UX designer al NOBS Tattoo Club di Torino: un kiosk usato ogni giorno, una thank-you page 3D in Three.js e render in Blender.
+
 ## Description
 
 Sei mesi di stage al **NOBS Tattoo Club** di Torino: un kiosk, una thank-you page 3D e i render 3D per il club One. Un cliente, tre discipline, fiducia crescente.
@@ -164,6 +172,10 @@ NOBS TATTOO CLUB
 ## Subtitle
 
 Seks måneders praktik som UI/UX-designer: en kiosk ved indgangen, en 3D-takkeside og NOBS-hjørnet inde i One club, modelleret i Blender
+
+## Meta description
+
+Seks måneders praktik som UI/UX-designer hos NOBS Tattoo Club i Torino: en kiosk i daglig brug, en 3D-takkeside i Three.js og renders i Blender.
 
 ## Description
 

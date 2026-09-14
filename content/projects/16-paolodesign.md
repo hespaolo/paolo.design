@@ -30,6 +30,10 @@ paolo.design
 
 The site you're looking at, designed and built from scratch
 
+## Meta description
+
+The site you're looking at, designed and built from scratch: strategy, branding, copy in three languages, and a React, TypeScript and Three.js build.
+
 ## Description
 
 If a client could see only one of my projects, it would be **this site**: strategy, design and code, all mine, in three languages.
@@ -103,6 +107,10 @@ paolo.design
 
 Il sito che stai guardando, progettato e costruito da zero
 
+## Meta description
+
+Il sito che stai guardando, progettato e costruito da zero: strategia, branding, copy in tre lingue e una build in React, TypeScript e Three.js.
+
 ## Description
 
 Se un cliente potesse vedere un solo mio progetto, sarebbe **questo sito**: strategia, design e codice, tutti miei, in tre lingue.
@@ -175,6 +183,10 @@ paolo.design
 ## Subtitle
 
 Sitet, du kigger på, designet og bygget fra bunden
+
+## Meta description
+
+Sitet, du kigger på, designet og bygget fra bunden: strategi, branding, tekst på tre sprog og bygget i React, TypeScript og Three.js.
 
 ## Description
 

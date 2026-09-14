@@ -26,12 +26,17 @@ export const HOME_SECTIONS = ['websites', 'other', null]
 export const MAX_LIST_ITEMS = 10
 export const MAX_STEPS = 12
 
-const TEXT_FIELDS = ['title', 'subtitle', 'description', 'role', 'duration']
+const TEXT_FIELDS = ['title', 'subtitle', 'metaDescription', 'description', 'role', 'duration']
 const LIST_FIELDS = ['technologies', 'achievements', 'hobbies']
+
+// Search-result snippet for the case study page (the <meta name="description">).
+// Optional; without it the page falls back to the subtitle.
+export const META_DESCRIPTION_RANGE = [110, 160]
 
 const FIELD_HEADINGS = {
   Title: 'title',
   Subtitle: 'subtitle',
+  'Meta description': 'metaDescription',
   Description: 'description',
   Role: 'role',
   Duration: 'duration',
@@ -40,6 +45,10 @@ const FIELD_HEADINGS = {
   Hobbies: 'hobbies',
   Steps: 'steps',
 }
+
+const HEADING_FOR_FIELD = Object.fromEntries(
+  Object.entries(FIELD_HEADINGS).map(([heading, field]) => [field, heading]),
+)
 
 // ---------------------------------------------------------------------------
 // Frontmatter (strict subset: scalars + string lists; strings always quoted)
@@ -112,12 +121,15 @@ export function serializeLocale(lang, locale) {
   const parts = [`# ${lang.toUpperCase()}`]
   for (const field of TEXT_FIELDS) {
     if (locale[field] !== undefined) {
-      parts.push(`## ${capitalize(field)}`, locale[field])
+      parts.push(`## ${HEADING_FOR_FIELD[field]}`, locale[field])
     }
   }
   for (const field of LIST_FIELDS) {
     if (locale[field]?.length) {
-      parts.push(`## ${capitalize(field)}`, locale[field].map(item => `- ${item}`).join('\n'))
+      parts.push(
+        `## ${HEADING_FOR_FIELD[field]}`,
+        locale[field].map(item => `- ${item}`).join('\n'),
+      )
     }
   }
   if (locale.steps?.length) {
@@ -231,7 +243,7 @@ export function parseProject(source, file) {
       locales[currentLang] = {}
       continue
     }
-    const fieldMatch = line.match(/^## (\w+)\s*$/)
+    const fieldMatch = line.match(/^## (\w+(?: \w+)*)\s*$/)
     if (fieldMatch) {
       flushField()
       if (!currentLang) throw new Error(`${file}: "## ${fieldMatch[1]}" outside a language section`)
@@ -267,6 +279,8 @@ export function localeToI18nPairs(id, locale) {
   const pairs = []
   if (locale.title !== undefined) pairs.push([`${base}.title`, locale.title])
   if (locale.subtitle !== undefined) pairs.push([`${base}.subtitle`, locale.subtitle])
+  if (locale.metaDescription !== undefined)
+    pairs.push([`${base}.metaDescription`, locale.metaDescription])
   if (locale.description !== undefined)
     pairs.push([`${base}.projectDetails.description`, locale.description])
   if (locale.role !== undefined) pairs.push([`${base}.projectDetails.role`, locale.role])
@@ -285,8 +299,4 @@ export function localeToI18nPairs(id, locale) {
     })
   }
   return pairs
-}
-
-function capitalize(word) {
-  return word.charAt(0).toUpperCase() + word.slice(1)
 }

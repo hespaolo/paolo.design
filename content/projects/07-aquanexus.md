@@ -26,6 +26,10 @@ AquaNexus
 
 AR application concept for aquarium hobbyists
 
+## Meta description
+
+AquaNexus, an AR app concept for aquarists: design your tank, preview it in your living room with the cost, and get guided through daily maintenance.
+
 ## Description
 
 The ultimate hub for every **aquarist**, from design to maintenance.
@@ -82,6 +86,10 @@ AquaNexus
 
 Concept applicazione AR per appassionati di acquari
 
+## Meta description
+
+AquaNexus, concept di app AR per acquariofili: progetti l'acquario, lo vedi nel tuo salotto con il costo e vieni guidato nella manutenzione quotidiana.
+
 ## Description
 
 L'hub definitivo per ogni **acquariofilo**, dalla progettazione alla manutenzione.
@@ -137,6 +145,10 @@ AquaNexus
 ## Subtitle
 
 AR-applikationskoncept til akvarieentusiaster
+
+## Meta description
+
+AquaNexus, et AR-appkoncept til akvarister: design dit akvarium, se det i din egen stue med prisen, og bliv guidet gennem den daglige pleje.
 
 ## Description
 

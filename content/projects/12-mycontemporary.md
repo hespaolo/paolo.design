@@ -24,6 +24,10 @@ My Contemporary
 
 Your infinite canvas of contemporary art, explained simply
 
+## Meta description
+
+My Contemporary, an infinite canvas of contemporary art with a search engine: every work explained without big words. Designed and built in React and Three.js.
+
 ## Description
 
 Contemporary art finally **explained simply**.
@@ -76,6 +80,10 @@ My Contemporary
 
 Il tuo canvas infinito di arte contemporanea, spiegata semplice
 
+## Meta description
+
+My Contemporary, un canvas infinito di arte contemporanea con motore di ricerca: ogni opera spiegata senza paroloni. Progettato e costruito in React e Three.js.
+
 ## Description
 
 Arte contemporanea finalmente **spiegata semplice**.
@@ -127,6 +135,10 @@ My Contemporary
 ## Subtitle
 
 Dit uendelige lærred af samtidskunst, forklaret enkelt
+
+## Meta description
+
+My Contemporary, et uendeligt lærred af samtidskunst med søgemaskine: hvert værk forklaret uden store ord. Designet og bygget i React og Three.js.
 
 ## Description
 

@@ -24,6 +24,10 @@ Aurora
 
 Touch the music, touch your soul.
 
+## Meta description
+
+Aurora, the music device concept that won first prize at the IAAD hackathon in 2025. Branding from scratch, videos with a hybrid AI workflow and the website.
+
 ## Description
 
 The project that launched me into the world of **startups**.
@@ -81,6 +85,10 @@ Aurora
 
 Tocca la musica, tocca la tua anima.
 
+## Meta description
+
+Aurora, il concept di dispositivo musicale che ha vinto il primo premio all'hackathon IAAD del 2025. Branding da zero, video con workflow ibrido AI e sito web.
+
 ## Description
 
 Il progetto che mi ha lanciato nel mondo delle **startup**.
@@ -137,6 +145,10 @@ Aurora
 ## Subtitle
 
 Rør ved musikken, rør ved din sjæl.
+
+## Meta description
+
+Aurora, konceptet til en musikenhed, der vandt førstepræmien ved IAAD-hackathonet i 2025. Branding fra bunden, videoer med hybridt AI-workflow og website.
 
 ## Description
 

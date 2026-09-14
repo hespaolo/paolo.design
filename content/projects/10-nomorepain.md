@@ -26,6 +26,10 @@ No more pain
 
 Visual storytelling about mental health
 
+## Meta description
+
+No more pain, a short film on depression after a love ends and an invitation to ask for help. Storyboard, pacing and digital art direction in a team of two.
+
 ## Description
 
 Shedding light on the invisible: **mental health** after a love ends.
@@ -78,6 +82,10 @@ No more pain
 
 Storytelling visivo sulla salute mentale
 
+## Meta description
+
+No more pain, un corto sulla depressione dopo la fine di un amore e un invito a chiedere aiuto. Storyboard, ritmo e digital art direction in un team di due.
+
 ## Description
 
 Dare luce all'invisibile: la **salute mentale** dopo un amore finito.
@@ -129,6 +137,10 @@ No more pain
 ## Subtitle
 
 Visuel storytelling om mental sundhed
+
+## Meta description
+
+No more pain, en kortfilm om depression efter en afsluttet kærlighed og en opfordring til at bede om hjælp. Storyboard, tempo og digital art direction.
 
 ## Description
 

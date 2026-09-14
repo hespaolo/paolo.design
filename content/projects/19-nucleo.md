@@ -31,6 +31,10 @@ NUCLEO x Club Silencio
 
 Visuals for two museums in Turin, MRSN and Camera
 
+## Meta description
+
+Realtime 3D visuals for two Turin museums, MRSN and Camera, made in Club Silencio's NUCLEO programme with TouchDesigner, Blender and Meshy AI.
+
 ## Description
 
 Two pieces built for the rooms of two museums: **3D, realtime and a lot of light**. NUCLEO is where my design left the screen and went into a space with people inside it.
@@ -92,6 +96,10 @@ NUCLEO x Club Silencio
 
 Visual per due musei di Torino, MRSN e Camera
 
+## Meta description
+
+Visual 3D in realtime per due musei di Torino, MRSN e Camera, nati nel percorso NUCLEO di Club Silencio con TouchDesigner, Blender e Meshy AI.
+
 ## Description
 
 Due pezzi costruiti per le sale di due musei: **3D, realtime e tanta luce**. NUCLEO è il punto in cui il mio design è uscito dallo schermo ed è entrato in uno spazio con dentro le persone.
@@ -152,6 +160,10 @@ NUCLEO x Club Silencio
 ## Subtitle
 
 Visuals til to museer i Torino, MRSN og Camera
+
+## Meta description
+
+Realtime 3D-visuals til to museer i Torino, MRSN og Camera, skabt i Club Silencios NUCLEO-forløb med TouchDesigner, Blender og Meshy AI.
 
 ## Description
 

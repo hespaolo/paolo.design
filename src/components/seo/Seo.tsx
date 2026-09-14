@@ -8,6 +8,7 @@ import {
   hreflangAlternates,
   OG_LOCALE_FOR_LANG,
   ROUTE_CONFIGS,
+  type OgImage,
   type RouteKey,
 } from '../../utils/seo'
 
@@ -20,10 +21,22 @@ type SeoProps = {
   pathOverride?: string
   /** Optional extra JSON-LD blob (e.g. ItemList, Article). Merged alongside the per-route default. */
   extraJsonLd?: object
+  /** Name of the work in the CreativeWork JSON-LD, when it differs from the page title. */
+  workName?: string
+  /** Link-preview image; defaults to the site portrait. */
+  image?: OgImage
 }
 
 const Seo = memo(
-  ({ routeKey, titleOverride, descriptionOverride, pathOverride, extraJsonLd }: SeoProps) => {
+  ({
+    routeKey,
+    titleOverride,
+    descriptionOverride,
+    pathOverride,
+    extraJsonLd,
+    workName,
+    image = DEFAULT_OG_IMAGE,
+  }: SeoProps) => {
     const { t, lang } = useI18n()
     const cfg = ROUTE_CONFIGS[routeKey]
 
@@ -37,7 +50,10 @@ const Seo = memo(
       : 'index, follow, max-image-preview:large, max-snippet:-1'
 
     const jsonLd = cfg.isCreativeWork
-      ? creativeWorkJsonLd(routeKey, lang, title, description, pathOverride)
+      ? creativeWorkJsonLd(routeKey, lang, title, description, pathOverride, {
+          name: workName,
+          image: image === DEFAULT_OG_IMAGE ? undefined : image.url,
+        })
       : null
 
     // The tab title is a running marquee (see AnimatedTitle), so `document.title`
@@ -86,13 +102,15 @@ const Seo = memo(
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="PAOLO.DESIGN" />
         <meta property="og:locale" content={ogLocale} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+        <meta property="og:image" content={image.url} />
+        <meta property="og:image:width" content={String(image.width)} />
+        <meta property="og:image:height" content={String(image.height)} />
         <meta property="og:image:alt" content={title} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
+        <meta name="twitter:image" content={image.url} />
 
         {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
         {extraJsonLd && <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>}

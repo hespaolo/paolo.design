@@ -2,7 +2,22 @@ import type { Lang } from './routeState'
 
 export const SITE_ORIGIN = 'https://www.paolo.design'
 
-export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/bono-bw.webp`
+export type OgImage = { url: string; width: number; height: number }
+
+export const DEFAULT_OG_IMAGE: OgImage = {
+  url: `${SITE_ORIGIN}/bono-bw.webp`,
+  width: 1200,
+  height: 1200,
+}
+
+/* Each case study shares its own cover, not the portrait every other page uses.
+   Generated from the project's first image by `npm run images:og` into
+   public/og/, 1200x630 JPG: the shape and format every link preview reads. */
+export const projectOgImage = (id: number): OgImage => ({
+  url: `${SITE_ORIGIN}/og/project-${id}.jpg`,
+  width: 1200,
+  height: 630,
+})
 
 export type RouteKey =
   | 'home'
@@ -95,21 +110,29 @@ export function hreflangAlternates(
   return alternates
 }
 
+/**
+ * `name` is the work itself ("Corners Torino"), not the page title around it:
+ * a CreativeWork called "Corners Torino | Case study by Paolo Frassato" names
+ * the page, not the project. Falls back to the title for pages that have no
+ * separate name.
+ */
 export function creativeWorkJsonLd(
   routeKey: RouteKey,
   lang: Lang,
   title: string,
   description: string,
   pathOverride?: string,
+  { name, image }: { name?: string; image?: string } = {},
 ) {
   const url = canonicalUrl(routeKey, lang, pathOverride)
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     '@id': `${url}#work`,
-    name: title,
+    name: name ?? title,
     description,
     url,
+    ...(image ? { image } : {}),
     inLanguage: HREFLANG_FOR_LANG[lang],
     creator: { '@id': `${SITE_ORIGIN}/#paolo` },
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },

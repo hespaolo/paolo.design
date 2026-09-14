@@ -24,6 +24,10 @@ Project title
 
 One-line hook shown on the swipe card
 
+## Meta description
+
+What the case study page says in a Google result: what the project is, what I did, one detail worth the click. 110 to 160 characters, plain text, no markers.
+
 ## Description
 
 Intro paragraph. Supports **bold**, *italic* and __underline__ markers.
@@ -90,9 +94,12 @@ HOW THIS WORKS
     teamSize     number
     imageUrls    list of paths under public/ (first one is the cover)
 - Language sections: # EN, # IT, # DK — all three required.
-- Fields per language: Title (required), Subtitle, Description, Role, Duration,
+- Fields per language: Title (required), Subtitle, Meta description, Description, Role, Duration,
   Technologies / Achievements / Hobbies (bullet lists, max 10 each),
   Steps (### heading + content, max 12; optional trailing "Link: [label](url)").
+- Meta description is the page's search-result snippet. Optional, but the build
+  warns when a showInHome project has none: the page then falls back to the
+  subtitle, which is too short for a result and gets rewritten by Google.
 - After editing, run:  npm run projects:build
   It regenerates src/data/matchItems.json and the match.items.* keys in
   src/i18n/{en,it,dk}.json. Never edit those by hand.
