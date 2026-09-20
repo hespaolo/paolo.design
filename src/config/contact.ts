@@ -7,6 +7,10 @@ export const CONTACT = {
   subject: 'Inquiry about project',
   instagram: 'https://www.instagram.com/http.paolo.design/',
   linkedin: 'https://www.linkedin.com/in/paolo-frassato/',
+  /** Italian VAT number (partita IVA), without the IT prefix the EU format adds.
+   *  Required by law on the home page of a VAT-registered site (DPR 633/72, art. 35);
+   *  shown in the footer of every page that has one. */
+  vatNumber: '13496670012',
 } as const
 
 /**

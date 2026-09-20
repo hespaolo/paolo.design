@@ -88,6 +88,10 @@
   margin: 0;
 }
 
+.footer-vat {
+  white-space: nowrap;
+}
+
 @media (min-width: 1024px) {
   .footer {
     padding: var(--dt-spacing-20) var(--dt-spacing-10) var(--dt-spacing-14);

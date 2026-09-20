@@ -97,7 +97,10 @@ const ROUTE_LABELS = {
   'cookie-policy': 'Cookie Policy',
 }
 
-const SKIP_ROUTES = new Set(['project', 'not-found', 'design-system'])
+/* /contact and /thank-you are the Google Ads landing pair, not content. Listing
+   them here would advertise to every AI crawler a form to submit and a
+   conversion page to hit, and /thank-you counts a lead when it is reached. */
+const SKIP_ROUTES = new Set(['project', 'not-found', 'design-system', 'contact', 'thank-you'])
 const LEGAL_ROUTES = new Set(['privacy', 'cookie-policy'])
 
 const listed = routes.filter(r => !SKIP_ROUTES.has(r.key))

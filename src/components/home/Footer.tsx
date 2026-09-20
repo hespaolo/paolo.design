@@ -109,7 +109,12 @@ const Footer = memo(() => {
       </div>
 
       <div className="footer-bottom">
-        <p className="footer-copyright">© {new Date().getFullYear()} Paolo Frassato</p>
+        <p className="footer-copyright">
+          © {new Date().getFullYear()} Paolo Frassato{'\u00A0· '}
+          {/* On a narrow screen the VAT number wraps as one unit, and the dot
+              stays at the end of the first line (the no-break space above). */}
+          <span className="footer-vat">{t('footer.vat').replace('{vat}', CONTACT.vatNumber)}</span>
+        </p>
       </div>
     </footer>
   )

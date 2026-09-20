@@ -29,6 +29,8 @@ export type RouteKey =
   | 'manifesto'
   | 'services'
   | 'about'
+  | 'contact'
+  | 'thank-you'
   | 'project'
   | 'design-system'
   | 'privacy'
@@ -73,6 +75,14 @@ export const ROUTE_CONFIGS: Record<RouteKey, RouteConfig> = {
   // The page that has to convert: same priority as /match, above /manifesto.
   services: { path: 'services', priority: 0.9 },
   about: { path: 'about', priority: 0.7 },
+  /* The paid-traffic pair. Both noindex: /contact is the landing the Google Ads
+     campaigns point at, and an ad landing page has no business competing with
+     /services in the organic results for the same intent. /thank-you is the
+     conversion itself — a page that only exists after a form submission, and
+     one that must never be reachable from a search result, or every visit to it
+     would count as a lead that nobody actually sent. */
+  contact: { path: 'contact', noindex: true },
+  'thank-you': { path: 'thank-you', noindex: true },
   // Per-project case-study pages live at /:lang/project/:id. The slug here is the
   // shared base — Seo receives per-project title/description overrides at runtime.
   project: { path: 'project', priority: 0.6, isCreativeWork: true },
@@ -116,13 +126,24 @@ export function hreflangAlternates(
  * the page, not the project. Falls back to the title for pages that have no
  * separate name.
  */
+export type CreativeWorkExtras = {
+  name?: string
+  image?: string
+  /** Year (or full date) the work was made; the project's frontmatter `year`. */
+  dateCreated?: string
+  /** What kind of work it is: the project's category, or "Website" for the sites. */
+  genre?: string
+  /** The project's technologies: what it was made with, as a search engine reads it. */
+  keywords?: string[]
+}
+
 export function creativeWorkJsonLd(
   routeKey: RouteKey,
   lang: Lang,
   title: string,
   description: string,
   pathOverride?: string,
-  { name, image }: { name?: string; image?: string } = {},
+  { name, image, dateCreated, genre, keywords }: CreativeWorkExtras = {},
 ) {
   const url = canonicalUrl(routeKey, lang, pathOverride)
   return {
@@ -133,8 +154,32 @@ export function creativeWorkJsonLd(
     description,
     url,
     ...(image ? { image } : {}),
+    ...(dateCreated ? { dateCreated } : {}),
+    ...(genre ? { genre } : {}),
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
     inLanguage: HREFLANG_FOR_LANG[lang],
     creator: { '@id': `${SITE_ORIGIN}/#paolo` },
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+  }
+}
+
+export type Breadcrumb = { name: string; path: string }
+
+/**
+ * `path` is the slug after the language prefix ("home", "match", "project/17").
+ * Two items minimum: a trail of one is the page pointing at itself, which no
+ * search engine renders.
+ */
+export function breadcrumbJsonLd(lang: Lang, items: Breadcrumb[]) {
+  if (items.length < 2) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_ORIGIN}/${lang}/${item.path}`,
+    })),
   }
 }

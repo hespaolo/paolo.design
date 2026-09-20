@@ -35,6 +35,11 @@ const STATIC_ROUTES = [
   'manifesto',
   'services',
   'about',
+  /* noindex, but prerendered anyway: /contact is where the paid traffic lands,
+     and a landing that paints on the first response instead of after the JS
+     bundle is the cheapest Quality Score point on offer. */
+  'contact',
+  'thank-you',
   'design-system',
   'privacy',
   'cookie-policy',

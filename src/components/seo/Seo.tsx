@@ -2,12 +2,15 @@ import { memo, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useI18n } from '../../i18n'
 import {
+  breadcrumbJsonLd,
   canonicalUrl,
   creativeWorkJsonLd,
   DEFAULT_OG_IMAGE,
   hreflangAlternates,
   OG_LOCALE_FOR_LANG,
   ROUTE_CONFIGS,
+  type Breadcrumb,
+  type CreativeWorkExtras,
   type OgImage,
   type RouteKey,
 } from '../../utils/seo'
@@ -25,6 +28,15 @@ type SeoProps = {
   workName?: string
   /** Link-preview image; defaults to the site portrait. */
   image?: OgImage
+  /** Extra CreativeWork fields for case studies: dateCreated, genre, keywords. */
+  work?: Pick<CreativeWorkExtras, 'dateCreated' | 'genre' | 'keywords'>
+  /**
+   * Trail for the BreadcrumbList. By default every indexable page except the
+   * home gets `Home > Page` (case studies `Home > Projects > Page`), the last
+   * label being the page title before its first " | ". Pass an explicit trail
+   * to override, or an empty array to emit none.
+   */
+  breadcrumbs?: Breadcrumb[]
 }
 
 const Seo = memo(
@@ -36,6 +48,8 @@ const Seo = memo(
     extraJsonLd,
     workName,
     image = DEFAULT_OG_IMAGE,
+    work,
+    breadcrumbs,
   }: SeoProps) => {
     const { t, lang } = useI18n()
     const cfg = ROUTE_CONFIGS[routeKey]
@@ -53,8 +67,22 @@ const Seo = memo(
       ? creativeWorkJsonLd(routeKey, lang, title, description, pathOverride, {
           name: workName,
           image: image === DEFAULT_OG_IMAGE ? undefined : image.url,
+          ...work,
         })
       : null
+
+    const trail: Breadcrumb[] =
+      breadcrumbs ??
+      (cfg.noindex || routeKey === 'home' || routeKey === 'not-found'
+        ? []
+        : [
+            { name: t('nav.home'), path: ROUTE_CONFIGS.home.path },
+            ...(routeKey === 'project'
+              ? [{ name: t('seo.breadcrumb.projects'), path: ROUTE_CONFIGS.match.path }]
+              : []),
+            { name: title.split(' | ')[0].trim(), path: pathOverride ?? cfg.path },
+          ])
+    const breadcrumbLd = breadcrumbJsonLd(lang, trail)
 
     // The tab title is a running marquee (see AnimatedTitle), so `document.title`
     // cannot be used to find out which page we are on. Publish the real, human
@@ -113,6 +141,7 @@ const Seo = memo(
         <meta name="twitter:image" content={image.url} />
 
         {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
+        {breadcrumbLd && <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>}
         {extraJsonLd && <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>}
       </Helmet>
     )

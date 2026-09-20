@@ -55,7 +55,7 @@ Over the last year he has been growing a 3D practice with **Blender**, used to i
 
 The site is available in three languages: English (en), Italian (it), and Danish (dk). All routes are language-prefixed: `https://www.paolo.design/{lang}/{path}`.
 
-- `/home`: Paolo Frassato, design engineer and UI designer. I design interfaces and build them, with a passion for 3D on the web. Explore the portfolio.
+- `/home`: Paolo Frassato, design engineer and UI designer. Brand identity, custom websites and interfaces: I design them and I build them. See the work and the pricing.
 - `/match`: Swipe through Paolo Frassato's portfolio Tinder style. UI/UX, 3D design, brand identity, and interactive web projects, with full case studies behind every card.
 - `/manifesto`: Design isn't art. It's the discipline that solves problems. Paolo Frassato's method, style and north stars, proven on the projects of this site.
 - `/services`: Branding from €1,500, website + web design from €2,500, advanced website from €5,000, VAT excluded. Prices, timelines, revisions and terms in writing upfront.
@@ -396,32 +396,40 @@ We packaged it all as an **interactive presentation** that let the audience expl
 **Year**: 2025 · **Context**: Academic · **Team**: Solo
 **Live**: My Contemporary — https://mycontemporary.onrender.com/
 
-Contemporary art finally **explained simply**.
+Contemporary art finally **explained simply**: the big names, one click, two sentences and a face that tells you why it matters.
 
-**Role**: Everything is mine: concept, design, and the React, Three.js and TypeScript build. Still evolving.
+**Role**: Everything is mine: concept, selection of the works, design, and the React, Three.js and TypeScript build. Still evolving.
+
+### The brief
+
+My Contemporary was my project for the **contemporary art history exam** with Lucrezia Nardi. Her course did to me what the subject rarely does to anyone: it made me care. So the goal was not to prove I had studied, but to *hand that feeling to as many people as possible*.
 
 ### The problem
 
-It all starts with a common question: *why is contemporary art so hard to understand?* The art isn't the obstacle, the language around it is.
+The obstacle is never the art. It is the language around it: wall texts, catalogues and reviews written for people who already know. Ask why contemporary art is hard to understand and the honest answer is that nobody explains it plainly.
 
-### The solution
+### The archive and the search
 
-My Contemporary is your **infinite canvas** of contemporary art, with a search engine. For every work, the meaning, *without big words*.
+The canvas holds works by artists of real weight, **Damien Hirst, Yayoi Kusama, Marina Abramović** among them. You search by *artist, by work or by movement*, and the results are laid out on an infinite canvas that pans and zooms like a map, so wandering, the way you drift through a museum, becomes the interface.
+
+### Two sentences and a face
+
+Click a work and a short video appears: a person who **talks to you** and, in two sentences at most, tells you why the work is famous, why it was made, what it represents and *what it leaves you to think about*. No essays, no jargon. The reflection is the point; the vocabulary was the wall.
 
 ### The build
 
-I built it myself in **React, Three.js and TypeScript**. The canvas pans and zooms like a map, so wandering, the way you'd drift through a museum, becomes the interface.
+Designed and built by me in **React, Three.js and TypeScript**. The hard part was not the canvas: it was deciding what to leave out of each explanation so it stayed short and still said something true.
 
 ### The manifesto
 
-Art should *unite us, not divide us*. No more highbrow gibberish, more connection.
+Art should *unite us, not divide us*. Contemporary art belongs to a general public, not to an initiated one: more accessible, more understandable, more democratic.
 
 **Tools and disciplines**: React, Three.js, TypeScript.
 
 **Highlights**:
-- A creative space that's fully mine
-- An experimental approach to an art archive
-- Art explained without the gibberish
+- An art history exam turned into a product for people who never took one
+- Search by artist, work or movement, on a canvas you wander through
+- Every work explained in two sentences, by a person, without the gibberish
 
 ---
 
@@ -432,31 +440,35 @@ Art should *unite us, not divide us*. No more highbrow gibberish, more connectio
 **Year**: 2024 · **Context**: Academic · **Team**: Solo
 **Live**: Chess 3D — https://chess-3d-deploy.onrender.com/
 
-3D chess where **CHESS-O** rhymes with *cesso* (Italian for toilet).
+A 3D chessboard where **CHESS-O** rhymes with *cesso* (Italian for toilet), and the pun became the design.
 
-**Role**: Everything is mine: the Blender models, the glTF optimization and the Three.js scene, all running in the browser.
+**Role**: Everything is mine: the Three.js scene, the Blender work on the pieces and the board (a mix of sourced models and models I reworked), the glTF optimization, all running in the browser.
 
-### The start of my 3D journey
+### The brief
 
-CHESS-O is where my career as a **3D web designer** begins, among my first experiments with *Blender*, *Three.js* and glTF optimization, all running in the browser.
+A mid-course exam for the **web development** course, with one instruction: *build a chessboard with a design twist*. I had already worked as a web developer, so a flat board would have taught me nothing. I raised the bar myself.
+
+### The harder challenge
+
+3D had always been the thing I wanted to explore and never had a reason to: modelling in **Blender**, and **Three.js** to put it on the web. The exam became the reason. I started from an existing 3D chessboard template, wired it into Three.js by hand and made it rotate in the browser.
 
 ### The wordplay
 
-The project plays on the assonance between **CHESS-O** and *cesso*, Italian slang for toilet. That pun isn't a detail; it's the whole concept.
+Add an O to CHESS and you get *cesso*, Italian slang for toilet. That assonance is not a detail: it is the whole concept, and it is where the design twist the brief asked for came from.
 
 ### Toilet mode
 
-In toilet mode every piece is chosen with intent: the **toilet brush** as the pawn, all the way up to the urinal and the bowl as King and Queen. Chess has never been this solemn.
+Flip the switch and the board changes skin. Every piece is chosen with intent: the **toilet brush** as the pawn, all the way up to the urinal and the bowl as King and Queen, and the board itself reworked to match. The pieces are a mix of sourced models and models I modified in *Blender*, then optimized as glTF so the scene stays light.
 
-### Why it matters
+### What comes next
 
-Beyond the joke there's real engineering: optimized models, smooth interaction, a playable scene. It's the project that convinced me **3D on the web** was my path.
+The board rotates and can be explored; the next step is *making it fully playable*. Beyond the joke, this is the project that convinced me **3D on the web** was my path: everything I have built in Blender and Three.js since starts here.
 
 **Tools and disciplines**: Three.js, React, TypeScript.
 
 **Highlights**:
-- An immersive, playable 3D scene in the browser
-- Optimized glTF models that load fast
+- A web development exam turned into my first 3D project for the browser
+- A rotating 3D board with a second skin, toilet mode, built on a pun
 - The project that started my 3D web path
 
 ---
@@ -468,32 +480,40 @@ Beyond the joke there's real engineering: optimized models, smooth interaction, 
 **Year**: 2024 · **Context**: Client work · **Client**: Orologiaio e Orafa · **Team**: Solo
 **Live**: Orologiaio e Orafa — https://www.orologiaioeorafa.com/
 
-A site where **craftsmanship heritage** meets the modern web.
+A watchmaker and goldsmith shop with **thirty years of history** and no home online: a site built on what the numbers said, to bring more people through the door.
 
-**Role**: Everything is mine, as a design engineer: design, development and the conversations with the shop to translate its heritage online.
+**Role**: Everything is mine, as a design engineer: the customer data analysis, the brandbook from scratch, design and build of the site, the printed material for the shop and the Google Business Profile, campaigns included.
 
-### The client
+### The shop
 
-A traditional *watchmaker and goldsmith* shop, with a story to tell, a loyal audience, and no home online for either.
+*Orologiaio e Orafa* is a watchmaker and goldsmith shop in **Caluso**, near Turin, open for more than thirty years and run by my family. Sales, repairs and bespoke creations, a loyal clientele, and no place online that told any of it.
 
-### The challenge
+### The decision
 
-Heritage is easy to flatten with a template. The real task was keeping the shop's **artisan soul** intact while making it feel current, trustworthy and easy to browse.
+The work started when the shop **closed its e-commerce**. Selling watches and jewellery in a cart had never matched how people actually buy from a craftsman. The replacement had to be simple: a *showcase site* with clear calls to action that lead to a conversation, not a checkout.
 
-### The approach
+### What the data said
 
-I paired the shop's **artisan elegance** with a *clean, modern* layout: generous whitespace, calm typography, and the craft itself doing the talking.
+Before designing anything I looked at the customer data. Two facts decided the whole project: **most of the revenue comes from repairs**, and most customers are *Silver Age*. So the site does not push a catalogue. It pushes **WhatsApp**, the channel that generation already uses every day, plus WhatsApp stories for news and one to one quotes for repairs and custom pieces.
+
+### The design
+
+I wrote the **brandbook from scratch**: type, colours, tone, and how the craft is shown. The site pairs the shop's artisan elegance with a *clean, modern* layout, generous whitespace and calm typography, easy to read for the people who will actually use it. The same system went onto **printed material** for the shop, so what a customer sees online and at the counter is one identity.
+
+### Beyond the site
+
+For a shop whose customers live nearby, Google is the front door. I optimized the **Google Business Profile** and ran sponsored campaigns on it, aimed at the one outcome the shop cared about.
 
 ### The result
 
-An identity that finally exists online without losing its warmth, **tradition, translated** rather than replaced.
+**More people in the shop.** That was the request, and it is what the site, the listing and the campaigns were built to do. Tradition translated, not replaced, and measured where it counts: at the door.
 
-**Tools and disciplines**: Web Design, UI/UX.
+**Tools and disciplines**: Web Design, UI/UX, Brand identity, Google Business Profile.
 
 **Highlights**:
-- Traditional craftsmanship meets modern design
-- An identity translated online, not replaced
-- Calm, trustworthy and easy to browse
+- A brandbook from scratch, applied to the site, the printed material and the Google listing
+- Conversion designed for the real customers: WhatsApp and one to one quotes instead of a cart
+- More people in the shop, which was the only request
 
 ---
 
@@ -823,9 +843,9 @@ Anything outside the list comes with a new quote.
 
 ## Privacy & data
 
-The site is a personal portfolio: it does not offer commercial services, does not require registration, and does not use contact forms. The only data collected is via Google Analytics 4, after explicit user consent through a cookie banner. No data is collected if consent is refused.
+The site is a personal portfolio that also presents design services. It does not require registration. Browsing data is collected via Google Analytics 4, after explicit user consent through a cookie banner, and none is collected if consent is refused. A contact form is available: what you type into it is processed only to reply to you, on the legal basis of pre contractual measures, and it works whether or not you accept cookies.
 
-The data controller is Paolo Frassato (private individual), based in Italy. Contact: paolo.frassato@gmail.com.
+The data controller is Paolo Frassato, freelance professional, VAT IT13496670012, based in Italy. Contact: paolo.frassato@gmail.com.
 
 Full Privacy Policy: https://www.paolo.design/en/privacy
 Full Cookie Policy: https://www.paolo.design/en/cookie-policy

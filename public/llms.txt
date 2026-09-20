@@ -6,7 +6,7 @@ This is the official portfolio website of Paolo Frassato. The site is a React + 
 
 ## Primary pages
 
-- [Home](https://www.paolo.design/en/home): Paolo Frassato, design engineer and UI designer. I design interfaces and build them, with a passion for 3D on the web. Explore the portfolio.
+- [Home](https://www.paolo.design/en/home): Paolo Frassato, design engineer and UI designer. Brand identity, custom websites and interfaces: I design them and I build them. See the work and the pricing.
 - [Projects — swipe & match](https://www.paolo.design/en/match): Swipe through Paolo Frassato's portfolio Tinder style. UI/UX, 3D design, brand identity, and interactive web projects, with full case studies behind every card.
 - [Manifesto](https://www.paolo.design/en/manifesto): Design isn't art. It's the discipline that solves problems. Paolo Frassato's method, style and north stars, proven on the projects of this site.
 - [Services & pricing](https://www.paolo.design/en/services): Branding from €1,500, website + web design from €2,500, advanced website from €5,000, VAT excluded. Prices, timelines, revisions and terms in writing upfront.

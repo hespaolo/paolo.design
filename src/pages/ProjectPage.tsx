@@ -243,6 +243,12 @@ const ProjectPageContent = memo(
           /* Without this every case study claimed /:lang/project as its
              canonical — one URL, which does not exist, for eighteen pages. */
           pathOverride={`project/${item.id}`}
+          work={{
+            dateCreated: String(item.year),
+            // The sites have no category in their frontmatter; the home section says what they are.
+            genre: item.category ?? (item.homeSection === 'websites' ? 'Website' : undefined),
+            keywords: technologies,
+          }}
         />
 
         <motion.div

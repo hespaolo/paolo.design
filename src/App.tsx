@@ -50,6 +50,8 @@ const CookiePolicy = lazy(() => import('./pages/CookiePolicy'))
 const Manifesto = lazy(() => import('./pages/Manifesto'))
 const Services = lazy(() => import('./pages/Services'))
 const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const ThankYou = lazy(() => import('./pages/ThankYou'))
 
 // import() shares the module registry with React.lazy, so routes prefetched
 // here mount with no LoadingFallback flash on navigation.
@@ -119,6 +121,16 @@ const LoadingFallback = memo(() => {
 LoadingFallback.displayName = 'LoadingFallback'
 
 // Animated wrapper component for routes
+/* This wrapper mounts at `opacity: 0` and the prerender snapshots that inline
+   style, so every static page ships invisible and paints only once the bundle
+   has hydrated (4 to 5 s of render delay on the LCP of every route, measured
+   2026-09-15). Mounting the first wrapper visible was tried and reverted the
+   same day: `createRoot().render()` replaces the static DOM with the Suspense
+   fallback until the lazy route chunk mounts, so the page that had just painted
+   went dark for 300 to 800 ms and faded back in, and the SF Pro swap moved the
+   text by a CLS of 0.3 that the opacity currently hides. The fix that keeps the
+   UI as it is needs `hydrateRoot` with the route chunk loaded before hydration
+   (see technical-decisions.md). */
 const AnimatedRouteWrapper = memo(
   ({ children, routeKey }: { children: ReactNode; routeKey: string }) => {
     const { location } = useRoutePageState()
@@ -478,6 +490,22 @@ const AnimatedRoutes = memo(() => {
             }
           />
           <Route
+            path="contact"
+            element={
+              <AnimatedRouteWrapper routeKey="contact">
+                <Contact />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
+            path="thank-you"
+            element={
+              <AnimatedRouteWrapper routeKey="thank-you">
+                <ThankYou />
+              </AnimatedRouteWrapper>
+            }
+          />
+          <Route
             path="privacy"
             element={
               <AnimatedRouteWrapper routeKey="privacy">
@@ -518,6 +546,7 @@ const AnimatedRoutes = memo(() => {
         <Route path="/manifesto" element={<LangRedirect />} />
         <Route path="/services" element={<LangRedirect />} />
         <Route path="/about" element={<LangRedirect />} />
+        <Route path="/contact" element={<LangRedirect />} />
         <Route path="/project/:id" element={<LangRedirect />} />
         <Route path="/privacy" element={<LangRedirect />} />
         <Route path="/cookie-policy" element={<LangRedirect />} />

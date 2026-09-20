@@ -88,6 +88,17 @@ export default defineConfig({
     hmr: {
       overlay: false,
     },
+    /* The contact form posts to a same-origin /api/contact in production, where
+       Express serves both the API and dist/. In dev the app is on 5173 and the
+       API on 3001, so without this the form would need its own absolute-URL env
+       var (the pattern VITE_ALARM_API_URL uses) and the two environments would
+       stop matching. Run `npm run dev:server` alongside `npm run dev`. */
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+      },
+    },
   },
   // Preview configuration for production builds
   preview: {

@@ -58,6 +58,13 @@ const STABLE_RESET_MS = 30000
 const IDLE_ENTER = 0.18
 const IDLE_EXIT = 0.155
 
+/* How fast the drawn progress catches up with the scroll position, per second
+   (exponential damping, so a 120Hz and a 60Hz screen converge alike). The scene
+   used to read scrollY directly: a mouse wheel scrolls ~100px per notch in a
+   single frame, which moved the camera by ~11 units of z at once, so the sphere
+   shrank in visible steps instead of gliding. At 8 a notch settles in ~0.3s. */
+const SCROLL_DAMPING = 8
+
 /** Catches synchronous Canvas/context-creation failures so a GPU-less remount
     shows the local retry panel instead of the app-level crash screen. */
 class CanvasErrorBoundary extends Component<
@@ -91,8 +98,11 @@ const ThreeScene = memo(
     const restoreTimerRef = useRef<number | null>(null)
     const stableTimerRef = useRef<number | null>(null)
 
-    // Scroll progress lives in a ref so scrolling never re-renders the Canvas
-    // tree — consumers (PaoloSfera, ScrollCameraController) read it per-frame.
+    // Scroll progress lives in refs so scrolling never re-renders the Canvas
+    // tree. `targetRef` is where the page is; `progressRef` is the damped value
+    // ScrollCameraController eases toward it each frame, and the one the scene
+    // (camera, PaoloSfera) draws from.
+    const targetRef = useRef(0)
     const progressRef = useRef(0)
     const scrollValue = useMemo(() => ({ progressRef }), [])
     // The only scroll-driven state: pause the render loop once the sphere has
@@ -103,25 +113,39 @@ const ThreeScene = memo(
     useEffect(() => {
       if (!trackScroll) return
 
-      const handleScroll = () => {
+      const readProgress = () => {
         const scrollTop = window.scrollY || document.documentElement.scrollTop
         const docHeight = document.documentElement.scrollHeight - window.innerHeight
-        const progress = docHeight > 0 ? scrollTop / docHeight : 0
-        progressRef.current = progress
-        if (!idleRef.current && progress > IDLE_ENTER) {
-          idleRef.current = true
-          setIdle(true)
-        } else if (idleRef.current && progress < IDLE_EXIT) {
+        return docHeight > 0 ? scrollTop / docHeight : 0
+      }
+
+      // Entering idle waits for the damped value (onSettled below), otherwise a
+      // fast flick would freeze the loop on a half faded sphere. Leaving it is
+      // immediate: the loop has to be running before the sphere reappears.
+      const handleScroll = () => {
+        const progress = readProgress()
+        targetRef.current = progress
+        if (idleRef.current && progress < IDLE_EXIT) {
           idleRef.current = false
           setIdle(false)
         }
       }
 
       window.addEventListener('scroll', handleScroll, { passive: true })
-      handleScroll() // Initial call
+      // A page opened (or restored) mid scroll starts where it is, without
+      // easing in from the top.
+      handleScroll()
+      progressRef.current = targetRef.current
 
       return () => window.removeEventListener('scroll', handleScroll)
     }, [trackScroll])
+
+    const handleSettled = useCallback(() => {
+      if (!idleRef.current && targetRef.current > IDLE_ENTER) {
+        idleRef.current = true
+        setIdle(true)
+      }
+    }, [])
 
     const clearTimers = useCallback(() => {
       if (restoreTimerRef.current !== null) {
@@ -285,7 +309,9 @@ const ThreeScene = memo(
           {!asBackground && <color attach="background" args={[backgroundColor]} />}
           <AdaptiveDpr />
           <ScrollContext.Provider value={scrollValue}>
-            {trackScroll && <ScrollCameraController />}
+            {trackScroll && (
+              <ScrollCameraController targetRef={targetRef} onSettled={handleSettled} />
+            )}
             {children}
           </ScrollContext.Provider>
           {enableZoom && (
@@ -314,32 +340,27 @@ const ThreeScene = memo(
 
 ThreeScene.displayName = 'ThreeScene'
 
-// Component to handle camera zoom out based on scroll
-const ScrollCameraController = memo(() => {
+interface ScrollCameraControllerProps {
+  /** Raw scroll progress, written by the scroll listener. */
+  targetRef: React.MutableRefObject<number>
+  /** Called once the damped progress has caught up past IDLE_ENTER. */
+  onSettled: () => void
+}
+
+/* Eases the shared progress toward the scroll position, then zooms the camera
+   out from it. Mounted before the scene's children, so its frame callback runs
+   first and PaoloSfera reads this frame's value. */
+const ScrollCameraController = memo(({ targetRef, onSettled }: ScrollCameraControllerProps) => {
   const { camera } = useThree()
   const { progressRef } = useScroll()
   const initialZRef = useRef<number | null>(null)
-  const prevScrollProgressRef = useRef<number>(0)
-  const easedProgressRef = useRef<number>(0)
   const initialFovRef = useRef<number | null>(null)
-
-  // Store initial camera Z position and FOV on first frame
-  useEffect(() => {
-    if (initialZRef.current === null) {
-      initialZRef.current = camera.position.z
-    }
-    if (initialFovRef.current === null && 'fov' in camera && typeof camera.fov === 'number') {
-      initialFovRef.current = camera.fov
-    }
-  }, [camera])
+  const lastProgressRef = useRef<number | null>(null)
 
   // Final camera position (far away - making sphere look small and distant)
   const finalZ = 200
 
-  useFrame(() => {
-    const scrollProgress = progressRef.current
-
-    // Initialize refs if needed
+  useFrame((_state, delta) => {
     if (initialZRef.current === null) {
       initialZRef.current = camera.position.z
     }
@@ -347,34 +368,28 @@ const ScrollCameraController = memo(() => {
       initialFovRef.current = camera.fov
     }
 
-    // Early return if scroll hasn't changed and we're at initial position
-    if (
-      scrollProgress === prevScrollProgressRef.current &&
-      scrollProgress === 0 &&
-      camera.position.z === initialZRef.current
-    ) {
-      return
-    }
+    // Damp toward the scroll position; `delta` is clamped so a tab returning
+    // from the background doesn't count as one huge step.
+    const target = targetRef.current
+    const gap = target - progressRef.current
+    progressRef.current =
+      Math.abs(gap) < 1e-4
+        ? target
+        : progressRef.current + gap * (1 - Math.exp(-SCROLL_DAMPING * Math.min(delta, 0.1)))
 
-    // Only recalculate eased progress if scroll changed
-    if (scrollProgress !== prevScrollProgressRef.current) {
-      // Smoothly interpolate camera Z position based on scroll progress
-      // Using easeOutCubic for smooth deceleration
-      easedProgressRef.current = 1 - Math.pow(1 - scrollProgress, 3)
-      prevScrollProgressRef.current = scrollProgress
-    }
+    const scrollProgress = progressRef.current
+    if (scrollProgress > IDLE_ENTER) onSettled()
+    if (scrollProgress === lastProgressRef.current) return
+    lastProgressRef.current = scrollProgress
 
+    // easeOutCubic: the zoom is fastest as the page starts moving.
+    const easedProgress = 1 - Math.pow(1 - scrollProgress, 3)
     const initialZ = initialZRef.current
-    const easedProgress = easedProgressRef.current
-
-    // Update camera position
     camera.position.z = initialZ + (finalZ - initialZ) * easedProgress
 
-    // Optionally adjust FOV to make it feel more distant
+    // Narrow the FOV as we zoom out for a more telephoto, distant feel
     if ('fov' in camera && typeof camera.fov === 'number' && initialFovRef.current !== null) {
-      // Slightly reduce FOV as we zoom out for a more telephoto/distant feel
-      const initialFov = initialFovRef.current
-      camera.fov = initialFov - easedProgress * 25 // From initial to 35 degrees
+      camera.fov = initialFovRef.current - easedProgress * 25
       camera.updateProjectionMatrix()
     }
   })

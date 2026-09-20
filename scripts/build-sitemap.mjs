@@ -22,7 +22,8 @@
  * if the shape of that object ever changes, this fails loudly instead of
  * quietly emitting half a sitemap.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -46,7 +47,7 @@ if (!configBlock) throw new Error('Could not locate ROUTE_CONFIGS in src/utils/s
 
 const routes = []
 const entryRe = /^\s*'?([a-zA-Z-]+)'?\s*:\s*\{([^}]*)\}/gm
-for (let m; (m = entryRe.exec(configBlock[1])); ) {
+for (let m; (m = entryRe.exec(configBlock[1]));) {
   const [, key, body] = m
   const path = /path:\s*'([^']*)'/.exec(body)?.[1]
   if (!path) continue
@@ -72,20 +73,44 @@ const staticRoutes = routes.filter(
 // /home instead of rendering. A sitemap entry for a URL that redirects is an
 // error every search console reports, so they are left out here too.
 const items = JSON.parse(readFileSync(ITEMS, 'utf8'))
+const projectFiles = readdirSync(join(ROOT, 'content/projects'))
 const projectRoutes = items
   .filter(item => item.showInHome)
   .map(item => ({
+    key: `project/${item.id}`,
     path: `project/${item.id}`,
     priority: projectCfg?.priority ?? 0.6,
     changeFreq: projectCfg?.changeFreq ?? 'monthly',
+    sources: projectFiles
+      .filter(f => f.startsWith(`${String(item.id).padStart(2, '0')}-`))
+      .map(f => `content/projects/${f}`),
   }))
+
+// ---------- lastmod ----------
+// One date per URL, from the last commit that touched what the page is made of:
+// the case studies from their markdown, the static routes from the page
+// component and the component folder that renders its content. The same date
+// on 69 URLs (what this file had for a month) tells a crawler nothing about
+// which pages changed; a date per page tells it where to come back first.
+//
+// Git rather than the clock so a build produces the same file twice in a row,
+// which --check depends on. Where git is missing or the path has no history,
+// the date already in the committed sitemap (or --lastmod=) stands in, and the
+// file stays valid. Uncommitted edits show up in lastmod at the next
+// `sitemap:build` after their commit.
+const STATIC_SOURCES = {
+  home: ['src/pages/Home.tsx', 'src/components/home'],
+  match: ['src/pages/Match.tsx', 'src/components/match'],
+  manifesto: ['src/pages/Manifesto.tsx'],
+  services: ['src/pages/Services.tsx'],
+  about: ['src/pages/About.tsx'],
+  privacy: ['src/pages/PrivacyPolicy.tsx', 'src/components/legal'],
+  'cookie-policy': ['src/pages/CookiePolicy.tsx', 'src/components/legal'],
+}
+for (const route of staticRoutes) route.sources = STATIC_SOURCES[route.key] ?? []
 
 const all = [...staticRoutes, ...projectRoutes]
 
-// ---------- lastmod ----------
-// Passed in rather than read off the clock: a build must produce the same file
-// twice in a row or --check would fail every day at midnight. Falls back to the
-// date already in the committed sitemap, so a plain rebuild is a no-op.
 const argDate = process.argv.find(a => a.startsWith('--lastmod='))?.split('=')[1]
 const previous = (() => {
   try {
@@ -94,8 +119,23 @@ const previous = (() => {
     return undefined
   }
 })()
-const LASTMOD = argDate ?? previous ?? '2026-01-01'
-if (!/^\d{4}-\d{2}-\d{2}$/.test(LASTMOD)) throw new Error(`Bad --lastmod: ${LASTMOD}`)
+const FALLBACK = argDate ?? previous ?? '2026-01-01'
+if (!/^\d{4}-\d{2}-\d{2}$/.test(FALLBACK)) throw new Error(`Bad --lastmod: ${FALLBACK}`)
+
+const gitDate = paths => {
+  if (argDate || paths.length === 0) return FALLBACK
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...paths], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : FALLBACK
+  } catch {
+    return FALLBACK
+  }
+}
+for (const route of all) route.lastmod = gitDate(route.sources)
 
 // ---------- render ----------
 const alternates = path =>
@@ -114,7 +154,7 @@ for (const route of all) {
       [
         '  <url>',
         `    <loc>${ORIGIN}/${lang.prefix}/${route.path}</loc>`,
-        `    <lastmod>${LASTMOD}</lastmod>`,
+        `    <lastmod>${route.lastmod}</lastmod>`,
         `    <changefreq>${route.changeFreq}</changefreq>`,
         `    <priority>${route.priority.toFixed(1)}</priority>`,
         alternates(route.path),
@@ -138,7 +178,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     (developer-only), NotFound, and the noindexed semi-hidden pages
     (/world, /contemporary, /queer, /allarme-regio) — see ROUTE_CONFIGS in
     src/utils/seo.ts, which is where all of that is decided.
-    Root / 301-redirects to /:lang/home based on stored language preference.
+    Root / is a server-side 302 to /:lang/home by Accept-Language (server/index.js),
+    then the app follows the stored language preference on later visits.
   -->
 
 ${urls.join('\n')}

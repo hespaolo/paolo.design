@@ -9,8 +9,10 @@ test.describe('Contemporary Page', () => {
 
   test('"Do We Match?" button navigates to match with standalone', async ({ page }) => {
     await page.goto('/en/contemporary')
-    // The HomeBottomBar has a "Do We Match?" LangLink
-    const matchBtn = page.getByRole('link', { name: /do we match/i })
+    // Scoped to #main: the navbar carries its own "Do We Match?" link (to
+    // /en/match, without the standalone flag), and an unscoped role query
+    // matches both.
+    const matchBtn = page.locator('#main').getByRole('link', { name: /do we match/i })
     await expect(matchBtn).toBeVisible({ timeout: 10_000 })
     await matchBtn.click()
     await expect(page).toHaveURL(/\/en\/match\?standalone=true/)

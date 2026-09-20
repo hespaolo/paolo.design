@@ -76,9 +76,9 @@ Paolo Frassato is a design engineer: he designs interfaces and then builds them,
 <!-- @section privacy -->
 ## Privacy & data
 
-The site is a personal portfolio: it does not offer commercial services, does not require registration, and does not use contact forms. The only data collected is via Google Analytics 4, after explicit user consent through a cookie banner. No data is collected if consent is refused.
+The site is a personal portfolio that also presents design services. It does not require registration. Browsing data is collected via Google Analytics 4, after explicit user consent through a cookie banner, and none is collected if consent is refused. A contact form is available: what you type into it is processed only to reply to you, on the legal basis of pre contractual measures, and it works whether or not you accept cookies.
 
-The data controller is Paolo Frassato (private individual), based in Italy. Contact: paolo.frassato@gmail.com.
+The data controller is Paolo Frassato, freelance professional, VAT IT13496670012, based in Italy. Contact: paolo.frassato@gmail.com.
 
 Full Privacy Policy: https://www.paolo.design/en/privacy
 Full Cookie Policy: https://www.paolo.design/en/cookie-policy

@@ -1,0 +1,402 @@
+/* Contact — the paid-traffic landing, and the thank-you page that follows it.
+
+   Same sober base as /services: black ground, one column, no accent colour
+   competing with the submit button. A landing that has to convert earns nothing
+   from decoration, so the only things drawn here are the field, its label and
+   its error. */
+
+.contact-page,
+.thankyou-page {
+  min-height: 100svh;
+  background: var(--dt-color-base-black);
+  color: var(--dt-color-base-white);
+}
+
+.contact-inner,
+.thankyou-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(var(--dt-spacing-20) + 40px) var(--dt-spacing-6) var(--dt-spacing-16);
+}
+
+/* ===== Hero ===== */
+
+.contact-eyebrow,
+.thankyou-eyebrow {
+  color: var(--dt-color-semantic-text-onDarkMuted);
+  margin-bottom: var(--dt-spacing-5);
+}
+
+.contact-title,
+.thankyou-title {
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: clamp(34px, 6.5vw, 64px);
+  letter-spacing: var(--dt-typography-letterSpacing-wide);
+  line-height: var(--dt-typography-lineHeight-snug);
+  margin: 0 0 var(--dt-spacing-8);
+}
+
+.contact-subtitle,
+.thankyou-body {
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--dt-color-semantic-text-onDark);
+  max-width: 52ch;
+  margin: 0;
+}
+
+/* ===== Form ===== */
+
+.contact-form {
+  margin-top: var(--dt-layout-section-y);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-9);
+}
+
+.contact-field,
+.contact-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-3);
+  /* fieldset carries a UA border and padding that nothing here wants. */
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.contact-label {
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-smLarge);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  letter-spacing: var(--dt-typography-letterSpacing-tight);
+  color: var(--dt-color-base-white);
+  padding: 0;
+}
+
+.contact-optional {
+  font-weight: var(--dt-typography-fontWeight-normal);
+  color: var(--dt-color-semantic-text-onDarkMuted);
+}
+
+.contact-hint {
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-semantic-text-onDarkMuted);
+  margin: 0;
+  max-width: 52ch;
+}
+
+/* The input is a field, not a capsule: --dt-border-radius-button on a 600x52
+   box would read as a pill and invite a tap instead of a caret. */
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  font-family: var(--dt-typography-fontFamily-primary);
+  font-size: var(--dt-typography-fontSize-base);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-base-white);
+  background: var(--dt-color-semantic-background-glassSubtle);
+  border: 1px solid var(--dt-color-semantic-border-glassSubtle);
+  border-radius: var(--dt-border-radius-chip);
+  padding: var(--dt-spacing-5) var(--dt-spacing-6);
+  transition:
+    border-color var(--dt-transition-duration-fast) var(--dt-transition-easing-easeInOut),
+    background var(--dt-transition-duration-fast) var(--dt-transition-easing-easeInOut);
+}
+
+.contact-textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: var(--dt-color-semantic-text-onDarkMuted);
+}
+
+.contact-input:hover,
+.contact-textarea:hover {
+  border-color: var(--dt-color-semantic-border-glassChip);
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  outline: none;
+  background: var(--dt-color-semantic-background-glass);
+  border-color: var(--dt-color-base-white);
+}
+
+.contact-input.has-error,
+.contact-textarea.has-error {
+  border-color: var(--dt-color-semantic-text-match);
+}
+
+.contact-input:disabled,
+.contact-textarea:disabled {
+  opacity: 0.5;
+}
+
+/* ===== Radio groups ===== */
+
+.contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dt-spacing-3);
+}
+
+/* A capsule, so --dt-border-radius-button is the right token and stays 999px at
+   every width. Never --dt-border-radius-circle: these boxes are not square. */
+.contact-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--dt-spacing-3) var(--dt-spacing-7);
+  border: 1px solid var(--dt-color-semantic-border-glassChip);
+  border-radius: var(--dt-border-radius-button);
+  background: var(--dt-color-semantic-background-glassSubtle);
+  font-size: var(--dt-typography-fontSize-sm);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-semantic-text-onDark);
+  cursor: pointer;
+  transition:
+    background var(--dt-transition-duration-fast) var(--dt-transition-easing-easeInOut),
+    color var(--dt-transition-duration-fast) var(--dt-transition-easing-easeInOut),
+    border-color var(--dt-transition-duration-fast) var(--dt-transition-easing-easeInOut);
+}
+
+/* The native control still receives focus and the keyboard; it is only invisible. */
+.contact-option input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.contact-option:hover {
+  border-color: var(--dt-color-base-white);
+  color: var(--dt-color-base-white);
+}
+
+.contact-option.is-selected {
+  background: var(--dt-color-base-white);
+  border-color: var(--dt-color-base-white);
+  color: var(--dt-color-base-black);
+}
+
+.contact-option:has(input:focus-visible) {
+  outline: 2px solid var(--dt-color-base-white);
+  outline-offset: 2px;
+}
+
+.contact-option:has(input:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ===== Errors ===== */
+
+.contact-error {
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-semantic-text-match);
+  margin: 0;
+}
+
+.contact-summary {
+  border: 1px solid var(--dt-color-semantic-text-match);
+  border-radius: var(--dt-border-radius-card);
+  padding: var(--dt-spacing-6) var(--dt-spacing-7);
+  background: var(--dt-color-semantic-background-glassSubtle);
+}
+
+.contact-summary__title {
+  font-weight: var(--dt-typography-fontWeight-bold);
+  font-size: var(--dt-typography-fontSize-smLarge);
+  margin: 0 0 var(--dt-spacing-2);
+  color: var(--dt-color-base-white);
+}
+
+.contact-summary__list {
+  margin: 0;
+  padding-left: var(--dt-spacing-6);
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--dt-color-semantic-text-onDark);
+}
+
+.contact-summary__list a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ===== Honeypot ===== */
+
+/* Off-screen, not display:none: a bot that skips hidden fields still fills
+   this one, which is the whole point of it. */
+.contact-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ===== Actions ===== */
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-5);
+  align-items: flex-start;
+}
+
+.contact-privacy {
+  font-size: var(--dt-typography-fontSize-sm);
+  line-height: var(--dt-typography-lineHeight-normal);
+  color: var(--dt-color-semantic-text-onDarkMuted);
+  margin: 0;
+  max-width: 52ch;
+}
+
+.contact-privacy__link {
+  color: var(--dt-color-semantic-text-onDark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-privacy__link:hover {
+  color: var(--dt-color-base-white);
+}
+
+/* ===== Email fallback ===== */
+
+.contact-alt {
+  margin-top: var(--dt-layout-section-y);
+  padding-top: var(--dt-spacing-9);
+  border-top: 1px solid var(--dt-color-semantic-border-divider);
+}
+
+.contact-alt__title {
+  font-size: var(--dt-typography-fontSize-lg);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  margin: 0 0 var(--dt-spacing-2);
+}
+
+.contact-alt__body {
+  font-size: var(--dt-typography-fontSize-smLarge);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--dt-color-semantic-text-onDarkMuted);
+  margin: 0 0 var(--dt-spacing-4);
+}
+
+.contact-alt__link {
+  font-size: var(--dt-typography-fontSize-smLarge);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  color: var(--dt-color-base-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-alt__link:hover {
+  opacity: 0.75;
+}
+
+/* ===== Thank you ===== */
+
+.thankyou-inner {
+  display: flex;
+  flex-direction: column;
+  /* The page is short: without this the content sits under the navbar with a
+     screen of black below it. */
+  min-height: 70svh;
+  justify-content: center;
+}
+
+.thankyou-next {
+  margin-top: var(--dt-layout-section-y);
+  padding-top: var(--dt-spacing-9);
+  border-top: 1px solid var(--dt-color-semantic-border-divider);
+}
+
+.thankyou-next__title {
+  font-size: var(--dt-typography-fontSize-lg);
+  font-weight: var(--dt-typography-fontWeight-semibold);
+  margin: 0 0 var(--dt-spacing-6);
+}
+
+.thankyou-next__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-spacing-5);
+  counter-reset: thankyou-step;
+}
+
+.thankyou-next__item {
+  display: flex;
+  gap: var(--dt-spacing-5);
+  align-items: baseline;
+  font-size: var(--dt-typography-fontSize-smLarge);
+  line-height: var(--dt-typography-lineHeight-relaxed);
+  color: var(--dt-color-semantic-text-onDark);
+}
+
+.thankyou-next__item::before {
+  counter-increment: thankyou-step;
+  content: counter(thankyou-step);
+  flex: none;
+  font-family: var(--dt-typography-fontFamily-heading);
+  font-size: var(--dt-typography-fontSize-sm);
+  color: var(--dt-color-semantic-text-onDarkMuted);
+}
+
+.thankyou-actions {
+  margin-top: var(--dt-layout-section-y);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dt-spacing-5);
+}
+
+@media (max-width: 480px) {
+  .contact-inner,
+  .thankyou-inner {
+    padding-left: var(--dt-spacing-5);
+    padding-right: var(--dt-spacing-5);
+  }
+
+  /* Four capsules across a 360px screen wrap into a ragged block; one per row
+     reads as the list of choices it is. */
+  .contact-options {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-option {
+    justify-content: center;
+  }
+
+  .thankyou-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-input,
+  .contact-textarea,
+  .contact-option {
+    transition: none;
+  }
+}
