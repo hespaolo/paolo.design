@@ -14,6 +14,16 @@ export const CONTACT = {
 } as const
 
 /**
+ * The /:lang/contact form is switched off: enquiries come by email, LinkedIn or
+ * Instagram only. The page (src/pages/Contact.tsx) and /api/contact stay in the
+ * repo for the Google Ads campaigns. To bring it back: set this to true, add
+ * 'contact' back to STATIC_ROUTES in scripts/prerender.mjs, and make sure
+ * production runs server/index.js (a static host answers the POST with an empty
+ * 200 and every message is lost).
+ */
+export const CONTACT_FORM_ENABLED = false
+
+/**
  * Get the full mailto URL. Callers can override the subject and add a prefilled
  * body — the services page uses this so each package sends an already-qualified
  * enquiry instead of a bare "how much does it cost?".

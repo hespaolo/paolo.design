@@ -17,6 +17,7 @@ import ErrorBoundary from './components/common/ErrorBoundary'
 import RouteAnnouncer from './components/common/RouteAnnouncer'
 import { ExpansionProvider } from './contexts/ExpansionContext'
 import tokens from './utils/designTokens'
+import { CONTACT_FORM_ENABLED } from './config/contact'
 import './App.css'
 import { useI18n } from './i18n'
 import { useRoutePageState } from './hooks/useRoutePageState'
@@ -489,14 +490,17 @@ const AnimatedRoutes = memo(() => {
               </AnimatedRouteWrapper>
             }
           />
-          <Route
-            path="contact"
-            element={
-              <AnimatedRouteWrapper routeKey="contact">
-                <Contact />
-              </AnimatedRouteWrapper>
-            }
-          />
+          {/* Off while CONTACT_FORM_ENABLED is false: /:lang/contact falls to the 404. */}
+          {CONTACT_FORM_ENABLED && (
+            <Route
+              path="contact"
+              element={
+                <AnimatedRouteWrapper routeKey="contact">
+                  <Contact />
+                </AnimatedRouteWrapper>
+              }
+            />
+          )}
           <Route
             path="thank-you"
             element={
@@ -546,7 +550,7 @@ const AnimatedRoutes = memo(() => {
         <Route path="/manifesto" element={<LangRedirect />} />
         <Route path="/services" element={<LangRedirect />} />
         <Route path="/about" element={<LangRedirect />} />
-        <Route path="/contact" element={<LangRedirect />} />
+        {CONTACT_FORM_ENABLED && <Route path="/contact" element={<LangRedirect />} />}
         <Route path="/project/:id" element={<LangRedirect />} />
         <Route path="/privacy" element={<LangRedirect />} />
         <Route path="/cookie-policy" element={<LangRedirect />} />

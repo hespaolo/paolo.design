@@ -35,10 +35,11 @@ const STATIC_ROUTES = [
   'manifesto',
   'services',
   'about',
-  /* noindex, but prerendered anyway: /contact is where the paid traffic lands,
-     and a landing that paints on the first response instead of after the JS
-     bundle is the cheapest Quality Score point on offer. */
-  'contact',
+  /* 'contact' is left out while CONTACT_FORM_ENABLED (src/config/contact.ts) is
+     false, so /:lang/contact is a real 404 instead of a prerendered form. Put it
+     back here with the flag: noindex, but prerendered, because it is where the
+     paid traffic will land and a landing that paints on the first response is
+     the cheapest Quality Score point on offer. */
   'thank-you',
   'design-system',
   'privacy',
