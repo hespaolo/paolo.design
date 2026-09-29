@@ -70,7 +70,7 @@
 .queer-explicit-badge {
   background: var(--dt-color-semantic-background-queer-explicitBadge);
   color: var(--dt-color-semantic-text-primary);
-  font-size: 0.625rem;
+  font-size: var(--dt-typography-fontSize-2xs);
   font-weight: var(--dt-typography-fontWeight-bold);
   width: var(--dt-spacing-5);
   height: var(--dt-spacing-5);
@@ -84,7 +84,7 @@
 
 .queer-track-artist {
   color: var(--dt-color-semantic-text-muted);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-normal);
   margin: 0;
   white-space: nowrap;
@@ -213,7 +213,7 @@
   }
 
   .queer-track-title {
-    font-size: var(--dt-typography-fontSize-subtitle);
+    font-size: var(--dt-typography-fontSize-lg);
   }
 }
 

@@ -47,7 +47,7 @@
 .ds-title {
   margin: 0;
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: clamp(40px, 7vw, 76px);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
   line-height: var(--dt-typography-lineHeight-tight);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
 }
@@ -87,7 +87,7 @@
   background: transparent;
   color: var(--ds-muted);
   font: inherit;
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   min-height: 36px;
   padding: 0 var(--dt-spacing-5);
   border-radius: var(--dt-border-radius-button);
@@ -148,7 +148,7 @@
 .ds-h2 {
   margin: 0;
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: var(--dt-typography-fontSize-2xl);
+  font-size: var(--dt-typography-fontSize-xl);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
 }
 
@@ -171,7 +171,7 @@
 .ds-note {
   max-width: 68ch;
   margin: 0 0 var(--dt-spacing-6);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--ds-muted);
 }
@@ -435,7 +435,7 @@
   background: var(--ds-surface);
   color: var(--ds-fg);
   font: inherit;
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   cursor: pointer;
 }
 

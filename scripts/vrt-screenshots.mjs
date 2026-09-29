@@ -18,8 +18,13 @@ const ROUTES = [
   ['privacy', '/it/privacy'],
   ['cookie-policy', '/it/cookie-policy'],
   ['project-2', '/it/project/2'],
+  ['project-3', '/it/project/3'],
+  ['project-13', '/it/project/13'],
+  ['manifesto', '/it/manifesto'],
+  ['services', '/it/services'],
+  ['about', '/it/about'],
   ['not-found', '/it/this-route-does-not-exist'],
-]
+].filter(([name]) => !process.env.VRT_ONLY || process.env.VRT_ONLY.split(',').includes(name))
 const WIDTHS = [360, 375, 480, 640, 768, 1024, 1440]
 
 const FREEZE_CSS = `

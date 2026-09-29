@@ -94,11 +94,11 @@ body.match-page,
   }
 
   .swipe-card-title-row {
-    font-size: 1.125rem !important;
+    font-size: var(--dt-typography-fontSize-lg) !important;
   }
 
   .swipe-card-subtitle {
-    font-size: 0.75rem !important;
+    font-size: var(--dt-typography-fontSize-xs) !important;
   }
 }
 
@@ -289,7 +289,7 @@ body.match-page,
   }
 
   #expanded-project-title-overlay h1 {
-    font-size: 1.75rem !important;
+    font-size: var(--dt-typography-fontSize-xl) !important;
   }
 
   #expanded-project-content-section {
@@ -299,11 +299,11 @@ body.match-page,
   }
 
   #expanded-project-content-section h2 {
-    font-size: 1.25rem !important;
+    font-size: var(--dt-typography-fontSize-lg) !important;
   }
 
   #expanded-project-cta-section h2 {
-    font-size: 1.5rem !important;
+    font-size: var(--dt-typography-fontSize-xl) !important;
   }
 }
 
@@ -315,7 +315,7 @@ body.match-page,
   }
 
   #expanded-project-title-overlay h1 {
-    font-size: 2rem !important;
+    font-size: var(--dt-typography-fontSize-2xl) !important;
   }
 
   #expanded-project-content-section {
@@ -339,16 +339,16 @@ body.match-page,
   }
 
   #swipe-tinder-empty-message h3 {
-    font-size: 1rem !important;
+    font-size: var(--dt-typography-fontSize-base) !important;
   }
 
   #swipe-tinder-empty-message p {
-    font-size: 0.75rem !important;
+    font-size: var(--dt-typography-fontSize-xs) !important;
   }
 
   #swipe-tinder-empty-message button {
     padding: 10px 16px !important;
-    font-size: 0.875rem !important;
+    font-size: var(--dt-typography-fontSize-xs) !important;
   }
 }
 
@@ -358,7 +358,7 @@ body.match-page,
   }
 
   #swipe-tinder-empty-message h3 {
-    font-size: 1.125rem !important;
+    font-size: var(--dt-typography-fontSize-lg) !important;
   }
 }
 
@@ -368,7 +368,7 @@ body.match-page,
 
 @media screen and (max-width: 479px) {
   .swipe-card-badge {
-    font-size: 0.875rem !important;
+    font-size: var(--dt-typography-fontSize-xs) !important;
     padding: 4px 10px !important;
     letter-spacing: var(--dt-typography-letterSpacing-wide) !important;
   }
@@ -383,7 +383,7 @@ body.match-page,
   top: 2.25rem;
   z-index: 20;
   pointer-events: none;
-  font-size: clamp(2.25rem, 10vw, 4rem);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-5xl);
   font-weight: 800;
   letter-spacing: var(--dt-typography-letterSpacing-wide);
   text-transform: uppercase;
@@ -420,7 +420,7 @@ body.match-page,
 /* Mobile: larger readable size + solid-color fallback when gradient text doesn't paint */
 @media screen and (max-width: 479px) {
   .swipe-card-label {
-    font-size: clamp(2.25rem, 12vw, 3.5rem);
+    font-size: var(--dt-typography-fontSize-4xl);
     top: 1.75rem;
   }
 
@@ -440,7 +440,7 @@ body.match-page,
 /* Desktop: smaller LIKE/NOPE text + solid color (gradient clip often fails with transforms) */
 @media screen and (min-width: 1024px) {
   .swipe-card-label {
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-size: var(--dt-typography-fontSize-xl);
     top: 1.5rem;
   }
 
@@ -662,7 +662,7 @@ body.match-page,
   }
 
   .match-tutorial-dismiss-hint {
-    font-size: 0.625rem;
+    font-size: var(--dt-typography-fontSize-2xs);
     bottom: 80px;
   }
 }
@@ -695,7 +695,7 @@ body.match-page,
   }
 
   .match-tutorial-dismiss-hint {
-    font-size: var(--dt-typography-fontSize-sm);
+    font-size: var(--dt-typography-fontSize-xs);
     bottom: 120px;
   }
 }

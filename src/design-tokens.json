@@ -191,91 +191,61 @@
       "heading": "'FuturBol', var(--font-sf-pro)"
     },
     "fontSize": {
-      "2xs": "11px",
-      "xs": "12px",
-      "eyebrow": "13px",
-      "sm": "14px",
-      "smLarge": "15px",
+      "2xs": "10px",
+      "xs": "13px",
       "base": "16px",
-      "lg": "18px",
-      "xl": "20px",
-      "subtitle": "22px",
-      "2xl": "24px",
-      "3xl": "29px",
-      "4xl": "32px",
-      "5xl": "40px",
-      "6xl": "48px",
-      "sectionTitle": "64px",
-      "7xl": "50px",
-      "8xl": "70px",
-      "9xl": "85px",
-      "10xl": "96px",
-      "responsive": {
-        "title": {
-          "clamp": "clamp(48px, 8vw, 96px)",
-          "min": "48px",
-          "max": "96px"
+      "lg": "20px",
+      "xl": "26px",
+      "2xl": "33px",
+      "3xl": "42px",
+      "4xl": "53px",
+      "5xl": "68px",
+      "6xl": "86px",
+      "7xl": "110px",
+      "8xl": "139px",
+      "fluid": {
+        "xs": {
+          "lg": "clamp(13px, calc(13px + (100vw - 375px) * 0.00657), 20px)",
+          "xl": "clamp(13px, calc(13px + (100vw - 375px) * 0.01221), 26px)"
         },
-        "subtitle": {
-          "clamp": "clamp(18px, 2.5vw, 28px)",
-          "min": "18px",
-          "max": "28px"
+        "base": {
+          "lg": "clamp(16px, calc(16px + (100vw - 375px) * 0.00376), 20px)",
+          "xl": "clamp(16px, calc(16px + (100vw - 375px) * 0.00939), 26px)"
         },
-        "subtitleLarge": {
-          "clamp": "clamp(20px, 3vw, 32px)",
-          "min": "20px",
-          "max": "32px"
+        "lg": {
+          "xl": "clamp(20px, calc(20px + (100vw - 375px) * 0.00563), 26px)",
+          "2xl": "clamp(20px, calc(20px + (100vw - 375px) * 0.01221), 33px)",
+          "3xl": "clamp(20px, calc(20px + (100vw - 375px) * 0.02066), 42px)"
         },
-        "tagline": {
-          "clamp": "clamp(18px, 2.5vw, 24px)",
-          "min": "18px",
-          "max": "24px"
+        "xl": {
+          "2xl": "clamp(26px, calc(26px + (100vw - 375px) * 0.00657), 33px)",
+          "3xl": "clamp(26px, calc(26px + (100vw - 375px) * 0.01502), 42px)"
         },
-        "menu": {
-          "clamp": "clamp(22px, 5vw, 30px)",
-          "min": "22px",
-          "max": "30px"
+        "2xl": {
+          "3xl": "clamp(33px, calc(33px + (100vw - 375px) * 0.00845), 42px)",
+          "4xl": "clamp(33px, calc(33px + (100vw - 375px) * 0.01878), 53px)",
+          "5xl": "clamp(33px, calc(33px + (100vw - 375px) * 0.03286), 68px)"
         },
-        "verticalTitle": "5rem",
-        "pageTitle": {
-          "clamp": "clamp(38px, 8.2vw, 92px)",
-          "min": "38px",
-          "max": "92px"
+        "3xl": {
+          "4xl": "clamp(42px, calc(42px + (100vw - 375px) * 0.01033), 53px)",
+          "5xl": "clamp(42px, calc(42px + (100vw - 375px) * 0.02441), 68px)",
+          "6xl": "clamp(42px, calc(42px + (100vw - 375px) * 0.04131), 86px)"
         },
-        "hero": {
-          "clamp": "clamp(77px, 6.4vw, 112px)",
-          "min": "77px",
-          "max": "112px",
-          "large": {
-            "clamp": "clamp(88px, 5.6vw, 128px)",
-            "min": "88px",
-            "max": "128px"
-          },
-          "4k": {
-            "clamp": "clamp(112px, 6.4vw, 144px)",
-            "min": "112px",
-            "max": "144px"
-          }
+        "5xl": {
+          "6xl": "clamp(68px, calc(68px + (100vw - 375px) * 0.0169), 86px)"
+        }
+      },
+      "fluidWide": {
+        "base": {
+          "lg": "clamp( 16px, calc(16px + (100vw - 1440px) * 0.00357), 20px )",
+          "xl": "clamp( 16px, calc(16px + (100vw - 1440px) * 0.00893), 26px )"
         },
-        "heroSubtitle": {
-          "clamp": "clamp(18px, 1.4vw, 24px)",
-          "min": "18px",
-          "max": "24px",
-          "large": {
-            "clamp": "clamp(20px, 1.5vw, 28px)",
-            "min": "20px",
-            "max": "28px"
-          },
-          "4k": {
-            "clamp": "clamp(24px, 1.5vw, 32px)",
-            "min": "24px",
-            "max": "32px"
-          }
+        "lg": {
+          "2xl": "clamp( 20px, calc(20px + (100vw - 1440px) * 0.01161), 33px )",
+          "3xl": "clamp( 20px, calc(20px + (100vw - 1440px) * 0.01964), 42px )"
         },
-        "buzzer": {
-          "clamp": "clamp(0.875rem, 2vw, 1.25rem)",
-          "min": "0.875rem",
-          "max": "1.25rem"
+        "6xl": {
+          "8xl": "clamp( 86px, calc(86px + (100vw - 1440px) * 0.04732), 139px )"
         }
       }
     },

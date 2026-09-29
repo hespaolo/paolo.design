@@ -29,7 +29,7 @@
   font-family: var(--font-futurbol);
   /* Two lines at every width: the second line is the turn of the sentence and
      must never wrap into a third. */
-  font-size: var(--dt-typography-fontSize-responsive-pageTitle-clamp);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
   line-height: 0.98;
   letter-spacing: var(--dt-typography-letterSpacing-tightest);
   text-transform: uppercase;
@@ -46,7 +46,7 @@
 
 .about-lead {
   margin: clamp(20px, 3vh, 32px) 0 0;
-  font-size: clamp(18px, 2.4vw, 24px);
+  font-size: var(--dt-typography-fontSize-fluid-base-xl);
   line-height: 1.45;
   max-width: 34ch;
 }
@@ -63,7 +63,7 @@
 
 .about-prose p {
   margin: 0;
-  font-size: clamp(16px, 1.7vw, 19px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   line-height: 1.6;
   color: var(--dt-color-semantic-text-secondary);
 }
@@ -189,7 +189,7 @@
   font-family: var(--font-futurbol);
   /* Between the card titles and the prose: it is a heading, but a quieter one
      than the moments on the rail. */
-  font-size: clamp(20px, 2.6vw, 26px);
+  font-size: var(--dt-typography-fontSize-fluid-lg-xl);
   line-height: 1.15;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
 }
@@ -203,7 +203,7 @@
 
 .about-define-body p {
   margin: 0;
-  font-size: clamp(16px, 1.7vw, 19px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   line-height: 1.6;
   color: var(--dt-color-semantic-text-secondary);
 }
@@ -265,7 +265,7 @@
 .about-card-title {
   margin: 0;
   font-family: var(--font-futurbol);
-  font-size: clamp(22px, 3vw, 28px);
+  font-size: var(--dt-typography-fontSize-fluid-lg-xl);
   line-height: 1.05;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
 }
@@ -288,7 +288,7 @@
 
 .about-card-body {
   margin: 0;
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: 1.55;
   color: var(--dt-color-semantic-text-secondary);
 }
@@ -362,7 +362,7 @@
 .about-cta-line {
   margin: 0 0 clamp(20px, 3vh, 28px);
   font-family: var(--font-futurbol);
-  font-size: clamp(22px, 3.4vw, 34px);
+  font-size: var(--dt-typography-fontSize-fluid-lg-2xl);
   line-height: 1.1;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
 }
@@ -380,7 +380,7 @@
 @media (max-width: 430px) {
   .about-cta-actions .btn {
     --btn-padding-x: var(--dt-spacing-5);
-    --btn-font-size: var(--dt-typography-fontSize-sm);
+    --btn-font-size: var(--dt-typography-fontSize-xs);
   }
 }
 

@@ -73,7 +73,7 @@ const AllarmeRegio = memo(() => {
         <h1
           style={{
             fontFamily: tokens.typography.fontFamily.heading,
-            fontSize: tokens.typography.fontSize['4xl'],
+            fontSize: 'var(--dt-typography-fontSize-fluid-xl-2xl)',
             fontWeight: tokens.typography.fontWeight.bold,
             color: tokens.color.base.white,
             textTransform: 'uppercase',
@@ -128,7 +128,7 @@ const AllarmeRegio = memo(() => {
         <p
           style={{
             fontFamily: tokens.typography.fontFamily.primary,
-            fontSize: tokens.typography.fontSize.sm,
+            fontSize: tokens.typography.fontSize.xs,
             lineHeight: tokens.typography.lineHeight.relaxed,
             color: 'rgba(255,255,255,0.6)',
           }}

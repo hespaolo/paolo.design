@@ -52,7 +52,7 @@ const Contemporary = memo(() => {
             style={{
               padding: 'revert',
               letterSpacing: 'normal',
-              fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
+              fontSize: 'var(--dt-typography-fontSize-fluid-xl-3xl)',
             }}
           >
             NO!

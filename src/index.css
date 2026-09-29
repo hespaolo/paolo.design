@@ -20,7 +20,7 @@
   }
 
   .section-title {
-    font-size: var(--dt-typography-fontSize-responsive-title-clamp);
+    font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
     font-weight: var(--dt-typography-fontWeight-extrabold);
     /* Tracking follows size: at 48-96px letters read too far apart, so
        display type is tracked in, the same -0.02em the page titles use.
@@ -32,7 +32,7 @@
   }
 
   .section-subtitle {
-    font-size: var(--dt-typography-fontSize-responsive-tagline-clamp);
+    font-size: var(--dt-typography-fontSize-fluid-base-xl);
     line-height: var(--dt-typography-lineHeight-relaxed);
     color: var(--dt-color-semantic-text-secondary);
     font-weight: var(--dt-typography-fontWeight-normal);
@@ -42,11 +42,11 @@
 
   @media (min-width: 1024px) {
     .section-title {
-      font-size: var(--dt-typography-fontSize-sectionTitle);
+      font-size: var(--dt-typography-fontSize-5xl);
     }
 
     .section-subtitle {
-      font-size: var(--dt-typography-fontSize-xl);
+      font-size: var(--dt-typography-fontSize-lg);
     }
   }
 }
@@ -223,45 +223,65 @@
     'SF Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --dt-typography-fontFamily-heading: 'FuturBol', var(--font-sf-pro);
 
-  --dt-typography-fontSize-2xs: 11px;
-  --dt-typography-fontSize-xs: 12px;
-  --dt-typography-fontSize-eyebrow: 13px;
-  --dt-typography-fontSize-sm: 14px;
-  --dt-typography-fontSize-smLarge: 15px;
+  /* Type scale: golden ratio in half steps. Base 16px, each step x sqrt(phi) = 1.272,
+     so every second step is exactly phi: 10 16 26 42 68 110 and 13 20 33 53 86 139.
+     Font sizes use only these values. A fluid token ramps between two steps:
+     fluid-* from 375px to 1440px viewport, fluidWide-* from 1440px to 2560px.
+     Both ends are always on the scale. */
+  --dt-typography-fontSize-2xs: 10px;
+  --dt-typography-fontSize-xs: 13px;
   --dt-typography-fontSize-base: 16px;
-  --dt-typography-fontSize-lg: 18px;
-  --dt-typography-fontSize-xl: 20px;
-  --dt-typography-fontSize-subtitle: 22px;
-  --dt-typography-fontSize-2xl: 24px;
-  --dt-typography-fontSize-3xl: 29px;
-  --dt-typography-fontSize-4xl: 32px;
-  --dt-typography-fontSize-5xl: 40px;
-  --dt-typography-fontSize-6xl: 48px;
-  --dt-typography-fontSize-sectionTitle: 64px;
-  --dt-typography-fontSize-7xl: 50px;
-  --dt-typography-fontSize-8xl: 70px;
-  --dt-typography-fontSize-9xl: 85px;
-  --dt-typography-fontSize-10xl: 96px;
+  --dt-typography-fontSize-lg: 20px;
+  --dt-typography-fontSize-xl: 26px;
+  --dt-typography-fontSize-2xl: 33px;
+  --dt-typography-fontSize-3xl: 42px;
+  --dt-typography-fontSize-4xl: 53px;
+  --dt-typography-fontSize-5xl: 68px;
+  --dt-typography-fontSize-6xl: 86px;
+  --dt-typography-fontSize-7xl: 110px;
+  --dt-typography-fontSize-8xl: 139px;
 
-  --dt-typography-fontSize-responsive-title-clamp: clamp(48px, 8vw, 96px);
-  --dt-typography-fontSize-responsive-subtitle-clamp: clamp(18px, 2.5vw, 28px);
-  --dt-typography-fontSize-responsive-subtitleLarge-clamp: clamp(20px, 3vw, 32px);
-  --dt-typography-fontSize-responsive-tagline-clamp: clamp(18px, 2.5vw, 24px);
-  --dt-typography-fontSize-responsive-menu-clamp: clamp(22px, 5vw, 30px);
-  --dt-typography-fontSize-responsive-verticalTitle: 5rem;
-
-  /* Reading pages (project detail, manifesto, chi sono) share one hero size:
-     three different scales made the same kind of page look like three sites. */
-  --dt-typography-fontSize-responsive-pageTitle-clamp: clamp(38px, 8.2vw, 92px);
-
-  /* Home hero — explicit token scale per breakpoint so the hero stays inside the design system */
-  --dt-typography-fontSize-responsive-hero-clamp: clamp(77px, 6.4vw, 112px);
-  --dt-typography-fontSize-responsive-hero-large-clamp: clamp(88px, 5.6vw, 128px);
-  --dt-typography-fontSize-responsive-hero-4k-clamp: clamp(112px, 6.4vw, 144px);
-  --dt-typography-fontSize-responsive-heroSubtitle-clamp: clamp(18px, 1.4vw, 24px);
-  --dt-typography-fontSize-responsive-heroSubtitle-large-clamp: clamp(20px, 1.5vw, 28px);
-  --dt-typography-fontSize-responsive-heroSubtitle-4k-clamp: clamp(24px, 1.5vw, 32px);
-  --dt-typography-fontSize-responsive-buzzer-clamp: clamp(0.875rem, 2vw, 1.25rem);
+  --dt-typography-fontSize-fluid-xs-lg: clamp(13px, calc(13px + (100vw - 375px) * 0.00657), 20px);
+  --dt-typography-fontSize-fluid-xs-xl: clamp(13px, calc(13px + (100vw - 375px) * 0.01221), 26px);
+  --dt-typography-fontSize-fluid-base-lg: clamp(16px, calc(16px + (100vw - 375px) * 0.00376), 20px);
+  --dt-typography-fontSize-fluid-base-xl: clamp(16px, calc(16px + (100vw - 375px) * 0.00939), 26px);
+  --dt-typography-fontSize-fluid-lg-xl: clamp(20px, calc(20px + (100vw - 375px) * 0.00563), 26px);
+  --dt-typography-fontSize-fluid-lg-2xl: clamp(20px, calc(20px + (100vw - 375px) * 0.01221), 33px);
+  --dt-typography-fontSize-fluid-lg-3xl: clamp(20px, calc(20px + (100vw - 375px) * 0.02066), 42px);
+  --dt-typography-fontSize-fluid-xl-2xl: clamp(26px, calc(26px + (100vw - 375px) * 0.00657), 33px);
+  --dt-typography-fontSize-fluid-xl-3xl: clamp(26px, calc(26px + (100vw - 375px) * 0.01502), 42px);
+  --dt-typography-fontSize-fluid-2xl-3xl: clamp(33px, calc(33px + (100vw - 375px) * 0.00845), 42px);
+  --dt-typography-fontSize-fluid-2xl-4xl: clamp(33px, calc(33px + (100vw - 375px) * 0.01878), 53px);
+  --dt-typography-fontSize-fluid-2xl-5xl: clamp(33px, calc(33px + (100vw - 375px) * 0.03286), 68px);
+  --dt-typography-fontSize-fluid-3xl-4xl: clamp(42px, calc(42px + (100vw - 375px) * 0.01033), 53px);
+  --dt-typography-fontSize-fluid-3xl-5xl: clamp(42px, calc(42px + (100vw - 375px) * 0.02441), 68px);
+  --dt-typography-fontSize-fluid-3xl-6xl: clamp(42px, calc(42px + (100vw - 375px) * 0.04131), 86px);
+  --dt-typography-fontSize-fluid-5xl-6xl: clamp(68px, calc(68px + (100vw - 375px) * 0.0169), 86px);
+  --dt-typography-fontSize-fluidWide-base-lg: clamp(
+    16px,
+    calc(16px + (100vw - 1440px) * 0.00357),
+    20px
+  );
+  --dt-typography-fontSize-fluidWide-base-xl: clamp(
+    16px,
+    calc(16px + (100vw - 1440px) * 0.00893),
+    26px
+  );
+  --dt-typography-fontSize-fluidWide-lg-2xl: clamp(
+    20px,
+    calc(20px + (100vw - 1440px) * 0.01161),
+    33px
+  );
+  --dt-typography-fontSize-fluidWide-lg-3xl: clamp(
+    20px,
+    calc(20px + (100vw - 1440px) * 0.01964),
+    42px
+  );
+  --dt-typography-fontSize-fluidWide-6xl-8xl: clamp(
+    86px,
+    calc(86px + (100vw - 1440px) * 0.04732),
+    139px
+  );
 
   --dt-typography-fontWeight-normal: 400;
   --dt-typography-fontWeight-medium: 500;
@@ -518,16 +538,16 @@ h6 {
 }
 
 h1 {
-  font-size: var(--dt-typography-fontSize-10xl);
+  font-size: var(--dt-typography-fontSize-6xl);
 }
 h2 {
-  font-size: var(--dt-typography-fontSize-8xl);
+  font-size: var(--dt-typography-fontSize-5xl);
 }
 h3 {
-  font-size: var(--dt-typography-fontSize-7xl);
+  font-size: var(--dt-typography-fontSize-4xl);
 }
 h4 {
-  font-size: var(--dt-typography-fontSize-5xl);
+  font-size: var(--dt-typography-fontSize-3xl);
 }
 
 /* ========================================

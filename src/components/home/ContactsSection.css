@@ -91,7 +91,7 @@
 .contacts-marquee--title .contacts-marquee-text {
   font-family: var(--font-futurbol);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(48px, 4.8vw, 77px);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-5xl);
   line-height: 1.1;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
   text-transform: uppercase;
@@ -102,7 +102,7 @@
 .contacts-marquee--sub .contacts-marquee-text {
   font-family: var(--font-sf-pro);
   font-weight: var(--dt-typography-fontWeight-semibold);
-  font-size: clamp(16px, 2vw, 26px);
+  font-size: var(--dt-typography-fontSize-fluid-base-xl);
   text-transform: uppercase;
   color: var(--dt-color-semantic-text-onDark);
   white-space: nowrap;
@@ -136,7 +136,7 @@
 .contacts-cycler-title {
   display: grid;
   place-items: center;
-  font-size: clamp(28px, 7.5vw, 48px);
+  font-size: var(--dt-typography-fontSize-fluid-2xl-4xl);
   line-height: 1.05;
 }
 

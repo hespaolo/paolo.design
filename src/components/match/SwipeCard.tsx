@@ -253,7 +253,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
         id={`swipe-card-${item.id}-content-overlay`}
         className="swipe-card-content absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none z-10"
       >
-        <div className="swipe-card-title-row text-2xl font-semibold drop-shadow-sm flex items-center gap-2">
+        <div className="swipe-card-title-row text-dt-xl leading-8 font-semibold drop-shadow-sm flex items-center gap-2">
           <span>{item.title}</span>
           {item.year && (
             <>
@@ -268,16 +268,20 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
         </div>
         {item.context && item.id !== 1 && (
           <div className="swipe-card-context mt-1">
-            <span className="inline-block rounded-full border border-white/40 bg-black/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide">
+            <span className="inline-block rounded-full border border-white/40 bg-black/20 px-2 py-0.5 text-dt-xs leading-4 font-semibold uppercase tracking-wide">
               {t(`project.context.${item.context}`)}
             </span>
           </div>
         )}
         {item.subtitle && (
-          <div className="swipe-card-subtitle text-sm opacity-90 mt-1">{item.subtitle}</div>
+          <div className="swipe-card-subtitle text-dt-xs leading-5 opacity-90 mt-1">
+            {item.subtitle}
+          </div>
         )}
         {item.description && (
-          <div className="swipe-card-description text-xs opacity-80 mt-1">{item.description}</div>
+          <div className="swipe-card-description text-dt-xs leading-4 opacity-80 mt-1">
+            {item.description}
+          </div>
         )}
       </div>
 
@@ -294,7 +298,7 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
           className="swipe-card-expand-button absolute bottom-24 right-4 z-30 bg-white/90 hover:bg-white text-gray-900 rounded-full px-3 py-2 shadow-lg border border-gray-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
           aria-label={t('aria.expand_project')}
         >
-          <span className="text-sm font-medium">{t('match.open_project')}</span>
+          <span className="text-dt-xs leading-5 font-medium">{t('match.open_project')}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"

@@ -203,7 +203,7 @@ const ThreeScene = memo(
           alignItems: 'center',
           justifyContent: 'center',
           color: backgroundColor === '#000' ? 'white' : '#2c2c2c',
-          fontSize: '18px',
+          fontSize: 'var(--dt-typography-fontSize-lg)',
           pointerEvents: 'auto',
         }}
       >

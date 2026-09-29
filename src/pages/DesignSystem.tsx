@@ -98,7 +98,7 @@ const CHIPS: { name: ChipVariant; sample: string; desc: string }[] = [
   {
     name: 'tech',
     sample: 'React',
-    desc: `Roomy glass capsule, ${fontSize.sm} semibold with a backdrop blur. The tech stack on a project page.`,
+    desc: `Roomy glass capsule, ${fontSize.xs} semibold with a backdrop blur. The tech stack on a project page.`,
   },
   {
     name: 'tag',
@@ -111,7 +111,7 @@ const EYEBROWS: { name: EyebrowVariant; sample: string; desc: string }[] = [
   {
     name: 'default',
     sample: 'Selected work',
-    desc: `The canonical overline, ${fontSize.eyebrow} bold, ${letterSpacing.eyebrow} tracking.`,
+    desc: `The canonical overline, ${fontSize.xs} bold, ${letterSpacing.eyebrow} tracking.`,
   },
   {
     name: 'card',
@@ -448,7 +448,14 @@ const DesignSystem = memo(() => {
           <div className="ds-rows">
             {fontFamilies.map(({ path, value }) => (
               <Row key={path} path={path} value={value}>
-                <p className="ds-sample" style={{ fontFamily: value, fontSize: '26px', margin: 0 }}>
+                <p
+                  className="ds-sample"
+                  style={{
+                    fontFamily: value,
+                    fontSize: 'var(--dt-typography-fontSize-xl)',
+                    margin: 0,
+                  }}
+                >
                   Tre lati, un solo Paolo
                 </p>
               </Row>
@@ -474,7 +481,7 @@ const DesignSystem = memo(() => {
                   className="ds-sample"
                   style={{
                     fontWeight: value as CSSProperties['fontWeight'],
-                    fontSize: '22px',
+                    fontSize: 'var(--dt-typography-fontSize-lg)',
                     margin: 0,
                   }}
                 >

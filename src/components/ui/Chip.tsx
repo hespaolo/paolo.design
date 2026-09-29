@@ -11,7 +11,7 @@ const VARIANT_CLASSES: Record<ChipVariant, string> = {
   /** compact bordered pill (triptych cards) */
   card: 'rounded-dt-button border px-dt-3 py-[5px] text-dt-xs font-bold',
   /** roomy glass tech chip (project page) */
-  tech: 'rounded-dt-button border px-dt-6 py-[9px] text-dt-sm font-semibold backdrop-blur-[8px]',
+  tech: 'rounded-dt-button border px-dt-6 py-[9px] text-dt-xs font-semibold backdrop-blur-[8px]',
   /** soft square-ish tag (bento cards) */
   tag: 'rounded-dt-chip px-dt-2 py-[2px] text-dt-xs font-medium',
 }

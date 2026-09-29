@@ -123,7 +123,7 @@
 .btn-size-sm {
   --btn-height: var(--dt-size-button-sm);
   --btn-padding-x: var(--dt-spacing-6);
-  --btn-font-size: var(--dt-typography-fontSize-sm);
+  --btn-font-size: var(--dt-typography-fontSize-xs);
   --btn-icon-gap: var(--dt-spacing-2);
 }
 

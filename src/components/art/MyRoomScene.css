@@ -105,19 +105,19 @@
 
 .art-error-title {
   margin-bottom: 0.5rem;
-  font-size: 1.25rem;
+  font-size: var(--dt-typography-fontSize-lg);
 }
 
 .art-error-message {
   margin-bottom: 1.5rem;
   opacity: 0.9;
-  font-size: 0.9rem;
+  font-size: var(--dt-typography-fontSize-xs);
 }
 
 .art-error-hint {
   margin-bottom: 1.5rem;
   opacity: 0.7;
-  font-size: 0.85rem;
+  font-size: var(--dt-typography-fontSize-xs);
 }
 
 /* The bottom controls are a shared <FloatingActionBar>; only the stacking

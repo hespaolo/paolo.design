@@ -14,7 +14,7 @@
 
 .error-glyph {
   font-family: var(--font-futurbol);
-  font-size: var(--dt-typography-fontSize-responsive-title-clamp);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   color: var(--dt-color-base-white);
   line-height: var(--dt-typography-lineHeight-tight);
@@ -24,7 +24,7 @@
 
 .error-title {
   font-family: var(--font-futurbol);
-  font-size: var(--dt-typography-fontSize-responsive-subtitleLarge-clamp);
+  font-size: var(--dt-typography-fontSize-fluid-lg-2xl);
   font-weight: var(--dt-typography-fontWeight-bold);
   color: var(--dt-color-semantic-text-inverse);
   line-height: var(--dt-typography-lineHeight-snug);
@@ -59,11 +59,11 @@
 
 @media (max-width: 768px) {
   .error-glyph {
-    font-size: clamp(40px, 12vw, 70px);
+    font-size: var(--dt-typography-fontSize-4xl);
   }
 
   .error-title {
-    font-size: clamp(20px, 5vw, 28px);
+    font-size: var(--dt-typography-fontSize-xl);
   }
 
   .error-description {

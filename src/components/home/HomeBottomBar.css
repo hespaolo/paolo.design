@@ -41,7 +41,7 @@
   }
 
   .home-bottom-text {
-    font-size: clamp(16px, 1.1vw, 20px);
+    font-size: var(--dt-typography-fontSize-fluidWide-base-xl);
   }
 }
 
@@ -53,6 +53,6 @@
   }
 
   .home-bottom-text {
-    font-size: clamp(18px, 1.2vw, 24px);
+    font-size: var(--dt-typography-fontSize-xl);
   }
 }

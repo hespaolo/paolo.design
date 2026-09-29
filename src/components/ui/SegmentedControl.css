@@ -57,7 +57,7 @@
   padding: 0 var(--dt-spacing-9);
   border-radius: var(--dt-border-radius-button);
   font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-semibold);
   line-height: var(--dt-typography-lineHeight-loose);
   text-align: center;
@@ -140,7 +140,7 @@
   border-radius: var(--dt-border-radius-button);
   background: linear-gradient(90deg, var(--dt-gradient-match-start), var(--dt-gradient-match-end));
   color: var(--dt-color-base-white);
-  font-size: 10px;
+  font-size: var(--dt-typography-fontSize-2xs);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: var(--dt-typography-letterSpacing-meta);
   text-transform: uppercase;

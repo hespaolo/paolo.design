@@ -63,7 +63,7 @@ body.match-page {
 .home-services-title {
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(24px, 4vw, 36px);
+  font-size: var(--dt-typography-fontSize-fluid-xl-2xl);
   line-height: var(--dt-typography-lineHeight-snug);
   color: var(--dt-color-semantic-text-primary);
   margin: 0 0 var(--dt-spacing-8);
@@ -95,7 +95,7 @@ body.match-page {
 .home-services-price {
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(26px, 3.5vw, 34px);
+  font-size: var(--dt-typography-fontSize-fluid-xl-2xl);
   line-height: var(--dt-typography-lineHeight-tight);
   font-variant-numeric: tabular-nums;
   color: var(--dt-color-semantic-text-primary);
@@ -103,7 +103,7 @@ body.match-page {
 
 .home-services-note {
   font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   color: var(--dt-color-semantic-text-secondary);
   margin: 0 0 var(--dt-spacing-5);
 }
@@ -139,7 +139,7 @@ body.match-page {
 }
 
 .home-title {
-  font-size: var(--dt-typography-fontSize-9xl);
+  font-size: var(--dt-typography-fontSize-6xl);
   letter-spacing: var(--dt-typography-letterSpacing-normal);
   font-weight: var(--dt-typography-fontWeight-extrabold);
   margin: 0;
@@ -156,7 +156,7 @@ body.match-page {
 }
 
 .home-subtitle {
-  font-size: var(--dt-typography-fontSize-subtitle);
+  font-size: var(--dt-typography-fontSize-lg);
   padding-right: var(--dt-spacing-9);
   margin-top: var(--dt-spacing-14);
   line-height: var(--dt-typography-lineHeight-relaxed);
@@ -236,7 +236,7 @@ body.match-page {
   }
 
   .home-title {
-    font-size: var(--dt-typography-fontSize-responsive-hero-clamp);
+    font-size: var(--dt-typography-fontSize-fluid-5xl-6xl);
     text-align: center;
     letter-spacing: var(--dt-typography-letterSpacing-tighter);
   }
@@ -260,7 +260,7 @@ body.match-page {
     max-width: 680px;
     margin-left: auto;
     margin-right: auto;
-    font-size: var(--dt-typography-fontSize-responsive-heroSubtitle-clamp);
+    font-size: var(--dt-typography-fontSize-fluid-xs-lg);
     margin-top: var(--dt-spacing-10);
     white-space: normal;
   }
@@ -293,11 +293,11 @@ body.match-page {
   }
 
   .home-title {
-    font-size: var(--dt-typography-fontSize-responsive-hero-large-clamp);
+    font-size: var(--dt-typography-fontSize-fluidWide-6xl-8xl);
   }
 
   .home-subtitle {
-    font-size: var(--dt-typography-fontSize-responsive-heroSubtitle-large-clamp);
+    font-size: var(--dt-typography-fontSize-fluidWide-lg-3xl);
     max-width: 780px;
   }
 
@@ -309,17 +309,17 @@ body.match-page {
 
 @media (min-width: 2560px) {
   .home-title {
-    font-size: var(--dt-typography-fontSize-responsive-hero-4k-clamp);
+    font-size: var(--dt-typography-fontSize-8xl);
     line-height: 0.9;
   }
 
   .home-byline {
-    font-size: clamp(16px, 1vw, 20px);
+    font-size: var(--dt-typography-fontSize-lg);
     margin-top: var(--dt-spacing-6);
   }
 
   .home-subtitle {
-    font-size: var(--dt-typography-fontSize-responsive-heroSubtitle-4k-clamp);
+    font-size: var(--dt-typography-fontSize-2xl);
     margin-top: var(--dt-spacing-16);
     line-height: 1.7;
     /* 32px type needs a wider cage than the 780px the 1440 block sets, or the

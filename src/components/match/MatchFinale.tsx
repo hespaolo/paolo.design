@@ -89,7 +89,7 @@ const MatchFinale = memo(({ likedCount, totalCount }: MatchFinaleProps) => {
         transition={{ type: 'spring', damping: 12, stiffness: 200 }}
       >
         <h2
-          className="text-4xl md:text-5xl font-extrabold mb-3"
+          className="text-dt-2xl leading-10 md:text-dt-4xl md:leading-none font-extrabold mb-3"
           style={{
             backgroundImage: isMatch
               ? 'linear-gradient(135deg, var(--dt-color-match-nope-from), var(--dt-color-match-nope-to))'
@@ -102,7 +102,7 @@ const MatchFinale = memo(({ likedCount, totalCount }: MatchFinaleProps) => {
           {title}
         </h2>
         <motion.p
-          className="text-slate-700 text-base leading-relaxed max-w-xs mx-auto"
+          className="text-slate-700 text-dt-base leading-relaxed max-w-xs mx-auto"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: reducedMotion ? 0 : 0.45 }}

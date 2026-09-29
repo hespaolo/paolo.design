@@ -27,7 +27,7 @@
      and wrap only as a last resort. */
   white-space: pre-line;
   text-transform: uppercase;
-  font-size: clamp(1.5rem, 8.4vw, 3.25rem);
+  font-size: var(--dt-typography-fontSize-fluid-2xl-4xl);
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -134,7 +134,7 @@
   }
 
   .art-subtitle {
-    font-size: clamp(20px, 1.3vw, 26px);
+    font-size: var(--dt-typography-fontSize-fluidWide-lg-2xl);
     max-width: 800px;
   }
 }

@@ -31,7 +31,7 @@
 .thankyou-title {
   font-family: var(--dt-typography-fontFamily-heading);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(34px, 6.5vw, 64px);
+  font-size: var(--dt-typography-fontSize-fluid-2xl-5xl);
   letter-spacing: var(--dt-typography-letterSpacing-wide);
   line-height: var(--dt-typography-lineHeight-snug);
   margin: 0 0 var(--dt-spacing-8);
@@ -40,7 +40,7 @@
 .contact-subtitle,
 .thankyou-body {
   font-family: var(--dt-typography-fontFamily-primary);
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-onDark);
   max-width: 52ch;
@@ -70,7 +70,7 @@
 
 .contact-label {
   font-family: var(--dt-typography-fontFamily-primary);
-  font-size: var(--dt-typography-fontSize-smLarge);
+  font-size: var(--dt-typography-fontSize-base);
   font-weight: var(--dt-typography-fontWeight-semibold);
   letter-spacing: var(--dt-typography-letterSpacing-tight);
   color: var(--dt-color-base-white);
@@ -83,7 +83,7 @@
 }
 
 .contact-hint {
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-normal);
   color: var(--dt-color-semantic-text-onDarkMuted);
   margin: 0;
@@ -159,7 +159,7 @@
   border: 1px solid var(--dt-color-semantic-border-glassChip);
   border-radius: var(--dt-border-radius-button);
   background: var(--dt-color-semantic-background-glassSubtle);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--dt-color-semantic-text-onDark);
   cursor: pointer;
@@ -205,7 +205,7 @@
 /* ===== Errors ===== */
 
 .contact-error {
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-normal);
   color: var(--dt-color-semantic-text-match);
   margin: 0;
@@ -220,7 +220,7 @@
 
 .contact-summary__title {
   font-weight: var(--dt-typography-fontWeight-bold);
-  font-size: var(--dt-typography-fontSize-smLarge);
+  font-size: var(--dt-typography-fontSize-base);
   margin: 0 0 var(--dt-spacing-2);
   color: var(--dt-color-base-white);
 }
@@ -228,7 +228,7 @@
 .contact-summary__list {
   margin: 0;
   padding-left: var(--dt-spacing-6);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-onDark);
 }
@@ -261,7 +261,7 @@
 }
 
 .contact-privacy {
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-normal);
   color: var(--dt-color-semantic-text-onDarkMuted);
   margin: 0;
@@ -293,14 +293,14 @@
 }
 
 .contact-alt__body {
-  font-size: var(--dt-typography-fontSize-smLarge);
+  font-size: var(--dt-typography-fontSize-base);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-onDarkMuted);
   margin: 0 0 var(--dt-spacing-4);
 }
 
 .contact-alt__link {
-  font-size: var(--dt-typography-fontSize-smLarge);
+  font-size: var(--dt-typography-fontSize-base);
   font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--dt-color-base-white);
   text-decoration: underline;
@@ -348,7 +348,7 @@
   display: flex;
   gap: var(--dt-spacing-5);
   align-items: baseline;
-  font-size: var(--dt-typography-fontSize-smLarge);
+  font-size: var(--dt-typography-fontSize-base);
   line-height: var(--dt-typography-lineHeight-relaxed);
   color: var(--dt-color-semantic-text-onDark);
 }
@@ -358,7 +358,7 @@
   content: counter(thankyou-step);
   flex: none;
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   color: var(--dt-color-semantic-text-onDarkMuted);
 }
 

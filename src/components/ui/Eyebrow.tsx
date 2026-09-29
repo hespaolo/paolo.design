@@ -10,7 +10,7 @@ export type EyebrowVariant = 'default' | 'card' | 'meta' | 'tag' | 'quiet'
 
 const VARIANT_CLASSES: Record<EyebrowVariant, string> = {
   /** canonical 13px eyebrow */
-  default: 'text-dt-eyebrow font-bold tracking-dt-eyebrow',
+  default: 'text-dt-xs font-bold tracking-dt-eyebrow',
   /** compact 11px card overline (triptych) */
   card: 'text-dt-2xs font-extrabold tracking-dt-eyebrow',
   /** 12px metadata key (project page) */

@@ -30,7 +30,7 @@
 
 .footer-heading {
   font-family: var(--dt-typography-fontFamily-heading);
-  font-size: var(--dt-typography-fontSize-xl);
+  font-size: var(--dt-typography-fontSize-lg);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: var(--dt-typography-letterSpacing-wide);
   color: var(--dt-color-semantic-text-white);
@@ -63,7 +63,7 @@
 }
 
 .footer-link-label {
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   opacity: 0.6;
   text-transform: uppercase;
   letter-spacing: var(--dt-typography-letterSpacing-wide);
@@ -81,7 +81,7 @@
 }
 
 .footer-copyright {
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   /* 0.5 rendered as #797979 on #121212 = 4.3:1 (below the 4.5:1 AA threshold);
      0.65 lifts it to ~#989898 for compliant contrast. */
   opacity: 0.65;
@@ -122,15 +122,15 @@
   }
 
   .footer-heading {
-    font-size: clamp(20px, 1.4vw, 28px);
+    font-size: var(--dt-typography-fontSize-fluidWide-lg-2xl);
   }
 
   .footer-link {
-    font-size: clamp(16px, 1.1vw, 20px);
+    font-size: var(--dt-typography-fontSize-fluidWide-base-xl);
   }
 
   .footer-link-label {
-    font-size: clamp(14px, 1vw, 16px);
+    font-size: var(--dt-typography-fontSize-base);
   }
 
   .footer-bottom {
@@ -140,7 +140,7 @@
   }
 
   .footer-copyright {
-    font-size: clamp(14px, 1vw, 18px);
+    font-size: var(--dt-typography-fontSize-fluidWide-base-lg);
   }
 }
 
@@ -162,7 +162,7 @@
   }
 
   .footer-heading {
-    font-size: clamp(28px, 2vw, 36px);
+    font-size: var(--dt-typography-fontSize-2xl);
   }
 
   .footer-links {
@@ -170,11 +170,11 @@
   }
 
   .footer-link {
-    font-size: clamp(20px, 1.5vw, 26px);
+    font-size: var(--dt-typography-fontSize-xl);
   }
 
   .footer-link-label {
-    font-size: clamp(16px, 1.2vw, 20px);
+    font-size: var(--dt-typography-fontSize-lg);
   }
 
   .footer-bottom {
@@ -183,7 +183,7 @@
   }
 
   .footer-copyright {
-    font-size: clamp(18px, 1.3vw, 22px);
+    font-size: var(--dt-typography-fontSize-lg);
   }
 }
 
@@ -210,7 +210,7 @@
   }
 
   .footer-heading {
-    font-size: var(--dt-typography-fontSize-sm);
+    font-size: var(--dt-typography-fontSize-xs);
   }
 
   /* The address under each contact label is what forced a 200px column:
@@ -266,13 +266,13 @@
   }
 
   .footer-link {
-    font-size: var(--dt-typography-fontSize-sm);
+    font-size: var(--dt-typography-fontSize-xs);
   }
 
   /* The label is the visible link here, so it follows .footer-link down rather
      than shrinking a step further. */
   .footer-link-label {
-    font-size: var(--dt-typography-fontSize-sm);
+    font-size: var(--dt-typography-fontSize-xs);
   }
 
   .footer-bottom {

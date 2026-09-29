@@ -42,11 +42,11 @@
   --pp-block-y: clamp(20px, 2.6vw, 32px);
   --pp-gutter: var(--dt-layout-page-gutter);
   /* one type scale for the whole case study */
-  --pp-fs-display: var(--dt-typography-fontSize-responsive-pageTitle-clamp);
-  --pp-fs-lead: clamp(22px, 2.4vw, 30px);
-  --pp-fs-h2: clamp(30px, 3.4vw, 48px);
-  --pp-fs-h3: clamp(24px, 2.4vw, 34px);
-  --pp-fs-body: clamp(17px, 1.15vw, 19px);
+  --pp-fs-display: var(--dt-typography-fontSize-fluid-3xl-6xl);
+  --pp-fs-lead: var(--dt-typography-fontSize-fluid-lg-2xl);
+  --pp-fs-h2: var(--dt-typography-fontSize-fluid-xl-3xl);
+  --pp-fs-h3: var(--dt-typography-fontSize-fluid-lg-2xl);
+  --pp-fs-body: var(--dt-typography-fontSize-base);
   --pp-lh-body: 1.7;
   /* height reserved under the fixed action bar */
   --pp-dock-h: 92px;
@@ -181,7 +181,7 @@
   text-decoration: none;
   cursor: pointer;
   font-family: var(--pp-font-body);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   transition: color var(--dt-transition-duration-fast) var(--dt-transition-easing-default);
 }
 .project-page .pp-back:hover {
@@ -221,7 +221,7 @@
   margin: 0 0 6px;
 }
 .project-page .pp-meta-v {
-  font-size: 17px;
+  font-size: var(--dt-typography-fontSize-base);
   font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--pp-fg-inverse);
   margin: 0;
@@ -259,7 +259,7 @@
   padding: var(--pp-sec-y) var(--pp-gutter) 0;
 }
 .project-page .pp-intro p {
-  font-size: clamp(24px, 2.7vw, 38px);
+  font-size: var(--dt-typography-fontSize-fluid-xl-2xl);
   line-height: 1.35;
   letter-spacing: -0.01em;
   font-weight: var(--dt-typography-fontWeight-medium);
@@ -314,7 +314,7 @@
   display: block;
   font-family: var(--pp-font-display);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: clamp(48px, 6vw, 88px);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
   line-height: 1;
   color: var(--pp-on-dark-subtle);
   /* 0.62 (the token) x 0.4 came out #3f3f3f on black — 1.99:1, well under the
@@ -399,7 +399,7 @@
   background: var(--pp-glass-pill-strong);
   backdrop-filter: blur(var(--dt-effect-blur-md));
   color: var(--dt-color-base-white);
-  font-size: var(--dt-typography-fontSize-eyebrow);
+  font-size: var(--dt-typography-fontSize-xs);
   font-weight: var(--dt-typography-fontWeight-bold);
   letter-spacing: 0.04em;
   pointer-events: none;
@@ -648,7 +648,7 @@
   right: 28px;
   width: 46px;
   height: 46px;
-  font-size: var(--dt-typography-fontSize-subtitle);
+  font-size: var(--dt-typography-fontSize-lg);
 }
 .project-page .pp-lightbox .lb-nav {
   top: 50%;
@@ -827,7 +827,7 @@
 .project-page .pp-cta-price {
   font-family: var(--pp-font-display);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: var(--dt-typography-fontSize-xl);
+  font-size: var(--dt-typography-fontSize-lg);
   font-variant-numeric: tabular-nums;
   color: var(--pp-fg-inverse);
   white-space: nowrap;

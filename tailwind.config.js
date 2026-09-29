@@ -1,9 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    './index.html',
-    './src/**/*.{ts,tsx,js,jsx}'
-  ],
+  content: ['./index.html', './src/**/*.{ts,tsx,js,jsx}'],
   theme: {
     // Tailwind defaults (sm..2xl) plus static mirrors of --dt-layout-breakpoint-*
     // (media queries can't read CSS vars). Keep the token mirrors in sync with
@@ -38,7 +35,7 @@ export default {
           'on-dark-subtle': 'var(--dt-color-semantic-text-onDarkSubtle)',
           'on-dark-muted': 'var(--dt-color-semantic-text-onDarkMuted)',
           'on-light': 'var(--dt-color-semantic-text-onLight)',
-        }
+        },
       },
       borderColor: {
         stroke: 'rgba(91, 90, 84, var(--stroke-opacity, 0.8))',
@@ -49,7 +46,7 @@ export default {
         'ink-strong': 'var(--dt-color-semantic-border-inkStrong)',
       },
       borderWidth: {
-        stroke: 'var(--stroke-width, 2px)'
+        stroke: 'var(--stroke-width, 2px)',
       },
       spacing: {
         'dt-1': 'var(--dt-spacing-1)',
@@ -73,12 +70,16 @@ export default {
       fontSize: {
         'dt-2xs': 'var(--dt-typography-fontSize-2xs)',
         'dt-xs': 'var(--dt-typography-fontSize-xs)',
-        'dt-eyebrow': 'var(--dt-typography-fontSize-eyebrow)',
-        'dt-sm': 'var(--dt-typography-fontSize-sm)',
         'dt-base': 'var(--dt-typography-fontSize-base)',
         'dt-lg': 'var(--dt-typography-fontSize-lg)',
         'dt-xl': 'var(--dt-typography-fontSize-xl)',
         'dt-2xl': 'var(--dt-typography-fontSize-2xl)',
+        'dt-3xl': 'var(--dt-typography-fontSize-3xl)',
+        'dt-4xl': 'var(--dt-typography-fontSize-4xl)',
+        'dt-5xl': 'var(--dt-typography-fontSize-5xl)',
+        'dt-6xl': 'var(--dt-typography-fontSize-6xl)',
+        'dt-7xl': 'var(--dt-typography-fontSize-7xl)',
+        'dt-8xl': 'var(--dt-typography-fontSize-8xl)',
       },
       letterSpacing: {
         'dt-tight': 'var(--dt-typography-letterSpacing-tight)',
@@ -90,7 +91,7 @@ export default {
       },
       fontFamily: {
         'sf-pro': 'var(--font-sf-pro)',
-        'futurbol': 'var(--font-futurbol)',
+        futurbol: 'var(--font-futurbol)',
       },
       borderRadius: {
         'dt-sm': 'var(--dt-border-radius-sm)',
@@ -141,7 +142,7 @@ export default {
         'glass-subtle': 'var(--dt-color-semantic-background-glassSubtle)',
         'glass-strong': 'var(--dt-color-semantic-background-glassStrong)',
       },
-    }
+    },
   },
-  plugins: []
+  plugins: [],
 }

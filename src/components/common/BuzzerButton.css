@@ -3,7 +3,7 @@
   /* shadow ink channel — consumed as rgba(var(--buzzer-ink), <alpha>) in every shadow stack */
   --buzzer-ink: 20, 5, 5;
   cursor: pointer;
-  font-size: var(--dt-typography-fontSize-responsive-buzzer-clamp);
+  font-size: var(--dt-typography-fontSize-fluid-xs-lg);
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   position: relative;
   display: inline-flex;

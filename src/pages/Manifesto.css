@@ -20,7 +20,7 @@
   margin: 0;
   max-width: 16ch;
   font-family: var(--font-futurbol);
-  font-size: var(--dt-typography-fontSize-responsive-pageTitle-clamp);
+  font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
   line-height: 0.94;
   letter-spacing: var(--dt-typography-letterSpacing-tightest);
   text-transform: uppercase;
@@ -29,7 +29,7 @@
 .manifesto-lead {
   margin: clamp(24px, 3.5vh, 40px) 0 0;
   max-width: 44ch;
-  font-size: clamp(19px, 2.6vw, 26px);
+  font-size: var(--dt-typography-fontSize-fluid-lg-xl);
   line-height: 1.4;
 }
 
@@ -43,7 +43,7 @@
 
 .manifesto-flow p {
   margin: 0;
-  font-size: clamp(16px, 1.7vw, 19px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   line-height: 1.62;
   color: var(--dt-color-semantic-text-secondary);
 }
@@ -65,7 +65,7 @@
   grid-template-columns: 2.4ch 1fr;
   gap: 14px;
   align-items: baseline;
-  font-size: clamp(17px, 1.9vw, 21px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   line-height: 1.35;
   color: var(--dt-color-semantic-text-primary);
 }
@@ -73,7 +73,7 @@
 .manifesto-step::before {
   content: counter(step);
   font-family: var(--font-futurbol);
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   color: var(--dt-color-semantic-text-secondary);
 }
 
@@ -87,7 +87,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: clamp(16px, 1.7vw, 19px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--dt-color-semantic-text-primary);
   text-decoration: none;
@@ -123,7 +123,7 @@
   margin: 0;
   max-width: 18ch;
   font-family: var(--font-futurbol);
-  font-size: clamp(32px, 6.4vw, 76px);
+  font-size: var(--dt-typography-fontSize-fluid-2xl-5xl);
   line-height: 0.98;
   letter-spacing: var(--dt-typography-letterSpacing-tightest);
   text-transform: uppercase;
@@ -163,14 +163,14 @@
 .manifesto-star-name {
   margin: 0;
   font-family: var(--font-futurbol);
-  font-size: clamp(20px, 2.6vw, 26px);
+  font-size: var(--dt-typography-fontSize-fluid-lg-xl);
   line-height: 1.05;
   letter-spacing: var(--dt-typography-letterSpacing-tighter);
 }
 
 .manifesto-star-take {
   margin: 0;
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: 1.55;
   color: var(--dt-color-semantic-text-secondary);
 }
@@ -178,7 +178,7 @@
 .manifesto-outside {
   max-width: var(--manifesto-measure);
   margin: clamp(28px, 4vh, 40px) 0 0;
-  font-size: clamp(16px, 1.7vw, 19px);
+  font-size: var(--dt-typography-fontSize-fluid-base-lg);
   line-height: 1.62;
   color: var(--dt-color-semantic-text-secondary);
 }

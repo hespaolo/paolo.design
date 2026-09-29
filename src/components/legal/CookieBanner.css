@@ -15,7 +15,7 @@
   box-shadow: var(--dt-shadow-cookieBanner);
   backdrop-filter: blur(var(--dt-effect-blur-sm));
   font-family: inherit;
-  font-size: var(--dt-typography-fontSize-sm);
+  font-size: var(--dt-typography-fontSize-xs);
   line-height: var(--dt-typography-lineHeight-normal);
   animation: cookie-banner-in var(--dt-transition-duration-normal)
     var(--dt-transition-easing-easeOut);
