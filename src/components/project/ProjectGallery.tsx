@@ -20,7 +20,7 @@ const ProjectGallery = ({ images, alts, projectTitle, onSelect, t }: ProjectGall
 
   return (
     <section className="pp-gallery">
-      <h2 className="reveal">{t('match.expanded.section.gallery')}</h2>
+      <h2>{t('match.expanded.section.gallery')}</h2>
       <div className="pp-gallery-wrap">
         <div className="pp-gallery-row" onScroll={scrolled ? undefined : () => setScrolled(true)}>
           <div className="pp-gallery-track">

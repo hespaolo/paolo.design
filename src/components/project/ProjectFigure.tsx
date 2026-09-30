@@ -1,48 +1,56 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { useState, type CSSProperties } from 'react'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
+import imageSizes from '../../data/imageSizes.json'
+
+const SIZES: Record<string, number[]> = imageSizes
+
+/** [width, height] of a project image, from src/data/imageSizes.json (generated). */
+export function imageRatio(src: string): number | undefined {
+  const size = SIZES[src]
+  return size ? size[0] / size[1] : undefined
+}
 
 export interface ProjectFigureProps {
   /** Raw (un-encoded) URL — getResponsiveImageProps encodes the srcSet itself. */
   src: string
-  caption: string
-  /** What the image shows. The button's aria-label names it for assistive tech;
-   *  this is for the image itself, which image search indexes by its alt. */
+  /** Names the image for assistive tech on the zoom button. */
+  label: string
+  /** What the image shows, for the image itself: image search indexes it. */
   alt?: string
   onOpen?: () => void
-  className?: string
   sizes?: string
+  className?: string
 }
 
 /**
- * Clipped media frame with a gentle internal y-parallax (the img is taller
- * than the frame so the movement never reveals gaps). Click opens the lightbox.
+ * A case-study image at its own ratio. The frame is sized from the generated
+ * dimensions before the file arrives, so nothing is cropped and nothing jumps;
+ * the picture fades in over the placeholder once it has decoded. It used to be
+ * forced into a 4:5 box and pushed around by a scroll parallax, which cut
+ * landscape screenshots down to a strip and left the frame half empty
+ * whenever the scroll outran the transform.
  */
-const ProjectFigure = ({
-  src,
-  caption,
-  alt = '',
-  onOpen,
-  className,
-  sizes,
-}: ProjectFigureProps) => {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
+const ProjectFigure = ({ src, label, alt = '', onOpen, sizes, className }: ProjectFigureProps) => {
+  const [loaded, setLoaded] = useState(false)
+  const ratio = imageRatio(src)
+  const style = ratio ? ({ '--ratio': ratio } as CSSProperties) : undefined
 
   return (
-    <figure ref={ref} className={`pp-figure${className ? ` ${className}` : ''}`}>
-      <button type="button" className="pp-figure-btn" onClick={onOpen} aria-label={caption}>
-        <motion.img
+    <figure className={`pp-figure${className ? ` ${className}` : ''}`} style={style}>
+      <button type="button" className="pp-figure-btn" onClick={onOpen} aria-label={label}>
+        <img
           {...getResponsiveImageProps(src, sizes ? { sizes } : {})}
           alt={alt}
           loading="lazy"
           decoding="async"
-          style={reduce ? undefined : { y }}
+          className={loaded ? 'is-loaded' : undefined}
+          onLoad={() => setLoaded(true)}
+          ref={img => {
+            // Already decoded (cache, or before hydration attached onLoad).
+            if (img?.complete && img.naturalWidth > 0 && !loaded) setLoaded(true)
+          }}
         />
       </button>
-      <figcaption className="cap">{caption}</figcaption>
     </figure>
   )
 }

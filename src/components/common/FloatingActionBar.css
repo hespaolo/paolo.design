@@ -12,6 +12,8 @@
      --fab-z              stacking (project pages keep the lightbox above it)
      --fab-gutter         space between the dock and the screen edges
      --fab-max-width      tray width cap — 520px keeps it a bar, not a banner
+     --fab-tray-width     100% (actions share the bar) or max-content (hug them)
+     --fab-tray-blur      the glass blur; 0 with a transparent tray leaves bare buttons
      --fab-action-height  the pill height; 48px, above the 44px touch floor
      --fab-font           label family
      --fab-tray-bg / --fab-tray-border          the glass itself
@@ -25,6 +27,8 @@
 .fab-dock {
   --fab-gutter: var(--dt-spacing-6);
   --fab-max-width: 520px;
+  --fab-tray-width: 100%;
+  --fab-tray-blur: var(--dt-effect-blur-lg);
   --fab-action-height: 48px;
   --fab-font: var(--font-sf-pro);
   --fab-tray-bg: var(--dt-color-semantic-background-glassPillStrong);
@@ -75,14 +79,14 @@
   display: flex;
   align-items: center;
   gap: var(--dt-spacing-3);
-  width: 100%;
+  width: var(--fab-tray-width);
   max-width: var(--fab-max-width);
   padding: var(--dt-spacing-3);
   border-radius: var(--dt-border-radius-button);
   border: var(--dt-border-width-default) solid var(--fab-tray-border);
   background: var(--fab-tray-bg);
-  backdrop-filter: blur(var(--dt-effect-blur-lg));
-  -webkit-backdrop-filter: blur(var(--dt-effect-blur-lg));
+  backdrop-filter: blur(var(--fab-tray-blur));
+  -webkit-backdrop-filter: blur(var(--fab-tray-blur));
   /* Not --dt-shadow-lg (0 12px 48px). The tray sits on the bottom edge, so a 48px
      blur pushed 12px down paints a haze over the last 60px of the page: on a cream
      page that darkens the strip Safari puts its bar against, and the mismatch reads

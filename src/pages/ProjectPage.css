@@ -35,19 +35,20 @@
   /* layout cages — the same editorial grid as the manifesto and chi sono pages */
   --pp-max: var(--dt-layout-page-maxWidth);
   --pp-prose: 900px;
-  --pp-measure: 66ch; /* readable line length for body copy */
+  --pp-measure: 62ch; /* readable line length for body copy */
   /* vertical rhythm — every section breathes on the same three-step scale */
   --pp-sec-y: var(--dt-layout-section-y);
   --pp-sec-y-sm: clamp(32px, 5vw, 64px);
   --pp-block-y: clamp(20px, 2.6vw, 32px);
+  --pp-media-y: clamp(32px, 4.4vw, 56px);
   --pp-gutter: var(--dt-layout-page-gutter);
   /* one type scale for the whole case study */
   --pp-fs-display: var(--dt-typography-fontSize-fluid-3xl-6xl);
   --pp-fs-lead: var(--dt-typography-fontSize-fluid-lg-2xl);
-  --pp-fs-h2: var(--dt-typography-fontSize-fluid-xl-3xl);
+  --pp-fs-h2: var(--dt-typography-fontSize-fluid-xl-2xl);
   --pp-fs-h3: var(--dt-typography-fontSize-fluid-lg-2xl);
-  --pp-fs-body: var(--dt-typography-fontSize-base);
-  --pp-lh-body: 1.7;
+  --pp-fs-body: var(--dt-typography-fontSize-fluid-base-lg);
+  --pp-lh-body: 1.65;
   /* height reserved under the fixed action bar */
   --pp-dock-h: 92px;
 
@@ -84,19 +85,6 @@
 }
 .project-page .reveal[data-d='1'].in {
   transition-delay: 0.08s;
-}
-.project-page .reveal[data-d='2'].in {
-  transition-delay: 0.16s;
-}
-.project-page .reveal[data-d='3'].in {
-  transition-delay: 0.24s;
-}
-.project-page .reveal[data-d='4'].in {
-  transition-delay: 0.32s;
-}
-/* horizontal variant (ghost chapter index) */
-.project-page .reveal.reveal--x {
-  transform: translateX(-24px);
 }
 /* line-mask variant: the wrapper stays opaque, the inner line rises */
 .project-page .reveal.pp-mask {
@@ -227,13 +215,15 @@
   margin: 0;
 }
 
-/* lead image — finally shown LARGE; framer settles it (scale 1.12 → 1) */
+/* lead image. A cover close to 16:10 fills the frame; any other shape is shown
+   whole over a blurred, darkened copy of itself (.is-contained). */
 .project-page .pp-heroimg {
   max-width: var(--pp-max);
   margin: var(--pp-block-y) auto 0;
   padding: 0 var(--pp-gutter);
 }
 .project-page .pp-heroimg .pp-figure-btn {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -246,15 +236,36 @@
   cursor: zoom-in;
 }
 .project-page .pp-heroimg img {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  will-change: transform;
+}
+.project-page .pp-heroimg.is-contained img {
+  object-fit: contain;
+}
+.project-page .pp-heroimg-backdrop {
+  position: absolute;
+  inset: -12%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(48px) brightness(0.45) saturate(1.2);
+}
+
+/* Media fades in over its placeholder once decoded, and nothing else moves. */
+.project-page .pp-heroimg img,
+.project-page .pp-figure img {
+  opacity: 0;
+  transition: opacity 0.6s var(--pp-ease-cubic);
+}
+.project-page .pp-heroimg img.is-loaded,
+.project-page .pp-figure img.is-loaded {
+  opacity: 1;
 }
 
 /* ===================== INTRO STATEMENT ===================== */
 .project-page .pp-intro {
-  max-width: var(--pp-prose);
+  max-width: var(--pp-max);
   margin: 0 auto;
   padding: var(--pp-sec-y) var(--pp-gutter) 0;
 }
@@ -265,8 +276,9 @@
   font-weight: var(--dt-typography-fontWeight-medium);
   color: var(--pp-fg-inverse);
   margin: 0;
-  max-width: 30ch;
+  max-width: 32ch;
   white-space: pre-line;
+  text-wrap: pretty;
 }
 /* the one **bold** keyphrase gets the brand gradient */
 .project-page .pp-intro strong {
@@ -277,76 +289,59 @@
   font-weight: var(--dt-typography-fontWeight-bold);
 }
 
-/* ===================== NARRATIVE CHAPTERS ================== */
-.project-page .pp-chapters {
-  padding: 0;
-}
-.project-page .pp-chapter {
+/* ===================== SPLIT SECTIONS ======================
+   Chapters, approach and outcome share one grid: heading on the left, prose on
+   the right, a hairline above. The reader's eye starts every section at the same
+   two edges; the space above the rule is the break, the space under it groups. */
+.project-page .pp-split {
   max-width: var(--pp-max);
-  margin: 0 auto;
-  padding: var(--pp-sec-y) var(--pp-gutter) 0;
+  margin: var(--pp-sec-y) auto 0;
+  padding: 0 var(--pp-gutter);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 6vw, 96px);
-  align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(32px, 4vw, 64px);
+  align-items: start;
 }
-.project-page .pp-chapter.is-flip .pp-chapter-text {
-  order: 2;
+.project-page .pp-split-head,
+.project-page .pp-split-body {
+  border-top: 1px solid var(--pp-border-glass-subtle);
+  padding-top: var(--pp-block-y);
 }
-.project-page .pp-chapter.is-flip .pp-figure {
-  order: 1;
-}
-/* no dedicated image → centered prose block with a gradient rule accent */
-.project-page .pp-chapter.is-textonly {
-  grid-template-columns: 1fr;
-  max-width: 760px;
-}
-.project-page .pp-chapter.is-textonly .pp-chapter-text::before {
-  content: '';
-  display: block;
-  width: 72px;
-  height: 2px;
-  margin-bottom: 28px;
-  background: var(--pp-grad-primary);
-  border-radius: 2px;
+.project-page .pp-split h2 {
+  font-family: var(--pp-font-display);
+  font-weight: var(--dt-typography-fontWeight-extrabold);
+  font-size: var(--pp-fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--pp-fg-inverse);
+  margin: 0;
+  text-wrap: balance;
 }
 .project-page .pp-chapter-index {
   display: block;
   font-family: var(--pp-font-display);
   font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: var(--dt-typography-fontSize-fluid-3xl-6xl);
+  font-size: var(--dt-typography-fontSize-lg);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--pp-on-dark-subtle);
-  /* 0.62 (the token) x 0.4 came out #3f3f3f on black — 1.99:1, well under the
-     3:1 that 48px+ bold text needs. The chapter number is not decoration: it is
-     how you know which chapter you are in. 0.6 gives 3.3:1 and still reads as
-     a number set behind the heading. */
-  opacity: 0.6;
-  margin-bottom: 6px;
+  color: var(--dt-gradient-highlight-primary);
+  margin-bottom: var(--dt-spacing-3);
 }
-.project-page .pp-chapter h2 {
-  font-family: var(--pp-font-display);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: var(--pp-fs-h2);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--pp-fg-inverse);
-  margin: 0 0 var(--pp-block-y);
-}
-.project-page .pp-chapter p {
+.project-page .pp-split-body p {
   font-size: var(--pp-fs-body);
   line-height: var(--pp-lh-body);
   color: var(--pp-on-dark);
   margin: 0;
   max-width: var(--pp-measure);
   white-space: pre-line;
+  text-wrap: pretty;
 }
-.project-page .pp-chapter strong {
+.project-page .pp-split-body strong {
   color: var(--pp-fg-inverse);
 }
 .project-page .pp-chapter-link {
   display: inline-block;
-  margin-top: var(--dt-spacing-4);
+  margin-top: var(--dt-spacing-5);
   font-size: var(--pp-fs-body);
   font-weight: var(--dt-typography-fontWeight-semibold);
   color: var(--pp-fg-inverse);
@@ -357,16 +352,24 @@
   opacity: 0.75;
 }
 
-/* parallax media frame — img is 120% tall so the ±8% drift never shows gaps */
+/* Chapter image, at its own ratio (--ratio from imageSizes.json). Landscape
+   spans both columns; portrait sits under the prose. Height is capped to the
+   viewport so a tall poster never needs scrolling to be seen whole. */
 .project-page .pp-figure {
+  --ratio: 1.6;
+  grid-column: 1 / -1;
   position: relative;
-  margin: 0;
-  aspect-ratio: 4 / 5;
+  margin: var(--pp-media-y) 0 0;
+  width: min(100%, calc(86svh * var(--ratio)));
+  aspect-ratio: var(--ratio);
   border-radius: var(--dt-border-radius-focusRing);
   overflow: hidden;
   border: 1px solid var(--pp-border-glass);
   background: var(--dt-color-semantic-background-mediaCard);
   box-shadow: var(--dt-shadow-mediaHero);
+}
+.project-page .pp-figure.is-tall {
+  grid-column: 2;
 }
 .project-page .pp-figure .pp-figure-btn {
   position: absolute;
@@ -377,72 +380,24 @@
   cursor: zoom-in;
 }
 .project-page .pp-figure img {
-  position: absolute;
-  left: 0;
-  top: -10%;
   width: 100%;
-  height: 120%;
+  height: 100%;
   object-fit: cover;
-  will-change: transform;
-  transition: filter var(--pp-dur-slower) var(--pp-ease-cubic);
 }
-.project-page .pp-figure:hover img {
+.project-page .pp-figure:hover img.is-loaded {
   filter: brightness(1.06);
 }
-.project-page .pp-figure .cap {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  z-index: 2;
-  padding: 8px 16px;
-  border-radius: var(--dt-border-radius-button);
-  background: var(--pp-glass-pill-strong);
-  backdrop-filter: blur(var(--dt-effect-blur-md));
-  color: var(--dt-color-base-white);
-  font-size: var(--dt-typography-fontSize-xs);
-  font-weight: var(--dt-typography-fontWeight-bold);
-  letter-spacing: 0.04em;
-  pointer-events: none;
-  transition: transform var(--pp-dur-medium) var(--pp-ease-cubic);
-}
-.project-page .pp-figure:hover .cap {
-  transform: translateY(-4px);
-}
 
-/* ===================== APPROACH & CRAFT ==================== */
-.project-page .pp-craft {
-  max-width: var(--pp-prose);
-  margin: var(--pp-sec-y) auto 0;
-  padding: clamp(32px, 4vw, 56px);
-  border-radius: var(--dt-border-radius-focusRing);
-  border: 1px solid var(--pp-border-glass-subtle);
-  background: var(--pp-glass);
-  backdrop-filter: blur(var(--dt-effect-blur-md));
-}
-.project-page .pp-craft h2 {
-  font-family: var(--pp-font-display);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: var(--pp-fs-h3);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--pp-fg-inverse);
-  margin: 0 0 var(--pp-block-y);
-}
-.project-page .pp-craft p {
-  font-size: var(--pp-fs-body);
-  line-height: var(--pp-lh-body);
-  color: var(--pp-on-dark);
-  margin: 0;
-  max-width: var(--pp-measure);
-  white-space: pre-line;
-}
-
+/* ===================== APPROACH & OUTCOME ================== */
 /* tech / list chips */
 .project-page .l3-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: var(--pp-block-y);
+}
+.project-page .pp-split-body > .l3-chips:first-child {
+  margin-top: 0;
 }
 /* geometry/typography comes from the <Chip variant="tech"> atom */
 .project-page .l3-chip {
@@ -458,50 +413,31 @@
   transform: translateY(-2px);
 }
 
-/* ===================== OUTCOME ============================ */
-.project-page .pp-outcome {
-  max-width: var(--pp-prose);
-  margin: 0 auto;
-  padding: var(--pp-sec-y) var(--pp-gutter) 0;
-}
-.project-page .pp-outcome h2 {
-  font-family: var(--pp-font-display);
-  font-weight: var(--dt-typography-fontWeight-extrabold);
-  font-size: var(--pp-fs-h2);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--pp-fg-inverse);
-  margin: 0;
-}
 .project-page .l3-list {
-  margin: var(--pp-block-y) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
+  max-width: var(--pp-measure);
 }
 .project-page .l3-list li {
   position: relative;
-  padding-left: 22px;
-  margin-top: 12px;
+  padding-left: 24px;
   font-size: var(--pp-fs-body);
   line-height: var(--pp-lh-body);
   color: var(--pp-on-dark);
+}
+.project-page .l3-list li + li {
+  margin-top: var(--dt-spacing-3);
 }
 .project-page .l3-list li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 12px;
+  top: calc(0.5lh - 4px);
   width: 8px;
   height: 8px;
   border-radius: var(--dt-border-radius-circle);
   background: var(--pp-grad-primary);
-}
-.project-page .l3-list.is-cols {
-  columns: 2;
-  column-gap: 48px;
-}
-.project-page .l3-list.is-cols li {
-  break-inside: avoid;
 }
 
 /* ===================== GALLERY ============================ */
@@ -675,29 +611,23 @@
     aspect-ratio: 4 / 3;
     border-radius: var(--dt-border-radius-cardLarge);
   }
-  .project-page .pp-intro {
-    max-width: none;
+  /* a portrait cover gets a portrait frame on a phone */
+  .project-page .pp-heroimg.is-contained .pp-figure-btn {
+    aspect-ratio: 4 / 5;
   }
-  /* chapters stack: index/title/body, then image — no alternation */
-  .project-page .pp-chapter {
-    grid-template-columns: 1fr;
-    gap: var(--pp-block-y);
+  /* one column: heading, prose, image. The rule stays with the heading. */
+  .project-page .pp-split {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .project-page .pp-chapter.is-flip .pp-chapter-text {
-    order: 0;
+  .project-page .pp-split-body {
+    border-top: 0;
+    padding-top: var(--dt-spacing-4);
   }
-  .project-page .pp-chapter.is-flip .pp-figure {
-    order: 0;
-  }
-  .project-page .pp-figure {
-    aspect-ratio: 4 / 3;
+  .project-page .pp-figure,
+  .project-page .pp-figure.is-tall {
+    grid-column: 1;
+    width: min(100%, calc(80svh * var(--ratio)));
     border-radius: var(--dt-border-radius-cardLarge);
-  }
-  .project-page .pp-craft {
-    margin: var(--pp-sec-y) var(--pp-gutter) 0;
-  }
-  .project-page .l3-list.is-cols {
-    columns: 1;
   }
   .project-page .pp-shot {
     height: clamp(240px, 38vh, 360px);
@@ -705,8 +635,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-page .pp-shot img,
-  .project-page .pp-figure img {
+  .project-page .pp-shot img {
     transition: none;
   }
   .project-page .pp-shot:hover img {
@@ -727,9 +656,20 @@
   --fab-z: 120; /* above the page, below the lightbox (200) */
   --fab-gutter: var(--pp-gutter);
   --fab-font: var(--pp-font-body);
-  /* Everything else — the 520px cap, the 48px pills, the equal halves — is now
-     the shared component's default, because this bar is what it was modelled
-     on. The home dock re-points only the palette. */
+  /* One action, so no tray: the dock is just the primary button, centred and
+     sized to its label. The shadow keeps the white pill legible over a white
+     screenshot scrolling behind it. */
+  --fab-tray-width: max-content;
+  --fab-tray-bg: transparent;
+  --fab-tray-border: transparent;
+  --fab-tray-blur: 0px;
+  --fab-shadow: none;
+  --fab-action-height: 52px;
+  --fab-primary-glow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.project-page .pp-fab .fab-action {
+  padding: 0 var(--dt-spacing-8);
+  font-size: var(--dt-typography-fontSize-base);
 }
 
 /* Reserve room so the last section never sits under the bar. */
@@ -861,10 +801,8 @@
    transparency turns the glass into ink (or the overlay nearly opaque) and
    drops the blur; more contrast does the same and draws the edges. */
 @media (prefers-reduced-transparency: reduce) {
-  .project-page .pp-figure .cap,
   .project-page .pp-shot .tag,
   .project-page .pp-drag-hint,
-  .project-page .pp-craft,
   .project-page .pp-lightbox .lb-btn {
     background: var(--dt-color-base-ink);
     backdrop-filter: none;
@@ -876,10 +814,8 @@
 }
 
 @media (prefers-contrast: more) {
-  .project-page .pp-figure .cap,
   .project-page .pp-shot .tag,
   .project-page .pp-drag-hint,
-  .project-page .pp-craft,
   .project-page .pp-lightbox .lb-btn {
     background: var(--dt-color-base-ink);
     backdrop-filter: none;

@@ -1,4 +1,4 @@
-// Regenerates src/data/matchItems.json and the match.items.* i18n keys in
+// Regenerates src/data/matchItems.json, src/data/imageSizes.json and the match.items.* i18n keys in
 // src/i18n/{en,it,dk}.json from the markdown files in content/projects/.
 // The markdown files are the SOURCE OF TRUTH for all project data: never edit
 // the generated targets by hand.
@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 import {
   LANGS,
   META_FIELDS,
@@ -166,7 +167,7 @@ let changed = false
 const sameText = (a, b) => a.replace(/\r\n/g, '\n') === b.replace(/\r\n/g, '\n')
 
 function writeTarget(path, output, label) {
-  const current = readFileSync(path, 'utf8')
+  const current = existsSync(path) ? readFileSync(path, 'utf8') : ''
   if (sameText(current, output)) return
   changed = true
   if (checkOnly) {
@@ -180,6 +181,33 @@ function writeTarget(path, output, label) {
 }
 
 writeTarget(matchItemsPath, matchItemsOut, 'src/data/matchItems.json')
+
+// ---------------------------------------------------------------------------
+// 3b. Generate imageSizes.json: [width, height] of every project image, so a
+//     case study can give each frame the picture's own ratio before it loads
+//     (no crop to a fixed ratio, no layout shift when it arrives).
+// ---------------------------------------------------------------------------
+
+const imageSizes = {}
+for (const { meta } of projects) {
+  for (const url of meta.imageUrls) {
+    const file = join(root, 'public', url)
+    if (!existsSync(file) || url in imageSizes) continue
+    const { width, height } = await sharp(file).metadata()
+    imageSizes[url] = [width, height]
+  }
+}
+writeTarget(
+  join(root, 'src', 'data', 'imageSizes.json'),
+  // Written the way prettier prints it (the commit hook formats JSON), so the
+  // --check comparison does not flag its own output as stale.
+  '{\n' +
+    Object.entries(imageSizes)
+      .map(([url, [w, h]]) => `  ${JSON.stringify(url)}: [${w}, ${h}]`)
+      .join(',\n') +
+    '\n}\n',
+  'src/data/imageSizes.json',
+)
 
 for (const lang of LANGS) {
   const path = join(root, 'src', 'i18n', `${lang}.json`)

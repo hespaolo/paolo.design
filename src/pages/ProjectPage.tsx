@@ -8,7 +8,6 @@ import { useI18n } from '../i18n'
 import matchItemsData from '../data/matchItems.json'
 import { buildSwipeItem, type MatchItemData } from '../utils/buildSwipeItem'
 import { renderRichText } from '../utils/renderRichText'
-import { getMailtoUrl } from '../config/contact'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { trackClick } from '../utils/analytics'
 import Chip from '../components/ui/Chip'
@@ -20,7 +19,7 @@ import SiteChoicePopover from '../components/project/SiteChoicePopover'
 import { getProjectSiteLinks } from '../config/projectSiteLinks'
 import { projectOgImage } from '../utils/seo'
 import type { FloatingAction } from '../components/common/FloatingActionBar'
-import { ExternalArrowIcon, MailIcon } from '../components/ui/icons'
+import { ExternalArrowIcon } from '../components/ui/icons'
 import Eyebrow from '../components/ui/Eyebrow'
 import './ProjectPage.css'
 
@@ -76,13 +75,10 @@ const ProjectPageContent = memo(
     }, [data, t])
 
     // Hero consumes images[0]; chapters draw from the rest, one each while
-    // supply lasts. flip alternates only among chapters that have media.
+    // supply lasts.
     const chapterMedia = useMemo(() => {
       const pool = images.slice(1)
-      let mediaCount = 0
-      return chapters.map((_, i) =>
-        pool[i] ? { src: pool[i], lightboxIndex: i + 1, flip: mediaCount++ % 2 === 1 } : null,
-      )
+      return chapters.map((_, i) => (pool[i] ? { src: pool[i], lightboxIndex: i + 1 } : null))
     }, [chapters, images])
 
     // What each image shows, as far as the page knows: the cover is the project,
@@ -116,7 +112,10 @@ const ProjectPageContent = memo(
     const { scrollYProgress } = useScroll()
     const progressSpring = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
-    // ---- scroll reveal (vanilla IO, site-wide pattern) --------------------
+    // ---- hero entrance (vanilla IO, site-wide pattern) ---------------------
+    // Only the hero carries .reveal now. Every paragraph and image used to fade
+    // up as it crossed the viewport, and a fast scroll outran them: the reader
+    // arrived at blank space that filled in behind the finger.
     useEffect(() => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.project-page .reveal'))
@@ -163,14 +162,6 @@ const ProjectPageContent = memo(
       }
     }, [lightbox, closeLightbox, stepLightbox])
 
-    const handleContactClick = useCallback(() => {
-      trackClick('project-page-contact', {
-        source: 'project-page-dock',
-        project_id: item.id,
-        project_name: data.title,
-      })
-    }, [item.id, data.title])
-
     const handleCtaClick = useCallback(() => {
       trackClick('project-page-cta', {
         source: 'project-page',
@@ -180,48 +171,38 @@ const ProjectPageContent = memo(
       })
     }, [item.id, data.title, data.companyLink])
 
-    /* The live-site action only exists for projects that shipped one, so the
-       tray genuinely goes from two buttons to one and back — that transition is
-       the reason FloatingActionBar animates its own width. */
+    /* The page has one action: open the project. Primary, alone, centred at the
+       bottom. A case study that shipped more than one live delivery cannot pick
+       a favourite silently, so there the button opens the chooser instead. */
     const actionBarItems = useMemo<FloatingAction[]>(() => {
-      const items: FloatingAction[] = []
-      if (data.companyLink) {
-        // A case study with more than one live delivery cannot have one button
-        // that silently picks a favourite: there the button opens the chooser.
-        items.push(
-          siteLinks
-            ? {
-                id: 'open-site',
-                label: t('project.cta.open_site'),
-                ariaLabel: t('project.site_choice.title'),
-                onClick: event => {
-                  handleCtaClick()
-                  siteChoiceOrigin.current = { x: event.clientX, y: event.clientY }
-                  setSiteChoiceOpen(open => !open)
-                },
-                icon: <ExternalArrowIcon />,
-              }
-            : {
-                id: 'open-site',
-                label: t('project.cta.open_site'),
-                ariaLabel: `${t('project.cta.open_site')}: ${data.company}`,
-                href: data.companyLink,
-                external: true,
-                onClick: handleCtaClick,
-                icon: <ExternalArrowIcon />,
+      if (!data.companyLink) return []
+      const label = t('project.cta.open_project')
+      return [
+        siteLinks
+          ? {
+              id: 'open-project',
+              label,
+              ariaLabel: t('project.site_choice.title'),
+              tone: 'primary',
+              onClick: event => {
+                handleCtaClick()
+                siteChoiceOrigin.current = { x: event.clientX, y: event.clientY }
+                setSiteChoiceOpen(open => !open)
               },
-        )
-      }
-      items.push({
-        id: 'contact',
-        label: t('project.cta.contact'),
-        tone: 'primary',
-        href: getMailtoUrl(),
-        onClick: handleContactClick,
-        icon: <MailIcon />,
-      })
-      return items
-    }, [data.companyLink, data.company, siteLinks, t, handleCtaClick, handleContactClick])
+              icon: <ExternalArrowIcon />,
+            }
+          : {
+              id: 'open-project',
+              label,
+              ariaLabel: `${label}: ${data.company}`,
+              tone: 'primary',
+              href: data.companyLink,
+              external: true,
+              onClick: handleCtaClick,
+              icon: <ExternalArrowIcon />,
+            },
+      ]
+    }, [data.companyLink, data.company, siteLinks, t, handleCtaClick])
 
     const { description, role, duration, technologies, achievements } = data.projectDetails ?? {}
 
@@ -274,7 +255,7 @@ const ProjectPageContent = memo(
         {/* ---- INTRO STATEMENT ---- */}
         {description && (
           <section className="pp-intro">
-            <p className="reveal">{renderRichText(description)}</p>
+            <p>{renderRichText(description)}</p>
           </section>
         )}
 
@@ -288,8 +269,6 @@ const ProjectPageContent = memo(
               content={chapter.content}
               image={chapterMedia[i]?.src}
               imageAlt={chapterMedia[i] ? imageAlts[chapterMedia[i]!.lightboxIndex] : undefined}
-              flip={chapterMedia[i]?.flip}
-              caption={`${String(i + 1).padStart(2, '0')} · ${data.title}`}
               onOpenImage={
                 chapterMedia[i] ? () => setLightbox(chapterMedia[i]!.lightboxIndex) : undefined
               }
@@ -301,30 +280,38 @@ const ProjectPageContent = memo(
 
         {/* ---- APPROACH & CRAFT ---- */}
         {(role || (technologies && technologies.length > 0)) && (
-          <section className="pp-craft reveal">
-            <h2>{t('project.step.role')}</h2>
-            {role && <p>{renderRichText(role)}</p>}
-            {technologies && technologies.length > 0 && (
-              <div className="l3-chips" aria-label={t('match.expanded.section.technologies')}>
-                {technologies.map((c, n) => (
-                  <Chip key={n} variant="tech" className="l3-chip">
-                    {c}
-                  </Chip>
-                ))}
-              </div>
-            )}
+          <section className="pp-craft pp-split">
+            <header className="pp-split-head">
+              <h2>{t('project.step.role')}</h2>
+            </header>
+            <div className="pp-split-body">
+              {role && <p>{renderRichText(role)}</p>}
+              {technologies && technologies.length > 0 && (
+                <div className="l3-chips" aria-label={t('match.expanded.section.technologies')}>
+                  {technologies.map((c, n) => (
+                    <Chip key={n} variant="tech" className="l3-chip">
+                      {c}
+                    </Chip>
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
         )}
 
         {/* ---- OUTCOME ---- */}
         {achievements && achievements.length > 0 && (
-          <section className="pp-outcome reveal">
-            <h2>{t('project.step.outcome')}</h2>
-            <ul className={`l3-list${achievements.length >= 4 ? ' is-cols' : ''}`}>
-              {achievements.map((li, n) => (
-                <li key={n}>{renderRichText(li)}</li>
-              ))}
-            </ul>
+          <section className="pp-outcome pp-split">
+            <header className="pp-split-head">
+              <h2>{t('project.step.outcome')}</h2>
+            </header>
+            <div className="pp-split-body">
+              <ul className="l3-list">
+                {achievements.map((li, n) => (
+                  <li key={n}>{renderRichText(li)}</li>
+                ))}
+              </ul>
+            </div>
           </section>
         )}
 
@@ -458,7 +445,7 @@ const ProjectPageContent = memo(
           actions={actionBarItems}
           hidden={lightbox !== null}
           className="pp-fab"
-          ariaLabel={t('project.cta.contact')}
+          ariaLabel={t('project.cta.open_project')}
         />
       </div>
     )

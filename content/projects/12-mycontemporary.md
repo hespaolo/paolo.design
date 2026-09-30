@@ -12,6 +12,10 @@ client: null
 teamSize: 1
 imageUrls:
   - "/matchprojects/12mycontemporary/myContemporary.webp"
+  - "/matchprojects/12mycontemporary/01-wall-desktop.webp"
+  - "/matchprojects/12mycontemporary/02-artwork-desktop.webp"
+  - "/matchprojects/12mycontemporary/03-search-kusama.webp"
+  - "/matchprojects/12mycontemporary/04-audio-guide.webp"
 ---
 
 # EN

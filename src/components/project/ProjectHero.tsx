@@ -1,8 +1,11 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { useState } from 'react'
 import LangLink from '../common/LangLink'
 import Eyebrow from '../ui/Eyebrow'
-import { getResponsiveImageProps } from '../../utils/imageVariants'
+import { getMidVariantUrl, getResponsiveImageProps } from '../../utils/imageVariants'
+import { imageRatio } from './ProjectFigure'
+
+/** Frame ratio of the lead image on desktop (16:10); phones use 4:5, see the CSS. */
+const FRAME_RATIO = 16 / 10
 
 export interface ProjectHeroProps {
   title: string
@@ -21,8 +24,13 @@ export interface ProjectHeroProps {
 
 /**
  * Editorial hero: back link, masked display title, lede, meta row and the
- * project's lead image settling (scale 1.12 → 1) as it enters view. Actions
- * live in the page's persistent bottom bar, not here.
+ * project's lead image. The title rising out of its mask is the page's one
+ * entrance; the image used to zoom with the scroll as well, which lagged
+ * behind the finger on a phone.
+ *
+ * A cover close to the frame's shape fills it. One that is not (a phone
+ * screenshot, a poster) is shown whole, over a blurred copy of itself, instead
+ * of being cut down to its middle.
  */
 const ProjectHero = ({
   title,
@@ -37,30 +45,24 @@ const ProjectHero = ({
   onOpenImage,
   t,
 }: ProjectHeroProps) => {
-  const imgRef = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'start 35%'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1.12, 1])
-  const y = useTransform(scrollYProgress, [0, 1], [40, 0])
+  const [loaded, setLoaded] = useState(false)
+  const ratio = image ? imageRatio(image) : undefined
+  const fits = ratio === undefined || Math.abs(Math.log(ratio / FRAME_RATIO)) < 0.2
 
   return (
     <header className="pp-hero">
       <div className="pp-hero-inner">
         {/* Ask ScrollMemory (App.tsx) to put the home page back where it was
             when the project was opened, instead of landing on the hero. */}
-        <LangLink to="/home" state={{ restoreScroll: true }} className="pp-back reveal">
+        <LangLink to="/home" state={{ restoreScroll: true }} className="pp-back">
           ← {t('project.back')}
         </LangLink>
         <div className="glow" aria-hidden="true" />
         <h1 className="reveal pp-mask" data-d="1">
           <span className="pp-mask-inner">{title}</span>
         </h1>
-        {subtitle && (
-          <p className="pp-lede reveal" data-d="2">
-            {subtitle}
-          </p>
-        )}
-        <div className="pp-metarow reveal" data-d="3">
+        {subtitle && <p className="pp-lede">{subtitle}</p>}
+        <div className="pp-metarow">
           {context && (
             <div>
               <Eyebrow variant="meta" className="pp-meta-k">
@@ -115,14 +117,25 @@ const ProjectHero = ({
       </div>
 
       {image && (
-        <div ref={imgRef} className="pp-heroimg reveal" data-d="4">
+        <div className={`pp-heroimg${fits ? '' : ' is-contained'}`}>
           <button type="button" className="pp-figure-btn" onClick={onOpenImage} aria-label={title}>
-            <motion.img
+            {!fits && (
+              <span
+                className="pp-heroimg-backdrop"
+                aria-hidden="true"
+                style={{ backgroundImage: `url("${encodeURI(getMidVariantUrl(image))}")` }}
+              />
+            )}
+            <img
               {...getResponsiveImageProps(image, { sizes: '(max-width: 860px) 100vw, 1200px' })}
               alt={title}
               decoding="async"
               fetchPriority="high"
-              style={reduce ? undefined : { scale, y }}
+              className={loaded ? 'is-loaded' : undefined}
+              onLoad={() => setLoaded(true)}
+              ref={img => {
+                if (img?.complete && img.naturalWidth > 0 && !loaded) setLoaded(true)
+              }}
             />
           </button>
         </div>
