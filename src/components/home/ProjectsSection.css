@@ -680,33 +680,46 @@
   }
 }
 
-/* ───────────────────────── Mobile: mosaic instead of accordion ─────────────────────────
-   The accordion showed one project at 400px and the other seven as 80px spines
-   with a random slice of a screenshot in them — a list you had to open one item
-   at a time to read. A mosaic shows all eight at once, and the alternating
-   wide/narrow rhythm keeps it from reading as a plain grid.
-   Tapping a tile opens the fullscreen overview, so there is no open state left. */
+/* ───────────────────────── Mobile: swipeable highlights + "show more" ─────────────────────────
+   The mosaic showed all nine at once and ran two and a half screens tall. Now the
+   first MOBILE_HIGHLIGHTS (ProjectsSection.tsx) sit in one row that scrolls
+   sideways with the platform's own snapping, the next card peeking in at the
+   edge so the row reads as swipeable, and the rest wait behind a button that
+   opens a small grid. Native overflow scrolling, not a drag handler: a phone
+   flicks it with its own physics and the page scroll is never captured.
+   Tapping a card opens the case study, so there is no open state. */
 
 @media (max-width: 1023px) {
   .ws-panels {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-direction: row;
     gap: var(--dt-spacing-3);
     height: auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--dt-spacing-4);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ws-panels::-webkit-scrollbar {
+    display: none;
   }
 
   .ws-panel {
+    /* 80% on a phone so the next card peeks in; capped so a tablet does not
+       get 600px-wide posters */
+    flex: 0 0 min(80%, 360px);
     height: auto;
     aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
     transition: transform var(--dt-transition-duration-medium) var(--dt-transition-easing-cubic);
   }
 
-  /* Every first and fourth tile runs full width: the pattern repeats every four
-     projects, so the grid never leaves a hole at the end. */
-  .ws-panel:nth-child(4n + 1),
-  .ws-panel:nth-child(4n) {
-    grid-column: span 2;
-    aspect-ratio: 16 / 9;
+  /* past the highlights: they live in the grid below */
+  .ws-panel:nth-child(n + 6) {
+    display: none;
   }
 
   /* the accordion's open state has no meaning here */
@@ -731,19 +744,84 @@
   }
 
   .ws-panel-spine {
-    font-size: var(--dt-typography-fontSize-base);
-    padding: var(--dt-spacing-4);
-  }
-
-  .ws-panel:nth-child(4n + 1) .ws-panel-spine,
-  .ws-panel:nth-child(4n) .ws-panel-spine {
     font-size: var(--dt-typography-fontSize-lg);
     padding: var(--dt-spacing-5);
+  }
+
+  .ws-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--dt-spacing-5);
+    padding: var(--dt-spacing-3) var(--dt-spacing-5) 0;
+  }
+
+  .ws-more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--dt-spacing-3);
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .ws-more-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--dt-border-radius-card);
+    overflow: hidden;
+    background: var(--dt-color-base-black);
+    color: var(--dt-color-base-white);
+    text-decoration: none;
+    transition: transform var(--dt-transition-duration-medium) var(--dt-transition-easing-cubic);
+  }
+
+  .ws-more-card:active {
+    transform: scale(0.98);
+  }
+
+  .ws-more-card:focus-visible {
+    outline: 2px solid var(--dt-color-base-black);
+    outline-offset: 3px;
+  }
+
+  .ws-more-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .ws-more-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--dt-gradient-overlay-strong), transparent 60%);
+  }
+
+  .ws-more-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--dt-spacing-4);
+    font-family: var(--dt-typography-fontFamily-heading);
+    font-weight: var(--dt-typography-fontWeight-extrabold);
+    font-size: var(--dt-typography-fontSize-base);
+    letter-spacing: var(--dt-typography-letterSpacing-tight);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-more {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ws-panel:active {
+  .ws-panel:active,
+  .ws-more-card:active {
     transform: none;
   }
 }

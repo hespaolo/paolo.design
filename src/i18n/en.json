@@ -60,6 +60,8 @@
   "home.projects.subtitle.other.https": "HTTPS://",
   "home.projects.view.websites": "Websites",
   "home.projects.view.other": "Everything else",
+  "home.projects.showMore": "Show the other {n}",
+  "home.projects.showLess": "Show less",
   "home.contacts.title": "CONTACT",
   "home.contacts.marquee.0": "DM me",
   "home.contacts.marquee.1": "Write an email",

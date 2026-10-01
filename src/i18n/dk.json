@@ -60,6 +60,8 @@
   "home.projects.subtitle.other.https": "HTTPS://",
   "home.projects.view.websites": "Websites",
   "home.projects.view.other": "Alt det andet",
+  "home.projects.showMore": "Vis de andre {n}",
+  "home.projects.showLess": "Vis færre",
   "home.contacts.title": "KONTAKT",
   "home.contacts.marquee.0": "Send mig en DM",
   "home.contacts.marquee.1": "Skriv en e-mail",

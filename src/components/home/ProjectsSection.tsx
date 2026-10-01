@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
-import { gsap } from '../../utils/gsapScroll'
+import { gsap, ScrollTrigger } from '../../utils/gsapScroll'
 import { useI18n } from '../../i18n'
 import matchItemsData from '../../data/matchItems.json'
 import { trackClick } from '../../utils/analytics'
@@ -13,6 +13,7 @@ import SegmentedControl from '../ui/SegmentedControl'
 import BentoCover from './BentoCover'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { ExternalArrowIcon } from '../ui/icons'
+import Button from '../common/Button'
 import type { MatchItemData } from '../../utils/buildSwipeItem'
 import './ProjectsSection.css'
 
@@ -21,11 +22,15 @@ type MatchItem = MatchItemData
 const matchItems = matchItemsData as MatchItem[]
 
 // Carousel order: 1 corners (paid client work, CMS), 2 smartgreen (brand book
-// and site for a real team), 3 nana, 4 nobs (umbrella case study),
-// 5 paolo.design, 6 aurora, 7 chess-3d, 8 my contemporary, 9 orologiaio e orafa.
+// and site for a real team), 3 aurora, 4 nobs (umbrella case study),
+// 5 chess-3d, 6 nana, 7 paolo.design, 8 my contemporary, 9 orologiaio e orafa.
 // Listed explicitly on purpose: an id missing from here gets indexOf === -1 and
 // silently sorts to the front.
-const CAROUSEL_ORDER_IDS = [17, 20, 18, 3, 16, 15, 13, 12, 14]
+const CAROUSEL_ORDER_IDS = [17, 20, 15, 3, 13, 18, 16, 12, 14]
+
+// Mobile shows the first few as a swipeable row and keeps the rest behind a
+// "show more" grid: nine stacked tiles were two and a half screens of scrolling.
+const MOBILE_HIGHLIGHTS = 5
 
 const websiteMatchProjects = matchItems
   .filter(item => item.showInHome && item.homeSection === 'websites')
@@ -93,6 +98,7 @@ const ProjectsSection = memo(() => {
     () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches,
   )
   const [openPanel, setOpenPanel] = useState(hoverCapable ? 0 : -1)
+  const [showMore, setShowMore] = useState(false)
   const [view, setView] = useState<ProjectView>('websites')
   const [shown, setShown] = useState<ProjectView>('websites')
   // Shared counter driving every bento cover's cross-fade.
@@ -100,6 +106,17 @@ const ProjectsSection = memo(() => {
   const [docVisible, setDocVisible] = useState(
     () => typeof document === 'undefined' || !document.hidden,
   )
+
+  // Opening the mobile grid makes the section taller: the fade below measured
+  // the old height, so without a refresh the new tiles sit in its fade-out.
+  const moreToggled = useRef(false)
+  useEffect(() => {
+    if (!moreToggled.current) {
+      moreToggled.current = true
+      return
+    }
+    ScrollTrigger.refresh()
+  }, [showMore])
 
   // Scroll-scrubbed parallax fade (GSAP): in at the section's entry, full
   // through the middle, out toward the exit. Geometry mirrors the previous
@@ -332,6 +349,62 @@ const ProjectsSection = memo(() => {
                 </Link>
               ))}
             </div>
+
+            {/* Mobile only (hidden from 1024px up, where the accordion shows all
+                nine): the projects past the highlights, as a small grid. */}
+            {websiteMatchProjects.length > MOBILE_HIGHLIGHTS && (
+              <div className="ws-more">
+                {showMore && (
+                  <div className="ws-more-grid" id="ws-more-grid">
+                    {websiteMatchProjects.slice(MOBILE_HIGHLIGHTS).map(project => (
+                      <Link
+                        key={project.id}
+                        to={`/${lang}/project/${project.id}`}
+                        className="ws-more-card"
+                        onClick={() => trackProjectClick(project, 'projects-more')}
+                      >
+                        <img
+                          className="ws-more-image"
+                          {...getResponsiveImageProps(project.imageUrls[0], {
+                            sizes: '50vw',
+                          })}
+                          style={
+                            project.coverPosition
+                              ? { objectPosition: project.coverPosition }
+                              : undefined
+                          }
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                        />
+                        <span className="ws-more-overlay" aria-hidden="true" />
+                        <span className="ws-more-title">
+                          {t(`match.items.${project.id}.title`)}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                <Button
+                  variant="outline-light"
+                  size="sm"
+                  className="ws-more-toggle"
+                  aria-expanded={showMore}
+                  aria-controls="ws-more-grid"
+                  trackingLabel={showMore ? 'projects-show-less' : 'projects-show-more'}
+                  onClick={() => setShowMore(v => !v)}
+                >
+                  {showMore
+                    ? t('home.projects.showLess')
+                    : t('home.projects.showMore').replace(
+                        '{n}',
+                        String(websiteMatchProjects.length - MOBILE_HIGHLIGHTS),
+                      )}
+                </Button>
+              </div>
+            )}
           </motion.div>
 
           <motion.div
