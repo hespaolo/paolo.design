@@ -20,12 +20,12 @@ type MatchItem = MatchItemData
 
 const matchItems = matchItemsData as MatchItem[]
 
-// Carousel order: 1 corners (paid client work, CMS), 2 nana, 3 nobs (umbrella
-// case study), 4 paolo.design, 5 aurora, 6 chess-3d, 7 my contemporary,
-// 8 orologiaio e orafa.
+// Carousel order: 1 corners (paid client work, CMS), 2 smartgreen (brand book
+// and site for a real team), 3 nana, 4 nobs (umbrella case study),
+// 5 paolo.design, 6 aurora, 7 chess-3d, 8 my contemporary, 9 orologiaio e orafa.
 // Listed explicitly on purpose: an id missing from here gets indexOf === -1 and
 // silently sorts to the front.
-const CAROUSEL_ORDER_IDS = [17, 18, 3, 16, 15, 13, 12, 14]
+const CAROUSEL_ORDER_IDS = [17, 20, 18, 3, 16, 15, 13, 12, 14]
 
 const websiteMatchProjects = matchItems
   .filter(item => item.showInHome && item.homeSection === 'websites')
@@ -302,6 +302,9 @@ const ProjectsSection = memo(() => {
                     {...getResponsiveImageProps(project.imageUrls[0], {
                       sizes: '(max-width: 767px) 100vw, 720px',
                     })}
+                    style={
+                      project.coverPosition ? { objectPosition: project.coverPosition } : undefined
+                    }
                     alt=""
                     aria-hidden="true"
                     loading="lazy"

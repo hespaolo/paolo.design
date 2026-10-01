@@ -12,6 +12,7 @@ client: null
 teamSize: 5
 imageUrls:
   - "/matchprojects/15aurora/aurora_thumbnail.webp"
+coverPosition: "center"
 ---
 
 # EN

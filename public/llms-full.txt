@@ -734,6 +734,49 @@ See the two videos on the TV of my room: https://www.paolo.design/en/art
 
 ---
 
+## Project: SmartGreen
+
+**URL**: https://www.paolo.design/en/project/20
+**Subtitle**: Brand and website for the agritech team of Politecnico di Torino.
+**Year**: 2026 · **Context**: Client work · **Client**: SmartGreen · **Team**: Solo
+**Live**: SMARTGREEN.TO — https://www.smartgreen.to
+
+**SmartGreen** is the student team at Politecnico di Torino that grows food without soil, and studies how to grow it on Mars. I designed the brand book and then the site, so the same hands drew the logo and wrote the code.
+
+**Role**: Brand designer and design engineer: brand book, logos, art direction, and the bilingual website from design to deploy.
+
+### The team
+
+A group of students, a lab at the Politecnico and a simple question: can you grow well without soil, in a city, with what you find in a lab? Today the team runs hydroponic greenhouses and studies simulated Martian soil. The site has to speak to two audiences at once: **students** who might join, and **companies** who might build something with them.
+
+### One brand, three marks
+
+I started from the brand book. **SmartGreen** is the parent brand, with a rounded mark and a serif wordmark. **Terra** and **Space** are the two research units, each with its own ground and its own colour: moss for the Earth, brown and sand for Mars. Space even has a pointy version of the mark. On the site, the Space pages take over the whole document, navbar and footer included, so *the two marks are never on screen together*.
+
+### One light world
+
+No alternating dark and light bands. The whole site sits on one pale ground, with photography, video and the two units living inside **rounded panels** set into the page, and a film grain over everything. The reference was the calm of Dia and Arc, applied to a team that works with its hands: trays, tents, strawberries, notebooks.
+
+### Nothing invented
+
+A student team's site is easy to fill with numbers nobody can prove. So the rule became code. The greenhouse dashboard ships with sample data and **says so in a band at the top**. The water saving figure from the brand book stays off the site: a check fails the build if any page uses it before the team states what it is compared to.
+
+### Fast, on a phone
+
+The visitors arrive from a link, on a phone, with two minutes. The hero carries a growth timelapse that loads **after** the first image, so the page measured the same with and without it: 2.5 seconds to the main image on mobile, a performance score of 97. The menu is a drawer that follows the finger and lands with a spring.
+
+Visit smartgreen.to: https://www.smartgreen.to
+
+**Tools and disciplines**: Brand identity, Web design, Next.js, TypeScript.
+
+**Highlights**:
+- A 27 page brand book, then a site built on it
+- Three marks that never share a surface
+- Bilingual IT/EN, with identical keys checked at build
+- A hero video that costs nothing on load time
+
+---
+
 ## Services and pricing
 
 Starting prices, VAT excluded. The final quote depends on the size of the project. For work outside Italy there is a dedicated rate.

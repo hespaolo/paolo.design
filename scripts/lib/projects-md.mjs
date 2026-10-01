@@ -19,6 +19,13 @@ export const META_FIELDS = [
   'imageUrls',
 ]
 
+// Frontmatter fields a project may leave out. Written to matchItems.json only
+// when present, so the generated file does not grow a null on every project.
+//   coverPosition  CSS object-position for the cover on the home cards. The
+//                  default there is "center top", right for screenshots; a
+//                  cover that is a centred logo needs "center".
+export const OPTIONAL_META_FIELDS = ['coverPosition']
+
 export const CONTEXTS = ['client', 'internship', 'academic', 'personal', 'hackathon']
 export const HOME_SECTIONS = ['websites', 'other', null]
 
@@ -80,6 +87,9 @@ export function serializeFrontmatter(meta) {
     } else {
       lines.push(`${field}: ${serializeScalar(value)}`)
     }
+  }
+  for (const field of OPTIONAL_META_FIELDS) {
+    if (meta[field] !== undefined) lines.push(`${field}: ${serializeScalar(meta[field])}`)
   }
   lines.push('---')
   return lines.join('\n')

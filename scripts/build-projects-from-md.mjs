@@ -11,6 +11,7 @@ import sharp from 'sharp'
 import {
   LANGS,
   META_FIELDS,
+  OPTIONAL_META_FIELDS,
   CONTEXTS,
   HOME_SECTIONS,
   MAX_LIST_ITEMS,
@@ -147,7 +148,11 @@ projects.sort((a, b) => a.meta.id - b.meta.id)
 // ---------------------------------------------------------------------------
 
 const matchItems = projects.map(({ meta }) =>
-  Object.fromEntries(META_FIELDS.map(field => [field, meta[field]])),
+  Object.fromEntries(
+    [...META_FIELDS, ...OPTIONAL_META_FIELDS.filter(field => meta[field] !== undefined)].map(
+      field => [field, meta[field]],
+    ),
+  ),
 )
 const matchItemsPath = join(root, 'src', 'data', 'matchItems.json')
 const matchItemsOut = JSON.stringify(matchItems, null, 2) + '\n'

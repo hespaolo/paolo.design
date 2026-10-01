@@ -32,6 +32,7 @@ Every case study also exists at `/it/project/{id}` and `/dk/project/{id}`.
 - [Corners Torino](https://www.paolo.design/en/project/17): Corporate catering, with menus the client updates from a CMS.
 - [NANA](https://www.paolo.design/en/project/18): Grandparents for rent, grandchildren for rent.
 - [NUCLEO x Club Silencio](https://www.paolo.design/en/project/19): Visuals for two museums in Turin, MRSN and Camera
+- [SmartGreen](https://www.paolo.design/en/project/20): Brand and website for the agritech team of Politecnico di Torino.
 
 ## Experimental pages
 

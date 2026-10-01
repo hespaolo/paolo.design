@@ -93,6 +93,9 @@ HOW THIS WORKS
     client       client name or null
     teamSize     number
     imageUrls    list of paths under public/ (first one is the cover)
+- Optional frontmatter:
+    coverPosition  CSS object-position of the cover on the home cards
+                   (default "center top", for screenshots; "center" for a centred logo)
 - Language sections: # EN, # IT, # DK — all three required.
 - Fields per language: Title (required), Subtitle, Meta description, Description, Role, Duration,
   Technologies / Achievements / Hobbies (bullet lists, max 10 each),

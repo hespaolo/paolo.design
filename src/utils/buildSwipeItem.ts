@@ -15,6 +15,8 @@ export interface MatchItemData {
   client: string | null
   teamSize: number
   imageUrls: string[]
+  /** CSS object-position for the cover on the home cards; absent means "center top". */
+  coverPosition?: string
 }
 
 type Translate = (key: string) => string

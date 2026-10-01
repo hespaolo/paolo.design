@@ -281,7 +281,8 @@
     "teamSize": 5,
     "imageUrls": [
       "/matchprojects/15aurora/aurora_thumbnail.webp"
-    ]
+    ],
+    "coverPosition": "center"
   },
   {
     "id": 16,
@@ -366,5 +367,30 @@
       "/matchprojects/19nucleo/07-crowd-haze.webp",
       "/matchprojects/19nucleo/08-dmx-node.webp"
     ]
+  },
+  {
+    "id": 20,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "SMARTGREEN.TO",
+    "companyLink": "https://www.smartgreen.to",
+    "context": "client",
+    "client": "SmartGreen",
+    "teamSize": 1,
+    "imageUrls": [
+      "/matchprojects/20smartgreen/00-cover.webp",
+      "/matchprojects/20smartgreen/01-home-hero.webp",
+      "/matchprojects/20smartgreen/02-tre-marchi.webp",
+      "/matchprojects/20smartgreen/07-mobile-marchi.webp",
+      "/matchprojects/20smartgreen/03-terra-space.webp",
+      "/matchprojects/20smartgreen/04-progetti.webp",
+      "/matchprojects/20smartgreen/05-serre.webp",
+      "/matchprojects/20smartgreen/06-spazio.webp",
+      "/matchprojects/20smartgreen/08-mobile-pagine.webp"
+    ],
+    "coverPosition": "center"
   }
 ]
