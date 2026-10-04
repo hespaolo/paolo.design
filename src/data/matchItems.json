@@ -392,5 +392,30 @@
       "/matchprojects/20smartgreen/08-mobile-pagine.webp"
     ],
     "coverPosition": "center"
+  },
+  {
+    "id": 21,
+    "year": 2026,
+    "showInMatch": true,
+    "showInHome": true,
+    "homeSection": "websites",
+    "category": null,
+    "company": "SENZA FRIZIONI",
+    "companyLink": "https://senza-frizioni.onrender.com",
+    "context": "academic",
+    "client": null,
+    "teamSize": 1,
+    "imageUrls": [
+      "/matchprojects/21senzafrizioni/00-cover.webp",
+      "/matchprojects/21senzafrizioni/05-slide-56km.webp",
+      "/matchprojects/21senzafrizioni/06-slide-33-operatori.webp",
+      "/matchprojects/21senzafrizioni/01-onboarding.webp",
+      "/matchprojects/21senzafrizioni/03-ricerca.webp",
+      "/matchprojects/21senzafrizioni/04-pass-viaggi.webp",
+      "/matchprojects/21senzafrizioni/02-prototipo-desktop.webp",
+      "/matchprojects/21senzafrizioni/07-slide-2030.webp",
+      "/matchprojects/21senzafrizioni/08-slide-operatori.webp"
+    ],
+    "coverPosition": "center"
   }
 ]

@@ -33,6 +33,7 @@ Every case study also exists at `/it/project/{id}` and `/dk/project/{id}`.
 - [NANA](https://www.paolo.design/en/project/18): Grandparents for rent, grandchildren for rent.
 - [NUCLEO x Club Silencio](https://www.paolo.design/en/project/19): Visuals for two museums in Turin, MRSN and Camera
 - [SmartGreen](https://www.paolo.design/en/project/20): Brand and website for the agritech team of Politecnico di Torino.
+- [Senza Frizioni](https://www.paolo.design/en/project/21): Every European train in one app, one payment, one ticket.
 
 ## Experimental pages
 

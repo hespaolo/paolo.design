@@ -23,10 +23,11 @@ const matchItems = matchItemsData as MatchItem[]
 
 // Carousel order: 1 corners (paid client work, CMS), 2 smartgreen (brand book
 // and site for a real team), 3 aurora, 4 nobs (umbrella case study),
-// 5 chess-3d, 6 nana, 7 paolo.design, 8 my contemporary, 9 orologiaio e orafa.
+// 5 chess-3d, 6 nana, 7 senza frizioni, 8 paolo.design, 9 my contemporary,
+// 10 orologiaio e orafa.
 // Listed explicitly on purpose: an id missing from here gets indexOf === -1 and
 // silently sorts to the front.
-const CAROUSEL_ORDER_IDS = [17, 20, 15, 3, 13, 18, 16, 12, 14]
+const CAROUSEL_ORDER_IDS = [17, 20, 15, 3, 13, 18, 21, 16, 12, 14]
 
 // Mobile shows the first few as a swipeable row and keeps the rest behind a
 // "show more" grid: nine stacked tiles were two and a half screens of scrolling.
