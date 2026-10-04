@@ -2,6 +2,10 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { preloadImage } from '../../utils/preload'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
+import { cardImageUrls } from '../../utils/buildSwipeItem'
+import { fitsFrame } from '../../utils/imageRatio'
+import { useFrameRatio } from '../../hooks/useFrameRatio'
+import MediaBackdrop from '../common/MediaBackdrop'
 import { useI18n } from '../../i18n'
 import type { ExpandOrigin, SwipeItem } from './types'
 
@@ -14,12 +18,14 @@ interface SwipeCardProps {
 const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
   const { t } = useI18n()
   const images = useMemo(
-    () => item.imageUrls || (item.imageUrl ? [item.imageUrl] : []),
-    [item.imageUrl, item.imageUrls],
+    () => cardImageUrls(item),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the image fields matter
+    [item.imageUrl, item.imageUrls, item.thumb],
   )
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set())
   const imageContainerRef = useRef<HTMLDivElement>(null)
+  const frameRatio = useFrameRatio(imageContainerRef)
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
 
   useEffect(() => {
@@ -192,14 +198,31 @@ const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
           return Array.from(indicesToRender).map(index => {
             const imageUrl = images[index]
             const isCurrent = index === currentImageIndex
+            // A landscape screenshot in this tall card would keep a third of
+            // itself: show it whole, over its own blur, like the case study hero.
+            const contained = !fitsFrame(imageUrl, frameRatio)
 
             return (
-              <div key={`${item.id}-${index}`} className="absolute inset-0">
+              <div key={`${item.id}-${index}`} className="absolute inset-0 overflow-hidden">
+                {loadedImages.has(index) && contained && (
+                  // Fades with its own image: the neighbouring slides stay
+                  // mounted, and an opaque backdrop would cover the current one.
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={{ opacity: isCurrent ? 1 : 0 }}
+                    animate={{ opacity: isCurrent ? 1 : 0 }}
+                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  >
+                    <MediaBackdrop src={imageUrl} />
+                  </motion.div>
+                )}
                 {loadedImages.has(index) ? (
                   <motion.img
                     {...getResponsiveImageProps(imageUrl)}
                     alt={`${item.title} - ${t('aria.image_number').replace('{number}', (index + 1).toString())}`}
-                    className="w-full h-full object-cover pointer-events-none"
+                    className={`relative w-full h-full pointer-events-none ${
+                      contained ? 'object-contain' : 'object-cover'
+                    }`}
                     // The first photo is the page's largest paint: lazy-loading it
                     // pushed LCP out by seconds on mobile.
                     loading={index === 0 ? 'eager' : 'lazy'}

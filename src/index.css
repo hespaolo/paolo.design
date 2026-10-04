@@ -49,6 +49,17 @@
       font-size: var(--dt-typography-fontSize-lg);
     }
   }
+
+  /* MediaBackdrop: blurred copy under a picture shown whole (contain) because
+     its shape is far from its frame's. Same values as the case study hero. */
+  .media-backdrop {
+    position: absolute;
+    inset: -12%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(48px) brightness(0.45) saturate(1.2);
+    pointer-events: none;
+  }
 }
 
 :root,

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import LangLink from '../common/LangLink'
 import Eyebrow from '../ui/Eyebrow'
 import { getMidVariantUrl, getResponsiveImageProps } from '../../utils/imageVariants'
-import { imageRatio } from './ProjectFigure'
+import { imageRatio } from '../../utils/imageRatio'
 
 /** Frame ratio of the lead image on desktop (16:10); phones use 4:5, see the CSS. */
 const FRAME_RATIO = 16 / 10

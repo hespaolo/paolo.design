@@ -5,6 +5,8 @@ export interface SwipeItem {
   title: string
   imageUrl?: string
   imageUrls?: string[]
+  /** Portrait image for the first slide of the card, in place of the cover. */
+  thumb?: string
   subtitle?: string
   description?: string
   year?: string | number

@@ -15,6 +15,7 @@ imageUrls:
   - "/matchprojects/11nike/the-space-race-2.webp"
   - "/matchprojects/11nike/the-space-race-3.webp"
   - "/matchprojects/11nike/the-space-race-4.webp"
+thumb: "/matchprojects/11nike/thumb.webp"
 ---
 
 # EN

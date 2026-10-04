@@ -1,5 +1,6 @@
 import { renderRichText } from '../../utils/renderRichText'
-import ProjectFigure, { imageRatio } from './ProjectFigure'
+import ProjectFigure from './ProjectFigure'
+import { imageRatio } from '../../utils/imageRatio'
 
 export interface ProjectChapterProps {
   index: number

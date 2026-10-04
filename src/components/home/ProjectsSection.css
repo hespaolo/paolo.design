@@ -454,8 +454,9 @@
 
 .bento-card-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--dt-spacing-3);
+  gap: var(--dt-spacing-2) var(--dt-spacing-3);
   margin-bottom: var(--dt-spacing-2);
 }
 

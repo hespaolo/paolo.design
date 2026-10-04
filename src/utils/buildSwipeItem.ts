@@ -17,6 +17,18 @@ export interface MatchItemData {
   imageUrls: string[]
   /** CSS object-position for the cover on the home cards; absent means "center top". */
   coverPosition?: string
+  /** Portrait 3:4 image that stands in for the cover on cards. */
+  thumb?: string
+}
+
+/**
+ * The images a card shows, in order: the portrait thumb in place of the 16:10
+ * cover when the project has one, then the rest. Cards are taller than wide,
+ * and a cover cut down to its middle loses the text at both sides.
+ */
+export function cardImageUrls(item: { imageUrls?: string[]; imageUrl?: string; thumb?: string }) {
+  const images = item.imageUrls ?? (item.imageUrl ? [item.imageUrl] : [])
+  return item.thumb ? [item.thumb, ...images.slice(1)] : images
 }
 
 type Translate = (key: string) => string
@@ -97,6 +109,7 @@ export function buildSwipeItem(itemData: MatchItemData, t: Translate): SwipeItem
     client: itemData.client,
     teamSize: itemData.teamSize,
     imageUrls: itemData.imageUrls,
+    thumb: itemData.thumb,
     projectDetails: {
       description: description !== descriptionKey ? description : undefined,
       role: role !== roleKey ? role : undefined,

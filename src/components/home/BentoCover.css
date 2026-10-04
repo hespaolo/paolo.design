@@ -3,17 +3,29 @@
 .bento-cover {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 
 .bento-cover-layer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 0;
+}
+
+.bento-cover-layer img {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
-  z-index: 0;
+}
+
+/* Shown whole over its blur (MediaBackdrop): its shape is far from the card's. */
+.bento-cover-layer.is-contained img {
+  object-fit: contain;
 }
 
 /* The photo being covered: fully opaque, no transition — it sits underneath. */

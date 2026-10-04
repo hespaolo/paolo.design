@@ -15,6 +15,7 @@ imageUrls:
   - "/matchprojects/18nana/02-landing-passi.webp"
   - "/matchprojects/18nana/03-landing-riconosciti.webp"
   - "/matchprojects/18nana/04-app.webp"
+thumb: "/matchprojects/18nana/thumb.webp"
 ---
 
 # EN

@@ -27,13 +27,7 @@ export default tseslint.config(
         {
           allowConstantExport: true,
           // Hooks and helpers that live next to their provider or component on purpose.
-          allowExportNames: [
-            'useI18n',
-            'useExpansion',
-            'imageRatio',
-            'nextOffset',
-            'PRICE_ROLL_BOUNDS',
-          ],
+          allowExportNames: ['useI18n', 'useExpansion', 'nextOffset', 'PRICE_ROLL_BOUNDS'],
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',

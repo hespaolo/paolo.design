@@ -24,7 +24,11 @@ export const META_FIELDS = [
 //   coverPosition  CSS object-position for the cover on the home cards. The
 //                  default there is "center top", right for screenshots; a
 //                  cover that is a centred logo needs "center".
-export const OPTIONAL_META_FIELDS = ['coverPosition']
+//   thumb          a portrait 3:4 image for the cards (home panels, the "more"
+//                  grid, the bento and the first slide of the Match card). The
+//                  cover is 16:10 for the case study hero and link previews,
+//                  and a card cut down to its middle loses the text at the sides.
+export const OPTIONAL_META_FIELDS = ['coverPosition', 'thumb']
 
 export const CONTEXTS = ['client', 'internship', 'academic', 'personal', 'hackathon']
 export const HOME_SECTIONS = ['websites', 'other', null]

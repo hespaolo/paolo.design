@@ -14,7 +14,7 @@ import BentoCover from './BentoCover'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { ExternalArrowIcon } from '../ui/icons'
 import Button from '../common/Button'
-import type { MatchItemData } from '../../utils/buildSwipeItem'
+import { cardImageUrls, type MatchItemData } from '../../utils/buildSwipeItem'
 import './ProjectsSection.css'
 
 type MatchItem = MatchItemData
@@ -108,16 +108,17 @@ const ProjectsSection = memo(() => {
     () => typeof document === 'undefined' || !document.hidden,
   )
 
-  // Opening the mobile grid makes the section taller: the fade below measured
-  // the old height, so without a refresh the new tiles sit in its fade-out.
-  const moreToggled = useRef(false)
+  // Opening the mobile grid, or swapping to the bento, changes the section's
+  // height: the fade below measured the old one, so without a refresh the new
+  // cards sit in its fade-out and read washed out while still mid-screen.
+  const heightChanged = useRef(false)
   useEffect(() => {
-    if (!moreToggled.current) {
-      moreToggled.current = true
+    if (!heightChanged.current) {
+      heightChanged.current = true
       return
     }
     ScrollTrigger.refresh()
-  }, [showMore])
+  }, [showMore, shown])
 
   // Scroll-scrubbed parallax fade (GSAP): in at the section's entry, full
   // through the middle, out toward the exit. Geometry mirrors the previous
@@ -312,11 +313,13 @@ const ProjectsSection = memo(() => {
                           that sits well below the fold. */}
                   <img
                     className="ws-panel-image"
-                    {...getResponsiveImageProps(project.imageUrls[0], {
+                    {...getResponsiveImageProps(project.thumb ?? project.imageUrls[0], {
                       sizes: '(max-width: 767px) 100vw, 720px',
                     })}
                     style={
-                      project.coverPosition ? { objectPosition: project.coverPosition } : undefined
+                      !project.thumb && project.coverPosition
+                        ? { objectPosition: project.coverPosition }
+                        : undefined
                     }
                     alt=""
                     aria-hidden="true"
@@ -361,11 +364,11 @@ const ProjectsSection = memo(() => {
                       >
                         <img
                           className="ws-more-image"
-                          {...getResponsiveImageProps(project.imageUrls[0], {
+                          {...getResponsiveImageProps(project.thumb ?? project.imageUrls[0], {
                             sizes: '50vw',
                           })}
                           style={
-                            project.coverPosition
+                            !project.thumb && project.coverPosition
                               ? { objectPosition: project.coverPosition }
                               : undefined
                           }
@@ -428,7 +431,7 @@ const ProjectsSection = memo(() => {
                   onClick={() => trackProjectClick(project, 'projects-bento')}
                 >
                   <BentoCover
-                    images={project.imageUrls}
+                    images={cardImageUrls(project)}
                     tick={tick}
                     cardIndex={index}
                     staggerMs={BENTO_STAGGER_MS}

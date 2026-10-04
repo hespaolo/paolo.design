@@ -1,6 +1,9 @@
-import { memo } from 'react'
+import { memo, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
+import { fitsFrame } from '../../utils/imageRatio'
+import { useFrameRatio } from '../../hooks/useFrameRatio'
+import MediaBackdrop from '../common/MediaBackdrop'
 import './BentoCover.css'
 
 /* Cross-fading cover for the bento cards.
@@ -13,7 +16,11 @@ import './BentoCover.css'
 
    No mid-fade dip: the outgoing photo stays fully opaque underneath (`is-prev`,
    z-index 1) while the incoming one fades in on top (`is-active`, z-index 2).
-   A plain two-way crossfade would show the card background at 50%. */
+   A plain two-way crossfade would show the card background at 50%.
+
+   The cards come in several shapes (a wide strip, a tall block, a square), so a
+   photo far from its card's shape is shown whole over its own blur instead of
+   being cut down to a slice: see fitsFrame(). */
 
 /** Three photos read as "alive" and keep the grid at 21 files instead of 28+. */
 export const MAX_COVER_LAYERS = 3
@@ -35,27 +42,37 @@ const BentoCover = memo(({ images, tick, cardIndex, staggerMs }: BentoCoverProps
   const active = count > 0 ? (tick + cardIndex) % count : 0
   // Deterministic, so the layer being covered can be held opaque without state.
   const prev = count > 0 ? (tick - 1 + cardIndex + count) % count : 0
+  const ref = useRef<HTMLDivElement>(null)
+  const frameRatio = useFrameRatio(ref)
 
   return (
     <div
+      ref={ref}
       className="bento-cover"
       style={{ '--bento-cover-delay': `${cardIndex * staggerMs}ms` } as CSSProperties}
     >
-      {layers.map((url, i) => (
-        <img
-          key={url}
-          {...getResponsiveImageProps(url, { sizes: '(max-width: 768px) 90vw, 400px' })}
-          /* Decorative: the card's link already carries the project title. */
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className={`bento-cover-layer${
-            i === active ? ' is-active' : i === prev && count > 1 ? ' is-prev' : ''
-          }`}
-        />
-      ))}
+      {layers.map((url, i) => {
+        const contained = !fitsFrame(url, frameRatio)
+        return (
+          <span
+            key={url}
+            className={`bento-cover-layer${contained ? ' is-contained' : ''}${
+              i === active ? ' is-active' : i === prev && count > 1 ? ' is-prev' : ''
+            }`}
+          >
+            {contained && <MediaBackdrop src={url} />}
+            <img
+              {...getResponsiveImageProps(url, { sizes: '(max-width: 768px) 90vw, 400px' })}
+              /* Decorative: the card's link already carries the project title. */
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          </span>
+        )
+      })}
     </div>
   )
 })
