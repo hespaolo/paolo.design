@@ -509,7 +509,7 @@ body.match-page,
   left: 50%;
   transform: translateX(-50%);
   height: calc(100dvh - 200px);
-  aspect-ratio: 3/4;
+  aspect-ratio: 2/3;
   max-width: calc(100% - 32px);
   display: flex;
   flex-direction: column;

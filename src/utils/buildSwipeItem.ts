@@ -17,6 +17,8 @@ export interface MatchItemData {
   imageUrls: string[]
   /** CSS object-position for the cover on the home cards; absent means "center top". */
   coverPosition?: string
+  /** Portrait 2:3 slides made for the Match card; falls back to imageUrls. */
+  matchImageUrls?: string[]
 }
 
 type Translate = (key: string) => string
@@ -97,6 +99,7 @@ export function buildSwipeItem(itemData: MatchItemData, t: Translate): SwipeItem
     client: itemData.client,
     teamSize: itemData.teamSize,
     imageUrls: itemData.imageUrls,
+    matchImageUrls: itemData.matchImageUrls,
     projectDetails: {
       description: description !== descriptionKey ? description : undefined,
       role: role !== roleKey ? role : undefined,

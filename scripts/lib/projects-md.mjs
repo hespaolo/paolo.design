@@ -24,7 +24,11 @@ export const META_FIELDS = [
 //   coverPosition  CSS object-position for the cover on the home cards. The
 //                  default there is "center top", right for screenshots; a
 //                  cover that is a centred logo needs "center".
-export const OPTIONAL_META_FIELDS = ['coverPosition']
+//   matchImageUrls the slides of the Match card: portrait 2:3 images (1200x1800)
+//                  made for it, cover first. The card is fixed at 2:3, so they
+//                  fill it with nothing cut and nothing added at the sides.
+//                  Without it the card falls back to imageUrls.
+export const OPTIONAL_META_FIELDS = ['coverPosition', 'matchImageUrls']
 
 export const CONTEXTS = ['client', 'internship', 'academic', 'personal', 'hackathon']
 export const HOME_SECTIONS = ['websites', 'other', null]
@@ -89,7 +93,14 @@ export function serializeFrontmatter(meta) {
     }
   }
   for (const field of OPTIONAL_META_FIELDS) {
-    if (meta[field] !== undefined) lines.push(`${field}: ${serializeScalar(meta[field])}`)
+    const value = meta[field]
+    if (value === undefined) continue
+    if (Array.isArray(value)) {
+      lines.push(`${field}:`)
+      for (const url of value) lines.push(`  - ${JSON.stringify(url)}`)
+    } else {
+      lines.push(`${field}: ${serializeScalar(value)}`)
+    }
   }
   lines.push('---')
   return lines.join('\n')

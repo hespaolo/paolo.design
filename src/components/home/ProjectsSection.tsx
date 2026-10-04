@@ -391,9 +391,10 @@ const ProjectsSection = memo(() => {
                   custom={index}
                   onClick={() => trackProjectClick(project, 'projects-bento')}
                 >
-                  {/* The landscape cover, made for these cards: logo or title in
-                      a centre that survives every card shape in the grid. The
-                      portrait slides used to cross-fade here, cut to a strip. */}
+                  {/* One landscape photo, chosen for the project and cropped so
+                      its subject sits in the middle, where every card shape in
+                      the grid keeps it. The portrait slides used to cross-fade
+                      here, cut to a strip. */}
                   <img
                     className="bento-card-image"
                     {...getResponsiveImageProps(project.imageUrls[0], {
@@ -418,12 +419,7 @@ const ProjectsSection = memo(() => {
                         {t(`project.context.${project.context}`)}
                       </Chip>
                     </div>
-                    {/* The cover already carries the name, as a logo or a title:
-                        printed again it doubled and, on the small cards, ran
-                        into it. Kept for assistive tech and the heading outline. */}
-                    <h3 className="bento-card-title sr-only">
-                      {t(`match.items.${project.id}.title`)}
-                    </h3>
+                    <h3 className="bento-card-title">{t(`match.items.${project.id}.title`)}</h3>
                     <p className="bento-card-subtitle">{t(`match.items.${project.id}.subtitle`)}</p>
                   </div>
                   <div className="bento-card-link-indicator">

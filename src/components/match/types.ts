@@ -5,6 +5,8 @@ export interface SwipeItem {
   title: string
   imageUrl?: string
   imageUrls?: string[]
+  /** Portrait 2:3 slides for the card, in place of imageUrls. */
+  matchImageUrls?: string[]
   subtitle?: string
   description?: string
   year?: string | number

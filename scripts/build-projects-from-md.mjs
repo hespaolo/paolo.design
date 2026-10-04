@@ -69,6 +69,24 @@ for (const { file, meta, locales } of projects) {
   if (!Array.isArray(meta.imageUrls) || meta.imageUrls.length === 0)
     errors.push(`${file}: imageUrls must be a non-empty list`)
 
+  if (meta.matchImageUrls !== undefined) {
+    if (!Array.isArray(meta.matchImageUrls) || meta.matchImageUrls.length === 0)
+      errors.push(`${file}: matchImageUrls must be a non-empty list`)
+    for (const url of meta.matchImageUrls ?? []) {
+      const path = join(root, 'public', url)
+      if (!existsSync(path)) {
+        errors.push(`${file}: match image not found in public/: ${url}`)
+        continue
+      }
+      // The Match card is fixed at 2:3: anything else gets cropped there.
+      const { width, height } = await sharp(path).metadata()
+      if (Math.abs(width / height - 2 / 3) > 0.01)
+        errors.push(`${file}: match image is ${width}x${height}, not 2:3: ${url}`)
+    }
+  } else if (meta.showInMatch) {
+    warnings.push(`${file}: in the Match without matchImageUrls, its cover gets cropped to 2:3`)
+  }
+
   for (const url of meta.imageUrls ?? []) {
     if (!existsSync(join(root, 'public', url))) {
       warnings.push(`${file}: image not found in public/: ${url}`)

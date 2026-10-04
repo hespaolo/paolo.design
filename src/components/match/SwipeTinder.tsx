@@ -41,8 +41,10 @@ const SwipeTinder = memo(
         const currentCard = items[index]
         const nextCard = items[index + 1]
 
-        const currentFirstImage = currentCard?.imageUrls?.[0] || currentCard?.imageUrl
-        const nextFirstImage = nextCard?.imageUrls?.[0] || nextCard?.imageUrl
+        const firstImage = (card?: SwipeItem) =>
+          card?.matchImageUrls?.[0] || card?.imageUrls?.[0] || card?.imageUrl
+        const currentFirstImage = firstImage(currentCard)
+        const nextFirstImage = firstImage(nextCard)
 
         if (currentFirstImage) {
           await preloadImage(currentFirstImage)
@@ -137,6 +139,8 @@ const SwipeTinder = memo(
           style={{
             flex: 1,
             minHeight: 0,
+            // The card below sizes itself from this box in both directions.
+            containerType: 'size',
           }}
         >
           <div
@@ -144,10 +148,12 @@ const SwipeTinder = memo(
             ref={containerRef}
             className="relative mx-auto"
             style={{
-              height: '100%',
-              aspectRatio: '3/4',
-              width: 'auto',
-              maxWidth: '100%',
+              // 2:3 at every size, the shape of the match images: as wide as
+              // the box allows, or two thirds of its height when that is less.
+              // It used to be 3:4 by height and narrowed on tall phones, down
+              // to 0.53, so no picture fitted everywhere.
+              width: 'min(100cqw, 100cqh * 2 / 3)',
+              aspectRatio: '2/3',
             }}
           >
             {stack.slice(0, 1).map(item => (
