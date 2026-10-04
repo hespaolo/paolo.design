@@ -150,7 +150,7 @@ const Queer = memo(() => {
       {/* Same as /world: a player UI whose first heading was an <h3>, with no
           <h1> above it. */}
       <h1 className="sr-only">{t('queer.heading')}</h1>
-      <audio ref={audioRef} src="/contemporary/MI PIACE.mp3" preload="metadata" />
+      <audio ref={audioRef} src="/contemporary/mi-piace.mp3" preload="metadata" />
 
       <div className="queer-player">
         <div className="queer-cover">

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import {
   MemoryRouter,
@@ -12,7 +12,7 @@ import {
 import { memo, useEffect } from 'react'
 import { I18nProvider, useI18n } from '../i18n'
 import { ExpansionProvider } from '../contexts/ExpansionContext'
-import { isValidLang, stripLangPrefix } from '../utils/routeState'
+import { isValidLang } from '../utils/routeState'
 
 // Lightweight page stubs that just render a data-testid so we can assert which page rendered
 const StubHome = () => <div data-testid="page-home">Home</div>

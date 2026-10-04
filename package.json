@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "dev:server": "PORT=3001 node server/index.js",
@@ -32,8 +35,8 @@
     "indexnow": "node scripts/indexnow-submit.mjs --force",
     "seo:check": "node scripts/seo-check.mjs",
     "prepare": "husky",
-    "test": "node scripts/run-tests.mjs",
-    "test:run": "node scripts/run-tests.mjs run",
+    "test": "vitest",
+    "test:run": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {

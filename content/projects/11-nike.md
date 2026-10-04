@@ -11,10 +11,10 @@ context: "academic"
 client: null
 teamSize: 2
 imageUrls:
-  - "/matchprojects/11nike/the space race 1.webp"
-  - "/matchprojects/11nike/the space race 2.webp"
-  - "/matchprojects/11nike/the space race 3.webp"
-  - "/matchprojects/11nike/the space race 4.webp"
+  - "/matchprojects/11nike/the-space-race-1.webp"
+  - "/matchprojects/11nike/the-space-race-2.webp"
+  - "/matchprojects/11nike/the-space-race-3.webp"
+  - "/matchprojects/11nike/the-space-race-4.webp"
 ---
 
 # EN

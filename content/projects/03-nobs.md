@@ -11,16 +11,16 @@ context: "internship"
 client: "NOBS Tattoo Club"
 teamSize: 1
 imageUrls:
-  - "/matchprojects/3nobstattookiosk/1vertical nobs.webp"
+  - "/matchprojects/3nobstattookiosk/1vertical-nobs.webp"
   - "/matchprojects/3nobstattookiosk/2.homeDEF.webp"
   - "/matchprojects/3nobstattookiosk/3.dhenDEF.webp"
   - "/matchprojects/3nobstattookiosk/4.halleyDEF.webp"
   - "/matchprojects/3nobstattookiosk/5.roadmapDEF.webp"
-  - "/matchprojects/8nobs3d/0 thx.webp"
-  - "/matchprojects/8nobs3d/1 thx.webp"
-  - "/matchprojects/8nobs3d/2 thx.webp"
-  - "/matchprojects/8nobs3d/3 thx.webp"
-  - "/matchprojects/8nobs3d/4 thx.webp"
+  - "/matchprojects/8nobs3d/0-thx.webp"
+  - "/matchprojects/8nobs3d/1-thx.webp"
+  - "/matchprojects/8nobs3d/2-thx.webp"
+  - "/matchprojects/8nobs3d/3-thx.webp"
+  - "/matchprojects/8nobs3d/4-thx.webp"
 ---
 
 # EN

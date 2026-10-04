@@ -13,8 +13,8 @@ interface MatchTutorialProps {
 }
 
 // Hand tutorial image paths
-const LEFT_HAND_TUTORIAL = '/icons-art/left hand tutorial.svg'
-const RIGHT_HAND_TUTORIAL = '/icons-art/right hand tutorial.svg'
+const LEFT_HAND_TUTORIAL = '/icons-art/left-hand-tutorial.svg'
+const RIGHT_HAND_TUTORIAL = '/icons-art/right-hand-tutorial.svg'
 
 const MatchTutorial = memo(({ onDismiss }: MatchTutorialProps) => {
   const { t } = useI18n()

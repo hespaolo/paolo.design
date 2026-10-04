@@ -54,16 +54,16 @@
     "client": "NOBS Tattoo Club",
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/3nobstattookiosk/1vertical nobs.webp",
+      "/matchprojects/3nobstattookiosk/1vertical-nobs.webp",
       "/matchprojects/3nobstattookiosk/2.homeDEF.webp",
       "/matchprojects/3nobstattookiosk/3.dhenDEF.webp",
       "/matchprojects/3nobstattookiosk/4.halleyDEF.webp",
       "/matchprojects/3nobstattookiosk/5.roadmapDEF.webp",
-      "/matchprojects/8nobs3d/0 thx.webp",
-      "/matchprojects/8nobs3d/1 thx.webp",
-      "/matchprojects/8nobs3d/2 thx.webp",
-      "/matchprojects/8nobs3d/3 thx.webp",
-      "/matchprojects/8nobs3d/4 thx.webp"
+      "/matchprojects/8nobs3d/0-thx.webp",
+      "/matchprojects/8nobs3d/1-thx.webp",
+      "/matchprojects/8nobs3d/2-thx.webp",
+      "/matchprojects/8nobs3d/3-thx.webp",
+      "/matchprojects/8nobs3d/4-thx.webp"
     ]
   },
   {
@@ -97,28 +97,28 @@
     "client": null,
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/5WUNDERKAMMER/image 11.webp",
-      "/matchprojects/5WUNDERKAMMER/image 12.webp",
-      "/matchprojects/5WUNDERKAMMER/image 13.webp",
-      "/matchprojects/5WUNDERKAMMER/image 14.webp",
-      "/matchprojects/5WUNDERKAMMER/image 15.webp",
-      "/matchprojects/5WUNDERKAMMER/image 16.webp",
-      "/matchprojects/5WUNDERKAMMER/image 17.webp",
-      "/matchprojects/5WUNDERKAMMER/image 18.webp",
-      "/matchprojects/5WUNDERKAMMER/image 19.webp",
-      "/matchprojects/5WUNDERKAMMER/image 20.webp",
-      "/matchprojects/5WUNDERKAMMER/image 21.webp",
-      "/matchprojects/5WUNDERKAMMER/image 22.webp",
-      "/matchprojects/5WUNDERKAMMER/image 23.webp",
-      "/matchprojects/5WUNDERKAMMER/image 24.webp",
-      "/matchprojects/5WUNDERKAMMER/image 25.webp",
-      "/matchprojects/5WUNDERKAMMER/image 26.webp",
-      "/matchprojects/5WUNDERKAMMER/image 27.webp",
-      "/matchprojects/5WUNDERKAMMER/image 28.webp",
-      "/matchprojects/5WUNDERKAMMER/image 29.webp",
-      "/matchprojects/5WUNDERKAMMER/image 30.webp",
-      "/matchprojects/5WUNDERKAMMER/image 31.webp",
-      "/matchprojects/5WUNDERKAMMER/image 32.webp"
+      "/matchprojects/5WUNDERKAMMER/image-11.webp",
+      "/matchprojects/5WUNDERKAMMER/image-12.webp",
+      "/matchprojects/5WUNDERKAMMER/image-13.webp",
+      "/matchprojects/5WUNDERKAMMER/image-14.webp",
+      "/matchprojects/5WUNDERKAMMER/image-15.webp",
+      "/matchprojects/5WUNDERKAMMER/image-16.webp",
+      "/matchprojects/5WUNDERKAMMER/image-17.webp",
+      "/matchprojects/5WUNDERKAMMER/image-18.webp",
+      "/matchprojects/5WUNDERKAMMER/image-19.webp",
+      "/matchprojects/5WUNDERKAMMER/image-20.webp",
+      "/matchprojects/5WUNDERKAMMER/image-21.webp",
+      "/matchprojects/5WUNDERKAMMER/image-22.webp",
+      "/matchprojects/5WUNDERKAMMER/image-23.webp",
+      "/matchprojects/5WUNDERKAMMER/image-24.webp",
+      "/matchprojects/5WUNDERKAMMER/image-25.webp",
+      "/matchprojects/5WUNDERKAMMER/image-26.webp",
+      "/matchprojects/5WUNDERKAMMER/image-27.webp",
+      "/matchprojects/5WUNDERKAMMER/image-28.webp",
+      "/matchprojects/5WUNDERKAMMER/image-29.webp",
+      "/matchprojects/5WUNDERKAMMER/image-30.webp",
+      "/matchprojects/5WUNDERKAMMER/image-31.webp",
+      "/matchprojects/5WUNDERKAMMER/image-32.webp"
     ]
   },
   {
@@ -154,9 +154,9 @@
     "client": null,
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/7aquanexus/on website 1.webp",
-      "/matchprojects/7aquanexus/on website 2.webp",
-      "/matchprojects/7aquanexus/on website 3.webp"
+      "/matchprojects/7aquanexus/on-website-1.webp",
+      "/matchprojects/7aquanexus/on-website-2.webp",
+      "/matchprojects/7aquanexus/on-website-3.webp"
     ]
   },
   {
@@ -172,10 +172,10 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/9theusual/the ususal 1.webp",
-      "/matchprojects/9theusual/the ususal 2.webp",
-      "/matchprojects/9theusual/the ususal 3.webp",
-      "/matchprojects/9theusual/the ususal 4.webp"
+      "/matchprojects/9theusual/the-ususal-1.webp",
+      "/matchprojects/9theusual/the-ususal-2.webp",
+      "/matchprojects/9theusual/the-ususal-3.webp",
+      "/matchprojects/9theusual/the-ususal-4.webp"
     ]
   },
   {
@@ -191,9 +191,9 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/10nomorepain/no more pain 1.webp",
-      "/matchprojects/10nomorepain/no more pain 2.webp",
-      "/matchprojects/10nomorepain/no more pain 3.webp"
+      "/matchprojects/10nomorepain/no-more-pain-1.webp",
+      "/matchprojects/10nomorepain/no-more-pain-2.webp",
+      "/matchprojects/10nomorepain/no-more-pain-3.webp"
     ]
   },
   {
@@ -209,10 +209,10 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/11nike/the space race 1.webp",
-      "/matchprojects/11nike/the space race 2.webp",
-      "/matchprojects/11nike/the space race 3.webp",
-      "/matchprojects/11nike/the space race 4.webp"
+      "/matchprojects/11nike/the-space-race-1.webp",
+      "/matchprojects/11nike/the-space-race-2.webp",
+      "/matchprojects/11nike/the-space-race-3.webp",
+      "/matchprojects/11nike/the-space-race-4.webp"
     ]
   },
   {

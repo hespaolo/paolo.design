@@ -79,11 +79,12 @@ export default function PaoloSfera({
 
   // Add base sphere once
   useEffect(() => {
-    if (!groupRef.current) return
-    groupRef.current.add(sphere)
+    const group = groupRef.current
+    if (!group) return
+    group.add(sphere)
     camera.position.z = Math.max(15, radius + 5)
     return () => {
-      groupRef.current?.remove(sphere)
+      group.remove(sphere)
       sphere.geometry.dispose()
       ;(sphere.material as THREE.Material).dispose()
     }

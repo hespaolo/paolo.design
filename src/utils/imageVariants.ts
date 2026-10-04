@@ -42,7 +42,7 @@ export function getResponsiveImageProps(
     return { src: url }
   }
 
-  // srcset is comma-delimited, so URLs with spaces (`on website 1.webp`) must be encoded.
+  // srcset is comma-delimited, so URLs with spaces (a file name with a space) must be encoded.
   const candidates = VARIANTS.map(
     v => `${encodeURI(toVariantUrl(url, v.suffix))} ${v.width}w`,
   ).concat(`${encodeURI(url)} ${FULL_WIDTH}w`)

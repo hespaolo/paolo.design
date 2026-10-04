@@ -40,44 +40,16 @@ export const tokens = designTokens as typeof designTokens
  * Get a nested token value by path string
  * @example getToken('color.semantic.text.primary')
  */
-export function getToken(path: string): any {
+export function getToken(path: string): unknown {
   const keys = path.split('.')
-  let value: any = tokens
+  let value: unknown = tokens
   for (const key of keys) {
-    value = value?.[key]
+    value = (value as Record<string, unknown> | undefined)?.[key]
     if (value === undefined) {
       return undefined
     }
   }
   return value
-}
-
-/**
- * Convert design token object to CSS custom properties
- * Used for generating CSS variables from tokens
- */
-export function tokensToCSSVars(prefix = '--dt'): string {
-  const flatten = (obj: any, prefix = ''): Record<string, any> => {
-    const result: Record<string, any> = {}
-    for (const key in obj) {
-      const value = obj[key]
-      const newKey = prefix ? `${prefix}-${key}` : key
-      if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-        Object.assign(result, flatten(value, newKey))
-      } else {
-        result[newKey] = value
-      }
-    }
-    return result
-  }
-
-  const flat = flatten(tokens)
-  return Object.entries(flat)
-    .map(([key, value]) => {
-      const cssVar = `${prefix}-${key}`
-      return `  ${cssVar}: ${typeof value === 'string' ? value : JSON.stringify(value)};`
-    })
-    .join('\n')
 }
 
 export default tokens

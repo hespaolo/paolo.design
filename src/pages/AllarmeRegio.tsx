@@ -4,7 +4,7 @@ import Seo from '../components/seo/Seo'
 import tokens from '../utils/designTokens'
 import './AllarmeRegio.css'
 
-const ALARM_AUDIO_SRC = '/audios/Emergency Meeting Call Among us .wav'
+const ALARM_AUDIO_SRC = '/audios/emergency-meeting-call-among-us.wav'
 const SIREN_EMOJI = '🚨'
 const SIREN_COUNT = 55
 

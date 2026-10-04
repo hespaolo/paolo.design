@@ -11,9 +11,9 @@ context: "academic"
 client: null
 teamSize: 2
 imageUrls:
-  - "/matchprojects/10nomorepain/no more pain 1.webp"
-  - "/matchprojects/10nomorepain/no more pain 2.webp"
-  - "/matchprojects/10nomorepain/no more pain 3.webp"
+  - "/matchprojects/10nomorepain/no-more-pain-1.webp"
+  - "/matchprojects/10nomorepain/no-more-pain-2.webp"
+  - "/matchprojects/10nomorepain/no-more-pain-3.webp"
 ---
 
 # EN
