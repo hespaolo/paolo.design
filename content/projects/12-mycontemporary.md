@@ -30,15 +30,15 @@ Your infinite canvas of contemporary art, explained simply
 
 ## Meta description
 
-My Contemporary, an infinite canvas of contemporary art with search: Hirst, Kusama, Abramović, every work explained in two sentences by someone on video.
+My Contemporary, an infinite canvas of contemporary art with search: Hirst, Kusama, Abramović, every work explained in two sentences by an audio guide.
 
 ## Description
 
-Contemporary art finally **explained simply**: the big names, one click, __two sentences and a face that tells you why it matters__.
+Contemporary art finally **explained simply**: the big names, one click, __two sentences, read aloud, that tell you why it matters__.
 
 ## Role
 
-Everything is mine: concept, selection of the works, design, and the React, Three.js and TypeScript build. Still evolving.
+Everything is mine: concept, selection of the works, design, and the React, Three.js and TypeScript build.
 
 ## Duration
 
@@ -54,7 +54,7 @@ Everything is mine: concept, selection of the works, design, and the React, Thre
 
 - An art history exam turned into a product for people who never took one
 - Search by artist, work or movement, on a canvas you wander through
-- Every work explained in two sentences, by a person, without the gibberish
+- Every work explained in two sentences, read aloud, without the gibberish
 
 ## Steps
 
@@ -70,9 +70,9 @@ The obstacle is never the art. It is the language around it: wall texts, catalog
 
 The canvas holds works by artists of real weight, **Damien Hirst, Yayoi Kusama, Marina Abramović** among them. You search by *artist, by work or by movement*, and the results are laid out on an infinite canvas that pans and zooms like a map, so wandering, the way you drift through a museum, becomes the interface.
 
-### Two sentences and a face
+### Two sentences, read aloud
 
-Click a work and a short video appears: a person who **talks to you** and, in two sentences at most, tells you why the work is famous, why it was made, what it represents and *what it leaves you to think about*. No essays, no jargon. The reflection is the point; the vocabulary was the wall.
+Click a work and the audio guide starts: a voice that **talks to you** and, in two sentences at most, tells you why the work is famous, why it was made, what it represents and *what it leaves you to think about*. No essays, no jargon. The voice is generated with text to speech, and it is the version I had in mind from the start, finally built now that I had the time.
 
 ### The build
 
@@ -94,15 +94,15 @@ Il tuo canvas infinito di arte contemporanea, spiegata semplice
 
 ## Meta description
 
-My Contemporary, canvas infinito di arte contemporanea con motore di ricerca: Hirst, Kusama, Abramović, ogni opera spiegata in due frasi da una voce in video.
+My Contemporary, canvas infinito di arte contemporanea con motore di ricerca: Hirst, Kusama, Abramović, ogni opera spiegata in due frasi da un'audio guida.
 
 ## Description
 
-Arte contemporanea finalmente **spiegata semplice**: i grandi nomi, un clic, __due frasi e una faccia che ti dice perché conta__.
+Arte contemporanea finalmente **spiegata semplice**: i grandi nomi, un clic, __due frasi, lette ad alta voce, che ti dicono perché conta__.
 
 ## Role
 
-Tutto mio: concept, selezione delle opere, design e la build in React, Three.js e TypeScript. Ancora in evoluzione.
+Tutto mio: concept, selezione delle opere, design e la build in React, Three.js e TypeScript.
 
 ## Duration
 
@@ -118,7 +118,7 @@ Tutto mio: concept, selezione delle opere, design e la build in React, Three.js 
 
 - Un esame di storia dell'arte diventato un prodotto per chi non l'ha mai dato
 - Ricerca per artista, opera o corrente, su un canvas in cui si vaga
-- Ogni opera spiegata in due frasi, da una persona, senza supercazzole
+- Ogni opera spiegata in due frasi, letta ad alta voce, senza supercazzole
 
 ## Steps
 
@@ -134,9 +134,9 @@ L'ostacolo non è mai l'arte. È il linguaggio che la circonda: didascalie, cata
 
 Il canvas raccoglie opere di artisti di un certo calibro, fra cui **Damien Hirst, Yayoi Kusama, Marina Abramović**. Si cerca per *artista, per opera o per corrente*, e i risultati si dispongono su un canvas infinito che si muove e zooma come una mappa, così vagare, come si farebbe in un museo, diventa l'interfaccia.
 
-### Due frasi e una faccia
+### Due frasi, ad alta voce
 
-Clicchi un'opera e compare un breve video: una persona che **ti parla** e, in massimo due frasi, ti dice perché quell'opera è famosa, perché è stata realizzata, che cosa rappresenta e *quale spunto di riflessione ti lascia*. Niente saggi, niente gergo. Lo spunto è il punto; il vocabolario era il muro.
+Clicchi un'opera e parte l'audio guida: una voce che **ti parla** e, in massimo due frasi, ti dice perché quell'opera è famosa, perché è stata realizzata, che cosa rappresenta e *quale spunto di riflessione ti lascia*. Niente saggi, niente gergo. La voce è generata con il text to speech, ed è la versione che avevo in mente dall'inizio, costruita finalmente ora che ho avuto il tempo.
 
 ### La costruzione
 
@@ -158,15 +158,15 @@ Dit uendelige lærred af samtidskunst, forklaret enkelt
 
 ## Meta description
 
-My Contemporary, et uendeligt lærred af samtidskunst med søgemaskine: Hirst, Kusama, Abramović, hvert værk forklaret i to sætninger af en person på video.
+My Contemporary, et uendeligt lærred af samtidskunst med søgemaskine: Hirst, Kusama, Abramović, hvert værk forklaret i to sætninger af en audioguide.
 
 ## Description
 
-Samtidskunst endelig **forklaret enkelt**: de store navne, ét klik, __to sætninger og et ansigt, der fortæller dig, hvorfor det betyder noget__.
+Samtidskunst endelig **forklaret enkelt**: de store navne, ét klik, __to sætninger, læst højt, der fortæller dig, hvorfor det betyder noget__.
 
 ## Role
 
-Alt er mit: koncept, udvalg af værkerne, design og bygget i React, Three.js og TypeScript. Stadig under udvikling.
+Alt er mit: koncept, udvalg af værkerne, design og bygget i React, Three.js og TypeScript.
 
 ## Duration
 
@@ -182,7 +182,7 @@ Alt er mit: koncept, udvalg af værkerne, design og bygget i React, Three.js og 
 
 - En eksamen i kunsthistorie blev til et produkt for folk, der aldrig har taget en
 - Søg efter kunstner, værk eller kunstretning, på et lærred man vandrer rundt på
-- Hvert værk forklaret i to sætninger, af en person, uden vrøvl
+- Hvert værk forklaret i to sætninger, læst højt, uden vrøvl
 
 ## Steps
 
@@ -198,9 +198,9 @@ Forhindringen er aldrig kunsten. Det er sproget omkring den: vægtekster, katalo
 
 Lærredet rummer værker af kunstnere med reel vægt, blandt andre **Damien Hirst, Yayoi Kusama, Marina Abramović**. Du søger efter *kunstner, værk eller kunstretning*, og resultaterne lægges ud på et uendeligt lærred, der panorerer og zoomer som et kort, så det at vandre, som man driver gennem et museum, bliver selve interfacet.
 
-### To sætninger og et ansigt
+### To sætninger, læst højt
 
-Klik på et værk, og en kort video dukker op: en person, der **taler til dig** og på højst to sætninger fortæller, hvorfor værket er berømt, hvorfor det blev lavet, hvad det forestiller og *hvad det efterlader dig at tænke over*. Ingen essays, ingen jargon. Eftertanken er pointen; ordforrådet var muren.
+Klik på et værk, og audioguiden starter: en stemme, der **taler til dig** og på højst to sætninger fortæller, hvorfor værket er berømt, hvorfor det blev lavet, hvad det forestiller og *hvad det efterlader dig at tænke over*. Ingen essays, ingen jargon. Stemmen er lavet med text to speech, og det er den version, jeg havde i tankerne fra starten, endelig bygget nu, hvor jeg havde tiden.
 
 ### Konstruktionen
 
