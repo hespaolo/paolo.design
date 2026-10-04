@@ -213,8 +213,7 @@
       "/matchprojects/11nike/the-space-race-2.webp",
       "/matchprojects/11nike/the-space-race-3.webp",
       "/matchprojects/11nike/the-space-race-4.webp"
-    ],
-    "thumb": "/matchprojects/11nike/thumb.webp"
+    ]
   },
   {
     "id": 12,
@@ -305,8 +304,7 @@
       "/matchprojects/16paolodesign/05-manifesto.webp",
       "/matchprojects/16paolodesign/06-v1-home.webp",
       "/matchprojects/16paolodesign/07-v1-myworld.webp"
-    ],
-    "thumb": "/matchprojects/16paolodesign/thumb.webp"
+    ]
   },
   {
     "id": 17,
@@ -326,8 +324,7 @@
       "/matchprojects/17corners/03-processo.webp",
       "/matchprojects/17corners/04-menu.webp",
       "/matchprojects/17corners/05-contatti.webp"
-    ],
-    "thumb": "/matchprojects/17corners/thumb.webp"
+    ]
   },
   {
     "id": 18,
@@ -346,8 +343,7 @@
       "/matchprojects/18nana/02-landing-passi.webp",
       "/matchprojects/18nana/03-landing-riconosciti.webp",
       "/matchprojects/18nana/04-app.webp"
-    ],
-    "thumb": "/matchprojects/18nana/thumb.webp"
+    ]
   },
   {
     "id": 19,
@@ -395,8 +391,7 @@
       "/matchprojects/20smartgreen/06-spazio.webp",
       "/matchprojects/20smartgreen/08-mobile-pagine.webp"
     ],
-    "coverPosition": "center",
-    "thumb": "/matchprojects/20smartgreen/thumb.webp"
+    "coverPosition": "center"
   },
   {
     "id": 21,
@@ -421,7 +416,6 @@
       "/matchprojects/21senzafrizioni/07-slide-2030.webp",
       "/matchprojects/21senzafrizioni/08-slide-operatori.webp"
     ],
-    "coverPosition": "center",
-    "thumb": "/matchprojects/21senzafrizioni/thumb.webp"
+    "coverPosition": "center"
   }
 ]

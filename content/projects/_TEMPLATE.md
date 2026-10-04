@@ -96,10 +96,6 @@ HOW THIS WORKS
 - Optional frontmatter:
     coverPosition  CSS object-position of the cover on the home cards
                    (default "center top", for screenshots; "center" for a centred logo)
-    thumb          portrait 3:4 image (1200x1600) used on the cards instead of
-                   the cover: home panels, the bento, the first slide of the Match
-                   card. Add one whenever the cover has text or a subject near its
-                   left and right edges, which the cards would cut off.
 - Language sections: # EN, # IT, # DK — all three required.
 - Fields per language: Title (required), Subtitle, Meta description, Description, Role, Duration,
   Technologies / Achievements / Hobbies (bullet lists, max 10 each),

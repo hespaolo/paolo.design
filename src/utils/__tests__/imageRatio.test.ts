@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { fitsFrame, imageRatio } from '../imageRatio'
-import { cardImageUrls } from '../buildSwipeItem'
 
 describe('imageRatio', () => {
   it('reads the generated size of a project image', () => {
@@ -28,19 +27,5 @@ describe('fitsFrame', () => {
   it('counts unknown sizes and unmeasured frames as a fit', () => {
     expect(fitsFrame('/nope.webp', 0.5)).toBe(true)
     expect(fitsFrame(cover, undefined)).toBe(true)
-  })
-})
-
-describe('cardImageUrls', () => {
-  it('puts the thumb in place of the cover', () => {
-    expect(cardImageUrls({ imageUrls: ['/a.webp', '/b.webp'], thumb: '/t.webp' })).toEqual([
-      '/t.webp',
-      '/b.webp',
-    ])
-  })
-
-  it('keeps the list as it is without a thumb', () => {
-    expect(cardImageUrls({ imageUrls: ['/a.webp', '/b.webp'] })).toEqual(['/a.webp', '/b.webp'])
-    expect(cardImageUrls({ imageUrl: '/a.webp' })).toEqual(['/a.webp'])
   })
 })

@@ -2,7 +2,6 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { preloadImage } from '../../utils/preload'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
-import { cardImageUrls } from '../../utils/buildSwipeItem'
 import { fitsFrame } from '../../utils/imageRatio'
 import { useFrameRatio } from '../../hooks/useFrameRatio'
 import MediaBackdrop from '../common/MediaBackdrop'
@@ -18,9 +17,8 @@ interface SwipeCardProps {
 const SwipeCard = memo(({ item, onImageChange, onExpand }: SwipeCardProps) => {
   const { t } = useI18n()
   const images = useMemo(
-    () => cardImageUrls(item),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the image fields matter
-    [item.imageUrl, item.imageUrls, item.thumb],
+    () => item.imageUrls || (item.imageUrl ? [item.imageUrl] : []),
+    [item.imageUrl, item.imageUrls],
   )
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set())

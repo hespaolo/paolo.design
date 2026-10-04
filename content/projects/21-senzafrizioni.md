@@ -21,7 +21,6 @@ imageUrls:
   - "/matchprojects/21senzafrizioni/07-slide-2030.webp"
   - "/matchprojects/21senzafrizioni/08-slide-operatori.webp"
 coverPosition: "center"
-thumb: "/matchprojects/21senzafrizioni/thumb.webp"
 ---
 
 # EN

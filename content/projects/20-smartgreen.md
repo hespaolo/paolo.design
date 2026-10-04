@@ -21,7 +21,6 @@ imageUrls:
   - "/matchprojects/20smartgreen/06-spazio.webp"
   - "/matchprojects/20smartgreen/08-mobile-pagine.webp"
 coverPosition: "center"
-thumb: "/matchprojects/20smartgreen/thumb.webp"
 ---
 
 # EN

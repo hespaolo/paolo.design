@@ -14,7 +14,7 @@ import BentoCover from './BentoCover'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { ExternalArrowIcon } from '../ui/icons'
 import Button from '../common/Button'
-import { cardImageUrls, type MatchItemData } from '../../utils/buildSwipeItem'
+import type { MatchItemData } from '../../utils/buildSwipeItem'
 import './ProjectsSection.css'
 
 type MatchItem = MatchItemData
@@ -313,13 +313,11 @@ const ProjectsSection = memo(() => {
                           that sits well below the fold. */}
                   <img
                     className="ws-panel-image"
-                    {...getResponsiveImageProps(project.thumb ?? project.imageUrls[0], {
+                    {...getResponsiveImageProps(project.imageUrls[0], {
                       sizes: '(max-width: 767px) 100vw, 720px',
                     })}
                     style={
-                      !project.thumb && project.coverPosition
-                        ? { objectPosition: project.coverPosition }
-                        : undefined
+                      project.coverPosition ? { objectPosition: project.coverPosition } : undefined
                     }
                     alt=""
                     aria-hidden="true"
@@ -364,11 +362,11 @@ const ProjectsSection = memo(() => {
                       >
                         <img
                           className="ws-more-image"
-                          {...getResponsiveImageProps(project.thumb ?? project.imageUrls[0], {
+                          {...getResponsiveImageProps(project.imageUrls[0], {
                             sizes: '50vw',
                           })}
                           style={
-                            !project.thumb && project.coverPosition
+                            project.coverPosition
                               ? { objectPosition: project.coverPosition }
                               : undefined
                           }
@@ -431,7 +429,7 @@ const ProjectsSection = memo(() => {
                   onClick={() => trackProjectClick(project, 'projects-bento')}
                 >
                   <BentoCover
-                    images={cardImageUrls(project)}
+                    images={project.imageUrls}
                     tick={tick}
                     cardIndex={index}
                     staggerMs={BENTO_STAGGER_MS}

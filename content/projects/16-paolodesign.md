@@ -18,7 +18,6 @@ imageUrls:
   - "/matchprojects/16paolodesign/05-manifesto.webp"
   - "/matchprojects/16paolodesign/06-v1-home.webp"
   - "/matchprojects/16paolodesign/07-v1-myworld.webp"
-thumb: "/matchprojects/16paolodesign/thumb.webp"
 ---
 
 # EN

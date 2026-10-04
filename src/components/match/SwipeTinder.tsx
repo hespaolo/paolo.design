@@ -1,6 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { preloadImage } from '../../utils/preload'
-import { cardImageUrls } from '../../utils/buildSwipeItem'
 import SwipeControls from './SwipeControls'
 import SwipeDraggableCard, { type SwipeDeckHandle } from './SwipeDraggableCard'
 import MatchFinale from './MatchFinale'
@@ -42,8 +41,8 @@ const SwipeTinder = memo(
         const currentCard = items[index]
         const nextCard = items[index + 1]
 
-        const currentFirstImage = currentCard ? cardImageUrls(currentCard)[0] : undefined
-        const nextFirstImage = nextCard ? cardImageUrls(nextCard)[0] : undefined
+        const currentFirstImage = currentCard?.imageUrls?.[0] || currentCard?.imageUrl
+        const nextFirstImage = nextCard?.imageUrls?.[0] || nextCard?.imageUrl
 
         if (currentFirstImage) {
           await preloadImage(currentFirstImage)

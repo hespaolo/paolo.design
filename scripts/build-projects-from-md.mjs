@@ -69,9 +69,6 @@ for (const { file, meta, locales } of projects) {
   if (!Array.isArray(meta.imageUrls) || meta.imageUrls.length === 0)
     errors.push(`${file}: imageUrls must be a non-empty list`)
 
-  if (meta.thumb !== undefined && !existsSync(join(root, 'public', meta.thumb)))
-    errors.push(`${file}: thumb not found in public/: ${meta.thumb}`)
-
   for (const url of meta.imageUrls ?? []) {
     if (!existsSync(join(root, 'public', url))) {
       warnings.push(`${file}: image not found in public/: ${url}`)
@@ -198,7 +195,7 @@ writeTarget(matchItemsPath, matchItemsOut, 'src/data/matchItems.json')
 
 const imageSizes = {}
 for (const { meta } of projects) {
-  for (const url of [...meta.imageUrls, ...(meta.thumb ? [meta.thumb] : [])]) {
+  for (const url of meta.imageUrls) {
     const file = join(root, 'public', url)
     if (!existsSync(file) || url in imageSizes) continue
     const { width, height } = await sharp(file).metadata()
