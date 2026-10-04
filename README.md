@@ -97,7 +97,6 @@ src/
   data/              generated JSON (matchItems, imageSizes) + orbs
   index.css          design tokens (:root) and shared layers
 server/index.js      Express: static, redirects, headers, /api/contact, alarm API
-api/trigger-alarm.ts Vercel serverless version of the alarm API
 scripts/             build pipeline (prerender, projects, tokens, sitemap, llms,
                      images, fonts, indexnow) and VRT tools
 e2e/                 Playwright specs
@@ -111,7 +110,8 @@ seo-audit/           SEO audit reports, with dated archive
 `server/index.js` does **not** run there: no server-side redirects, no security
 headers, no `/api/contact` (the static host answers it with an empty 200, which is
 why the contact form is off). `render.yaml` describes the Web Service the site
-should move to before the form comes back; `vercel.json` and `api/` are an
-alternative setup that is not in use.
+should move to before the form comes back. The Allarme Regio API already runs
+from `server/index.js` on a separate Render Web Service
+(`paolo-design-v2-react-api.onrender.com`), set through `VITE_ALARM_API_URL`.
 
 `npm run build` pings IndexNow after the build, only when running on Render.

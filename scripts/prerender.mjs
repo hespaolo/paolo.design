@@ -11,8 +11,8 @@
  * Google, Bing, link previewers, etc.
  *
  * Output: dist/{lang}/{route}/index.html for each prerendered URL.
- * Vercel resolves filesystem before rewrites, so these take priority over
- * the SPA fallback automatically.
+ * Static hosts resolve the filesystem before their SPA rewrite, so these take
+ * priority over the fallback.
  */
 import http from 'node:http'
 import { promises as fs } from 'node:fs'

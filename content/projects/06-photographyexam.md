@@ -134,7 +134,7 @@ Il vuoto non è solo perdita; è uno *spazio ambiguo di crescita*. Una partenza 
 
 ## Title
 
-The Void Behind Me
+Tomrummet der blev tilbage
 
 ## Subtitle
 

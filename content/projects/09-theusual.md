@@ -133,7 +133,7 @@ Montato in Premiere Pro e rifinito in After Effects, per un ritmo *ipnotico e fr
 
 ## Title
 
-Alla fine ha preso il solito
+The Usual
 
 ## Subtitle
 
@@ -141,7 +141,7 @@ Visuel storytelling om Gen Z's beslutningstræthed
 
 ## Meta description
 
-Alla fine ha preso il solito, en kortfilm om Gen Z's beslutningstræthed: hvorfor for mange valg sender os tilbage til den samme bestilling og rute.
+The Usual, en kortfilm om Gen Z's beslutningstræthed: hvorfor for mange valg sender os tilbage til den samme bestilling og rute.
 
 ## Description
 
