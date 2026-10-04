@@ -426,8 +426,14 @@
   outline-offset: 4px;
 }
 
-/* The cover itself lives in BentoCover.css: stacked <img> layers that
-   cross-fade, instead of the single background-image this used to be. */
+.bento-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
 .bento-card-overlay {
   position: absolute;

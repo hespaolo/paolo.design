@@ -11,7 +11,7 @@ context: "client"
 client: "Club Silencio"
 teamSize: 1
 imageUrls:
-  - "/matchprojects/19nucleo/01-light-arc.webp"
+  - "/matchprojects/19nucleo/00-cover.webp"
   - "/matchprojects/19nucleo/02-visual-camera.webp"
   - "/matchprojects/19nucleo/03-visual-mrsn.webp"
   - "/matchprojects/19nucleo/04-gobo-beam.webp"
@@ -19,6 +19,7 @@ imageUrls:
   - "/matchprojects/19nucleo/06-workshop-beam.webp"
   - "/matchprojects/19nucleo/07-crowd-haze.webp"
   - "/matchprojects/19nucleo/08-dmx-node.webp"
+  - "/matchprojects/19nucleo/01-light-arc.webp"
 ---
 
 # EN

@@ -11,9 +11,10 @@ context: "academic"
 client: null
 teamSize: 5
 imageUrls:
-  - "/matchprojects/4b-wave/1-v2.webp"
+  - "/matchprojects/4b-wave/00-cover.webp"
   - "/matchprojects/4b-wave/2-v2.webp"
   - "/matchprojects/4b-wave/3-v2.webp"
+  - "/matchprojects/4b-wave/1-v2.webp"
 ---
 
 # EN

@@ -11,10 +11,11 @@ context: "academic"
 client: null
 teamSize: 2
 imageUrls:
-  - "/matchprojects/9theusual/the-ususal-1.webp"
+  - "/matchprojects/9theusual/00-cover.webp"
   - "/matchprojects/9theusual/the-ususal-2.webp"
   - "/matchprojects/9theusual/the-ususal-3.webp"
   - "/matchprojects/9theusual/the-ususal-4.webp"
+  - "/matchprojects/9theusual/the-ususal-1.webp"
 ---
 
 # EN

@@ -11,12 +11,13 @@ context: "academic"
 client: null
 teamSize: 2
 imageUrls:
-  - "/matchprojects/2teethportrait/bono-mockup.webp"
+  - "/matchprojects/2teethportrait/00-cover.webp"
   - "/matchprojects/2teethportrait/cheese1-mockup.webp"
   - "/matchprojects/2teethportrait/cheese2-mockup.webp"
   - "/matchprojects/2teethportrait/def-mipiace.webp"
   - "/matchprojects/2teethportrait/warholNOSE.webp"
   - "/bono.webp"
+  - "/matchprojects/2teethportrait/bono-mockup.webp"
 ---
 
 # EN

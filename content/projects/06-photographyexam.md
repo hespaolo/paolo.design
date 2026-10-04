@@ -11,11 +11,12 @@ context: "academic"
 client: null
 teamSize: 2
 imageUrls:
-  - "/matchprojects/6photographyexam/1_Valigia-min.webp"
+  - "/matchprojects/6photographyexam/00-cover.webp"
   - "/matchprojects/6photographyexam/2_scale-min.webp"
   - "/matchprojects/6photographyexam/3_Cena-min.webp"
   - "/matchprojects/6photographyexam/4_Switch-min.webp"
   - "/matchprojects/6photographyexam/5_Paccodagiu-min.webp"
+  - "/matchprojects/6photographyexam/1_Valigia-min.webp"
 ---
 
 # EN

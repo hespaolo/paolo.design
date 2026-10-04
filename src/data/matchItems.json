@@ -33,12 +33,13 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/2teethportrait/bono-mockup.webp",
+      "/matchprojects/2teethportrait/00-cover.webp",
       "/matchprojects/2teethportrait/cheese1-mockup.webp",
       "/matchprojects/2teethportrait/cheese2-mockup.webp",
       "/matchprojects/2teethportrait/def-mipiace.webp",
       "/matchprojects/2teethportrait/warholNOSE.webp",
-      "/bono.webp"
+      "/bono.webp",
+      "/matchprojects/2teethportrait/bono-mockup.webp"
     ]
   },
   {
@@ -79,9 +80,10 @@
     "client": null,
     "teamSize": 5,
     "imageUrls": [
-      "/matchprojects/4b-wave/1-v2.webp",
+      "/matchprojects/4b-wave/00-cover.webp",
       "/matchprojects/4b-wave/2-v2.webp",
-      "/matchprojects/4b-wave/3-v2.webp"
+      "/matchprojects/4b-wave/3-v2.webp",
+      "/matchprojects/4b-wave/1-v2.webp"
     ]
   },
   {
@@ -134,11 +136,12 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/6photographyexam/1_Valigia-min.webp",
+      "/matchprojects/6photographyexam/00-cover.webp",
       "/matchprojects/6photographyexam/2_scale-min.webp",
       "/matchprojects/6photographyexam/3_Cena-min.webp",
       "/matchprojects/6photographyexam/4_Switch-min.webp",
-      "/matchprojects/6photographyexam/5_Paccodagiu-min.webp"
+      "/matchprojects/6photographyexam/5_Paccodagiu-min.webp",
+      "/matchprojects/6photographyexam/1_Valigia-min.webp"
     ]
   },
   {
@@ -154,9 +157,10 @@
     "client": null,
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/7aquanexus/on-website-1.webp",
+      "/matchprojects/7aquanexus/00-cover.webp",
       "/matchprojects/7aquanexus/on-website-2.webp",
-      "/matchprojects/7aquanexus/on-website-3.webp"
+      "/matchprojects/7aquanexus/on-website-3.webp",
+      "/matchprojects/7aquanexus/on-website-1.webp"
     ]
   },
   {
@@ -172,10 +176,11 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/9theusual/the-ususal-1.webp",
+      "/matchprojects/9theusual/00-cover.webp",
       "/matchprojects/9theusual/the-ususal-2.webp",
       "/matchprojects/9theusual/the-ususal-3.webp",
-      "/matchprojects/9theusual/the-ususal-4.webp"
+      "/matchprojects/9theusual/the-ususal-4.webp",
+      "/matchprojects/9theusual/the-ususal-1.webp"
     ]
   },
   {
@@ -191,9 +196,10 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/10nomorepain/no-more-pain-1.webp",
+      "/matchprojects/10nomorepain/00-cover.webp",
       "/matchprojects/10nomorepain/no-more-pain-2.webp",
-      "/matchprojects/10nomorepain/no-more-pain-3.webp"
+      "/matchprojects/10nomorepain/no-more-pain-3.webp",
+      "/matchprojects/10nomorepain/no-more-pain-1.webp"
     ]
   },
   {
@@ -209,10 +215,11 @@
     "client": null,
     "teamSize": 2,
     "imageUrls": [
-      "/matchprojects/11nike/the-space-race-1.webp",
+      "/matchprojects/11nike/00-cover.webp",
       "/matchprojects/11nike/the-space-race-2.webp",
       "/matchprojects/11nike/the-space-race-3.webp",
-      "/matchprojects/11nike/the-space-race-4.webp"
+      "/matchprojects/11nike/the-space-race-4.webp",
+      "/matchprojects/11nike/the-space-race-1.webp"
     ]
   },
   {
@@ -362,14 +369,15 @@
     "client": "Club Silencio",
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/19nucleo/01-light-arc.webp",
+      "/matchprojects/19nucleo/00-cover.webp",
       "/matchprojects/19nucleo/02-visual-camera.webp",
       "/matchprojects/19nucleo/03-visual-mrsn.webp",
       "/matchprojects/19nucleo/04-gobo-beam.webp",
       "/matchprojects/19nucleo/05-volumetric-beam.webp",
       "/matchprojects/19nucleo/06-workshop-beam.webp",
       "/matchprojects/19nucleo/07-crowd-haze.webp",
-      "/matchprojects/19nucleo/08-dmx-node.webp"
+      "/matchprojects/19nucleo/08-dmx-node.webp",
+      "/matchprojects/19nucleo/01-light-arc.webp"
     ]
   },
   {

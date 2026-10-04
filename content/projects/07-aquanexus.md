@@ -11,9 +11,10 @@ context: "academic"
 client: null
 teamSize: 1
 imageUrls:
-  - "/matchprojects/7aquanexus/on-website-1.webp"
+  - "/matchprojects/7aquanexus/00-cover.webp"
   - "/matchprojects/7aquanexus/on-website-2.webp"
   - "/matchprojects/7aquanexus/on-website-3.webp"
+  - "/matchprojects/7aquanexus/on-website-1.webp"
 ---
 
 # EN

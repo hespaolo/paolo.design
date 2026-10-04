@@ -1,5 +1,4 @@
 import { memo, useRef, useState, useEffect, useCallback } from 'react'
-import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
@@ -10,7 +9,6 @@ import { trackClick } from '../../utils/analytics'
 import Eyebrow from '../ui/Eyebrow'
 import Chip from '../ui/Chip'
 import SegmentedControl from '../ui/SegmentedControl'
-import BentoCover from './BentoCover'
 import { getResponsiveImageProps } from '../../utils/imageVariants'
 import { ExternalArrowIcon } from '../ui/icons'
 import Button from '../common/Button'
@@ -72,17 +70,6 @@ const BENTO_CARD_VARIANTS: Variants = {
   idle: { opacity: 0, y: 20, transition: { duration: 0 } },
 }
 
-/* Bento cross-fade timing.
-
-   One interval for the whole grid (see the tick effect below), one CSS
-   transition per card. Six cards of stagger at 700ms each, plus the fade
-   itself, is 5.4s — so every card has settled before the next tick at 6s.
-   Push the stagger higher and the last card would still be fading when the
-   next cycle starts. */
-const BENTO_CYCLE_MS = 6000
-const BENTO_FADE_MS = 1200
-const BENTO_STAGGER_MS = 700
-
 // Cards are real anchors now, so framer wraps the router Link rather than a
 // plain <a>: client-side navigation stays, and the href ships in the HTML.
 const MotionLink = motion(Link)
@@ -102,11 +89,6 @@ const ProjectsSection = memo(() => {
   const [showMore, setShowMore] = useState(false)
   const [view, setView] = useState<ProjectView>('websites')
   const [shown, setShown] = useState<ProjectView>('websites')
-  // Shared counter driving every bento cover's cross-fade.
-  const [tick, setTick] = useState(0)
-  const [docVisible, setDocVisible] = useState(
-    () => typeof document === 'undefined' || !document.hidden,
-  )
 
   // Opening the mobile grid, or swapping to the bento, changes the section's
   // height: the fade below measured the old one, so without a refresh the new
@@ -166,22 +148,6 @@ const ProjectsSection = memo(() => {
 
     return () => observer.disconnect()
   }, [])
-
-  useEffect(() => {
-    const onVisibility = () => setDocVisible(!document.hidden)
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
-
-  /* One timer for the whole grid: seven independent ones would wake the main
-     thread seven times as often for the same result. It runs only while the
-     bento is the visible view, the section is on screen and the tab is in the
-     foreground — and never under reduced motion, where the first photo stays. */
-  useEffect(() => {
-    if (reduce || view !== 'other' || !isVisible || !docVisible) return
-    const id = window.setInterval(() => setTick(v => v + 1), BENTO_CYCLE_MS)
-    return () => window.clearInterval(id)
-  }, [reduce, view, isVisible, docVisible])
 
   // The segmented control hands back the option id; keyboard and focus live in it.
   const handleViewChange = useCallback(
@@ -415,10 +381,7 @@ const ProjectsSection = memo(() => {
             transition={viewTransition}
             onAnimationComplete={handlePanelAnimationComplete('other')}
           >
-            <div
-              className="bento-grid"
-              style={{ '--bento-cover-fade': `${BENTO_FADE_MS}ms` } as CSSProperties}
-            >
+            <div className="bento-grid">
               {otherProjects.map((project, index) => (
                 <MotionLink
                   key={project.id}
@@ -428,11 +391,19 @@ const ProjectsSection = memo(() => {
                   custom={index}
                   onClick={() => trackProjectClick(project, 'projects-bento')}
                 >
-                  <BentoCover
-                    images={project.imageUrls}
-                    tick={tick}
-                    cardIndex={index}
-                    staggerMs={BENTO_STAGGER_MS}
+                  {/* The landscape cover, made for these cards: logo or title in
+                      a centre that survives every card shape in the grid. The
+                      portrait slides used to cross-fade here, cut to a strip. */}
+                  <img
+                    className="bento-card-image"
+                    {...getResponsiveImageProps(project.imageUrls[0], {
+                      sizes: '(max-width: 768px) 90vw, 860px',
+                    })}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
                   />
                   <div className="bento-card-overlay" />
                   <div className="bento-card-content">
@@ -447,7 +418,12 @@ const ProjectsSection = memo(() => {
                         {t(`project.context.${project.context}`)}
                       </Chip>
                     </div>
-                    <h3 className="bento-card-title">{t(`match.items.${project.id}.title`)}</h3>
+                    {/* The cover already carries the name, as a logo or a title:
+                        printed again it doubled and, on the small cards, ran
+                        into it. Kept for assistive tech and the heading outline. */}
+                    <h3 className="bento-card-title sr-only">
+                      {t(`match.items.${project.id}.title`)}
+                    </h3>
                     <p className="bento-card-subtitle">{t(`match.items.${project.id}.subtitle`)}</p>
                   </div>
                   <div className="bento-card-link-indicator">
