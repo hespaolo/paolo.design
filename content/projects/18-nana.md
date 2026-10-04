@@ -11,10 +11,12 @@ context: "academic"
 client: null
 teamSize: 4
 imageUrls:
-  - "/matchprojects/18nana/01-landing-hero.webp"
+  - "/matchprojects/18nana/00-cover.webp"
   - "/matchprojects/18nana/02-landing-passi.webp"
   - "/matchprojects/18nana/03-landing-riconosciti.webp"
   - "/matchprojects/18nana/04-app.webp"
+  - "/matchprojects/18nana/01-landing-hero.webp"
+coverPosition: "center"
 ---
 
 # EN

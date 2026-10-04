@@ -11,11 +11,13 @@ context: "client"
 client: "Corners Torino"
 teamSize: 1
 imageUrls:
-  - "/matchprojects/17corners/01-home-hero.webp"
+  - "/matchprojects/17corners/00-cover.webp"
   - "/matchprojects/17corners/02-banqueting.webp"
   - "/matchprojects/17corners/03-processo.webp"
   - "/matchprojects/17corners/04-menu.webp"
   - "/matchprojects/17corners/05-contatti.webp"
+  - "/matchprojects/17corners/01-home-hero.webp"
+coverPosition: "center"
 ---
 
 # EN

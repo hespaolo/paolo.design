@@ -319,12 +319,14 @@
     "client": "Corners Torino",
     "teamSize": 1,
     "imageUrls": [
-      "/matchprojects/17corners/01-home-hero.webp",
+      "/matchprojects/17corners/00-cover.webp",
       "/matchprojects/17corners/02-banqueting.webp",
       "/matchprojects/17corners/03-processo.webp",
       "/matchprojects/17corners/04-menu.webp",
-      "/matchprojects/17corners/05-contatti.webp"
-    ]
+      "/matchprojects/17corners/05-contatti.webp",
+      "/matchprojects/17corners/01-home-hero.webp"
+    ],
+    "coverPosition": "center"
   },
   {
     "id": 18,
@@ -339,11 +341,13 @@
     "client": null,
     "teamSize": 4,
     "imageUrls": [
-      "/matchprojects/18nana/01-landing-hero.webp",
+      "/matchprojects/18nana/00-cover.webp",
       "/matchprojects/18nana/02-landing-passi.webp",
       "/matchprojects/18nana/03-landing-riconosciti.webp",
-      "/matchprojects/18nana/04-app.webp"
-    ]
+      "/matchprojects/18nana/04-app.webp",
+      "/matchprojects/18nana/01-landing-hero.webp"
+    ],
+    "coverPosition": "center"
   },
   {
     "id": 19,
