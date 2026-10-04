@@ -21,6 +21,13 @@ imageUrls:
   - "/matchprojects/8nobs3d/2-thx.webp"
   - "/matchprojects/8nobs3d/3-thx.webp"
   - "/matchprojects/8nobs3d/4-thx.webp"
+matchImageUrls:
+  - "/matchprojects/3nobstattookiosk/match-01.webp"
+  - "/matchprojects/3nobstattookiosk/match-02.webp"
+  - "/matchprojects/3nobstattookiosk/match-03.webp"
+  - "/matchprojects/3nobstattookiosk/match-04.webp"
+  - "/matchprojects/3nobstattookiosk/match-05.webp"
+  - "/matchprojects/3nobstattookiosk/match-06.webp"
 ---
 
 # EN

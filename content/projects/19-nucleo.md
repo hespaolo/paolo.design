@@ -20,6 +20,12 @@ imageUrls:
   - "/matchprojects/19nucleo/07-crowd-haze.webp"
   - "/matchprojects/19nucleo/08-dmx-node.webp"
   - "/matchprojects/19nucleo/01-light-arc.webp"
+matchImageUrls:
+  - "/matchprojects/19nucleo/match-01.webp"
+  - "/matchprojects/19nucleo/match-02.webp"
+  - "/matchprojects/19nucleo/match-03.webp"
+  - "/matchprojects/19nucleo/match-04.webp"
+  - "/matchprojects/19nucleo/match-05.webp"
 ---
 
 # EN

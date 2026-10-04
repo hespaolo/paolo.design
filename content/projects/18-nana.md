@@ -17,6 +17,13 @@ imageUrls:
   - "/matchprojects/18nana/04-app.webp"
   - "/matchprojects/18nana/01-landing-hero.webp"
 coverPosition: "center"
+matchImageUrls:
+  - "/matchprojects/18nana/match-01.webp"
+  - "/matchprojects/18nana/match-02.webp"
+  - "/matchprojects/18nana/match-03.webp"
+  - "/matchprojects/18nana/match-04.webp"
+  - "/matchprojects/18nana/match-05.webp"
+  - "/matchprojects/18nana/match-06.webp"
 ---
 
 # EN

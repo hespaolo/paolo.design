@@ -18,6 +18,13 @@ imageUrls:
   - "/matchprojects/2teethportrait/warholNOSE.webp"
   - "/bono.webp"
   - "/matchprojects/2teethportrait/bono-mockup.webp"
+matchImageUrls:
+  - "/matchprojects/2teethportrait/match-01.webp"
+  - "/matchprojects/2teethportrait/match-02.webp"
+  - "/matchprojects/2teethportrait/match-03.webp"
+  - "/matchprojects/2teethportrait/match-04.webp"
+  - "/matchprojects/2teethportrait/match-05.webp"
+  - "/matchprojects/2teethportrait/match-06.webp"
 ---
 
 # EN

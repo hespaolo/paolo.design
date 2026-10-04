@@ -12,6 +12,9 @@ client: "Orologiaio e Orafa"
 teamSize: 1
 imageUrls:
   - "/matchprojects/14-orologiaioeorafa/oeo-hero.webp"
+matchImageUrls:
+  - "/matchprojects/14-orologiaioeorafa/match-01.webp"
+  - "/matchprojects/14-orologiaioeorafa/match-02.webp"
 ---
 
 # EN

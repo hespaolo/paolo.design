@@ -15,6 +15,10 @@ imageUrls:
   - "/matchprojects/7aquanexus/on-website-2.webp"
   - "/matchprojects/7aquanexus/on-website-3.webp"
   - "/matchprojects/7aquanexus/on-website-1.webp"
+matchImageUrls:
+  - "/matchprojects/7aquanexus/match-01.webp"
+  - "/matchprojects/7aquanexus/match-02.webp"
+  - "/matchprojects/7aquanexus/match-03.webp"
 ---
 
 # EN

@@ -15,6 +15,10 @@ imageUrls:
   - "/matchprojects/4b-wave/2-v2.webp"
   - "/matchprojects/4b-wave/3-v2.webp"
   - "/matchprojects/4b-wave/1-v2.webp"
+matchImageUrls:
+  - "/matchprojects/4b-wave/match-01.webp"
+  - "/matchprojects/4b-wave/match-02.webp"
+  - "/matchprojects/4b-wave/match-03.webp"
 ---
 
 # EN

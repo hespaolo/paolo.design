@@ -17,6 +17,12 @@ imageUrls:
   - "/matchprojects/6photographyexam/4_Switch-min.webp"
   - "/matchprojects/6photographyexam/5_Paccodagiu-min.webp"
   - "/matchprojects/6photographyexam/1_Valigia-min.webp"
+matchImageUrls:
+  - "/matchprojects/6photographyexam/match-01.webp"
+  - "/matchprojects/6photographyexam/match-02.webp"
+  - "/matchprojects/6photographyexam/match-03.webp"
+  - "/matchprojects/6photographyexam/match-04.webp"
+  - "/matchprojects/6photographyexam/match-05.webp"
 ---
 
 # EN

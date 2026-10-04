@@ -18,6 +18,13 @@ imageUrls:
   - "/matchprojects/17corners/05-contatti.webp"
   - "/matchprojects/17corners/01-home-hero.webp"
 coverPosition: "center"
+matchImageUrls:
+  - "/matchprojects/17corners/match-01.webp"
+  - "/matchprojects/17corners/match-02.webp"
+  - "/matchprojects/17corners/match-03.webp"
+  - "/matchprojects/17corners/match-04.webp"
+  - "/matchprojects/17corners/match-05.webp"
+  - "/matchprojects/17corners/match-06.webp"
 ---
 
 # EN

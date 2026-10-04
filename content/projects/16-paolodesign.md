@@ -20,6 +20,13 @@ imageUrls:
   - "/matchprojects/16paolodesign/07-v1-myworld.webp"
   - "/matchprojects/16paolodesign/01-home-hero.webp"
 coverPosition: "center"
+matchImageUrls:
+  - "/matchprojects/16paolodesign/match-01.webp"
+  - "/matchprojects/16paolodesign/match-02.webp"
+  - "/matchprojects/16paolodesign/match-03.webp"
+  - "/matchprojects/16paolodesign/match-04.webp"
+  - "/matchprojects/16paolodesign/match-05.webp"
+  - "/matchprojects/16paolodesign/match-06.webp"
 ---
 
 # EN
