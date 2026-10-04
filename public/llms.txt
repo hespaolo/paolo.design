@@ -28,7 +28,7 @@ Every case study also exists at `/it/project/{id}` and `/dk/project/{id}`.
 - [CHESS-O](https://www.paolo.design/en/project/13): Interactive 3D chess with a cheeky toilet mode
 - [Orologiaio e Orafa](https://www.paolo.design/en/project/14): Website for a watchmaker and goldsmith shop
 - [Aurora](https://www.paolo.design/en/project/15): Touch the music, touch your soul.
-- [paolo.design](https://www.paolo.design/en/project/16): The site you're looking at, designed and built from scratch
+- [PAOLO.DESIGN](https://www.paolo.design/en/project/16): The site you're looking at, designed and built from scratch
 - [Corners Torino](https://www.paolo.design/en/project/17): Corporate catering, with menus the client updates from a CMS.
 - [NANA](https://www.paolo.design/en/project/18): Grandparents for rent, grandchildren for rent.
 - [NUCLEO x Club Silencio](https://www.paolo.design/en/project/19): Visuals for two museums in Turin, MRSN and Camera

@@ -11,20 +11,22 @@ context: "personal"
 client: null
 teamSize: 1
 imageUrls:
-  - "/matchprojects/16paolodesign/01-home-hero.webp"
+  - "/matchprojects/16paolodesign/00-cover.webp"
   - "/matchprojects/16paolodesign/02-home-projects.webp"
   - "/matchprojects/16paolodesign/03-match.webp"
   - "/matchprojects/16paolodesign/04-world.webp"
   - "/matchprojects/16paolodesign/05-manifesto.webp"
   - "/matchprojects/16paolodesign/06-v1-home.webp"
   - "/matchprojects/16paolodesign/07-v1-myworld.webp"
+  - "/matchprojects/16paolodesign/01-home-hero.webp"
+coverPosition: "center"
 ---
 
 # EN
 
 ## Title
 
-paolo.design
+PAOLO.DESIGN
 
 ## Subtitle
 
@@ -101,7 +103,7 @@ Generated design tokens, accessibility (skip links, route announcer, reduced mot
 
 ## Title
 
-paolo.design
+PAOLO.DESIGN
 
 ## Subtitle
 
@@ -178,7 +180,7 @@ Design token generati, accessibilità (skip link, annuncio delle rotte, reduced 
 
 ## Title
 
-paolo.design
+PAOLO.DESIGN
 
 ## Subtitle
 

@@ -557,7 +557,7 @@ The most common feedback was *"Where can I buy it?"*, for a product that doesn't
 
 ---
 
-## Project: paolo.design
+## Project: PAOLO.DESIGN
 
 **URL**: https://www.paolo.design/en/project/16
 **Subtitle**: The site you're looking at, designed and built from scratch
