@@ -4,9 +4,8 @@ Portfolio of Paolo Frassato, live at [www.paolo.design](https://www.paolo.design
 React 19 + Vite + TypeScript, trilingual (EN, IT, DK), every route prerendered to
 static HTML for crawlers and link previews.
 
-> Working on the code? Read `CLAUDE.md` (rules and commands) and the "Panoramica" and
-> "Stato attuale del progetto" sections of `technical-decisions.md` (why the code looks
-> the way it does) first. This README is the map, those two files are the manual.
+> The commercial typefaces of the live site (SF Pro and Futura Bold) are not part of this
+> repository. Without them the pages fall back to system fonts.
 
 ## Stack
 
@@ -100,8 +99,6 @@ server/index.js      Express: static, redirects, headers, /api/contact, alarm AP
 scripts/             build pipeline (prerender, projects, tokens, sitemap, llms,
                      images, fonts, indexnow) and VRT tools
 e2e/                 Playwright specs
-docs/                plans and notes (portfolio plan 2026, GEO, video setup)
-seo-audit/           SEO audit reports, with dated archive
 ```
 
 ## Deploy
